@@ -1,6 +1,6 @@
 "use client"
 
-import { type ReactNode, useState } from "react"
+import { type ReactNode, useId, useState } from "react"
 import { CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Button as RegistryButton } from "@/registry/ui/button"
@@ -32,9 +32,12 @@ import {
 	PopoverTrigger,
 	PopoverContent,
 } from "@/styles/default/ui/popover"
+import { cn } from "@/lib/utils"
 import { ScrollArea } from "@/styles/default/ui/scroll-area"
 import { ComponentSettingsPopover } from "../components-settings-popover"
 import { ComponentPreview, type PreviewDimensions } from "./component-preview"
+import { useThemerPickerPlacement } from "../themer-picker-placement"
+import { MobileComponentSettings } from "./mobile-component-settings"
 import { PresetSlider } from "./preset-slider"
 
 const PRESET_NAMES = Object.keys(
@@ -90,6 +93,7 @@ function ButtonPreview({
 }
 
 function VariantPicker() {
+	const placement = useThemerPickerPlacement("start", 16)
 	const [params] = useThemerPreset()
 	const [open, setOpen] = useState(false)
 	return (
@@ -115,11 +119,9 @@ function VariantPicker() {
 				</ControlButton>
 			</PopoverTrigger>
 			<PopoverContent
-				side="right"
-				align="start"
-				sideOffset={16}
+				{...placement}
 				collisionPadding={12}
-				className="bg-bg w-[280px] rounded-xl p-0 shadow-lg"
+				className="bg-bg w-70 max-w-[calc(100vw-1.5rem)] rounded-xl p-0 shadow-lg"
 				aria-label="Default variant">
 				<div className="border-border flex h-9 items-center gap-1 border-b px-2">
 					<IconButton
@@ -132,7 +134,9 @@ function VariantPicker() {
 					</IconButton>
 					<span className="text-xs">Default variant</span>
 				</div>
-				<ScrollArea className="h-[430px] max-h-[60dvh]">
+				<ScrollArea
+					type="auto"
+					className="h-[min(430px,60dvh,max(7rem,calc(var(--radix-popover-content-available-height)-2.25rem)))]">
 					<div className="flex flex-col gap-2 p-2">
 						{BUTTON_VARIANTS.map(({ value, label }) => (
 							<Card
@@ -169,14 +173,19 @@ function VariantPicker() {
 export function ButtonSettings({
 	children,
 	group = false,
+	mobile = false,
 }: {
 	children: ReactNode
 	group?: boolean
+	mobile?: boolean
 }) {
 	const [params] = useThemerPreset()
 	const buttonConfig = params.components.Button
 	const size = buttonConfig?.size ?? DEFAULT_BUTTON_CONFIG.size
 	const [dimensions, setDimensions] = useState<PreviewDimensions>()
+	const variant = buttonConfig?.variant ?? DEFAULT_BUTTON_CONFIG.variant
+	const name = group ? "Button Group" : "Buttons"
+	const sizeId = useId()
 
 	const reset = () => {
 		updateButton()
@@ -194,9 +203,84 @@ export function ButtonSettings({
 		})
 	}
 
+	const controls = (
+		<div className={cn("flex flex-col", mobile ? "gap-1.5" : "gap-4")}>
+			<PresetSlider
+				className={mobile ? "px-1 py-1.5" : undefined}
+				options={PRESET_NAMES}
+				label="Radius"
+				value={buttonConfig?.radius}
+				defaultLabel={
+					params.style === "default" ? "Themer default" : "Component default"
+				}
+				defaultValue={dimensions?.radius}
+				presetValue={(preset) => BUTTON_RADIUS_PRESETS[preset][size]}
+				onValueChange={(radius) => updateButton({ radius })}
+			/>
+			<PresetSlider
+				className={mobile ? "px-1 py-1.5" : undefined}
+				options={PRESET_NAMES}
+				label="Padding"
+				value={buttonConfig?.padding}
+				defaultLabel="Component default"
+				defaultValue={dimensions?.padding}
+				presetValue={(preset) => BUTTON_PADDING_PRESETS[preset][size]}
+				onValueChange={(padding) => updateButton({ padding })}
+			/>
+			<div className={cn("flex flex-col gap-1.5", mobile && "px-1 py-1.5")}>
+				<Label
+					htmlFor={sizeId}
+					className="text-fg-secondary text-[13px] leading-4 font-normal">
+					Default Size
+				</Label>
+				<Select
+					value={size}
+					onValueChange={(value) =>
+						updateButton({ size: value as ButtonSize })
+					}>
+					<SelectTrigger
+						id={sizeId}
+						size={mobile ? "md" : "sm"}
+						className="text-[13px]">
+						<SelectValue />
+					</SelectTrigger>
+					<SelectContent>
+						{BUTTON_SIZES.map(({ value }) => (
+							<SelectItem key={value} value={value}>
+								{value}
+							</SelectItem>
+						))}
+					</SelectContent>
+				</Select>
+			</div>
+		</div>
+	)
+
+	if (mobile) {
+		return (
+			<MobileComponentSettings
+				name={name}
+				variant={variant}
+				variants={BUTTON_VARIANTS}
+				onSelectVariant={(value) => updateButton({ variant: value })}
+				renderVariant={(value) => <ButtonPreview variant={value} />}
+				preview={
+					<ButtonPreview
+						componentConfig={buttonConfig}
+						onMeasure={setDimensions}
+					/>
+				}
+				controls={controls}
+				onReset={reset}
+				onShuffle={shuffle}>
+				{children}
+			</MobileComponentSettings>
+		)
+	}
+
 	return (
 		<ComponentSettingsPopover
-			name={group ? "Button Group" : "Buttons"}
+			name={name}
 			onReset={reset}
 			onShuffle={shuffle}
 			content={
@@ -211,56 +295,7 @@ export function ButtonSettings({
 						</CardContent>
 					</Card>
 
-					<div className="flex flex-col gap-4">
-						<PresetSlider
-							options={PRESET_NAMES}
-							label="Radius"
-							value={buttonConfig?.radius}
-							defaultLabel={
-								params.style === "default"
-									? "Themer default"
-									: "Component default"
-							}
-							defaultValue={dimensions?.radius}
-							presetValue={(preset) => BUTTON_RADIUS_PRESETS[preset][size]}
-							onValueChange={(radius) => updateButton({ radius })}
-						/>
-						<PresetSlider
-							options={PRESET_NAMES}
-							label="Padding"
-							value={buttonConfig?.padding}
-							defaultLabel="Component default"
-							defaultValue={dimensions?.padding}
-							presetValue={(preset) => BUTTON_PADDING_PRESETS[preset][size]}
-							onValueChange={(padding) => updateButton({ padding })}
-						/>
-						<div className="flex flex-col gap-1.5">
-							<Label
-								htmlFor="button-default-size"
-								className="text-fg-secondary text-[13px] leading-4 font-normal">
-								Default Size
-							</Label>
-							<Select
-								value={size}
-								onValueChange={(value) =>
-									updateButton({ size: value as ButtonSize })
-								}>
-								<SelectTrigger
-									id="button-default-size"
-									size="sm"
-									className="text-[13px]">
-									<SelectValue />
-								</SelectTrigger>
-								<SelectContent>
-									{BUTTON_SIZES.map(({ value }) => (
-										<SelectItem key={value} value={value}>
-											{value}
-										</SelectItem>
-									))}
-								</SelectContent>
-							</Select>
-						</div>
-					</div>
+					{controls}
 				</div>
 			}>
 			{children}

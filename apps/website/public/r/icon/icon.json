@@ -926,5 +926,141 @@
     "phosphorIcon": "SpeakerHighIcon",
     "tablerIcon": "IconVolume2",
     "heroiconsIcon": "SpeakerWaveIcon"
+  },
+  {
+    "slot": "pole",
+    "lucideIcon": "UtilityPole",
+    "hugeiconsIcon": "UtilityPoleIcon",
+    "phosphorIcon": "CellTowerIcon",
+    "tablerIcon": "IconBuildingBroadcastTower",
+    "heroiconsIcon": "SignalIcon"
+  },
+  {
+    "slot": "shield",
+    "lucideIcon": "Shield",
+    "hugeiconsIcon": "Shield01Icon",
+    "phosphorIcon": "ShieldIcon",
+    "tablerIcon": "IconShield",
+    "heroiconsIcon": "ShieldCheckIcon"
+  },
+  {
+    "slot": "keyboard",
+    "lucideIcon": "Keyboard",
+    "hugeiconsIcon": "KeyboardIcon",
+    "phosphorIcon": "KeyboardIcon",
+    "tablerIcon": "IconKeyboard",
+    "heroiconsIcon": "CommandLineIcon"
+  },
+  {
+    "slot": "laptop",
+    "lucideIcon": "Laptop",
+    "hugeiconsIcon": "LaptopIcon",
+    "phosphorIcon": "LaptopIcon",
+    "tablerIcon": "IconDeviceLaptop",
+    "heroiconsIcon": "ComputerDesktopIcon"
+  },
+  {
+    "slot": "fullscreen",
+    "lucideIcon": "Fullscreen",
+    "hugeiconsIcon": "FullScreenIcon",
+    "phosphorIcon": "CornersOutIcon",
+    "tablerIcon": "IconMaximize",
+    "heroiconsIcon": "ArrowsPointingOutIcon"
+  },
+  {
+    "slot": "sun",
+    "lucideIcon": "Sun",
+    "hugeiconsIcon": "Sun01Icon",
+    "phosphorIcon": "SunIcon",
+    "tablerIcon": "IconSun",
+    "heroiconsIcon": "SunIcon"
+  },
+  {
+    "slot": "moon",
+    "lucideIcon": "Moon",
+    "hugeiconsIcon": "Moon02Icon",
+    "phosphorIcon": "MoonIcon",
+    "tablerIcon": "IconMoon",
+    "heroiconsIcon": "MoonIcon"
+  },
+  {
+    "slot": "bot",
+    "lucideIcon": "Bot",
+    "hugeiconsIcon": "BotIcon",
+    "phosphorIcon": "RobotIcon",
+    "tablerIcon": "IconRobot",
+    "heroiconsIcon": "CpuChipIcon"
+  },
+  {
+    "slot": "route",
+    "lucideIcon": "Route",
+    "hugeiconsIcon": "Route01Icon",
+    "phosphorIcon": "PathIcon",
+    "tablerIcon": "IconRoute",
+    "heroiconsIcon": "ArrowsRightLeftIcon"
+  },
+  {
+    "slot": "mic",
+    "lucideIcon": "Mic",
+    "hugeiconsIcon": "Mic01Icon",
+    "phosphorIcon": "MicrophoneIcon",
+    "tablerIcon": "IconMicrophone",
+    "heroiconsIcon": "MicrophoneIcon"
+  },
+  {
+    "slot": "arrow-up",
+    "lucideIcon": "ArrowUp",
+    "hugeiconsIcon": "ArrowUp02Icon",
+    "phosphorIcon": "ArrowUpIcon",
+    "tablerIcon": "IconArrowUp",
+    "heroiconsIcon": "ArrowUpIcon"
+  },
+  {
+    "slot": "folder",
+    "lucideIcon": "Folder",
+    "hugeiconsIcon": "Folder01Icon",
+    "phosphorIcon": "FolderIcon",
+    "tablerIcon": "IconFolder",
+    "heroiconsIcon": "FolderIcon"
+  },
+  {
+    "slot": "terminal",
+    "lucideIcon": "Terminal",
+    "hugeiconsIcon": "CommandLineIcon",
+    "phosphorIcon": "TerminalIcon",
+    "tablerIcon": "IconTerminal",
+    "heroiconsIcon": "CommandLineIcon"
+  },
+  {
+    "slot": "maximize-2",
+    "lucideIcon": "Maximize2",
+    "hugeiconsIcon": "ArrowExpand01Icon",
+    "phosphorIcon": "ArrowsOutSimpleIcon",
+    "tablerIcon": "IconArrowsMaximize",
+    "heroiconsIcon": "ArrowsPointingOutIcon"
+  },
+  {
+    "slot": "undo-2",
+    "lucideIcon": "Undo2",
+    "hugeiconsIcon": "ArrowTurnBackwardIcon",
+    "phosphorIcon": "ArrowBendUpLeftIcon",
+    "tablerIcon": "IconArrowBackUp",
+    "heroiconsIcon": "ArrowUturnLeftIcon"
+  },
+  {
+    "slot": "code",
+    "lucideIcon": "Code",
+    "hugeiconsIcon": "CodeIcon",
+    "phosphorIcon": "CodeIcon",
+    "tablerIcon": "IconCode",
+    "heroiconsIcon": "CodeBracketIcon"
+  },
+  {
+    "slot": "menu",
+    "lucideIcon": "Menu",
+    "hugeiconsIcon": "Menu01Icon",
+    "phosphorIcon": "ListIcon",
+    "tablerIcon": "IconMenu2",
+    "heroiconsIcon": "Bars3Icon"
   }
 ]

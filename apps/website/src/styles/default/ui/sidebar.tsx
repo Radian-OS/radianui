@@ -1,9 +1,9 @@
 "use client"
 
-import { PanelLeft } from "lucide-react"
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { type VariantProps, cva } from "class-variance-authority"
+import { IconSlot } from "@/registry/icon/icon-library"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/styles/default/ui/badge"
 import { IconButton } from "@/styles/default/ui/button"
@@ -30,7 +30,7 @@ const SIDEBAR_WIDTH_DEFAULT = "16.25rem"
 const SIDEBAR_WIDTH_MIN = "12rem"
 const SIDEBAR_WIDTH_MAX = "28rem"
 const SIDEBAR_WIDTH_MOBILE = "18rem"
-const SIDEBAR_WIDTH_ICON = "3.75rem"
+const SIDEBAR_WIDTH_ICON = "calc(var(--spacing) * 15)"
 
 export type SidebarContextProps = {
 	state: "expanded" | "collapsed"
@@ -624,7 +624,7 @@ function SidebarTrigger({
 				children
 			) : (
 				<>
-					<PanelLeft />
+					<IconSlot slot="left-panel" />
 					<span className="sr-only">Toggle Sidebar</span>
 				</>
 			)}

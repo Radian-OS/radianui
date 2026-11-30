@@ -1,10 +1,10 @@
 "use client"
 
-import { ChevronDown, ChevronUp, Check } from "lucide-react"
 import * as React from "react"
 import { type ReactNode, isValidElement } from "react"
 import * as SelectPrimitive from "@radix-ui/react-select"
 import { type VariantProps, cva } from "class-variance-authority"
+import { IconSlot } from "@/registry/icon/icon-library"
 import { cn } from "@/lib/utils"
 
 export type SelectContextType = {
@@ -58,7 +58,7 @@ export type SelectDividerProps = React.ComponentProps<
 const SelectContext = React.createContext<SelectContextType | null>(null)
 
 const selectTriggerVariants = cva(
-	`bg-bg border-border text-fg data-placeholder:text-fg-tertiary focus-visible:ring-primary-focus focus-visible:border-primary aria-invalid:border-error aria-invalid:ring-error [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:ring-error flex w-full items-center border shadow-xs shadow-black/5 transition-shadow outline-none focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1`,
+	`bg-bg border-border text-fg data-placeholder:text-fg-tertiary focus-visible:border-fg-tertiary focus-visible:ring-fg-tertiary/30 aria-invalid:border-error aria-invalid:ring-error [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:ring-error flex w-full items-center border shadow-xs shadow-black/5 transition-colors outline-none focus-visible:ring-3 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1`,
 	{
 		variants: {
 			size: {
@@ -119,7 +119,7 @@ function SelectTrigger({
 			{...props}>
 			{children}
 			<SelectPrimitive.Icon asChild>
-				<ChevronDown className="-me-0.5 ml-auto size-5 opacity-60" />
+				<IconSlot slot="down" className="-me-0.5 ml-auto size-5 opacity-60" />
 			</SelectPrimitive.Icon>
 		</SelectPrimitive.Trigger>
 	)
@@ -137,7 +137,7 @@ function SelectScrollUpButton({
 				className
 			)}
 			{...props}>
-			<ChevronUp className="h-4 w-4" />
+			<IconSlot slot="up" className="h-4 w-4" />
 		</SelectPrimitive.ScrollUpButton>
 	)
 }
@@ -154,7 +154,7 @@ function SelectScrollDownButton({
 				className
 			)}
 			{...props}>
-			<ChevronDown className="h-4 w-4" />
+			<IconSlot slot="down" className="h-4 w-4" />
 		</SelectPrimitive.ScrollDownButton>
 	)
 }
@@ -227,7 +227,7 @@ function SelectItem({ className, children, ...props }: SelectItemProps) {
 							indicatorPosition === "left" ? "start-2" : "end-2"
 						)}>
 						<SelectPrimitive.ItemIndicator>
-							<Check className="text-fg-secondary size-5" />
+							<IconSlot slot="check" className="text-fg-secondary size-5" />
 						</SelectPrimitive.ItemIndicator>
 					</span>
 				))}

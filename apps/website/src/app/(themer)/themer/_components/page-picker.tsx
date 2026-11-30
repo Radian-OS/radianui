@@ -13,6 +13,8 @@ interface PagePickerProps {
 }
 
 const PREVIEW_PAGES = [
+	{ id: "preview-14", label: "Preview 14: BoardUI Coding Agent Chat" },
+	{ id: "preview-13", label: "Preview 13: Spark Pixel Analytics Dashboard" },
 	{ id: "preview-11", label: "Preview 11: Compliance & SLA Dashboard" },
 	{ id: "preview-07", label: "Preview 07: Brand & Themer Showcase" },
 	{ id: "preview-10", label: "Preview 10: AI Chat Interface" },
@@ -30,8 +32,9 @@ export default function PagePicker({
 	onSelect,
 }: PagePickerProps) {
 	const currentLabel =
-		PREVIEW_PAGES.find((p) => p.id === selectedComponent)?.label ||
-		"Showing: Preview 09"
+		PREVIEW_PAGES.find((p) => p.id === selectedComponent)?.label.split(
+			": "
+		)[1] ?? "Choose a preview"
 
 	return (
 		<DropdownMenu>
@@ -40,14 +43,15 @@ export default function PagePicker({
 					size="xs"
 					variant="outline"
 					color="neutral"
-					className="select-none">
-					<span>{currentLabel}</span>{" "}
-					<ChevronDown className="text-fg-secondary" />
+					className="max-w-52 min-w-0 justify-between select-none max-sm:h-9 max-sm:px-3 max-sm:text-sm max-sm:[&>svg]:size-5"
+					title={currentLabel}>
+					<span className="truncate">{currentLabel}</span>{" "}
+					<ChevronDown className="text-fg-secondary shrink-0" />
 				</Button>
 			</DropdownMenuTrigger>
-			<DropdownMenuContent>
+			<DropdownMenuContent className="max-w-[calc(100vw-1rem)]">
 				{PREVIEW_PAGES.map((page) => (
-					<DropdownMenuItem key={page.id} onClick={() => onSelect?.(page.id)}>
+					<DropdownMenuItem key={page.id} onSelect={() => onSelect?.(page.id)}>
 						{page.label}
 					</DropdownMenuItem>
 				))}
