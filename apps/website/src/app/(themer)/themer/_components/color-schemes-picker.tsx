@@ -967,7 +967,7 @@ function ColorSchemeCard({
 							className="p-0.5 opacity-70 transition-opacity hover:opacity-100"
 							title={isLocked ? "Unlock color" : "Lock color"}>
 							{isLocked ? (
-								<Lock className="size-3" />
+								<Lock className="size-3 [&_rect]:fill-current" />
 							) : (
 								<Unlock className="size-3 opacity-60" />
 							)}

@@ -701,11 +701,11 @@ function RadianLogo({ className = "size-7" }: { className?: string }) {
 			/>
 			<path
 				d="M41.5168 16.9408C41.8032 17.0048 41.7296 17.6544 41.5744 17.9024C41.3024 18.3328 40.3776 18.9408 38.4048 19.928C29.7776 23.9328 21.8896 26.7072 11.0432 29.6032C9.64159 29.9776 8.59999 30.072 7.82399 30.072C7.04799 30.072 5.68639 29.808 6.69119 29.1328C7.69599 28.4576 8.15039 28.192 8.47039 28.0048C12.3664 25.8368 12.1808 24.2832 13.5296 20.3104C15.4896 13.8592 23.1792 10.888 29.1872 13.6656C31.3696 14.64 32.7504 16.3664 35.0944 16.9536C36.4176 17.288 38.3152 17.2592 39.704 17.1136C40.256 17.12 40.968 16.8176 41.5152 16.9408H41.5168ZM20.3728 23.6928C22.7728 22.8336 25.6032 21.8848 27.608 21.1136C28.2272 20.8736 28.8048 20.6944 29.4448 20.3936C29.7264 20.2592 29.992 20.0544 30.28 19.7632C31.176 18.8 28.6704 17.3968 27.9504 17.0112C23.1024 14.4704 17.3808 17.688 16.712 23.0336C16.5936 24.16 17.0208 24.632 18.128 24.3856C18.896 24.2208 19.6832 23.9312 20.3584 23.696L20.3712 23.6912L20.3728 23.6928Z"
-				fill="white"
+				fill="var(--color-primary-fg)"
 			/>
 			<path
 				d="M34.6224 25.9056C35.0624 26.824 34.6752 27.968 34.3904 28.896C33.8496 30.4512 32.9232 31.8192 31.7088 32.92C31.1072 33.488 30.464 33.9856 29.7264 34.3792C26.7168 36.0592 22.712 36.0176 19.7424 34.2736C18.5168 33.5456 16.8512 32.4848 17.7968 30.8576C18.1488 30.3328 18.6544 29.7392 19.2912 29.816C19.7344 29.8768 20.112 30.344 20.4672 30.6368C21.3872 31.4272 22.4176 31.896 23.6928 32.136C25.6176 32.4784 27.68 31.9088 29.176 30.664C30.3568 29.6688 31.1504 28.32 31.4176 26.7792C31.5136 26.2496 31.5712 25.4976 32.0176 25.2048C32.7552 24.7424 34.1984 25.112 34.616 25.8928L34.6208 25.9024L34.6224 25.9056Z"
-				fill="white"
+				fill="var(--color-primary-fg)"
 			/>
 		</svg>
 	)
@@ -842,8 +842,32 @@ function AgentSidebar({
 	const [selectedSwitchWorkspace, setSelectedSwitchWorkspace] =
 		useState<string>("radian-ui")
 	const [searchQuery, setSearchQuery] = useState("")
+	const [openRepoId, setOpenRepoId] = useState<string | null>(null)
+	const searchInputRef = React.useRef<HTMLInputElement>(null)
+	const menuTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(
+		null
+	)
 	const { themeMode, setThemeMode } = useIsDarkMode()
-	const { isMobile, setOpen, setOpenMobile } = useSidebar()
+	const { isMobile, setOpen, setOpenMobile, state } = useSidebar()
+	const isCollapsed = state === "collapsed" && !isMobile
+
+	const openRepoMenu = (repoId: string) => {
+		if (menuTimeoutRef.current) clearTimeout(menuTimeoutRef.current)
+		setOpenRepoId(repoId)
+	}
+
+	const closeRepoMenu = () => {
+		if (menuTimeoutRef.current) clearTimeout(menuTimeoutRef.current)
+		menuTimeoutRef.current = setTimeout(() => {
+			setOpenRepoId(null)
+		}, 150)
+	}
+
+	React.useEffect(() => {
+		return () => {
+			if (menuTimeoutRef.current) clearTimeout(menuTimeoutRef.current)
+		}
+	}, [])
 
 	const activeWorkspace = WORKSPACES[0]
 
@@ -864,11 +888,72 @@ function AgentSidebar({
 		if (isMobile) setOpenMobile(false)
 	}
 
+	const workspaceSwitcherDropdown = (
+		<DropdownMenu>
+			<DropdownMenuTrigger asChild>
+				<button
+					type="button"
+					aria-label="Switch workspace"
+					className="shrink-0 cursor-pointer rounded-full focus-visible:outline-none">
+					<RadianLogo
+						className={cn("shrink-0", isCollapsed ? "size-8" : "size-9")}
+					/>
+				</button>
+			</DropdownMenuTrigger>
+			<DropdownMenuContent
+				align={isMobile ? "center" : "end"}
+				side={isMobile ? "top" : "right"}
+				sideOffset={8}
+				className="w-60 sm:w-68">
+				<DropdownMenuLabel className="text-xs uppercase">
+					Switch Workspace
+				</DropdownMenuLabel>
+				<DropdownMenuRadioGroup
+					value={selectedSwitchWorkspace}
+					onValueChange={setSelectedSwitchWorkspace}
+					className="flex flex-col gap-1">
+					{SWITCH_WORKSPACES.map((workspace) => (
+						<DropdownMenuRadioItem
+							key={workspace.id}
+							value={workspace.id}
+							className="data-[state=checked]:bg-fill1-alpha py-2">
+							{workspace.avatar ? (
+								<Avatar size="sm" rounded="square" className="bg-fill2">
+									<AvatarImage src={workspace.avatar} alt={workspace.name} />
+									<AvatarFallback className="text-xs">
+										{workspace.fallback}
+									</AvatarFallback>
+								</Avatar>
+							) : (
+								<div className="flex size-8 shrink-0 items-center justify-center [&>svg]:size-8!">
+									<RadianLogo className="size-8" />
+								</div>
+							)}
+							<div className="flex flex-1 flex-col gap-0.5">
+								<span className="text-sm font-medium">{workspace.name}</span>
+								<span className="text-fg-secondary text-xs">
+									{workspace.members}
+								</span>
+							</div>
+						</DropdownMenuRadioItem>
+					))}
+				</DropdownMenuRadioGroup>
+				<DropdownMenuDivider />
+				<DropdownMenuItem className="text-sm">
+					<span className="border-border flex size-4 items-center justify-center rounded-sm border">
+						<IconSlot slot="plus" className="size-3" />
+					</span>
+					Create workspace
+				</DropdownMenuItem>
+			</DropdownMenuContent>
+		</DropdownMenu>
+	)
+
 	return (
 		<Sidebar
 			variant="floating"
-			collapsible="offcanvas"
-			className="max-md:bg-bg p-2 select-none [&_[data-slot=sidebar-inner]]:p-2.5 [&_[data-slot=sidebar-inner]]:shadow-none"
+			collapsible="icon"
+			className="max-md:bg-bg p-2 select-none group-data-[collapsible=icon]:px-3 [&_[data-slot=sidebar-inner]]:p-2.5 [&_[data-slot=sidebar-inner]]:shadow-none group-data-[collapsible=icon]:[&_[data-slot=sidebar-inner]]:px-3.5"
 			style={
 				{
 					"--sidebar-width": "16.25rem",
@@ -877,12 +962,12 @@ function AgentSidebar({
 			}>
 			{/* Top Account Switcher + Collapse Trigger */}
 			<SidebarHeader className="gap-3 p-0">
-				<div className="flex items-center justify-between gap-1">
+				<div className="group/header relative flex items-center justify-between gap-1 group-data-[collapsible=icon]:justify-center">
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
 							<SidebarMenuButton
 								size="lg"
-								className="h-auto min-w-0 flex-1 justify-start gap-1.5 px-1 py-1">
+								className="h-auto min-w-0 flex-1 justify-start gap-1.5 px-1 py-1 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:flex-none group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0! group-hover/header:group-data-[collapsible=icon]:opacity-0">
 								<span className="flex min-w-0 items-center gap-2">
 									<Avatar
 										size="sm"
@@ -896,19 +981,19 @@ function AgentSidebar({
 											M
 										</AvatarFallback>
 									</Avatar>
-									<span className="text-fg truncate text-sm font-semibold">
+									<span className="text-fg truncate text-sm font-semibold group-data-[collapsible=icon]:hidden">
 										{activeWorkspace.name}
 									</span>
 								</span>
 								<IconSlot
 									slot="chevrons-up-down"
-									className="text-fg-secondary size-3.5! shrink-0"
+									className="text-fg-secondary size-3.5! shrink-0 group-data-[collapsible=icon]:hidden"
 								/>
 							</SidebarMenuButton>
 						</DropdownMenuTrigger>
 						<UserAccountMenuContent
 							align="start"
-							side="bottom"
+							side={isCollapsed ? "right" : "bottom"}
 							sideOffset={8}
 						/>
 					</DropdownMenu>
@@ -916,7 +1001,7 @@ function AgentSidebar({
 					{/* Desktop: sidebar trigger */}
 					<Tooltip>
 						<TooltipTrigger asChild>
-							<SidebarTrigger className="hidden shrink-0 lg:inline-flex" />
+							<SidebarTrigger className="z-10 hidden shrink-0 group-hover/header:opacity-100! group-data-[collapsible=icon]:absolute group-data-[collapsible=icon]:top-0 group-data-[collapsible=icon]:left-0 group-data-[collapsible=icon]:opacity-0 md:inline-flex" />
 						</TooltipTrigger>
 						<TooltipContent side="right" withArrow>
 							Toggle sidebar
@@ -928,7 +1013,7 @@ function AgentSidebar({
 						variant="ghost"
 						color="neutral"
 						size="sm"
-						className="lg:hidden"
+						className="md:hidden"
 						aria-label="Quick Search">
 						<IconSlot slot="search" className="size-4" />
 					</IconButton>
@@ -937,12 +1022,13 @@ function AgentSidebar({
 				{/* Quick Search (desktop only) */}
 				<InputWrapper
 					size="sm"
-					className="bg-fill2 hidden w-full border-transparent shadow-none lg:flex">
+					className="bg-fill2 hidden w-full border-transparent shadow-none group-data-[collapsible=icon]:hidden md:flex">
 					<IconSlot
 						slot="search"
 						className="text-fg-secondary size-4 shrink-0"
 					/>
 					<Input
+						ref={searchInputRef}
 						value={searchQuery}
 						onChange={(e) => setSearchQuery(e.target.value)}
 						placeholder="Quick Search"
@@ -954,110 +1040,208 @@ function AgentSidebar({
 					</Badge>
 				</InputWrapper>
 
+				<Tooltip>
+					<TooltipTrigger asChild>
+						<IconButton
+							onClick={() => {
+								setOpen(true)
+								setTimeout(() => {
+									searchInputRef.current?.focus()
+								}, 200)
+							}}
+							size="sm"
+							variant="soft"
+							color="neutral"
+							aria-label="Quick Search"
+							className="bg-fill2 text-fg-secondary hidden size-8 group-data-[collapsible=icon]:inline-flex">
+							<IconSlot slot="search" className="size-4" />
+						</IconButton>
+					</TooltipTrigger>
+					<TooltipContent side="right" withArrow>
+						Quick Search
+					</TooltipContent>
+				</Tooltip>
+
 				{/* Quick Agent Actions */}
 				<SidebarMenu className="gap-0.5">
 					<SidebarMenuItem>
 						<SidebarMenuButton
 							size="sm"
-							className="text-fg-secondary"
+							tooltip="New agent"
+							className="text-fg-secondary group-data-[collapsible=icon]:justify-center"
 							onClick={() => {
 								onNewAgent()
 								closeMobileSidebar()
 							}}>
 							<IconSlot slot="plus" className="text-fg-secondary size-4" />
-							<span>New agent</span>
+							<span className="group-data-[collapsible=icon]:hidden">
+								New agent
+							</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 					<SidebarMenuItem>
 						<SidebarMenuButton
 							size="sm"
-							className="text-fg-secondary"
+							tooltip="Automations"
+							className="text-fg-secondary group-data-[collapsible=icon]:justify-center"
 							onClick={closeMobileSidebar}>
 							<IconSlot slot="bot" className="text-fg-secondary size-4" />
-							<span>Automations</span>
+							<span className="group-data-[collapsible=icon]:hidden">
+								Automations
+							</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 					<SidebarMenuItem>
 						<SidebarMenuButton
 							size="sm"
-							className="text-fg-secondary"
+							tooltip="Customize"
+							className="text-fg-secondary group-data-[collapsible=icon]:justify-center"
 							onClick={closeMobileSidebar}>
 							<IconSlot slot="route" className="text-fg-secondary size-4" />
-							<span>Customize</span>
+							<span className="group-data-[collapsible=icon]:hidden">
+								Customize
+							</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 				</SidebarMenu>
 			</SidebarHeader>
 
 			{/* Scrollable Repositories & Threads */}
-			<SidebarContent className="px-0 pt-6 pb-6">
-				<ScrollArea className="h-full pr-1">
-					<SidebarGroup className="gap-3 p-0">
-						<SidebarGroupLabel className="text-fg-secondary px-2 py-1 text-xs font-medium">
+			<SidebarContent className="px-0 pt-6 pb-6 group-data-[collapsible=icon]:pt-2 group-data-[collapsible=icon]:pb-2">
+				<ScrollArea className="h-full pr-1 group-data-[collapsible=icon]:pr-0">
+					<SidebarGroup className="gap-3 p-0 group-data-[collapsible=icon]:gap-0 group-data-[state=collapsed]:px-0">
+						<SidebarGroupLabel className="text-fg-secondary px-2 py-1 text-xs font-medium group-data-[collapsible=icon]:hidden">
 							Repositories
 						</SidebarGroupLabel>
 						<SidebarGroupContent className="flex flex-col gap-0.5">
-							{filteredRepos.map((repo) => (
-								<Collapsible
-									key={repo.id}
-									defaultOpen={
-										repo.defaultOpen || searchQuery.trim().length > 0
-									}>
-									<SidebarMenu className="gap-0.5">
+							{filteredRepos.map((repo) =>
+								isCollapsed ? (
+									<SidebarMenu key={repo.id} className="gap-0.5">
 										<SidebarMenuItem>
-											<CollapsibleTrigger asChild>
-												<SidebarMenuButton
-													size="sm"
-													className="text-fg-secondary">
-													<IconSlot
-														slot="folder"
-														className="text-fg-secondary size-4"
-													/>
-													<span className="text-fg-secondary font-medium">
+											<DropdownMenu
+												open={openRepoId === repo.id}
+												onOpenChange={(open) => {
+													if (!open) setOpenRepoId(null)
+												}}
+												modal={false}>
+												<DropdownMenuTrigger className="w-full" asChild>
+													<SidebarMenuButton
+														size="sm"
+														isActive={repo.threads.some(
+															(t) => t.id === activeThreadId
+														)}
+														onMouseEnter={() => openRepoMenu(repo.id)}
+														onMouseLeave={closeRepoMenu}
+														onClick={() => openRepoMenu(repo.id)}
+														onPointerDown={(e) => e.preventDefault()}
+														aria-label={repo.name}
+														className="text-fg-secondary group-data-[collapsible=icon]:justify-center">
+														<IconSlot
+															slot="folder"
+															className="text-fg-secondary size-4"
+														/>
+													</SidebarMenuButton>
+												</DropdownMenuTrigger>
+												<DropdownMenuContent
+													onMouseEnter={() => openRepoMenu(repo.id)}
+													onMouseLeave={closeRepoMenu}
+													side="right"
+													align="start"
+													sideOffset={8}
+													className="w-56">
+													<DropdownMenuLabel className="text-xs">
 														{repo.name}
-													</span>
-												</SidebarMenuButton>
-											</CollapsibleTrigger>
-											<CollapsibleContent>
-												<SidebarMenu className="ml-3.5 gap-0.5 pl-3">
-													{repo.threads.map((thread, threadIdx) => {
+													</DropdownMenuLabel>
+													{repo.threads.map((thread) => {
 														const isActive = activeThreadId === thread.id
-														const isLast = threadIdx === repo.threads.length - 1
 														return (
-															<SidebarMenuItem
+															<DropdownMenuItem
 																key={thread.id}
-																className="relative">
-																{!isLast && (
-																	<span
-																		className="border-border pointer-events-none absolute top-0 bottom-0 -left-3 border-l"
-																		aria-hidden="true"
-																	/>
-																)}
-																<span
-																	className="border-border pointer-events-none absolute top-0 -left-3 h-1/2 w-2.5 rounded-bl-md border-b border-l"
-																	aria-hidden="true"
-																/>
-																<SidebarMenuButton
-																	size="sm"
-																	isActive={isActive}
-																	className="text-fg-secondary"
-																	onClick={() => {
-																		onSelectThread(repo.name, thread)
-																		closeMobileSidebar()
-																	}}>
-																	<span className="min-w-0 flex-1 truncate">
-																		{thread.title}
-																	</span>
-																</SidebarMenuButton>
-															</SidebarMenuItem>
+																onSelect={() => {
+																	onSelectThread(repo.name, thread)
+																	setOpenRepoId(null)
+																}}
+																className={cn(
+																	"justify-between gap-2",
+																	isActive &&
+																		"bg-sidebar-accent text-fg font-medium"
+																)}>
+																<span className="min-w-0 truncate">
+																	{thread.title}
+																</span>
+																<span className="text-fg-tertiary shrink-0 text-xs">
+																	{thread.time}
+																</span>
+															</DropdownMenuItem>
 														)
 													})}
-												</SidebarMenu>
-											</CollapsibleContent>
+												</DropdownMenuContent>
+											</DropdownMenu>
 										</SidebarMenuItem>
 									</SidebarMenu>
-								</Collapsible>
-							))}
+								) : (
+									<Collapsible
+										key={repo.id}
+										defaultOpen={
+											repo.defaultOpen || searchQuery.trim().length > 0
+										}>
+										<SidebarMenu className="gap-0.5">
+											<SidebarMenuItem>
+												<CollapsibleTrigger asChild>
+													<SidebarMenuButton
+														size="sm"
+														className="text-fg-secondary">
+														<IconSlot
+															slot="folder"
+															className="text-fg-secondary size-4"
+														/>
+														<span className="text-fg-secondary font-medium">
+															{repo.name}
+														</span>
+													</SidebarMenuButton>
+												</CollapsibleTrigger>
+												<CollapsibleContent>
+													<SidebarMenu className="ml-3.5 gap-0.5 pl-3">
+														{repo.threads.map((thread, threadIdx) => {
+															const isActive = activeThreadId === thread.id
+															const isLast =
+																threadIdx === repo.threads.length - 1
+															return (
+																<SidebarMenuItem
+																	key={thread.id}
+																	className="relative">
+																	{!isLast && (
+																		<span
+																			className="border-border pointer-events-none absolute top-0 bottom-0 -left-3 border-l"
+																			aria-hidden="true"
+																		/>
+																	)}
+																	<span
+																		className="border-border pointer-events-none absolute top-0 -left-3 h-1/2 w-2.5 rounded-bl-md border-b border-l"
+																		aria-hidden="true"
+																	/>
+																	<SidebarMenuButton
+																		size="sm"
+																		isActive={isActive}
+																		className="text-fg-secondary"
+																		onClick={() => {
+																			onSelectThread(repo.name, thread)
+																			closeMobileSidebar()
+																		}}>
+																		<span className="min-w-0 flex-1 truncate">
+																			{thread.title}
+																		</span>
+																	</SidebarMenuButton>
+																</SidebarMenuItem>
+															)
+														})}
+													</SidebarMenu>
+												</CollapsibleContent>
+											</SidebarMenuItem>
+										</SidebarMenu>
+									</Collapsible>
+								)
+							)}
 						</SidebarGroupContent>
 					</SidebarGroup>
 				</ScrollArea>
@@ -1065,118 +1249,96 @@ function AgentSidebar({
 
 			{/* Footer Theme Switch, Links & Workspace Upgrade Card */}
 			<SidebarFooter className="gap-2.5 p-0 pt-2">
-				<div className="flex items-center px-0.5">
-					<Tabs
-						value={themeMode}
-						onValueChange={(val) => setThemeMode(val as "light" | "dark")}>
-						<TabsList variant="default">
-							<TabsTrigger
-								value="light"
-								aria-label="Light mode"
-								className="focus-visible:ring-0 focus-visible:ring-offset-0">
-								<IconSlot slot="sun" className="size-4" />
-							</TabsTrigger>
-							<TabsTrigger
-								value="dark"
-								aria-label="Dark mode"
-								className="focus-visible:ring-0 focus-visible:ring-offset-0">
-								<IconSlot slot="moon" className="size-4" />
-							</TabsTrigger>
-						</TabsList>
-					</Tabs>
-				</div>
+				{isCollapsed ? (
+					<SidebarMenu className="gap-0.5">
+						<SidebarMenuItem>
+							<SidebarMenuButton
+								size="sm"
+								tooltip={
+									themeMode === "dark"
+										? "Switch to light mode"
+										: "Switch to dark mode"
+								}
+								onClick={() =>
+									setThemeMode(themeMode === "dark" ? "light" : "dark")
+								}
+								aria-label="Toggle color theme"
+								className="text-fg-secondary group-data-[collapsible=icon]:justify-center">
+								<IconSlot
+									slot={themeMode === "dark" ? "moon" : "sun"}
+									className="text-fg-secondary size-4"
+								/>
+							</SidebarMenuButton>
+						</SidebarMenuItem>
+					</SidebarMenu>
+				) : (
+					<div className="flex items-center px-0.5">
+						<Tabs
+							value={themeMode}
+							onValueChange={(val) => setThemeMode(val as "light" | "dark")}>
+							<TabsList variant="default">
+								<TabsTrigger
+									value="light"
+									aria-label="Light mode"
+									className="focus-visible:ring-0 focus-visible:ring-offset-0">
+									<IconSlot slot="sun" className="size-4" />
+								</TabsTrigger>
+								<TabsTrigger
+									value="dark"
+									aria-label="Dark mode"
+									className="focus-visible:ring-0 focus-visible:ring-offset-0">
+									<IconSlot slot="moon" className="size-4" />
+								</TabsTrigger>
+							</TabsList>
+						</Tabs>
+					</div>
+				)}
 
 				<SidebarMenu className="gap-0.5">
 					<SidebarMenuItem>
-						<SidebarMenuButton size="sm" className="text-fg-secondary">
+						<SidebarMenuButton
+							size="sm"
+							tooltip="Support"
+							className="text-fg-secondary group-data-[collapsible=icon]:justify-center">
 							<IconSlot slot="headset" className="text-fg-secondary size-4" />
-							<span>Support</span>
+							<span className="group-data-[collapsible=icon]:hidden">
+								Support
+							</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 					<SidebarMenuItem>
-						<SidebarMenuButton size="sm" className="text-fg-secondary">
+						<SidebarMenuButton
+							size="sm"
+							tooltip="Settings"
+							className="text-fg-secondary group-data-[collapsible=icon]:justify-center">
 							<IconSlot slot="setting" className="text-fg-secondary size-4" />
-							<span>Settings</span>
+							<span className="group-data-[collapsible=icon]:hidden">
+								Settings
+							</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 				</SidebarMenu>
 
-				<Card className="bg-fill2 flex flex-row items-center justify-between gap-2 border-0 p-2 shadow-none">
-					<div className="flex min-w-0 items-center gap-2">
-						<DropdownMenu>
-							<DropdownMenuTrigger asChild>
-								<button
-									type="button"
-									aria-label="Switch workspace"
-									className="shrink-0 cursor-pointer rounded-full focus-visible:outline-none">
-									<RadianLogo className="size-9 shrink-0" />
-								</button>
-							</DropdownMenuTrigger>
-							<DropdownMenuContent
-								align={isMobile ? "center" : "end"}
-								side={isMobile ? "top" : "right"}
-								sideOffset={8}
-								className="w-60 sm:w-68">
-								<DropdownMenuLabel className="text-xs uppercase">
-									Switch Workspace
-								</DropdownMenuLabel>
-								<DropdownMenuRadioGroup
-									value={selectedSwitchWorkspace}
-									onValueChange={setSelectedSwitchWorkspace}
-									className="flex flex-col gap-1">
-									{SWITCH_WORKSPACES.map((workspace) => (
-										<DropdownMenuRadioItem
-											key={workspace.id}
-											value={workspace.id}
-											className="data-[state=checked]:bg-fill1-alpha py-2">
-											{workspace.avatar ? (
-												<Avatar size="sm" rounded="square" className="bg-fill2">
-													<AvatarImage
-														src={workspace.avatar}
-														alt={workspace.name}
-													/>
-													<AvatarFallback className="text-xs">
-														{workspace.fallback}
-													</AvatarFallback>
-												</Avatar>
-											) : (
-												<div className="flex size-8 shrink-0 items-center justify-center [&>svg]:size-8!">
-													<RadianLogo className="size-8" />
-												</div>
-											)}
-											<div className="flex flex-1 flex-col gap-0.5">
-												<span className="text-sm font-medium">
-													{workspace.name}
-												</span>
-												<span className="text-fg-secondary text-xs">
-													{workspace.members}
-												</span>
-											</div>
-										</DropdownMenuRadioItem>
-									))}
-								</DropdownMenuRadioGroup>
-								<DropdownMenuDivider />
-								<DropdownMenuItem className="text-sm">
-									<span className="border-border flex size-4 items-center justify-center rounded-sm border">
-										<IconSlot slot="plus" className="size-3" />
-									</span>
-									Create workspace
-								</DropdownMenuItem>
-							</DropdownMenuContent>
-						</DropdownMenu>
-						<div className="flex min-w-0 flex-col gap-1">
-							<span className="text-fg truncate text-sm leading-none font-semibold">
-								Board team
-							</span>
-							<span className="text-fg-secondary truncate text-xs leading-none">
-								Pro Plan
-							</span>
+				{isCollapsed ? (
+					<div className="flex justify-center">{workspaceSwitcherDropdown}</div>
+				) : (
+					<Card className="bg-fill2 flex flex-row items-center justify-between gap-2 border-0 p-2 shadow-none">
+						<div className="flex min-w-0 items-center gap-2">
+							{workspaceSwitcherDropdown}
+							<div className="flex min-w-0 flex-col gap-1">
+								<span className="text-fg truncate text-sm leading-none font-semibold">
+									Board team
+								</span>
+								<span className="text-fg-secondary truncate text-xs leading-none">
+									Pro Plan
+								</span>
+							</div>
 						</div>
-					</div>
-					<Button variant="outline" color="neutral" size="sm">
-						Upgrade
-					</Button>
-				</Card>
+						<Button variant="outline" color="neutral" size="sm">
+							Upgrade
+						</Button>
+					</Card>
+				)}
 			</SidebarFooter>
 		</Sidebar>
 	)
@@ -1740,23 +1902,16 @@ export default function Preview14Page() {
 				/>
 
 				{/* Main Workspace Split Container */}
-				<SidebarInset className="bg-bg flex h-dvh min-w-0 flex-1 flex-row gap-2 overflow-hidden py-2 pr-2 pl-2 lg:pl-0">
+				<SidebarInset className="bg-bg flex h-dvh min-w-0 flex-1 flex-row gap-2 overflow-hidden py-2 pr-2 pl-2 md:pl-0">
 					{/* Center Chat Panel */}
 					<Card className="border-border/60 bg-elevation-negative relative flex min-w-0 flex-1 flex-col gap-0 overflow-hidden border p-0 shadow-none">
-						{sidebarOpen && (
-							<div
-								className="absolute inset-0 z-20 bg-black/15 lg:hidden"
-								onClick={() => setSidebarOpen(false)}
-								aria-hidden="true"
-							/>
-						)}
 						{/* Mobile / Tablet Top Bar (< lg) */}
 						<div className="flex w-full shrink-0 items-center justify-between gap-2 px-4 py-3 lg:hidden">
 							<div className="flex items-center gap-2.5">
 								<SidebarTrigger
 									variant="outline"
 									size="sm"
-									className="shrink-0">
+									className="shrink-0 md:hidden">
 									<IconSlot slot="menu" />
 								</SidebarTrigger>
 								<span className="text-fg text-base leading-none font-semibold">
