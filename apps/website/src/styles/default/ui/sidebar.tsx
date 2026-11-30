@@ -30,7 +30,7 @@ const SIDEBAR_WIDTH_DEFAULT = "16.25rem"
 const SIDEBAR_WIDTH_MIN = "12rem"
 const SIDEBAR_WIDTH_MAX = "28rem"
 const SIDEBAR_WIDTH_MOBILE = "18rem"
-const SIDEBAR_WIDTH_ICON = "3.75rem"
+const SIDEBAR_WIDTH_ICON = "calc(var(--spacing) * 15)"
 
 export type SidebarContextProps = {
 	state: "expanded" | "collapsed"
