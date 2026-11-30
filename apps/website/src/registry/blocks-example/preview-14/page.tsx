@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { useState } from "react"
-import { flushSync } from "react-dom"
 import { AnimatePresence, motion } from "motion/react"
+import { codeToTokens, type ThemedToken } from "shiki"
 
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
@@ -711,55 +711,102 @@ function RadianLogo({ className = "size-7" }: { className?: string }) {
 	)
 }
 
-// ──────────────────────────────────────────────
-// Syntax Highlight Helper (semantic tokens only)
-// ──────────────────────────────────────────────
+function useIsDarkMode() {
+	const [isDark, setIsDark] = React.useState(false)
 
-function SyntaxCodeLine({ text }: { text: string }) {
-	const tokens = text.split(
-		/(\b(?:import|type|from|export|const|default|function|return)\b|"[^"]*"|`[^`]*`|\b(?:Metadata|Link|ComponentDetail|DashboardShell|DashboardPage|HomeDashboardDetail|PREVIEW_CODE|nextTheme|theme|document|localStorage)\b)/g
-	)
+	React.useEffect(() => {
+		const root = document.documentElement
+		const sync = () => setIsDark(root.classList.contains("dark"))
+		sync()
+
+		const observer = new MutationObserver(sync)
+		observer.observe(root, { attributes: true, attributeFilter: ["class"] })
+		return () => observer.disconnect()
+	}, [])
+
+	const setThemeMode = React.useCallback((next: "light" | "dark") => {
+		document.documentElement.classList.toggle("dark", next === "dark")
+	}, [])
+
+	return {
+		isDark,
+		themeMode: isDark ? ("dark" as const) : ("light" as const),
+		setThemeMode,
+	}
+}
+
+function ShikiCodeBlock({
+	code,
+	lang,
+	isDark,
+	wrap = false,
+	className,
+}: {
+	code: string
+	lang: "tsx" | "css"
+	isDark: boolean
+	wrap?: boolean
+	className?: string
+}) {
+	const [tokens, setTokens] = React.useState<ThemedToken[][] | null>(null)
+
+	React.useEffect(() => {
+		let cancelled = false
+		codeToTokens(code, {
+			lang,
+			theme: isDark ? "github-dark-default" : "github-light-default",
+		})
+			.then((result) => {
+				if (!cancelled) setTokens(result.tokens)
+			})
+			.catch(() => {})
+		return () => {
+			cancelled = true
+		}
+	}, [code, lang, isDark])
+
+	const lines = React.useMemo(() => code.split("\n"), [code])
 
 	return (
-		<>
-			{tokens.map((token, idx) => {
-				if (!token) return null
-				if (
-					/^(import|type|from|export|const|default|function|return)$/.test(
-						token
-					)
-				) {
-					return (
-						<span key={idx} className="text-success font-medium">
-							{token}
-						</span>
-					)
-				}
-				if (
-					/^(Metadata|Link|ComponentDetail|DashboardShell|DashboardPage|HomeDashboardDetail|PREVIEW_CODE|nextTheme|theme|document|localStorage)$/.test(
-						token
-					)
-				) {
-					return (
-						<span key={idx} className="text-info">
-							{token}
-						</span>
-					)
-				}
-				if (/^(".*"|`.*`)$/.test(token)) {
-					return (
-						<span key={idx} className="text-fg-secondary">
-							{token}
-						</span>
-					)
-				}
-				return (
-					<span key={idx} className="text-fg">
-						{token}
+		<div className={cn("font-mono text-xs", className)}>
+			{(tokens ?? lines).map((lineOrTokens, index) => (
+				<div
+					key={index}
+					className={cn(
+						"flex items-baseline",
+						wrap
+							? "gap-3 pr-5 pl-3 break-words whitespace-pre-wrap"
+							: "gap-4 whitespace-pre"
+					)}>
+					<span
+						className={cn(
+							"text-fg-tertiary shrink-0 text-right tabular-nums select-none",
+							wrap ? "w-5" : "w-4"
+						)}>
+						{index + 1}
 					</span>
-				)
-			})}
-		</>
+					<code className="min-w-0 flex-1 font-mono">
+						{Array.isArray(lineOrTokens) ? (
+							lineOrTokens.length > 0 ? (
+								lineOrTokens.map((token, tokenIdx) => (
+									<span
+										key={tokenIdx}
+										style={token.color ? { color: token.color } : undefined}>
+										{token.content}
+									</span>
+								))
+							) : (
+								" "
+							)
+						) : lineOrTokens ? (
+							<span className="text-fg">{lineOrTokens}</span>
+						) : (
+							" "
+						)}
+					</code>
+				</div>
+			))}
+		</div>
 	)
 }
 
@@ -779,7 +826,7 @@ function AgentSidebar({
 	const [selectedSwitchWorkspace, setSelectedSwitchWorkspace] =
 		useState<string>("radian-ui")
 	const [searchQuery, setSearchQuery] = useState("")
-	const [themeMode, setThemeMode] = useState<"light" | "dark">("light")
+	const { themeMode, setThemeMode } = useIsDarkMode()
 	const { isMobile, setOpen, setOpenMobile } = useSidebar()
 
 	const activeWorkspace = WORKSPACES[0]
@@ -799,63 +846,6 @@ function AgentSidebar({
 
 	const closeMobileSidebar = () => {
 		if (isMobile) setOpenMobile(false)
-	}
-
-	const lastClickRef = React.useRef<{ x: number; y: number } | null>(null)
-
-	const handleThemeChange = (next: "light" | "dark") => {
-		const root = document.documentElement
-		const applyTheme = () => {
-			root.classList.add("theme-switching")
-			setThemeMode(next)
-			root.classList.toggle("dark", next === "dark")
-			void root.offsetHeight
-			requestAnimationFrame(() => {
-				root.classList.remove("theme-switching")
-			})
-		}
-
-		const doc = document as Document & {
-			startViewTransition?: (cb: () => void) => {
-				ready?: Promise<void>
-				finished?: Promise<void>
-			}
-		}
-		if (!doc.startViewTransition) {
-			applyTheme()
-			return
-		}
-
-		const transition = doc.startViewTransition(() => {
-			root.classList.add("theme-switching")
-			flushSync(() => {
-				setThemeMode(next)
-			})
-			root.classList.toggle("dark", next === "dark")
-			void root.offsetHeight
-		})
-
-		transition?.ready
-			?.then(() => {
-				document.documentElement.animate(
-					{
-						opacity: [0, 1],
-					},
-					{
-						duration: 450,
-						easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-						fill: "both",
-						pseudoElement: "::view-transition-new(root)",
-					}
-				)
-			})
-			.catch(() => {})
-
-		transition?.finished
-			?.finally(() => {
-				root.classList.remove("theme-switching")
-			})
-			.catch(() => {})
 	}
 
 	return (
@@ -1044,24 +1034,18 @@ function AgentSidebar({
 				<div className="flex items-center px-0.5">
 					<Tabs
 						value={themeMode}
-						onValueChange={(val) => handleThemeChange(val as "light" | "dark")}>
+						onValueChange={(val) => setThemeMode(val as "light" | "dark")}>
 						<TabsList variant="default">
 							<TabsTrigger
 								value="light"
 								aria-label="Light mode"
-								className="focus-visible:ring-0 focus-visible:ring-offset-0"
-								onClick={(e) => {
-									lastClickRef.current = { x: e.clientX, y: e.clientY }
-								}}>
+								className="focus-visible:ring-0 focus-visible:ring-offset-0">
 								<IconSlot slot="sun" className="size-4" />
 							</TabsTrigger>
 							<TabsTrigger
 								value="dark"
 								aria-label="Dark mode"
-								className="focus-visible:ring-0 focus-visible:ring-offset-0"
-								onClick={(e) => {
-									lastClickRef.current = { x: e.clientX, y: e.clientY }
-								}}>
+								className="focus-visible:ring-0 focus-visible:ring-offset-0">
 								<IconSlot slot="moon" className="size-4" />
 							</TabsTrigger>
 						</TabsList>
@@ -1180,8 +1164,11 @@ function InspectorPanelContent({
 	onSelectFileId: (id: string) => void
 }) {
 	const [isExpanded, setIsExpanded] = useState(false)
+	const { isDark } = useIsDarkMode()
 	const activeFile =
 		CHANGED_FILES.find((f) => f.id === selectedFileId) ?? CHANGED_FILES[0]
+	const activeCode = activeFile.lines.map((line) => line.text).join("\n")
+	const activeLanguage = activeFile.path.endsWith(".css") ? "css" : "tsx"
 
 	return (
 		<div className="flex h-full min-h-0 flex-col gap-3">
@@ -1337,20 +1324,14 @@ function InspectorPanelContent({
 									initial={{ opacity: 0, y: 4 }}
 									animate={{ opacity: 1, y: 0 }}
 									exit={{ opacity: 0, y: -4 }}
-									transition={{ duration: 0.14 }}
-									className="py-2 font-mono text-xs leading-5">
-									{activeFile.lines.map((line) => (
-										<div
-											key={line.lineNumber}
-											className="flex items-baseline gap-3 px-3 break-words whitespace-pre-wrap">
-											<span className="text-fg-tertiary w-5 shrink-0 text-right tabular-nums select-none">
-												{line.lineNumber}
-											</span>
-											<code className="min-w-0 flex-1 font-mono">
-												<SyntaxCodeLine text={line.text} />
-											</code>
-										</div>
-									))}
+									transition={{ duration: 0.14 }}>
+									<ShikiCodeBlock
+										code={activeCode}
+										lang={activeLanguage}
+										isDark={isDark}
+										wrap
+										className="py-2 leading-6"
+									/>
 								</motion.div>
 							</AnimatePresence>
 						</ScrollArea>
@@ -1697,22 +1678,10 @@ export default function Preview14Page() {
 		setTimeout(() => setCopiedCode(false), 1800)
 	}
 
+	const { isDark } = useIsDarkMode()
+
 	return (
 		<div className="text-fg font-body bg-bg h-dvh w-full max-w-dvw overflow-hidden">
-			<style>{`
-				html.theme-switching *,
-				html.theme-switching *::before,
-				html.theme-switching *::after {
-					transition: none !important;
-				}
-				::view-transition-old(root),
-				::view-transition-new(root) {
-					animation: none;
-					mix-blend-mode: normal;
-				}
-				::view-transition-old(root) { z-index: 1; }
-				::view-transition-new(root) { z-index: 9999; }
-			`}</style>
 			<SidebarProvider
 				open={true}
 				onOpenChange={() => {}}
@@ -1729,13 +1698,29 @@ export default function Preview14Page() {
 				<SidebarInset className="bg-bg flex h-dvh min-w-0 flex-1 flex-row gap-2 overflow-hidden py-2 pr-2 pl-2 lg:pl-0">
 					{/* Center Chat Panel */}
 					<Card className="border-border/60 bg-elevation-negative flex min-w-0 flex-1 flex-col gap-0 overflow-hidden border p-0 shadow-none">
+						{/* Mobile / Tablet Top Bar (< lg) */}
+						<div className="flex w-full shrink-0 items-center justify-between gap-2 px-4 pt-3 pb-1 lg:hidden">
+							<div className="flex items-center gap-2.5">
+								<SidebarTrigger className="shrink-0" />
+								<span className="text-fg text-base font-semibold">
+									Agentic chat
+								</span>
+							</div>
+							<IconButton
+								variant="outline"
+								color="neutral"
+								onClick={() => setMobileInspectorOpen(true)}
+								aria-label="Open code panel">
+								<IconSlot slot="code" />
+							</IconButton>
+						</div>
+
 						{/* Chat Header Bar */}
-						<header className="flex w-full min-w-0 shrink-0 items-center justify-between gap-2 px-4 pt-4">
+						<header className="flex w-full min-w-0 shrink-0 items-center justify-between gap-2 px-4 pt-3 lg:pt-4">
 							<div className="flex min-w-0 items-center gap-2">
-								<SidebarTrigger className="shrink-0 lg:hidden" />
 								<Breadcrumb className="min-w-0">
 									<BreadcrumbList className="flex-nowrap whitespace-nowrap">
-										<BreadcrumbItem className="hidden sm:inline-flex">
+										<BreadcrumbItem className="inline-flex">
 											<IconSlot
 												slot="folder"
 												className="text-fg-secondary size-4"
@@ -1744,7 +1729,7 @@ export default function Preview14Page() {
 												{activeRepoName}
 											</BreadcrumbLink>
 										</BreadcrumbItem>
-										<BreadcrumbSeparator className="text-fg-secondary hidden sm:inline-flex" />
+										<BreadcrumbSeparator className="text-fg-secondary inline-flex" />
 										<BreadcrumbItem className="min-w-0">
 											<BreadcrumbPage className="text-fg-secondary truncate font-medium">
 												{activeThread.title}
@@ -1755,15 +1740,6 @@ export default function Preview14Page() {
 							</div>
 
 							<div className="flex shrink-0 items-center gap-1">
-								<Button
-									variant="soft"
-									color="primary"
-									size="xs"
-									className="lg:hidden"
-									onClick={() => setMobileInspectorOpen(true)}>
-									<span>Changes</span>
-								</Button>
-
 								<Tooltip>
 									<TooltipTrigger asChild>
 										<IconButton
@@ -1904,24 +1880,12 @@ export default function Preview14Page() {
 
 													{/* Numbered Code Block */}
 													<ScrollArea className="w-full">
-														<div className="font-body px-3 py-2.5 text-xs leading-4.5">
-															{activeThread.codeLines.map((line, index) => (
-																<div
-																	key={index}
-																	className="flex items-start gap-4 whitespace-pre">
-																	<span className="text-fg-tertiary w-4 shrink-0 text-right tabular-nums select-none">
-																		{index + 1}
-																	</span>
-																	<span>
-																		{line ? (
-																			<SyntaxCodeLine text={line} />
-																		) : (
-																			" "
-																		)}
-																	</span>
-																</div>
-															))}
-														</div>
+														<ShikiCodeBlock
+															code={activeThread.codeLines.join("\n")}
+															lang="tsx"
+															isDark={isDark}
+															className="px-3 py-2.5 leading-4.5"
+														/>
 														<ScrollBar orientation="horizontal" />
 													</ScrollArea>
 												</Card>
@@ -2407,14 +2371,28 @@ export default function Preview14Page() {
 				onOpenChange={setMobileInspectorOpen}
 				direction="right"
 				handle={false}>
-				<DrawerContent className="bg-elevation-level1 h-dvh w-full max-w-md overflow-hidden p-0">
-					<DrawerTitle className="hidden">Changes and Browser</DrawerTitle>
-					<InspectorPanelContent
-						inspectorTab={inspectorTab}
-						onTabChange={setInspectorTab}
-						selectedFileId={selectedFileId}
-						onSelectFileId={setSelectedFileId}
-					/>
+				<DrawerContent className="bg-elevation-level1 flex h-dvh w-full max-w-md flex-col overflow-hidden p-0">
+					<div className="border-border flex shrink-0 items-center justify-between border-b px-4 py-3">
+						<DrawerTitle className="text-fg text-base font-semibold">
+							Code
+						</DrawerTitle>
+						<IconButton
+							variant="outline"
+							color="neutral"
+							size="sm"
+							onClick={() => setMobileInspectorOpen(false)}
+							aria-label="Close code panel">
+							<IconSlot slot="cross" className="size-4" />
+						</IconButton>
+					</div>
+					<div className="min-h-0 flex-1 overflow-hidden">
+						<InspectorPanelContent
+							inspectorTab={inspectorTab}
+							onTabChange={setInspectorTab}
+							selectedFileId={selectedFileId}
+							onSelectFileId={setSelectedFileId}
+						/>
+					</div>
 				</DrawerContent>
 			</Drawer>
 		</div>

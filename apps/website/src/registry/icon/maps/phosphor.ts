@@ -38,6 +38,7 @@ import {
 	ClipboardTextIcon,
 	ClockCountdownIcon,
 	ClockIcon,
+	CodeIcon,
 	CoffeeIcon,
 	CreditCardIcon,
 	CrownIcon,
@@ -250,4 +251,5 @@ export const PHOSPHOR_ICON_MAP: Record<IconSlot, PhosphorIcon> = {
 	terminal: TerminalIcon,
 	"maximize-2": ArrowsOutSimpleIcon,
 	"undo-2": ArrowBendUpLeftIcon,
+	code: CodeIcon,
 }

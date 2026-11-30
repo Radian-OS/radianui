@@ -38,6 +38,7 @@ import {
 	ClipboardCheck,
 	Clock,
 	ClockFading,
+	Code,
 	Coffee,
 	Cog,
 	Contact,
@@ -258,4 +259,5 @@ export const LUCIDE_ICON_MAP: Record<IconSlot, LucideIcon> = {
 	terminal: Terminal,
 	"maximize-2": Maximize2,
 	"undo-2": Undo2,
+	code: Code,
 }

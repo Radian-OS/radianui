@@ -1006,5 +1006,13 @@
     "phosphorIcon": "ArrowBendUpLeftIcon",
     "tablerIcon": "IconArrowBackUp",
     "heroiconsIcon": "ArrowUturnLeftIcon"
+  },
+  {
+    "slot": "code",
+    "lucideIcon": "Code",
+    "hugeiconsIcon": "CodeIcon",
+    "phosphorIcon": "CodeIcon",
+    "tablerIcon": "IconCode",
+    "heroiconsIcon": "CodeBracketIcon"
   }
 ]

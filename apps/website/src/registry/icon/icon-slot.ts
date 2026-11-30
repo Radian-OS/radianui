@@ -1007,4 +1007,12 @@ export const ICON_SLOT_REPLACEMENTS = [
 		tablerIcon: "IconArrowBackUp",
 		heroiconsIcon: "ArrowUturnLeftIcon",
 	},
+	{
+		slot: "code",
+		lucideIcon: "Code",
+		hugeiconsIcon: "CodeIcon",
+		phosphorIcon: "CodeIcon",
+		tablerIcon: "IconCode",
+		heroiconsIcon: "CodeBracketIcon",
+	},
 ] as const

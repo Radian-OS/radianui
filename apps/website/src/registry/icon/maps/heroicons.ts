@@ -240,4 +240,5 @@ export const HEROICONS_ICON_MAP: Record<IconSlot, Heroicon> = {
 	terminal: CommandLineIcon,
 	"maximize-2": ArrowsPointingOutIcon,
 	"undo-2": ArrowUturnLeftIcon,
+	code: CodeBracketIcon,
 }

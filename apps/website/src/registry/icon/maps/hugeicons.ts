@@ -34,6 +34,7 @@ import {
 	CircleIcon,
 	ClipboardIcon,
 	Clock01Icon,
+	CodeIcon,
 	Coffee02Icon,
 	CommandLineIcon,
 	ContactIcon,
@@ -250,4 +251,5 @@ export const HUGEICONS_ICON_MAP: Record<IconSlot, IconSvgElement> = {
 	terminal: CommandLineIcon,
 	"maximize-2": ArrowExpand01Icon,
 	"undo-2": ArrowTurnBackwardIcon,
+	code: CodeIcon,
 }

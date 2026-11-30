@@ -41,6 +41,7 @@ import {
 	IconCircle,
 	IconClipboardCheck,
 	IconClock,
+	IconCode,
 	IconCoffee,
 	IconComponents,
 	IconContrast,
@@ -252,4 +253,5 @@ export const TABLER_ICON_MAP: Record<IconSlot, TablerIcon> = {
 	terminal: IconTerminal,
 	"maximize-2": IconArrowsMaximize,
 	"undo-2": IconArrowBackUp,
+	code: IconCode,
 }
