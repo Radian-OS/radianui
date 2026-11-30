@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { useState } from "react"
-import { flushSync } from "react-dom"
 import { AnimatePresence, motion } from "motion/react"
+import { codeToTokens, type ThemedToken } from "shiki"
 
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
@@ -38,9 +38,9 @@ import {
 	DropdownMenuTrigger,
 } from "@/registry/ui/dropdown-menu"
 import { Input, InputWrapper } from "@/registry/ui/input"
-import { Progress } from "@/registry/ui/progress"
 import { ScrollArea, ScrollBar } from "@/registry/ui/scroll-area"
 import { Slider, SliderThumb } from "@/registry/ui/slider"
+import { Spinner } from "@/registry/ui/spinner"
 import {
 	Sidebar,
 	SidebarContent,
@@ -711,55 +711,102 @@ function RadianLogo({ className = "size-7" }: { className?: string }) {
 	)
 }
 
-// ──────────────────────────────────────────────
-// Syntax Highlight Helper (semantic tokens only)
-// ──────────────────────────────────────────────
+function useIsDarkMode() {
+	const [isDark, setIsDark] = React.useState(false)
 
-function SyntaxCodeLine({ text }: { text: string }) {
-	const tokens = text.split(
-		/(\b(?:import|type|from|export|const|default|function|return)\b|"[^"]*"|`[^`]*`|\b(?:Metadata|Link|ComponentDetail|DashboardShell|DashboardPage|HomeDashboardDetail|PREVIEW_CODE|nextTheme|theme|document|localStorage)\b)/g
-	)
+	React.useEffect(() => {
+		const root = document.documentElement
+		const sync = () => setIsDark(root.classList.contains("dark"))
+		sync()
+
+		const observer = new MutationObserver(sync)
+		observer.observe(root, { attributes: true, attributeFilter: ["class"] })
+		return () => observer.disconnect()
+	}, [])
+
+	const setThemeMode = React.useCallback((next: "light" | "dark") => {
+		document.documentElement.classList.toggle("dark", next === "dark")
+	}, [])
+
+	return {
+		isDark,
+		themeMode: isDark ? ("dark" as const) : ("light" as const),
+		setThemeMode,
+	}
+}
+
+function ShikiCodeBlock({
+	code,
+	lang,
+	isDark,
+	wrap = false,
+	className,
+}: {
+	code: string
+	lang: "tsx" | "css"
+	isDark: boolean
+	wrap?: boolean
+	className?: string
+}) {
+	const [tokens, setTokens] = React.useState<ThemedToken[][] | null>(null)
+
+	React.useEffect(() => {
+		let cancelled = false
+		codeToTokens(code, {
+			lang,
+			theme: isDark ? "github-dark-default" : "github-light-default",
+		})
+			.then((result) => {
+				if (!cancelled) setTokens(result.tokens)
+			})
+			.catch(() => {})
+		return () => {
+			cancelled = true
+		}
+	}, [code, lang, isDark])
+
+	const lines = React.useMemo(() => code.split("\n"), [code])
 
 	return (
-		<>
-			{tokens.map((token, idx) => {
-				if (!token) return null
-				if (
-					/^(import|type|from|export|const|default|function|return)$/.test(
-						token
-					)
-				) {
-					return (
-						<span key={idx} className="text-success font-medium">
-							{token}
-						</span>
-					)
-				}
-				if (
-					/^(Metadata|Link|ComponentDetail|DashboardShell|DashboardPage|HomeDashboardDetail|PREVIEW_CODE|nextTheme|theme|document|localStorage)$/.test(
-						token
-					)
-				) {
-					return (
-						<span key={idx} className="text-info">
-							{token}
-						</span>
-					)
-				}
-				if (/^(".*"|`.*`)$/.test(token)) {
-					return (
-						<span key={idx} className="text-fg-secondary">
-							{token}
-						</span>
-					)
-				}
-				return (
-					<span key={idx} className="text-fg">
-						{token}
+		<div className={cn("font-mono text-xs", className)}>
+			{(tokens ?? lines).map((lineOrTokens, index) => (
+				<div
+					key={index}
+					className={cn(
+						"flex items-baseline",
+						wrap
+							? "gap-3 pr-5 pl-3 break-words whitespace-pre-wrap"
+							: "gap-4 whitespace-pre"
+					)}>
+					<span
+						className={cn(
+							"text-fg-tertiary shrink-0 text-right tabular-nums select-none",
+							wrap ? "w-5" : "w-4"
+						)}>
+						{index + 1}
 					</span>
-				)
-			})}
-		</>
+					<code className="min-w-0 flex-1 font-mono">
+						{Array.isArray(lineOrTokens) ? (
+							lineOrTokens.length > 0 ? (
+								lineOrTokens.map((token, tokenIdx) => (
+									<span
+										key={tokenIdx}
+										style={token.color ? { color: token.color } : undefined}>
+										{token.content}
+									</span>
+								))
+							) : (
+								" "
+							)
+						) : lineOrTokens ? (
+							<span className="text-fg">{lineOrTokens}</span>
+						) : (
+							" "
+						)}
+					</code>
+				</div>
+			))}
+		</div>
 	)
 }
 
@@ -779,7 +826,7 @@ function AgentSidebar({
 	const [selectedSwitchWorkspace, setSelectedSwitchWorkspace] =
 		useState<string>("radian-ui")
 	const [searchQuery, setSearchQuery] = useState("")
-	const [themeMode, setThemeMode] = useState<"light" | "dark">("light")
+	const { themeMode, setThemeMode } = useIsDarkMode()
 	const { isMobile, setOpen, setOpenMobile } = useSidebar()
 
 	const activeWorkspace = WORKSPACES[0]
@@ -801,30 +848,6 @@ function AgentSidebar({
 		if (isMobile) setOpenMobile(false)
 	}
 
-	const lastClickRef = React.useRef<{ x: number; y: number } | null>(null)
-
-	const handleThemeChange = (next: "light" | "dark") => {
-		const applyTheme = () => {
-			setThemeMode(next)
-			document.documentElement.classList.toggle("dark", next === "dark")
-		}
-
-		const doc = document as Document & {
-			startViewTransition?: (cb: () => void) => unknown
-		}
-		if (!doc.startViewTransition) {
-			applyTheme()
-			return
-		}
-
-		doc.startViewTransition(() => {
-			flushSync(() => {
-				setThemeMode(next)
-			})
-			document.documentElement.classList.toggle("dark", next === "dark")
-		})
-	}
-
 	return (
 		<Sidebar
 			variant="floating"
@@ -843,7 +866,7 @@ function AgentSidebar({
 						<DropdownMenuTrigger asChild>
 							<SidebarMenuButton
 								size="lg"
-								className="h-auto min-w-0 flex-1 justify-between gap-1.5 px-1 py-1">
+								className="h-auto min-w-0 flex-1 justify-start gap-1.5 px-1 py-1">
 								<span className="flex min-w-0 items-center gap-2">
 									<Avatar
 										size="md"
@@ -863,7 +886,7 @@ function AgentSidebar({
 								</span>
 								<IconSlot
 									slot="chevrons-up-down"
-									className="text-fg-tertiary size-4! shrink-0"
+									className="text-fg-secondary size-3.5! shrink-0"
 								/>
 							</SidebarMenuButton>
 						</DropdownMenuTrigger>
@@ -885,18 +908,21 @@ function AgentSidebar({
 				</div>
 
 				{/* Quick Search */}
-				<InputWrapper size="sm" className="w-full">
+				<InputWrapper
+					size="sm"
+					className="bg-fill2 w-full border-transparent shadow-none">
 					<IconSlot
 						slot="search"
-						className="text-fg-tertiary size-4 shrink-0"
+						className="text-fg-secondary size-4 shrink-0"
 					/>
 					<Input
 						value={searchQuery}
 						onChange={(e) => setSearchQuery(e.target.value)}
 						placeholder="Quick Search"
 						aria-label="Quick Search"
+						className="text-fg-secondary placeholder:text-fg-secondary"
 					/>
-					<Badge color="neutral" size="sm">
+					<Badge color="neutral" size="sm" className="text-fg-secondary">
 						⌘L
 					</Badge>
 				</InputWrapper>
@@ -906,23 +932,30 @@ function AgentSidebar({
 					<SidebarMenuItem>
 						<SidebarMenuButton
 							size="sm"
+							className="text-fg-secondary"
 							onClick={() => {
 								onNewAgent()
 								closeMobileSidebar()
 							}}>
-							<IconSlot slot="plus" className="size-4" />
+							<IconSlot slot="plus" className="text-fg-secondary size-4" />
 							<span>New agent</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 					<SidebarMenuItem>
-						<SidebarMenuButton size="sm" onClick={closeMobileSidebar}>
-							<IconSlot slot="zap" className="size-4" />
+						<SidebarMenuButton
+							size="sm"
+							className="text-fg-secondary"
+							onClick={closeMobileSidebar}>
+							<IconSlot slot="bot" className="text-fg-secondary size-4" />
 							<span>Automations</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 					<SidebarMenuItem>
-						<SidebarMenuButton size="sm" onClick={closeMobileSidebar}>
-							<IconSlot slot="settings-2" className="size-4" />
+						<SidebarMenuButton
+							size="sm"
+							className="text-fg-secondary"
+							onClick={closeMobileSidebar}>
+							<IconSlot slot="route" className="text-fg-secondary size-4" />
 							<span>Customize</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
@@ -933,7 +966,7 @@ function AgentSidebar({
 			<SidebarContent className="px-0 pt-6 pb-6">
 				<ScrollArea className="h-full pr-1">
 					<SidebarGroup className="gap-3 p-0">
-						<SidebarGroupLabel className="text-fg-tertiary px-2 py-1 text-xs font-medium">
+						<SidebarGroupLabel className="text-fg-secondary px-2 py-1 text-xs font-medium">
 							Repositories
 						</SidebarGroupLabel>
 						<SidebarGroupContent className="flex flex-col gap-0.5">
@@ -946,9 +979,14 @@ function AgentSidebar({
 									<SidebarMenu className="gap-0.5">
 										<SidebarMenuItem>
 											<CollapsibleTrigger asChild>
-												<SidebarMenuButton size="sm">
-													<IconSlot slot="archive" className="size-4" />
-													<span className="text-fg font-medium">
+												<SidebarMenuButton
+													size="sm"
+													className="text-fg-secondary">
+													<IconSlot
+														slot="folder"
+														className="text-fg-secondary size-4"
+													/>
+													<span className="text-fg-secondary font-medium">
 														{repo.name}
 													</span>
 												</SidebarMenuButton>
@@ -968,6 +1006,7 @@ function AgentSidebar({
 																<SidebarMenuButton
 																	size="sm"
 																	isActive={isActive}
+																	className="text-fg-secondary"
 																	onClick={() => {
 																		onSelectThread(repo.name, thread)
 																		closeMobileSidebar()
@@ -995,24 +1034,18 @@ function AgentSidebar({
 				<div className="flex items-center px-0.5">
 					<Tabs
 						value={themeMode}
-						onValueChange={(val) => handleThemeChange(val as "light" | "dark")}>
+						onValueChange={(val) => setThemeMode(val as "light" | "dark")}>
 						<TabsList variant="default">
 							<TabsTrigger
 								value="light"
 								aria-label="Light mode"
-								className="focus-visible:ring-0 focus-visible:ring-offset-0"
-								onClick={(e) => {
-									lastClickRef.current = { x: e.clientX, y: e.clientY }
-								}}>
+								className="focus-visible:ring-0 focus-visible:ring-offset-0">
 								<IconSlot slot="sun" className="size-4" />
 							</TabsTrigger>
 							<TabsTrigger
 								value="dark"
 								aria-label="Dark mode"
-								className="focus-visible:ring-0 focus-visible:ring-offset-0"
-								onClick={(e) => {
-									lastClickRef.current = { x: e.clientX, y: e.clientY }
-								}}>
+								className="focus-visible:ring-0 focus-visible:ring-offset-0">
 								<IconSlot slot="moon" className="size-4" />
 							</TabsTrigger>
 						</TabsList>
@@ -1021,14 +1054,14 @@ function AgentSidebar({
 
 				<SidebarMenu className="gap-0.5">
 					<SidebarMenuItem>
-						<SidebarMenuButton size="sm">
-							<IconSlot slot="headset" className="size-4" />
+						<SidebarMenuButton size="sm" className="text-fg-secondary">
+							<IconSlot slot="headset" className="text-fg-secondary size-4" />
 							<span>Support</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 					<SidebarMenuItem>
-						<SidebarMenuButton size="sm">
-							<IconSlot slot="setting" className="size-4" />
+						<SidebarMenuButton size="sm" className="text-fg-secondary">
+							<IconSlot slot="setting" className="text-fg-secondary size-4" />
 							<span>Settings</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
@@ -1055,7 +1088,8 @@ function AgentSidebar({
 								</DropdownMenuLabel>
 								<DropdownMenuRadioGroup
 									value={selectedSwitchWorkspace}
-									onValueChange={setSelectedSwitchWorkspace}>
+									onValueChange={setSelectedSwitchWorkspace}
+									className="flex flex-col gap-1">
 									{SWITCH_WORKSPACES.map((workspace) => (
 										<DropdownMenuRadioItem
 											key={workspace.id}
@@ -1097,10 +1131,10 @@ function AgentSidebar({
 							</DropdownMenuContent>
 						</DropdownMenu>
 						<div className="flex min-w-0 flex-col gap-1">
-							<span className="text-fg truncate text-xs leading-none font-semibold">
+							<span className="text-fg truncate text-sm leading-none font-semibold">
 								Board team
 							</span>
-							<span className="text-fg-tertiary truncate text-xs leading-none">
+							<span className="text-fg-secondary truncate text-xs leading-none">
 								Pro Plan
 							</span>
 						</div>
@@ -1130,8 +1164,11 @@ function InspectorPanelContent({
 	onSelectFileId: (id: string) => void
 }) {
 	const [isExpanded, setIsExpanded] = useState(false)
+	const { isDark } = useIsDarkMode()
 	const activeFile =
 		CHANGED_FILES.find((f) => f.id === selectedFileId) ?? CHANGED_FILES[0]
+	const activeCode = activeFile.lines.map((line) => line.text).join("\n")
+	const activeLanguage = activeFile.path.endsWith(".css") ? "css" : "tsx"
 
 	return (
 		<div className="flex h-full min-h-0 flex-col gap-3">
@@ -1143,7 +1180,6 @@ function InspectorPanelContent({
 							variant={inspectorTab === "Changes" ? "soft" : "ghost"}
 							color={inspectorTab === "Changes" ? "primary" : "neutral"}
 							onClick={() => onTabChange("Changes")}>
-							<IconSlot slot="repeat" />
 							<span>Changes</span>
 						</Button>
 						<Button
@@ -1163,7 +1199,7 @@ function InspectorPanelContent({
 									color="neutral"
 									size="xs"
 									aria-label="Open terminal">
-									<IconSlot slot="file-code" className="size-4" />
+									<IconSlot slot="terminal" className="size-4" />
 								</IconButton>
 							</TooltipTrigger>
 							<TooltipContent withArrow>Console output</TooltipContent>
@@ -1177,7 +1213,7 @@ function InspectorPanelContent({
 									size="xs"
 									onClick={() => setIsExpanded((prev) => !prev)}
 									aria-label="Toggle expand view">
-									<IconSlot slot="arrow-up-right" className="size-4" />
+									<IconSlot slot="maximize-2" className="size-4" />
 								</IconButton>
 							</TooltipTrigger>
 							<TooltipContent withArrow>
@@ -1214,7 +1250,7 @@ function InspectorPanelContent({
 						<div className="px-3">
 							<div className="border-border bg-elevation-level1 flex h-[41px] w-full items-center justify-between rounded-t-xl border-x border-t px-2.5 pt-1.5 pb-3.5">
 								<div className="flex items-center gap-2 text-xs">
-									<span className="text-fg font-medium">
+									<span className="text-fg-secondary font-medium">
 										12 Uncommitted changes
 									</span>
 									<span className="text-success font-medium tabular-nums">
@@ -1231,7 +1267,7 @@ function InspectorPanelContent({
 											color="neutral"
 											size="xs"
 											aria-label="Refresh uncommitted changes">
-											<IconSlot slot="arrow-left" />
+											<IconSlot slot="undo-2" />
 										</IconButton>
 									</TooltipTrigger>
 									<TooltipContent withArrow>Sync working tree</TooltipContent>
@@ -1288,20 +1324,14 @@ function InspectorPanelContent({
 									initial={{ opacity: 0, y: 4 }}
 									animate={{ opacity: 1, y: 0 }}
 									exit={{ opacity: 0, y: -4 }}
-									transition={{ duration: 0.14 }}
-									className="font-body py-2 text-xs leading-6">
-									{activeFile.lines.map((line) => (
-										<div
-											key={line.lineNumber}
-											className="flex items-start gap-3 px-3 break-words whitespace-pre-wrap">
-											<span className="text-fg-tertiary w-5 shrink-0 text-right tabular-nums select-none">
-												{line.lineNumber}
-											</span>
-											<span className="min-w-0 flex-1">
-												<SyntaxCodeLine text={line.text} />
-											</span>
-										</div>
-									))}
+									transition={{ duration: 0.14 }}>
+									<ShikiCodeBlock
+										code={activeCode}
+										lang={activeLanguage}
+										isDark={isDark}
+										wrap
+										className="py-2 leading-6"
+									/>
 								</motion.div>
 							</AnimatePresence>
 						</ScrollArea>
@@ -1648,24 +1678,10 @@ export default function Preview14Page() {
 		setTimeout(() => setCopiedCode(false), 1800)
 	}
 
+	const { isDark } = useIsDarkMode()
+
 	return (
 		<div className="text-fg font-body bg-bg h-dvh w-full max-w-dvw overflow-hidden">
-			<style>{`
-				@keyframes theme-reveal-circle {
-					from { clip-path: circle(0px at 0% 100%); }
-					to { clip-path: circle(150vmax at 0% 100%); }
-				}
-				::view-transition-old(root),
-				::view-transition-new(root) {
-					animation: none;
-					mix-blend-mode: normal;
-				}
-				::view-transition-old(root) { z-index: 1; }
-				::view-transition-new(root) {
-					z-index: 9999;
-					animation: theme-reveal-circle 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
-				}
-			`}</style>
 			<SidebarProvider
 				open={true}
 				onOpenChange={() => {}}
@@ -1682,22 +1698,40 @@ export default function Preview14Page() {
 				<SidebarInset className="bg-bg flex h-dvh min-w-0 flex-1 flex-row gap-2 overflow-hidden py-2 pr-2 pl-2 lg:pl-0">
 					{/* Center Chat Panel */}
 					<Card className="border-border/60 bg-elevation-negative flex min-w-0 flex-1 flex-col gap-0 overflow-hidden border p-0 shadow-none">
+						{/* Mobile / Tablet Top Bar (< lg) */}
+						<div className="flex w-full shrink-0 items-center justify-between gap-2 px-4 pt-3 pb-1 lg:hidden">
+							<div className="flex items-center gap-2.5">
+								<SidebarTrigger className="shrink-0" />
+								<span className="text-fg text-base font-semibold">
+									Agentic chat
+								</span>
+							</div>
+							<IconButton
+								variant="outline"
+								color="neutral"
+								onClick={() => setMobileInspectorOpen(true)}
+								aria-label="Open code panel">
+								<IconSlot slot="code" />
+							</IconButton>
+						</div>
+
 						{/* Chat Header Bar */}
-						<header className="flex w-full min-w-0 shrink-0 items-center justify-between gap-2 px-4 pt-4">
+						<header className="flex w-full min-w-0 shrink-0 items-center justify-between gap-2 px-4 pt-3 lg:pt-4">
 							<div className="flex min-w-0 items-center gap-2">
-								<SidebarTrigger className="shrink-0 lg:hidden" />
 								<Breadcrumb className="min-w-0">
 									<BreadcrumbList className="flex-nowrap whitespace-nowrap">
-										<BreadcrumbItem className="hidden sm:inline-flex">
+										<BreadcrumbItem className="inline-flex">
 											<IconSlot
-												slot="archive"
-												className="text-fg-tertiary size-4"
+												slot="folder"
+												className="text-fg-secondary size-4"
 											/>
-											<BreadcrumbLink href="#">{activeRepoName}</BreadcrumbLink>
+											<BreadcrumbLink href="#" className="text-fg-secondary">
+												{activeRepoName}
+											</BreadcrumbLink>
 										</BreadcrumbItem>
-										<BreadcrumbSeparator className="hidden sm:inline-flex" />
+										<BreadcrumbSeparator className="text-fg-secondary inline-flex" />
 										<BreadcrumbItem className="min-w-0">
-											<BreadcrumbPage className="truncate font-medium">
+											<BreadcrumbPage className="text-fg-secondary truncate font-medium">
 												{activeThread.title}
 											</BreadcrumbPage>
 										</BreadcrumbItem>
@@ -1706,15 +1740,6 @@ export default function Preview14Page() {
 							</div>
 
 							<div className="flex shrink-0 items-center gap-1">
-								<Button
-									variant="soft"
-									color="primary"
-									className="lg:hidden"
-									onClick={() => setMobileInspectorOpen(true)}>
-									<IconSlot slot="file-code" />
-									<span>Changes</span>
-								</Button>
-
 								<Tooltip>
 									<TooltipTrigger asChild>
 										<IconButton
@@ -1855,24 +1880,12 @@ export default function Preview14Page() {
 
 													{/* Numbered Code Block */}
 													<ScrollArea className="w-full">
-														<div className="font-body px-3 py-2.5 text-xs leading-4.5">
-															{activeThread.codeLines.map((line, index) => (
-																<div
-																	key={index}
-																	className="flex items-start gap-4 whitespace-pre">
-																	<span className="text-fg-tertiary w-4 shrink-0 text-right tabular-nums select-none">
-																		{index + 1}
-																	</span>
-																	<span>
-																		{line ? (
-																			<SyntaxCodeLine text={line} />
-																		) : (
-																			" "
-																		)}
-																	</span>
-																</div>
-															))}
-														</div>
+														<ShikiCodeBlock
+															code={activeThread.codeLines.join("\n")}
+															lang="tsx"
+															isDark={isDark}
+															className="px-3 py-2.5 leading-4.5"
+														/>
 														<ScrollBar orientation="horizontal" />
 													</ScrollArea>
 												</Card>
@@ -2041,18 +2054,18 @@ export default function Preview14Page() {
 												rx="12"
 												fill="none"
 												stroke="url(#composer-border-gradient)"
-												strokeWidth="12"
+												strokeWidth="6"
 												strokeLinecap="round"
 												pathLength={100}
-												strokeDasharray="36 64"
-												initial={{ strokeDashoffset: 0 }}
-												animate={{ strokeDashoffset: -100 }}
+												strokeDasharray="30 70"
+												initial={{ strokeDashoffset: -3 }}
+												animate={{ strokeDashoffset: -103 }}
 												transition={{
 													repeat: Infinity,
 													duration: 2.4,
 													ease: "linear",
 												}}
-												style={{ filter: "blur(8px)", opacity: 0.45 }}
+												style={{ filter: "blur(4px)", opacity: 0.4 }}
 											/>
 											<motion.rect
 												x="0"
@@ -2075,45 +2088,6 @@ export default function Preview14Page() {
 												}}
 											/>
 										</motion.svg>
-									)}
-								</AnimatePresence>
-								<AnimatePresence>
-									{isThinking && (
-										<motion.div
-											key="composer-aurora"
-											initial={{ opacity: 0 }}
-											animate={{ opacity: 1 }}
-											exit={{ opacity: 0, transition: { duration: 0.15 } }}
-											transition={{ duration: 0.2 }}
-											className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-											<motion.div
-												animate={{
-													opacity: [0.7, 1, 0.7],
-													x: ["-6%", "10%", "-6%"],
-												}}
-												transition={{
-													opacity: {
-														repeat: Infinity,
-														duration: 2.6,
-														ease: "easeInOut",
-													},
-													x: {
-														repeat: Infinity,
-														duration: 2.6,
-														ease: "easeInOut",
-													},
-												}}
-												style={{
-													background:
-														"linear-gradient(90deg, var(--color-info-accent) 0%, var(--color-info-focus) 45%, var(--color-error-accent) 82%, transparent 100%)",
-													maskImage:
-														"radial-gradient(ellipse 90% 105% at 18% 95%, black 0%, transparent 75%)",
-													WebkitMaskImage:
-														"radial-gradient(ellipse 90% 105% at 18% 95%, black 0%, transparent 75%)",
-												}}
-												className="absolute inset-y-0 left-0 w-3/4 blur-md"
-											/>
-										</motion.div>
 									)}
 								</AnimatePresence>
 								<div className="relative z-10 flex flex-wrap items-center gap-2 sm:flex-nowrap">
@@ -2200,17 +2174,30 @@ export default function Preview14Page() {
 												<DropdownMenuLabel className="text-fg-tertiary text-xs">
 													Models
 												</DropdownMenuLabel>
-												<DropdownMenuRadioGroup
-													value={selectedModel}
-													onValueChange={(val) =>
-														setSelectedModel(val as (typeof MODELS)[number])
-													}>
-													{MODELS.map((model) => (
-														<DropdownMenuRadioItem key={model} value={model}>
-															{model}
-														</DropdownMenuRadioItem>
-													))}
-												</DropdownMenuRadioGroup>
+												<div className="flex flex-col gap-0.5">
+													{MODELS.map((model) => {
+														const isSelected = selectedModel === model
+														return (
+															<DropdownMenuItem
+																key={model}
+																onSelect={() => setSelectedModel(model)}
+																className="justify-between">
+																<span>{model}</span>
+																<span
+																	className={cn(
+																		"flex size-4 shrink-0 items-center justify-center rounded-full border",
+																		isSelected
+																			? "border-primary bg-primary"
+																			: "border-border"
+																	)}>
+																	{isSelected && (
+																		<span className="bg-primary-fg size-1.5 rounded-full" />
+																	)}
+																</span>
+															</DropdownMenuItem>
+														)
+													})}
+												</div>
 												<DropdownMenuDivider />
 												<div className="flex flex-col gap-2 px-2 py-1.5">
 													<div className="flex items-center gap-1.5 text-xs">
@@ -2239,10 +2226,10 @@ export default function Preview14Page() {
 										<Tooltip>
 											<TooltipTrigger asChild>
 												<IconButton
-													variant="soft"
+													variant="outline"
 													color="neutral"
 													aria-label="Voice input">
-													<IconSlot slot="volume" className="size-4" />
+													<IconSlot slot="mic" className="size-4" />
 												</IconButton>
 											</TooltipTrigger>
 											<TooltipContent withArrow>Voice input</TooltipContent>
@@ -2252,7 +2239,7 @@ export default function Preview14Page() {
 											color="primary"
 											onClick={handleSendMessage}
 											aria-label="Send message">
-											<IconSlot slot="up" />
+											<IconSlot slot="arrow-up" />
 										</IconButton>
 									</div>
 								</div>
@@ -2261,14 +2248,22 @@ export default function Preview14Page() {
 							{/* Git Branch, Project, Mode & Context Progress */}
 							<div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-2">
 								<div className="flex items-center gap-1">
-									<Button variant="ghost" color="neutral" size="xs">
+									<Button
+										variant="ghost"
+										color="neutral"
+										size="xs"
+										className="text-fg-secondary">
 										<IconSlot slot="git-branch" />
 										<span>{selectedBranch}</span>
 									</Button>
 
 									<DropdownMenu>
 										<DropdownMenuTrigger asChild>
-											<Button variant="ghost" color="neutral" size="xs">
+											<Button
+												variant="ghost"
+												color="neutral"
+												size="xs"
+												className="text-fg-secondary">
 												<IconSlot slot="archive" />
 												<span>{selectedProject}</span>
 												<IconSlot slot="down" />
@@ -2312,8 +2307,11 @@ export default function Preview14Page() {
 								<div className="flex items-center gap-2">
 									<DropdownMenu>
 										<DropdownMenuTrigger asChild>
-											<Button variant="ghost" color="neutral" size="xs">
-												<IconSlot slot="repeat" />
+											<Button
+												variant="ghost"
+												color="neutral"
+												size="xs"
+												className="text-fg-secondary">
 												<span>{selectedMode}</span>
 												<IconSlot slot="down" />
 											</Button>
@@ -2335,8 +2333,14 @@ export default function Preview14Page() {
 
 									<Tooltip>
 										<TooltipTrigger asChild>
-											<Badge color="neutral" className="gap-1.5 tabular-nums">
-												<Progress value={57} className="w-6" />
+											<Badge
+												color="neutral"
+												className="text-fg-secondary gap-1.5 tabular-nums">
+												<Spinner
+													variant="simple"
+													size={14}
+													className="text-fg-secondary animate-none"
+												/>
 												<span>57%</span>
 											</Badge>
 										</TooltipTrigger>
@@ -2361,20 +2365,34 @@ export default function Preview14Page() {
 				</SidebarInset>
 			</SidebarProvider>
 
-			{/* Mobile / Tablet Inspector Drawer (< xl) */}
+			{/* Mobile / Tablet Inspector Drawer (< lg) */}
 			<Drawer
 				open={mobileInspectorOpen}
 				onOpenChange={setMobileInspectorOpen}
 				direction="right"
 				handle={false}>
-				<DrawerContent className="bg-elevation-level1 w-full max-w-md p-0">
-					<DrawerTitle className="hidden">Changes and Browser</DrawerTitle>
-					<InspectorPanelContent
-						inspectorTab={inspectorTab}
-						onTabChange={setInspectorTab}
-						selectedFileId={selectedFileId}
-						onSelectFileId={setSelectedFileId}
-					/>
+				<DrawerContent className="bg-elevation-level1 flex h-dvh w-full max-w-md flex-col overflow-hidden p-0">
+					<div className="border-border flex shrink-0 items-center justify-between border-b px-4 py-3">
+						<DrawerTitle className="text-fg text-base font-semibold">
+							Code
+						</DrawerTitle>
+						<IconButton
+							variant="outline"
+							color="neutral"
+							size="sm"
+							onClick={() => setMobileInspectorOpen(false)}
+							aria-label="Close code panel">
+							<IconSlot slot="cross" className="size-4" />
+						</IconButton>
+					</div>
+					<div className="min-h-0 flex-1 overflow-hidden">
+						<InspectorPanelContent
+							inspectorTab={inspectorTab}
+							onTabChange={setInspectorTab}
+							selectedFileId={selectedFileId}
+							onSelectFileId={setSelectedFileId}
+						/>
+					</div>
 				</DrawerContent>
 			</Drawer>
 		</div>
