@@ -38,9 +38,9 @@ import {
 	DropdownMenuTrigger,
 } from "@/registry/ui/dropdown-menu"
 import { Input, InputWrapper } from "@/registry/ui/input"
-import { Progress } from "@/registry/ui/progress"
 import { ScrollArea, ScrollBar } from "@/registry/ui/scroll-area"
 import { Slider, SliderThumb } from "@/registry/ui/slider"
+import { Spinner } from "@/registry/ui/spinner"
 import {
 	Sidebar,
 	SidebarContent,
@@ -876,7 +876,7 @@ function AgentSidebar({
 						<DropdownMenuTrigger asChild>
 							<SidebarMenuButton
 								size="lg"
-								className="h-auto min-w-0 flex-1 justify-between gap-1.5 px-1 py-1">
+								className="h-auto min-w-0 flex-1 justify-start gap-1.5 px-1 py-1">
 								<span className="flex min-w-0 items-center gap-2">
 									<Avatar
 										size="md"
@@ -896,7 +896,7 @@ function AgentSidebar({
 								</span>
 								<IconSlot
 									slot="chevrons-up-down"
-									className="text-fg-tertiary size-4! shrink-0"
+									className="text-fg-secondary size-3.5! shrink-0"
 								/>
 							</SidebarMenuButton>
 						</DropdownMenuTrigger>
@@ -918,18 +918,21 @@ function AgentSidebar({
 				</div>
 
 				{/* Quick Search */}
-				<InputWrapper size="sm" className="w-full">
+				<InputWrapper
+					size="sm"
+					className="bg-fill2 w-full border-transparent shadow-none">
 					<IconSlot
 						slot="search"
-						className="text-fg-tertiary size-4 shrink-0"
+						className="text-fg-secondary size-4 shrink-0"
 					/>
 					<Input
 						value={searchQuery}
 						onChange={(e) => setSearchQuery(e.target.value)}
 						placeholder="Quick Search"
 						aria-label="Quick Search"
+						className="text-fg-secondary placeholder:text-fg-secondary"
 					/>
-					<Badge color="neutral" size="sm">
+					<Badge color="neutral" size="sm" className="text-fg-secondary">
 						⌘L
 					</Badge>
 				</InputWrapper>
@@ -939,23 +942,30 @@ function AgentSidebar({
 					<SidebarMenuItem>
 						<SidebarMenuButton
 							size="sm"
+							className="text-fg-secondary"
 							onClick={() => {
 								onNewAgent()
 								closeMobileSidebar()
 							}}>
-							<IconSlot slot="plus" className="size-4" />
+							<IconSlot slot="plus" className="text-fg-secondary size-4" />
 							<span>New agent</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 					<SidebarMenuItem>
-						<SidebarMenuButton size="sm" onClick={closeMobileSidebar}>
-							<IconSlot slot="zap" className="size-4" />
+						<SidebarMenuButton
+							size="sm"
+							className="text-fg-secondary"
+							onClick={closeMobileSidebar}>
+							<IconSlot slot="bot" className="text-fg-secondary size-4" />
 							<span>Automations</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 					<SidebarMenuItem>
-						<SidebarMenuButton size="sm" onClick={closeMobileSidebar}>
-							<IconSlot slot="settings-2" className="size-4" />
+						<SidebarMenuButton
+							size="sm"
+							className="text-fg-secondary"
+							onClick={closeMobileSidebar}>
+							<IconSlot slot="route" className="text-fg-secondary size-4" />
 							<span>Customize</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
@@ -966,7 +976,7 @@ function AgentSidebar({
 			<SidebarContent className="px-0 pt-6 pb-6">
 				<ScrollArea className="h-full pr-1">
 					<SidebarGroup className="gap-3 p-0">
-						<SidebarGroupLabel className="text-fg-tertiary px-2 py-1 text-xs font-medium">
+						<SidebarGroupLabel className="text-fg-secondary px-2 py-1 text-xs font-medium">
 							Repositories
 						</SidebarGroupLabel>
 						<SidebarGroupContent className="flex flex-col gap-0.5">
@@ -979,9 +989,14 @@ function AgentSidebar({
 									<SidebarMenu className="gap-0.5">
 										<SidebarMenuItem>
 											<CollapsibleTrigger asChild>
-												<SidebarMenuButton size="sm">
-													<IconSlot slot="archive" className="size-4" />
-													<span className="text-fg font-medium">
+												<SidebarMenuButton
+													size="sm"
+													className="text-fg-secondary">
+													<IconSlot
+														slot="folder"
+														className="text-fg-secondary size-4"
+													/>
+													<span className="text-fg-secondary font-medium">
 														{repo.name}
 													</span>
 												</SidebarMenuButton>
@@ -1001,6 +1016,7 @@ function AgentSidebar({
 																<SidebarMenuButton
 																	size="sm"
 																	isActive={isActive}
+																	className="text-fg-secondary"
 																	onClick={() => {
 																		onSelectThread(repo.name, thread)
 																		closeMobileSidebar()
@@ -1054,14 +1070,14 @@ function AgentSidebar({
 
 				<SidebarMenu className="gap-0.5">
 					<SidebarMenuItem>
-						<SidebarMenuButton size="sm">
-							<IconSlot slot="headset" className="size-4" />
+						<SidebarMenuButton size="sm" className="text-fg-secondary">
+							<IconSlot slot="headset" className="text-fg-secondary size-4" />
 							<span>Support</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 					<SidebarMenuItem>
-						<SidebarMenuButton size="sm">
-							<IconSlot slot="setting" className="size-4" />
+						<SidebarMenuButton size="sm" className="text-fg-secondary">
+							<IconSlot slot="setting" className="text-fg-secondary size-4" />
 							<span>Settings</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
@@ -1131,10 +1147,10 @@ function AgentSidebar({
 							</DropdownMenuContent>
 						</DropdownMenu>
 						<div className="flex min-w-0 flex-col gap-1">
-							<span className="text-fg truncate text-xs leading-none font-semibold">
+							<span className="text-fg truncate text-sm leading-none font-semibold">
 								Board team
 							</span>
-							<span className="text-fg-tertiary truncate text-xs leading-none">
+							<span className="text-fg-secondary truncate text-xs leading-none">
 								Pro Plan
 							</span>
 						</div>
@@ -1177,7 +1193,6 @@ function InspectorPanelContent({
 							variant={inspectorTab === "Changes" ? "soft" : "ghost"}
 							color={inspectorTab === "Changes" ? "primary" : "neutral"}
 							onClick={() => onTabChange("Changes")}>
-							<IconSlot slot="repeat" />
 							<span>Changes</span>
 						</Button>
 						<Button
@@ -1197,7 +1212,7 @@ function InspectorPanelContent({
 									color="neutral"
 									size="xs"
 									aria-label="Open terminal">
-									<IconSlot slot="file-code" className="size-4" />
+									<IconSlot slot="terminal" className="size-4" />
 								</IconButton>
 							</TooltipTrigger>
 							<TooltipContent withArrow>Console output</TooltipContent>
@@ -1211,7 +1226,7 @@ function InspectorPanelContent({
 									size="xs"
 									onClick={() => setIsExpanded((prev) => !prev)}
 									aria-label="Toggle expand view">
-									<IconSlot slot="arrow-up-right" className="size-4" />
+									<IconSlot slot="maximize-2" className="size-4" />
 								</IconButton>
 							</TooltipTrigger>
 							<TooltipContent withArrow>
@@ -1248,7 +1263,7 @@ function InspectorPanelContent({
 						<div className="px-3">
 							<div className="border-border bg-elevation-level1 flex h-[41px] w-full items-center justify-between rounded-t-xl border-x border-t px-2.5 pt-1.5 pb-3.5">
 								<div className="flex items-center gap-2 text-xs">
-									<span className="text-fg font-medium">
+									<span className="text-fg-secondary font-medium">
 										12 Uncommitted changes
 									</span>
 									<span className="text-success font-medium tabular-nums">
@@ -1265,7 +1280,7 @@ function InspectorPanelContent({
 											color="neutral"
 											size="xs"
 											aria-label="Refresh uncommitted changes">
-											<IconSlot slot="arrow-left" />
+											<IconSlot slot="undo-2" />
 										</IconButton>
 									</TooltipTrigger>
 									<TooltipContent withArrow>Sync working tree</TooltipContent>
@@ -1722,14 +1737,16 @@ export default function Preview14Page() {
 									<BreadcrumbList className="flex-nowrap whitespace-nowrap">
 										<BreadcrumbItem className="hidden sm:inline-flex">
 											<IconSlot
-												slot="archive"
-												className="text-fg-tertiary size-4"
+												slot="folder"
+												className="text-fg-secondary size-4"
 											/>
-											<BreadcrumbLink href="#">{activeRepoName}</BreadcrumbLink>
+											<BreadcrumbLink href="#" className="text-fg-secondary">
+												{activeRepoName}
+											</BreadcrumbLink>
 										</BreadcrumbItem>
-										<BreadcrumbSeparator className="hidden sm:inline-flex" />
+										<BreadcrumbSeparator className="text-fg-secondary hidden sm:inline-flex" />
 										<BreadcrumbItem className="min-w-0">
-											<BreadcrumbPage className="truncate font-medium">
+											<BreadcrumbPage className="text-fg-secondary truncate font-medium">
 												{activeThread.title}
 											</BreadcrumbPage>
 										</BreadcrumbItem>
@@ -1741,9 +1758,9 @@ export default function Preview14Page() {
 								<Button
 									variant="soft"
 									color="primary"
+									size="xs"
 									className="lg:hidden"
 									onClick={() => setMobileInspectorOpen(true)}>
-									<IconSlot slot="file-code" />
 									<span>Changes</span>
 								</Button>
 
@@ -2193,17 +2210,30 @@ export default function Preview14Page() {
 												<DropdownMenuLabel className="text-fg-tertiary text-xs">
 													Models
 												</DropdownMenuLabel>
-												<DropdownMenuRadioGroup
-													value={selectedModel}
-													onValueChange={(val) =>
-														setSelectedModel(val as (typeof MODELS)[number])
-													}>
-													{MODELS.map((model) => (
-														<DropdownMenuRadioItem key={model} value={model}>
-															{model}
-														</DropdownMenuRadioItem>
-													))}
-												</DropdownMenuRadioGroup>
+												<div className="flex flex-col gap-0.5">
+													{MODELS.map((model) => {
+														const isSelected = selectedModel === model
+														return (
+															<DropdownMenuItem
+																key={model}
+																onSelect={() => setSelectedModel(model)}
+																className="justify-between">
+																<span>{model}</span>
+																<span
+																	className={cn(
+																		"flex size-4 shrink-0 items-center justify-center rounded-full border",
+																		isSelected
+																			? "border-primary bg-primary"
+																			: "border-border"
+																	)}>
+																	{isSelected && (
+																		<span className="bg-primary-fg size-1.5 rounded-full" />
+																	)}
+																</span>
+															</DropdownMenuItem>
+														)
+													})}
+												</div>
 												<DropdownMenuDivider />
 												<div className="flex flex-col gap-2 px-2 py-1.5">
 													<div className="flex items-center gap-1.5 text-xs">
@@ -2232,10 +2262,10 @@ export default function Preview14Page() {
 										<Tooltip>
 											<TooltipTrigger asChild>
 												<IconButton
-													variant="soft"
+													variant="outline"
 													color="neutral"
 													aria-label="Voice input">
-													<IconSlot slot="volume" className="size-4" />
+													<IconSlot slot="mic" className="size-4" />
 												</IconButton>
 											</TooltipTrigger>
 											<TooltipContent withArrow>Voice input</TooltipContent>
@@ -2245,7 +2275,7 @@ export default function Preview14Page() {
 											color="primary"
 											onClick={handleSendMessage}
 											aria-label="Send message">
-											<IconSlot slot="up" />
+											<IconSlot slot="arrow-up" />
 										</IconButton>
 									</div>
 								</div>
@@ -2254,14 +2284,22 @@ export default function Preview14Page() {
 							{/* Git Branch, Project, Mode & Context Progress */}
 							<div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-2">
 								<div className="flex items-center gap-1">
-									<Button variant="ghost" color="neutral" size="xs">
+									<Button
+										variant="ghost"
+										color="neutral"
+										size="xs"
+										className="text-fg-secondary">
 										<IconSlot slot="git-branch" />
 										<span>{selectedBranch}</span>
 									</Button>
 
 									<DropdownMenu>
 										<DropdownMenuTrigger asChild>
-											<Button variant="ghost" color="neutral" size="xs">
+											<Button
+												variant="ghost"
+												color="neutral"
+												size="xs"
+												className="text-fg-secondary">
 												<IconSlot slot="archive" />
 												<span>{selectedProject}</span>
 												<IconSlot slot="down" />
@@ -2305,8 +2343,11 @@ export default function Preview14Page() {
 								<div className="flex items-center gap-2">
 									<DropdownMenu>
 										<DropdownMenuTrigger asChild>
-											<Button variant="ghost" color="neutral" size="xs">
-												<IconSlot slot="repeat" />
+											<Button
+												variant="ghost"
+												color="neutral"
+												size="xs"
+												className="text-fg-secondary">
 												<span>{selectedMode}</span>
 												<IconSlot slot="down" />
 											</Button>
@@ -2328,8 +2369,14 @@ export default function Preview14Page() {
 
 									<Tooltip>
 										<TooltipTrigger asChild>
-											<Badge color="neutral" className="gap-1.5 tabular-nums">
-												<Progress value={57} className="w-6" />
+											<Badge
+												color="neutral"
+												className="text-fg-secondary gap-1.5 tabular-nums">
+												<Spinner
+													variant="simple"
+													size={14}
+													className="text-fg-secondary animate-none"
+												/>
 												<span>57%</span>
 											</Badge>
 										</TooltipTrigger>
@@ -2354,13 +2401,13 @@ export default function Preview14Page() {
 				</SidebarInset>
 			</SidebarProvider>
 
-			{/* Mobile / Tablet Inspector Drawer (< xl) */}
+			{/* Mobile / Tablet Inspector Drawer (< lg) */}
 			<Drawer
 				open={mobileInspectorOpen}
 				onOpenChange={setMobileInspectorOpen}
 				direction="right"
 				handle={false}>
-				<DrawerContent className="bg-elevation-level1 w-full max-w-md p-0">
+				<DrawerContent className="bg-elevation-level1 h-dvh w-full max-w-md overflow-hidden p-0">
 					<DrawerTitle className="hidden">Changes and Browser</DrawerTitle>
 					<InspectorPanelContent
 						inspectorTab={inspectorTab}
