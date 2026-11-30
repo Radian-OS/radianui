@@ -1751,15 +1751,15 @@ export default function Preview14Page() {
 							/>
 						)}
 						{/* Mobile / Tablet Top Bar (< lg) */}
-						<div className="flex w-full shrink-0 items-center justify-between gap-2 px-4 pt-3 pb-1 lg:hidden">
+						<div className="flex w-full shrink-0 items-center justify-between gap-2 px-4 py-3 lg:hidden">
 							<div className="flex items-center gap-2.5">
 								<SidebarTrigger
 									variant="outline"
 									size="sm"
-									className="shrink-0 rounded-full">
+									className="shrink-0">
 									<IconSlot slot="menu" />
 								</SidebarTrigger>
-								<span className="text-fg text-base font-semibold">
+								<span className="text-fg text-base leading-none font-semibold">
 									Agentic chat
 								</span>
 							</div>
@@ -1767,7 +1767,6 @@ export default function Preview14Page() {
 								variant="outline"
 								color="neutral"
 								size="sm"
-								className="rounded-full"
 								onClick={() => setMobileInspectorOpen(true)}
 								aria-label="Open code panel">
 								<IconSlot slot="code" />
@@ -2435,8 +2434,8 @@ export default function Preview14Page() {
 				direction="right"
 				handle={false}>
 				<DrawerContent className="bg-bg flex h-dvh w-full max-w-md flex-col overflow-hidden p-0">
-					<div className="flex shrink-0 items-center justify-between px-4 pt-3 pb-1">
-						<DrawerTitle className="text-fg text-base font-semibold">
+					<div className="flex shrink-0 items-center justify-between px-4 py-3">
+						<DrawerTitle className="text-fg text-base leading-none font-semibold">
 							Code
 						</DrawerTitle>
 						<IconButton
