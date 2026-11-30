@@ -1338,17 +1338,17 @@ function InspectorPanelContent({
 									animate={{ opacity: 1, y: 0 }}
 									exit={{ opacity: 0, y: -4 }}
 									transition={{ duration: 0.14 }}
-									className="font-body py-2 text-xs leading-6">
+									className="py-2 font-mono text-xs leading-5">
 									{activeFile.lines.map((line) => (
 										<div
 											key={line.lineNumber}
-											className="flex items-start gap-3 px-3 break-words whitespace-pre-wrap">
+											className="flex items-baseline gap-3 px-3 break-words whitespace-pre-wrap">
 											<span className="text-fg-tertiary w-5 shrink-0 text-right tabular-nums select-none">
 												{line.lineNumber}
 											</span>
-											<span className="min-w-0 flex-1">
+											<code className="min-w-0 flex-1 font-mono">
 												<SyntaxCodeLine text={line.text} />
-											</span>
+											</code>
 										</div>
 									))}
 								</motion.div>
