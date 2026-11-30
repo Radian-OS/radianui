@@ -748,7 +748,10 @@ function ShikiCodeBlock({
 	wrap?: boolean
 	className?: string
 }) {
-	const [tokens, setTokens] = React.useState<ThemedToken[][] | null>(null)
+	const [tokenResult, setTokenResult] = React.useState<{
+		tokens: ThemedToken[][]
+		fg?: string
+	} | null>(null)
 
 	React.useEffect(() => {
 		let cancelled = false
@@ -757,7 +760,9 @@ function ShikiCodeBlock({
 			theme: isDark ? "github-dark-default" : "github-light-default",
 		})
 			.then((result) => {
-				if (!cancelled) setTokens(result.tokens)
+				if (!cancelled) {
+					setTokenResult({ tokens: result.tokens, fg: result.fg })
+				}
 			})
 			.catch(() => {})
 		return () => {
@@ -766,10 +771,11 @@ function ShikiCodeBlock({
 	}, [code, lang, isDark])
 
 	const lines = React.useMemo(() => code.split("\n"), [code])
+	const defaultFg = tokenResult?.fg?.toLowerCase()
 
 	return (
 		<div className={cn("font-mono text-xs", className)}>
-			{(tokens ?? lines).map((lineOrTokens, index) => (
+			{(tokenResult?.tokens ?? lines).map((lineOrTokens, index) => (
 				<div
 					key={index}
 					className={cn(
@@ -785,21 +791,31 @@ function ShikiCodeBlock({
 						)}>
 						{index + 1}
 					</span>
-					<code className="min-w-0 flex-1 font-mono">
+					<code className="text-fg-secondary min-w-0 flex-1 font-mono">
 						{Array.isArray(lineOrTokens) ? (
 							lineOrTokens.length > 0 ? (
-								lineOrTokens.map((token, tokenIdx) => (
-									<span
-										key={tokenIdx}
-										style={token.color ? { color: token.color } : undefined}>
-										{token.content}
-									</span>
-								))
+								lineOrTokens.map((token, tokenIdx) => {
+									const isDefaultFg =
+										token.color &&
+										defaultFg &&
+										token.color.toLowerCase() === defaultFg
+									return (
+										<span
+											key={tokenIdx}
+											style={
+												token.color && !isDefaultFg
+													? { color: token.color }
+													: undefined
+											}>
+											{token.content}
+										</span>
+									)
+								})
 							) : (
 								" "
 							)
 						) : lineOrTokens ? (
-							<span className="text-fg">{lineOrTokens}</span>
+							<span className="text-fg-secondary">{lineOrTokens}</span>
 						) : (
 							" "
 						)}
@@ -852,7 +868,7 @@ function AgentSidebar({
 		<Sidebar
 			variant="floating"
 			collapsible="offcanvas"
-			className="p-2 select-none [&_[data-slot=sidebar-inner]]:p-2.5 [&_[data-slot=sidebar-inner]]:shadow-none"
+			className="max-md:bg-bg p-2 select-none [&_[data-slot=sidebar-inner]]:p-2.5 [&_[data-slot=sidebar-inner]]:shadow-none"
 			style={
 				{
 					"--sidebar-width": "16.25rem",
@@ -869,7 +885,7 @@ function AgentSidebar({
 								className="h-auto min-w-0 flex-1 justify-start gap-1.5 px-1 py-1">
 								<span className="flex min-w-0 items-center gap-2">
 									<Avatar
-										size="md"
+										size="sm"
 										rounded="square"
 										className="bg-fill2 shrink-0">
 										<AvatarImage
@@ -897,20 +913,31 @@ function AgentSidebar({
 						/>
 					</DropdownMenu>
 
+					{/* Desktop: sidebar trigger */}
 					<Tooltip>
 						<TooltipTrigger asChild>
-							<SidebarTrigger className="shrink-0" />
+							<SidebarTrigger className="hidden shrink-0 lg:inline-flex" />
 						</TooltipTrigger>
 						<TooltipContent side="right" withArrow>
 							Toggle sidebar
 						</TooltipContent>
 					</Tooltip>
+
+					{/* Mobile: search icon button */}
+					<IconButton
+						variant="ghost"
+						color="neutral"
+						size="sm"
+						className="lg:hidden"
+						aria-label="Quick Search">
+						<IconSlot slot="search" className="size-4" />
+					</IconButton>
 				</div>
 
-				{/* Quick Search */}
+				{/* Quick Search (desktop only) */}
 				<InputWrapper
 					size="sm"
-					className="bg-fill2 w-full border-transparent shadow-none">
+					className="bg-fill2 hidden w-full border-transparent shadow-none lg:flex">
 					<IconSlot
 						slot="search"
 						className="text-fg-secondary size-4 shrink-0"
@@ -992,15 +1019,22 @@ function AgentSidebar({
 												</SidebarMenuButton>
 											</CollapsibleTrigger>
 											<CollapsibleContent>
-												<SidebarMenu className="border-border ml-3.5 gap-0.5 border-l pl-3">
-													{repo.threads.map((thread) => {
+												<SidebarMenu className="ml-3.5 gap-0.5 pl-3">
+													{repo.threads.map((thread, threadIdx) => {
 														const isActive = activeThreadId === thread.id
+														const isLast = threadIdx === repo.threads.length - 1
 														return (
 															<SidebarMenuItem
 																key={thread.id}
 																className="relative">
+																{!isLast && (
+																	<span
+																		className="border-border pointer-events-none absolute top-0 bottom-0 -left-3 border-l"
+																		aria-hidden="true"
+																	/>
+																)}
 																<span
-																	className="bg-border pointer-events-none absolute top-1/2 -left-3 h-px w-2.5"
+																	className="border-border pointer-events-none absolute top-0 -left-3 h-1/2 w-2.5 rounded-bl-md border-b border-l"
 																	aria-hidden="true"
 																/>
 																<SidebarMenuButton
@@ -1179,14 +1213,25 @@ function InspectorPanelContent({
 						<Button
 							variant={inspectorTab === "Changes" ? "soft" : "ghost"}
 							color={inspectorTab === "Changes" ? "primary" : "neutral"}
+							className={
+								inspectorTab === "Changes" ? undefined : "text-fg-secondary"
+							}
 							onClick={() => onTabChange("Changes")}>
 							<span>Changes</span>
 						</Button>
 						<Button
 							variant={inspectorTab === "Browser" ? "soft" : "ghost"}
 							color={inspectorTab === "Browser" ? "primary" : "neutral"}
+							className={
+								inspectorTab === "Browser" ? undefined : "text-fg-secondary"
+							}
 							onClick={() => onTabChange("Browser")}>
-							<IconSlot slot="globe" />
+							<IconSlot
+								slot="globe"
+								className={
+									inspectorTab === "Browser" ? undefined : "text-fg-secondary"
+								}
+							/>
 							<span>Browser</span>
 						</Button>
 					</div>
@@ -1248,7 +1293,7 @@ function InspectorPanelContent({
 						className="flex min-h-0 flex-1 flex-col gap-3">
 						{/* Unified Uncommitted & File Switcher Stack */}
 						<div className="px-3">
-							<div className="border-border bg-elevation-level1 flex h-[41px] w-full items-center justify-between rounded-t-xl border-x border-t px-2.5 pt-1.5 pb-3.5">
+							<div className="border-border bg-elevation-level1 flex h-[41px] w-full items-center justify-between rounded-t-lg border-x border-t px-2.5 pt-1.5 pb-3.5">
 								<div className="flex items-center gap-2 text-xs">
 									<span className="text-fg-secondary font-medium">
 										12 Uncommitted changes
@@ -1274,7 +1319,7 @@ function InspectorPanelContent({
 								</Tooltip>
 							</div>
 
-							<div className="border-border bg-fill1 relative z-10 -mt-[7px] flex h-7 w-full items-center justify-between gap-2 rounded-xl border py-1 pr-[5px] pl-1.5">
+							<div className="border-border bg-fill1 relative z-10 -mt-[7px] flex h-7 w-full items-center justify-between gap-2 rounded-lg border py-1 pr-[5px] pl-1.5">
 								<DropdownMenu>
 									<DropdownMenuTrigger asChild>
 										<Button
@@ -1282,8 +1327,8 @@ function InspectorPanelContent({
 											color="neutral"
 											size="xs"
 											className="h-auto min-w-0 flex-1 justify-start gap-2 p-0">
-											<IconSlot slot="shapes" />
-											<span className="text-fg truncate font-mono text-xs font-medium">
+											<IconSlot slot="shapes" className="text-fg-secondary" />
+											<span className="text-fg-secondary truncate font-mono text-xs font-medium">
 												{activeFile.path}
 											</span>
 											<span className="text-success text-xs font-medium tabular-nums">
@@ -1683,8 +1728,8 @@ export default function Preview14Page() {
 	return (
 		<div className="text-fg font-body bg-bg h-dvh w-full max-w-dvw overflow-hidden">
 			<SidebarProvider
-				open={true}
-				onOpenChange={() => {}}
+				open={sidebarOpen}
+				onOpenChange={setSidebarOpen}
 				defaultWidth="16.25rem"
 				className="flex h-dvh w-full max-w-full overflow-hidden bg-transparent">
 				{/* Left Agent Sidebar */}
@@ -1697,18 +1742,31 @@ export default function Preview14Page() {
 				{/* Main Workspace Split Container */}
 				<SidebarInset className="bg-bg flex h-dvh min-w-0 flex-1 flex-row gap-2 overflow-hidden py-2 pr-2 pl-2 lg:pl-0">
 					{/* Center Chat Panel */}
-					<Card className="border-border/60 bg-elevation-negative flex min-w-0 flex-1 flex-col gap-0 overflow-hidden border p-0 shadow-none">
+					<Card className="border-border/60 bg-elevation-negative relative flex min-w-0 flex-1 flex-col gap-0 overflow-hidden border p-0 shadow-none">
+						{sidebarOpen && (
+							<div
+								className="absolute inset-0 z-20 bg-black/15 lg:hidden"
+								onClick={() => setSidebarOpen(false)}
+								aria-hidden="true"
+							/>
+						)}
 						{/* Mobile / Tablet Top Bar (< lg) */}
-						<div className="flex w-full shrink-0 items-center justify-between gap-2 px-4 pt-3 pb-1 lg:hidden">
+						<div className="flex w-full shrink-0 items-center justify-between gap-2 px-4 py-3 lg:hidden">
 							<div className="flex items-center gap-2.5">
-								<SidebarTrigger className="shrink-0" />
-								<span className="text-fg text-base font-semibold">
+								<SidebarTrigger
+									variant="outline"
+									size="sm"
+									className="shrink-0">
+									<IconSlot slot="menu" />
+								</SidebarTrigger>
+								<span className="text-fg text-base leading-none font-semibold">
 									Agentic chat
 								</span>
 							</div>
 							<IconButton
 								variant="outline"
 								color="neutral"
+								size="sm"
 								onClick={() => setMobileInspectorOpen(true)}
 								aria-label="Open code panel">
 								<IconSlot slot="code" />
@@ -2163,7 +2221,11 @@ export default function Preview14Page() {
 									<div className="ml-auto flex shrink-0 items-center gap-1">
 										<DropdownMenu indicatorPosition="right">
 											<DropdownMenuTrigger asChild>
-												<Button variant="ghost" color="neutral" size="sm">
+												<Button
+													variant="ghost"
+													color="neutral"
+													size="sm"
+													className="focus-visible:ring-0 focus-visible:ring-offset-0">
 													<span>{selectedModel}</span>
 													<IconSlot slot="down" />
 												</Button>
@@ -2371,9 +2433,9 @@ export default function Preview14Page() {
 				onOpenChange={setMobileInspectorOpen}
 				direction="right"
 				handle={false}>
-				<DrawerContent className="bg-elevation-level1 flex h-dvh w-full max-w-md flex-col overflow-hidden p-0">
-					<div className="border-border flex shrink-0 items-center justify-between border-b px-4 py-3">
-						<DrawerTitle className="text-fg text-base font-semibold">
+				<DrawerContent className="bg-bg flex h-dvh w-full max-w-md flex-col overflow-hidden p-0">
+					<div className="flex shrink-0 items-center justify-between px-4 py-3">
+						<DrawerTitle className="text-fg text-base leading-none font-semibold">
 							Code
 						</DrawerTitle>
 						<IconButton

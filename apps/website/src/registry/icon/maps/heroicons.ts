@@ -248,4 +248,5 @@ export const HEROICONS_ICON_MAP: Record<IconSlot, Heroicon> = {
 	"maximize-2": ArrowsPointingOutIcon,
 	"undo-2": ArrowUturnLeftIcon,
 	code: CodeBracketIcon,
+	menu: Bars3Icon,
 }

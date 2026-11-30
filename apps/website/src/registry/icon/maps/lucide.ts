@@ -83,6 +83,7 @@ import {
 	Mail,
 	Maximize2,
 	Megaphone,
+	Menu,
 	MessagesSquare,
 	Mic,
 	Minus,
@@ -270,4 +271,5 @@ export const LUCIDE_ICON_MAP: Record<IconSlot, LucideIcon> = {
 	"maximize-2": Maximize2,
 	"undo-2": Undo2,
 	code: Code,
+	menu: Menu,
 }

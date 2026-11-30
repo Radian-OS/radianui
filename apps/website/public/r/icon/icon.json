@@ -1054,5 +1054,13 @@
     "phosphorIcon": "CodeIcon",
     "tablerIcon": "IconCode",
     "heroiconsIcon": "CodeBracketIcon"
+  },
+  {
+    "slot": "menu",
+    "lucideIcon": "Menu",
+    "hugeiconsIcon": "Menu01Icon",
+    "phosphorIcon": "ListIcon",
+    "tablerIcon": "IconMenu2",
+    "heroiconsIcon": "Bars3Icon"
   }
 ]

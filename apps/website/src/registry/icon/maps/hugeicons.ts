@@ -78,6 +78,7 @@ import {
 	Mail01Icon,
 	MailSendIcon,
 	Megaphone01Icon,
+	Menu01Icon,
 	Message01Icon,
 	Mic01Icon,
 	MinusSignIcon,
@@ -261,4 +262,5 @@ export const HUGEICONS_ICON_MAP: Record<IconSlot, IconSvgElement> = {
 	"maximize-2": ArrowExpand01Icon,
 	"undo-2": ArrowTurnBackwardIcon,
 	code: CodeIcon,
+	menu: Menu01Icon,
 }

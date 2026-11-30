@@ -85,6 +85,7 @@ import {
 	IconLogout,
 	IconMail,
 	IconMaximize,
+	IconMenu2,
 	IconMessages,
 	IconMicrophone,
 	IconMinus,
@@ -264,4 +265,5 @@ export const TABLER_ICON_MAP: Record<IconSlot, TablerIcon> = {
 	"maximize-2": IconArrowsMaximize,
 	"undo-2": IconArrowBackUp,
 	code: IconCode,
+	menu: IconMenu2,
 }
