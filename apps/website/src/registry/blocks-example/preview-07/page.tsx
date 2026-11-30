@@ -997,10 +997,10 @@ function TestimonialCard({ className }: { className?: string } = {}) {
 			<div className="relative aspect-[576/516] shrink-0 overflow-hidden rounded-2xl bg-[linear-gradient(165deg,color-mix(in_oklab,var(--color-primary),white_10%),var(--color-primary))]">
 				<svg
 					viewBox="25.8 17.95 28.47 28.47"
-					className="absolute top-[8%] left-[7%] w-[85%] text-white/25">
+					className="text-primary-fg/25 absolute top-[8%] left-[7%] w-[85%]">
 					<path
 						fill="currentColor"
-						stroke="white"
+						stroke="var(--color-primary-fg)"
 						strokeOpacity=".1"
 						strokeWidth="0.23"
 						d={XAVION_PATH}
