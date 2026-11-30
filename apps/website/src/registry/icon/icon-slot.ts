@@ -1015,4 +1015,12 @@ export const ICON_SLOT_REPLACEMENTS = [
 		tablerIcon: "IconCode",
 		heroiconsIcon: "CodeBracketIcon",
 	},
+	{
+		slot: "menu",
+		lucideIcon: "Menu",
+		hugeiconsIcon: "Menu01Icon",
+		phosphorIcon: "ListIcon",
+		tablerIcon: "IconMenu2",
+		heroiconsIcon: "Bars3Icon",
+	},
 ] as const

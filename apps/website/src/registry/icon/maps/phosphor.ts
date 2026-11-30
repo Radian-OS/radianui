@@ -73,6 +73,7 @@ import {
 	LightbulbIcon,
 	LightningIcon,
 	LinkIcon,
+	ListIcon,
 	LockIcon,
 	MagnifyingGlassIcon,
 	MegaphoneIcon,
@@ -252,4 +253,5 @@ export const PHOSPHOR_ICON_MAP: Record<IconSlot, PhosphorIcon> = {
 	"maximize-2": ArrowsOutSimpleIcon,
 	"undo-2": ArrowBendUpLeftIcon,
 	code: CodeIcon,
+	menu: ListIcon,
 }

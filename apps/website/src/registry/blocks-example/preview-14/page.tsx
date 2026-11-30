@@ -868,7 +868,7 @@ function AgentSidebar({
 		<Sidebar
 			variant="floating"
 			collapsible="offcanvas"
-			className="p-2 select-none [&_[data-slot=sidebar-inner]]:p-2.5 [&_[data-slot=sidebar-inner]]:shadow-none"
+			className="max-md:bg-bg p-2 select-none [&_[data-slot=sidebar-inner]]:p-2.5 [&_[data-slot=sidebar-inner]]:shadow-none"
 			style={
 				{
 					"--sidebar-width": "16.25rem",
@@ -1742,11 +1742,23 @@ export default function Preview14Page() {
 				{/* Main Workspace Split Container */}
 				<SidebarInset className="bg-bg flex h-dvh min-w-0 flex-1 flex-row gap-2 overflow-hidden py-2 pr-2 pl-2 lg:pl-0">
 					{/* Center Chat Panel */}
-					<Card className="border-border/60 bg-elevation-negative flex min-w-0 flex-1 flex-col gap-0 overflow-hidden border p-0 shadow-none">
+					<Card className="border-border/60 bg-elevation-negative relative flex min-w-0 flex-1 flex-col gap-0 overflow-hidden border p-0 shadow-none">
+						{sidebarOpen && (
+							<div
+								className="absolute inset-0 z-20 bg-black/15 lg:hidden"
+								onClick={() => setSidebarOpen(false)}
+								aria-hidden="true"
+							/>
+						)}
 						{/* Mobile / Tablet Top Bar (< lg) */}
 						<div className="flex w-full shrink-0 items-center justify-between gap-2 px-4 pt-3 pb-1 lg:hidden">
 							<div className="flex items-center gap-2.5">
-								<SidebarTrigger className="shrink-0" />
+								<SidebarTrigger
+									variant="outline"
+									size="sm"
+									className="shrink-0 rounded-full">
+									<IconSlot slot="menu" />
+								</SidebarTrigger>
 								<span className="text-fg text-base font-semibold">
 									Agentic chat
 								</span>
@@ -1754,6 +1766,8 @@ export default function Preview14Page() {
 							<IconButton
 								variant="outline"
 								color="neutral"
+								size="sm"
+								className="rounded-full"
 								onClick={() => setMobileInspectorOpen(true)}
 								aria-label="Open code panel">
 								<IconSlot slot="code" />
@@ -2420,8 +2434,8 @@ export default function Preview14Page() {
 				onOpenChange={setMobileInspectorOpen}
 				direction="right"
 				handle={false}>
-				<DrawerContent className="bg-elevation-level1 flex h-dvh w-full max-w-md flex-col overflow-hidden p-0">
-					<div className="border-border flex shrink-0 items-center justify-between border-b px-4 py-3">
+				<DrawerContent className="bg-bg flex h-dvh w-full max-w-md flex-col overflow-hidden p-0">
+					<div className="flex shrink-0 items-center justify-between px-4 pt-3 pb-1">
 						<DrawerTitle className="text-fg text-base font-semibold">
 							Code
 						</DrawerTitle>
