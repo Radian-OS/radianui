@@ -65,6 +65,7 @@ import {
 	EyeIcon,
 	EyeSlashIcon,
 	FolderIcon,
+	FolderOpenIcon,
 	GlobeAltIcon,
 	HandThumbDownIcon,
 	HandThumbUpIcon,
@@ -249,4 +250,5 @@ export const HEROICONS_ICON_MAP: Record<IconSlot, Heroicon> = {
 	"undo-2": ArrowUturnLeftIcon,
 	code: CodeBracketIcon,
 	menu: Bars3Icon,
+	"folder-open": FolderOpenIcon,
 }

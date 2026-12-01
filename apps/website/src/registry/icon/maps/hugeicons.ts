@@ -54,8 +54,9 @@ import {
 	FileCodeIcon,
 	FileQuestionMarkIcon,
 	FlashIcon,
-	FullScreenIcon,
 	Folder01Icon,
+	FolderOpenIcon,
+	FullScreenIcon,
 	GitBranchIcon,
 	GlobeIcon,
 	Group01Icon,
@@ -263,4 +264,5 @@ export const HUGEICONS_ICON_MAP: Record<IconSlot, IconSvgElement> = {
 	"undo-2": ArrowTurnBackwardIcon,
 	code: CodeIcon,
 	menu: Menu01Icon,
+	"folder-open": FolderOpenIcon,
 }

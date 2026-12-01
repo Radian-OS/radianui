@@ -1063,4 +1063,12 @@ export const ICON_SLOT_REPLACEMENTS = [
 		tablerIcon: "IconMenu2",
 		heroiconsIcon: "Bars3Icon",
 	},
+	{
+		slot: "folder-open",
+		lucideIcon: "FolderOpen",
+		hugeiconsIcon: "FolderOpenIcon",
+		phosphorIcon: "FolderOpenIcon",
+		tablerIcon: "IconFolderOpen",
+		heroiconsIcon: "FolderOpenIcon",
+	},
 ] as const

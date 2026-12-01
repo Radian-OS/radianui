@@ -65,6 +65,7 @@ import {
 	IconFileUnknown,
 	IconFlask,
 	IconFolder,
+	IconFolderOpen,
 	IconGauge,
 	IconGitBranch,
 	IconGlobe,
@@ -266,4 +267,5 @@ export const TABLER_ICON_MAP: Record<IconSlot, TablerIcon> = {
 	"undo-2": IconArrowBackUp,
 	code: IconCode,
 	menu: IconMenu2,
+	"folder-open": IconFolderOpen,
 }

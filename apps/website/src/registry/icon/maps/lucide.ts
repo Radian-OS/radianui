@@ -58,8 +58,9 @@ import {
 	FileText,
 	FileWarning,
 	FlaskConical,
-	Fullscreen,
 	Folder,
+	FolderOpen,
+	Fullscreen,
 	Gauge,
 	GitBranch,
 	Globe,
@@ -272,4 +273,5 @@ export const LUCIDE_ICON_MAP: Record<IconSlot, LucideIcon> = {
 	"undo-2": Undo2,
 	code: Code,
 	menu: Menu,
+	"folder-open": FolderOpen,
 }

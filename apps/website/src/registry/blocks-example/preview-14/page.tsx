@@ -51,7 +51,6 @@ import {
 	SidebarHeader,
 	SidebarInset,
 	SidebarMenu,
-	SidebarMenuBadge,
 	SidebarMenuButton,
 	SidebarMenuItem,
 	SidebarProvider,
@@ -104,8 +103,8 @@ interface ChangedFile {
 
 const REPO_GROUPS: RepoGroup[] = [
 	{
-		id: "boardui",
-		name: "boardui",
+		id: "radianui",
+		name: "radianui",
 		defaultOpen: false,
 		threads: [
 			{
@@ -213,7 +212,7 @@ const REPO_GROUPS: RepoGroup[] = [
 					'  "dark",',
 					'  nextTheme === "dark",',
 					");",
-					'localStorage.setItem("boardui:theme", nextTheme);',
+					'localStorage.setItem("radianui:theme", nextTheme);',
 				],
 			},
 			{
@@ -344,7 +343,7 @@ const REPO_GROUPS: RepoGroup[] = [
 const CHANGED_FILES: ChangedFile[] = [
 	{
 		id: "button",
-		path: "boardui/app/components/button.tsx",
+		path: "radianui/app/components/button.tsx",
 		delta: "+74",
 		status: "New",
 		lines: [
@@ -374,7 +373,7 @@ const CHANGED_FILES: ChangedFile[] = [
 			{ lineNumber: 10, text: "  description:", added: true },
 			{
 				lineNumber: 11,
-				text: '    "Full admin dashboard template for React + Tailwind CSS — sidebar navigation, KPI cards, bar chart, and a customers data table. A BoardUI Pro template.",',
+				text: '    "Full admin dashboard template for React + Tailwind CSS — sidebar navigation, KPI cards, bar chart, and a customers data table. A RadianUI Pro template.",',
 				added: true,
 			},
 			{ lineNumber: 12, text: "};", added: true },
@@ -408,18 +407,40 @@ const CHANGED_FILES: ChangedFile[] = [
 			{ lineNumber: 25, text: "    <ComponentDetail" },
 			{ lineNumber: 26, text: "      wide" },
 			{ lineNumber: 27, text: "      breadcrumb={[" },
-			{ lineNumber: 28, text: '        { label: "Board UI", href: "/" },' },
+			{ lineNumber: 28, text: '        { label: "Radian UI", href: "/" },' },
 			{
 				lineNumber: 29,
 				text: '        { label: "Components", href: "/components" },',
 			},
 			{ lineNumber: 30, text: '        { label: "Home Dashboard" },' },
 			{ lineNumber: 31, text: "      ]}" },
+			{
+				lineNumber: 32,
+				text: '      description="A complete admin dashboard screen - floating sidebar navigation, header with search and notifications, KPI stat cards, an earnings bar chart, and a customers data table."',
+			},
+			{ lineNumber: 33, text: "      preview={" },
+			{
+				lineNumber: 34,
+				text: '        <div className="h-[760px] w-full overflow-hidden rounded-2xl border border-border-button-default">',
+			},
+			{
+				lineNumber: 35,
+				text: '          <div className="origin-top-left scale-[0.8] [width:125%]">',
+			},
+			{ lineNumber: 36, text: "            <DashboardShell />" },
+			{ lineNumber: 37, text: "          </div>" },
+			{ lineNumber: 38, text: "        </div>" },
+			{ lineNumber: 39, text: "      }" },
+			{ lineNumber: 40, text: '      previewClassName="p-3 sm:p-4"' },
+			{ lineNumber: 41, text: "      previewCode={PREVIEW_CODE}" },
+			{ lineNumber: 42, text: "      sections={[" },
+			{ lineNumber: 43, text: "        {" },
+			{ lineNumber: 44, text: '          id: "full-template",' },
 		],
 	},
 	{
 		id: "theme-toggle",
-		path: "boardui/registry/ui/theme-toggle.tsx",
+		path: "radianui/registry/ui/theme-toggle.tsx",
 		delta: "+64",
 		status: "Modified",
 		lines: [
@@ -447,7 +468,7 @@ const CHANGED_FILES: ChangedFile[] = [
 			},
 			{
 				lineNumber: 11,
-				text: '    localStorage.setItem("boardui:theme", nextTheme);',
+				text: '    localStorage.setItem("radianui:theme", nextTheme);',
 				added: true,
 			},
 			{ lineNumber: 12, text: "    setTheme(nextTheme);" },
@@ -457,7 +478,7 @@ const CHANGED_FILES: ChangedFile[] = [
 	},
 	{
 		id: "tokens",
-		path: "boardui/styles/tokens.css",
+		path: "radianui/styles/tokens.css",
 		delta: "+18",
 		status: "Modified",
 		lines: [
@@ -486,8 +507,8 @@ const WORKSPACES = [
 		initials: "ME",
 	},
 	{
-		id: "board-team",
-		name: "Board team",
+		id: "radian-team",
+		name: "Radian team",
 		role: "Pro workspace",
 		initials: "BT",
 	},
@@ -505,7 +526,7 @@ const BRANCHES = ["Main", "feat/dark-tokens", "simran"] as const
 const PROJECTS = [
 	{ id: "project-sea", prefix: "users/mertcan/", name: "project-sea" },
 	{ id: "vibl", prefix: "users/desktop/", name: "vibl" },
-	{ id: "boardui", prefix: "users/documents/", name: "boardui" },
+	{ id: "radianui", prefix: "users/documents/", name: "radianui" },
 ] as const
 
 const ADD_MENU_ITEMS: {
@@ -916,7 +937,7 @@ function AgentSidebar({
 						<DropdownMenuRadioItem
 							key={workspace.id}
 							value={workspace.id}
-							className="data-[state=checked]:bg-fill1-alpha py-2">
+							className="data-[state=checked]:bg-fill1-alpha py-2 ps-3 pe-10 [&>span:last-child]:end-3">
 							{workspace.avatar ? (
 								<Avatar size="sm" rounded="square" className="bg-fill2">
 									<AvatarImage src={workspace.avatar} alt={workspace.name} />
@@ -940,7 +961,7 @@ function AgentSidebar({
 				</DropdownMenuRadioGroup>
 				<DropdownMenuDivider />
 				<DropdownMenuItem className="text-sm">
-					<span className="border-border flex size-4 items-center justify-center rounded-sm border">
+					<span className="border-border-soft bg-elevation-level1 dark:bg-elevation-level2 flex size-4 items-center justify-center rounded-sm border">
 						<IconSlot slot="plus" className="size-3" />
 					</span>
 					Create workspace
@@ -953,15 +974,14 @@ function AgentSidebar({
 		<Sidebar
 			variant="floating"
 			collapsible="icon"
-			className="max-md:bg-bg p-2 select-none group-data-[collapsible=icon]:px-3 [&_[data-slot=sidebar-inner]]:p-2.5 [&_[data-slot=sidebar-inner]]:shadow-none group-data-[collapsible=icon]:[&_[data-slot=sidebar-inner]]:px-3.5"
+			className="max-md:bg-bg [&_[data-slot=sidebar-inner]]:border-border-soft [&_[data-slot=sidebar-inner]]:bg-elevation-negative dark:[&_[data-slot=sidebar-inner]]:bg-elevation-level1 p-3 pr-0 select-none group-data-[collapsible=icon]:p-3 group-data-[collapsible=icon]:pr-0 [&_[data-slot=sidebar-inner]]:p-3 [&_[data-slot=sidebar-inner]]:shadow-sm group-data-[collapsible=icon]:[&_[data-slot=sidebar-inner]]:px-2"
 			style={
 				{
-					"--sidebar-width": "16.25rem",
-					"--color-sidebar": "var(--color-elevation-negative)",
+					"--sidebar-width": "17rem",
 				} as React.CSSProperties
 			}>
 			{/* Top Account Switcher + Collapse Trigger */}
-			<SidebarHeader className="gap-3 p-0">
+			<SidebarHeader className="gap-3 p-0 group-data-[collapsible=icon]:items-center">
 				<div className="group/header relative flex items-center justify-between gap-1 group-data-[collapsible=icon]:justify-center">
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
@@ -1019,6 +1039,8 @@ function AgentSidebar({
 					</IconButton>
 				</div>
 
+				<Divider className="mx-auto hidden w-6 group-data-[collapsible=icon]:block" />
+
 				{/* Quick Search (desktop only) */}
 				<InputWrapper
 					size="sm"
@@ -1035,7 +1057,10 @@ function AgentSidebar({
 						aria-label="Quick Search"
 						className="text-fg-secondary placeholder:text-fg-secondary"
 					/>
-					<Badge color="neutral" size="sm" className="text-fg-secondary">
+					<Badge
+						color="neutral"
+						size="sm"
+						className="bg-fill3 text-fg-secondary">
 						⌘L
 					</Badge>
 				</InputWrapper>
@@ -1062,13 +1087,15 @@ function AgentSidebar({
 					</TooltipContent>
 				</Tooltip>
 
+				<Divider className="mx-auto hidden w-6 group-data-[collapsible=icon]:block" />
+
 				{/* Quick Agent Actions */}
-				<SidebarMenu className="gap-0.5">
+				<SidebarMenu className="gap-0.5 group-data-[collapsible=icon]:items-center">
 					<SidebarMenuItem>
 						<SidebarMenuButton
 							size="sm"
 							tooltip="New agent"
-							className="text-fg-secondary group-data-[collapsible=icon]:justify-center"
+							className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
 							onClick={() => {
 								onNewAgent()
 								closeMobileSidebar()
@@ -1083,7 +1110,7 @@ function AgentSidebar({
 						<SidebarMenuButton
 							size="sm"
 							tooltip="Automations"
-							className="text-fg-secondary group-data-[collapsible=icon]:justify-center"
+							className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
 							onClick={closeMobileSidebar}>
 							<IconSlot slot="bot" className="text-fg-secondary size-4" />
 							<span className="group-data-[collapsible=icon]:hidden">
@@ -1095,7 +1122,7 @@ function AgentSidebar({
 						<SidebarMenuButton
 							size="sm"
 							tooltip="Customize"
-							className="text-fg-secondary group-data-[collapsible=icon]:justify-center"
+							className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
 							onClick={closeMobileSidebar}>
 							<IconSlot slot="route" className="text-fg-secondary size-4" />
 							<span className="group-data-[collapsible=icon]:hidden">
@@ -1106,17 +1133,21 @@ function AgentSidebar({
 				</SidebarMenu>
 			</SidebarHeader>
 
+			<Divider className="mx-auto my-2 hidden w-6 group-data-[collapsible=icon]:block" />
+
 			{/* Scrollable Repositories & Threads */}
-			<SidebarContent className="px-0 pt-6 pb-6 group-data-[collapsible=icon]:pt-2 group-data-[collapsible=icon]:pb-2">
-				<ScrollArea className="h-full pr-1 group-data-[collapsible=icon]:pr-0">
-					<SidebarGroup className="gap-3 p-0 group-data-[collapsible=icon]:gap-0 group-data-[state=collapsed]:px-0">
+			<SidebarContent className="px-0 pt-6 pb-6 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:pt-2 group-data-[collapsible=icon]:pb-2">
+				<ScrollArea className="h-full pr-1 group-data-[collapsible=icon]:pr-0 [&_[data-slot=scroll-area-viewport]>div]:block! [&_[data-slot=scroll-area-viewport]>div]:w-full!">
+					<SidebarGroup className="w-full min-w-0 gap-1 p-0 group-data-[collapsible=icon]:gap-0 group-data-[state=collapsed]:px-0">
 						<SidebarGroupLabel className="text-fg-secondary px-2 py-1 text-xs font-medium group-data-[collapsible=icon]:hidden">
 							Repositories
 						</SidebarGroupLabel>
-						<SidebarGroupContent className="flex flex-col gap-0.5">
+						<SidebarGroupContent className="flex w-full min-w-0 flex-col gap-0.5">
 							{filteredRepos.map((repo) =>
 								isCollapsed ? (
-									<SidebarMenu key={repo.id} className="gap-0.5">
+									<SidebarMenu
+										key={repo.id}
+										className="gap-0.5 group-data-[collapsible=icon]:items-center">
 										<SidebarMenuItem>
 											<DropdownMenu
 												open={openRepoId === repo.id}
@@ -1135,7 +1166,7 @@ function AgentSidebar({
 														onClick={() => openRepoMenu(repo.id)}
 														onPointerDown={(e) => e.preventDefault()}
 														aria-label={repo.name}
-														className="text-fg-secondary group-data-[collapsible=icon]:justify-center">
+														className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!">
 														<IconSlot
 															slot="folder"
 															className="text-fg-secondary size-4"
@@ -1182,26 +1213,31 @@ function AgentSidebar({
 								) : (
 									<Collapsible
 										key={repo.id}
+										className="group/collapsible w-full min-w-0"
 										defaultOpen={
 											repo.defaultOpen || searchQuery.trim().length > 0
 										}>
-										<SidebarMenu className="gap-0.5">
-											<SidebarMenuItem>
+										<SidebarMenu className="w-full min-w-0 gap-0.5">
+											<SidebarMenuItem className="w-full min-w-0">
 												<CollapsibleTrigger asChild>
 													<SidebarMenuButton
 														size="sm"
-														className="text-fg-secondary">
+														className="text-fg-secondary hover:text-fg-secondary! data-[active=true]:text-fg-secondary!">
 														<IconSlot
 															slot="folder"
-															className="text-fg-secondary size-4"
+															className="text-fg-secondary size-4 group-data-[state=open]/collapsible:hidden"
 														/>
-														<span className="text-fg-secondary font-medium">
+														<IconSlot
+															slot="folder-open"
+															className="text-fg-secondary hidden size-4 group-data-[state=open]/collapsible:block"
+														/>
+														<span className="text-fg-secondary truncate font-medium">
 															{repo.name}
 														</span>
 													</SidebarMenuButton>
 												</CollapsibleTrigger>
 												<CollapsibleContent>
-													<SidebarMenu className="ml-3.5 gap-0.5 pl-3">
+													<SidebarMenu className="ml-3.5 w-auto min-w-0 gap-0.5 pl-3">
 														{repo.threads.map((thread, threadIdx) => {
 															const isActive = activeThreadId === thread.id
 															const isLast =
@@ -1209,10 +1245,10 @@ function AgentSidebar({
 															return (
 																<SidebarMenuItem
 																	key={thread.id}
-																	className="relative">
+																	className="relative min-w-0">
 																	{!isLast && (
 																		<span
-																			className="border-border pointer-events-none absolute top-0 bottom-0 -left-3 border-l"
+																			className="border-border pointer-events-none absolute top-0 -bottom-0.5 -left-3 border-l"
 																			aria-hidden="true"
 																		/>
 																	)}
@@ -1223,7 +1259,7 @@ function AgentSidebar({
 																	<SidebarMenuButton
 																		size="sm"
 																		isActive={isActive}
-																		className="text-fg-secondary"
+																		className="text-fg-secondary hover:text-fg-secondary! data-[active=true]:text-fg-secondary!"
 																		onClick={() => {
 																			onSelectThread(repo.name, thread)
 																			closeMobileSidebar()
@@ -1231,6 +1267,15 @@ function AgentSidebar({
 																		<span className="min-w-0 flex-1 truncate">
 																			{thread.title}
 																		</span>
+																		<Badge
+																			color="neutral"
+																			size="sm"
+																			className={cn(
+																				"text-fg-secondary shrink-0",
+																				isActive && "bg-transparent"
+																			)}>
+																			{thread.time}
+																		</Badge>
 																	</SidebarMenuButton>
 																</SidebarMenuItem>
 															)
@@ -1248,9 +1293,9 @@ function AgentSidebar({
 			</SidebarContent>
 
 			{/* Footer Theme Switch, Links & Workspace Upgrade Card */}
-			<SidebarFooter className="gap-2.5 p-0 pt-2">
+			<SidebarFooter className="gap-2.5 p-0 pt-2 group-data-[collapsible=icon]:items-center">
 				{isCollapsed ? (
-					<SidebarMenu className="gap-0.5">
+					<SidebarMenu className="gap-0.5 group-data-[collapsible=icon]:items-center">
 						<SidebarMenuItem>
 							<SidebarMenuButton
 								size="sm"
@@ -1263,7 +1308,7 @@ function AgentSidebar({
 									setThemeMode(themeMode === "dark" ? "light" : "dark")
 								}
 								aria-label="Toggle color theme"
-								className="text-fg-secondary group-data-[collapsible=icon]:justify-center">
+								className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!">
 								<IconSlot
 									slot={themeMode === "dark" ? "moon" : "sun"}
 									className="text-fg-secondary size-4"
@@ -1294,12 +1339,12 @@ function AgentSidebar({
 					</div>
 				)}
 
-				<SidebarMenu className="gap-0.5">
+				<SidebarMenu className="gap-0.5 group-data-[collapsible=icon]:items-center">
 					<SidebarMenuItem>
 						<SidebarMenuButton
 							size="sm"
 							tooltip="Support"
-							className="text-fg-secondary group-data-[collapsible=icon]:justify-center">
+							className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!">
 							<IconSlot slot="headset" className="text-fg-secondary size-4" />
 							<span className="group-data-[collapsible=icon]:hidden">
 								Support
@@ -1310,7 +1355,7 @@ function AgentSidebar({
 						<SidebarMenuButton
 							size="sm"
 							tooltip="Settings"
-							className="text-fg-secondary group-data-[collapsible=icon]:justify-center">
+							className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!">
 							<IconSlot slot="setting" className="text-fg-secondary size-4" />
 							<span className="group-data-[collapsible=icon]:hidden">
 								Settings
@@ -1318,6 +1363,8 @@ function AgentSidebar({
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 				</SidebarMenu>
+
+				<Divider className="mx-auto hidden w-6 group-data-[collapsible=icon]:block" />
 
 				{isCollapsed ? (
 					<div className="flex justify-center">{workspaceSwitcherDropdown}</div>
@@ -1327,7 +1374,7 @@ function AgentSidebar({
 							{workspaceSwitcherDropdown}
 							<div className="flex min-w-0 flex-col gap-1">
 								<span className="text-fg truncate text-sm leading-none font-semibold">
-									Board team
+									Radian team
 								</span>
 								<span className="text-fg-secondary truncate text-xs leading-none">
 									Pro Plan
@@ -1455,71 +1502,76 @@ function InspectorPanelContent({
 						className="flex min-h-0 flex-1 flex-col gap-3">
 						{/* Unified Uncommitted & File Switcher Stack */}
 						<div className="px-3">
-							<div className="border-border bg-elevation-level1 flex h-[41px] w-full items-center justify-between rounded-t-lg border-x border-t px-2.5 pt-1.5 pb-3.5">
-								<div className="flex items-center gap-2 text-xs">
-									<span className="text-fg-secondary font-medium">
-										12 Uncommitted changes
-									</span>
-									<span className="text-success font-medium tabular-nums">
-										+156
-									</span>
-									<span className="text-error font-medium tabular-nums">
-										-23
-									</span>
+							<div className="border-border-soft bg-elevation-level1 overflow-hidden rounded-xl border">
+								<div className="flex h-8 w-full items-center justify-between px-2.5 py-1.5">
+									<div className="flex items-center gap-2 text-xs">
+										<span className="text-fg-secondary font-medium">
+											12 Uncommitted changes
+										</span>
+										<span className="text-success font-medium tabular-nums">
+											+156
+										</span>
+										<span className="text-error font-medium tabular-nums">
+											-23
+										</span>
+									</div>
+									<Tooltip>
+										<TooltipTrigger asChild>
+											<IconButton
+												variant="ghost"
+												color="neutral"
+												size="xs"
+												aria-label="Refresh uncommitted changes">
+												<IconSlot slot="undo-2" />
+											</IconButton>
+										</TooltipTrigger>
+										<TooltipContent withArrow>Sync working tree</TooltipContent>
+									</Tooltip>
 								</div>
-								<Tooltip>
-									<TooltipTrigger asChild>
-										<IconButton
-											variant="ghost"
-											color="neutral"
-											size="xs"
-											aria-label="Refresh uncommitted changes">
-											<IconSlot slot="undo-2" />
-										</IconButton>
-									</TooltipTrigger>
-									<TooltipContent withArrow>Sync working tree</TooltipContent>
-								</Tooltip>
-							</div>
 
-							<div className="border-border bg-fill1 relative z-10 -mt-[7px] flex h-7 w-full items-center justify-between gap-2 rounded-lg border py-1 pr-[5px] pl-1.5">
-								<DropdownMenu>
-									<DropdownMenuTrigger asChild>
-										<Button
-											variant="ghost"
-											color="neutral"
-											size="xs"
-											className="h-auto min-w-0 flex-1 justify-start gap-2 p-0">
-											<IconSlot slot="shapes" className="text-fg-secondary" />
-											<span className="text-fg-secondary truncate font-mono text-xs font-medium">
-												{activeFile.path}
-											</span>
-											<span className="text-success text-xs font-medium tabular-nums">
-												{activeFile.delta}
-											</span>
-										</Button>
-									</DropdownMenuTrigger>
-									<DropdownMenuContent align="start" className="w-72">
-										<DropdownMenuLabel className="text-xs uppercase">
-											Changed Files
-										</DropdownMenuLabel>
-										<DropdownMenuRadioGroup
-											value={selectedFileId}
-											onValueChange={onSelectFileId}>
-											{CHANGED_FILES.map((file) => (
-												<DropdownMenuRadioItem key={file.id} value={file.id}>
-													<div className="flex min-w-0 flex-1 items-center justify-between gap-2">
-														<span className="truncate font-mono text-xs">
-															{file.path}
-														</span>
-														<span className="text-success shrink-0 text-xs tabular-nums">
-															{file.delta}
-														</span>
-													</div>
-												</DropdownMenuRadioItem>
-											))}
-										</DropdownMenuRadioGroup>
-									</DropdownMenuContent>
-								</DropdownMenu>
+								<div className="bg-fill1 dark:bg-elevation-level2 flex h-7 w-full items-center justify-between gap-2 rounded-lg border-0 px-2 py-1">
+									<DropdownMenu>
+										<DropdownMenuTrigger asChild>
+											<Button
+												variant="ghost"
+												color="neutral"
+												size="xs"
+												className="h-auto min-w-0 flex-1 items-center justify-start gap-2 p-0 hover:bg-transparent focus-visible:ring-0">
+												<IconSlot
+													slot="shapes"
+													className="text-fg-secondary shrink-0"
+												/>
+												<span className="text-fg-secondary truncate font-mono text-xs leading-none font-medium">
+													{activeFile.path}
+												</span>
+												<span className="text-success shrink-0 text-xs leading-none font-medium tabular-nums">
+													{activeFile.delta}
+												</span>
+											</Button>
+										</DropdownMenuTrigger>
+										<DropdownMenuContent align="start" className="w-72">
+											<DropdownMenuLabel className="text-xs uppercase">
+												Changed Files
+											</DropdownMenuLabel>
+											<DropdownMenuRadioGroup
+												value={selectedFileId}
+												onValueChange={onSelectFileId}>
+												{CHANGED_FILES.map((file) => (
+													<DropdownMenuRadioItem key={file.id} value={file.id}>
+														<div className="flex min-w-0 flex-1 items-center justify-between gap-2">
+															<span className="truncate font-mono text-xs">
+																{file.path}
+															</span>
+															<span className="text-success shrink-0 text-xs tabular-nums">
+																{file.delta}
+															</span>
+														</div>
+													</DropdownMenuRadioItem>
+												))}
+											</DropdownMenuRadioGroup>
+										</DropdownMenuContent>
+									</DropdownMenu>
+								</div>
 							</div>
 						</div>
 
@@ -1892,7 +1944,7 @@ export default function Preview14Page() {
 			<SidebarProvider
 				open={sidebarOpen}
 				onOpenChange={setSidebarOpen}
-				defaultWidth="16.25rem"
+				defaultWidth="17rem"
 				className="flex h-dvh w-full max-w-full overflow-hidden bg-transparent">
 				{/* Left Agent Sidebar */}
 				<AgentSidebar
@@ -1902,9 +1954,9 @@ export default function Preview14Page() {
 				/>
 
 				{/* Main Workspace Split Container */}
-				<SidebarInset className="bg-bg flex h-dvh min-w-0 flex-1 flex-row gap-2 overflow-hidden py-2 pr-2 pl-2 md:pl-0">
+				<SidebarInset className="bg-bg flex h-dvh min-w-0 flex-1 flex-row gap-3 overflow-hidden py-3 pr-3 pl-3 md:pl-4">
 					{/* Center Chat Panel */}
-					<Card className="border-border/60 bg-elevation-negative relative flex min-w-0 flex-1 flex-col gap-0 overflow-hidden border p-0 shadow-none">
+					<Card className="bg-elevation-negative dark:bg-elevation-level1 relative flex min-w-0 flex-1 flex-col gap-0 overflow-hidden border-0 p-0 shadow-none">
 						{/* Mobile / Tablet Top Bar (< lg) */}
 						<div className="flex w-full shrink-0 items-center justify-between gap-2 px-4 py-3 lg:hidden">
 							<div className="flex items-center gap-2.5">
@@ -2008,7 +2060,7 @@ export default function Preview14Page() {
 											exit={{ opacity: 0, y: -4 }}
 											transition={{ duration: 0.18 }}
 											className="flex justify-end">
-											<Card className="border-border bg-elevation-level1 ms-auto me-0 w-fit max-w-[85%] border px-3 py-[11px] text-sm leading-relaxed shadow-xs sm:max-w-[70%] lg:-me-1.5 lg:max-w-[calc(50%+6px)]">
+											<Card className="border-border-soft bg-elevation-level1 dark:bg-elevation-level2 ms-auto me-0 w-fit max-w-[85%] border px-3 py-[11px] text-sm leading-relaxed shadow-xs sm:max-w-[70%] lg:-me-1.5 lg:max-w-[calc(50%+6px)]">
 												<span className="text-fg">{activeThread.prompt}</span>
 											</Card>
 										</motion.div>
@@ -2037,7 +2089,7 @@ export default function Preview14Page() {
 													{activeThread.reply}
 												</p>
 
-												<Card className="border-border bg-elevation-level1 w-full min-w-0 gap-0 overflow-hidden border p-0 shadow-xs">
+												<Card className="border-border-soft bg-elevation-level1 dark:bg-elevation-level2 w-full min-w-0 gap-0 overflow-hidden border p-0 shadow-xs">
 													{/* File Card Header */}
 													<div className="border-border flex h-9 items-center justify-between gap-3 border-b px-2.5">
 														<div className="flex min-w-0 items-center gap-2">
@@ -2197,7 +2249,7 @@ export default function Preview14Page() {
 												msg.role === "user" ? "justify-end" : "justify-start"
 											)}>
 											{msg.role === "user" ? (
-												<Card className="border-border bg-elevation-level1 max-w-lg border px-4 py-3 text-sm shadow-xs">
+												<Card className="border-border-soft bg-elevation-level1 dark:bg-elevation-level2 max-w-lg border px-4 py-3 text-sm shadow-xs">
 													<span className="text-fg">{msg.text}</span>
 												</Card>
 											) : (
@@ -2224,7 +2276,7 @@ export default function Preview14Page() {
 
 						{/* Bottom Composer & Repo Status Strip */}
 						<div className="w-full shrink-0 px-3 pt-1 pb-3 sm:px-5">
-							<Card className="border-border bg-elevation-level1 relative gap-2 overflow-hidden border p-1.5 shadow-none">
+							<Card className="border-border-soft bg-elevation-level1 dark:bg-elevation-level2 relative gap-2 overflow-hidden border p-1.5 shadow-none">
 								<AnimatePresence>
 									{isThinking && (
 										<motion.svg
@@ -2440,24 +2492,26 @@ export default function Preview14Page() {
 											</DropdownMenuContent>
 										</DropdownMenu>
 
-										<Tooltip>
-											<TooltipTrigger asChild>
-												<IconButton
-													variant="outline"
-													color="neutral"
-													aria-label="Voice input">
-													<IconSlot slot="mic" className="size-4" />
-												</IconButton>
-											</TooltipTrigger>
-											<TooltipContent withArrow>Voice input</TooltipContent>
-										</Tooltip>
+										<div className="flex items-center gap-2">
+											<Tooltip>
+												<TooltipTrigger asChild>
+													<IconButton
+														variant="outline"
+														color="neutral"
+														aria-label="Voice input">
+														<IconSlot slot="mic" className="size-4" />
+													</IconButton>
+												</TooltipTrigger>
+												<TooltipContent withArrow>Voice input</TooltipContent>
+											</Tooltip>
 
-										<IconButton
-											color="primary"
-											onClick={handleSendMessage}
-											aria-label="Send message">
-											<IconSlot slot="arrow-up" />
-										</IconButton>
+											<IconButton
+												color="primary"
+												onClick={handleSendMessage}
+												aria-label="Send message">
+												<IconSlot slot="arrow-up" />
+											</IconButton>
+										</div>
 									</div>
 								</div>
 							</Card>

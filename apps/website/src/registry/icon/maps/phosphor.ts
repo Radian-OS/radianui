@@ -59,6 +59,7 @@ import {
 	FileTextIcon,
 	FlaskIcon,
 	FolderIcon,
+	FolderOpenIcon,
 	GaugeIcon,
 	GearIcon,
 	GearSixIcon,
@@ -264,4 +265,5 @@ export const PHOSPHOR_ICON_MAP: Record<IconSlot, PhosphorIcon> = {
 	"undo-2": ArrowBendUpLeftIcon,
 	code: CodeIcon,
 	menu: ListIcon,
+	"folder-open": FolderOpenIcon,
 }
