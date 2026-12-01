@@ -25,9 +25,9 @@ export function StatMetrics() {
 			{STAT_METRICS.map((metric) => (
 				<Card
 					key={metric.title}
-					className="bg-elevation-negative flex min-w-0 flex-col justify-between gap-0 border-0 p-0.5 shadow-none">
+					className="bg-elevation-negative dark:bg-elevation-level1 flex min-w-0 flex-col justify-between gap-0 border-0 p-0.5 shadow-none">
 					{/* Inner White Container Box */}
-					<Card className="bg-elevation-level1 border-border/60 flex min-w-0 flex-col justify-between gap-3 border p-4 shadow-none">
+					<Card className="bg-elevation-level1 dark:bg-elevation-level2 border-border/60 flex min-w-0 flex-col justify-between gap-3 border p-4 shadow-none">
 						{/* Header Label */}
 						<div className="font-heading text-fg-tertiary text-sm leading-none font-semibold tracking-wider uppercase">
 							{metric.title}

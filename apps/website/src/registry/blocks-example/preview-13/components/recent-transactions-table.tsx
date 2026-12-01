@@ -138,7 +138,7 @@ export function RecentTransactionsTable() {
 	}
 
 	return (
-		<Card className="bg-elevation-negative flex min-w-0 flex-col justify-between gap-0 overflow-hidden border-0 p-0.5 shadow-none">
+		<Card className="bg-elevation-negative dark:bg-elevation-level1 flex min-w-0 flex-col justify-between gap-0 overflow-hidden border-0 p-0.5 shadow-none">
 			{/* Outer Card Top Header */}
 			<div className="flex flex-col gap-3 px-3 pt-1.5 pb-1.5 lg:flex-row lg:items-center lg:justify-between">
 				<div className="font-heading text-fg-secondary flex items-center gap-1.5 text-sm font-semibold tracking-wider uppercase">
@@ -201,7 +201,7 @@ export function RecentTransactionsTable() {
 			</div>
 
 			{/* Inner White Box Table Container */}
-			<Card className="bg-elevation-level1 border-border/60 min-w-0 [scrollbar-width:none] overflow-x-auto border p-1 shadow-none [-ms-overflow-style:none] sm:p-1.5 [&::-webkit-scrollbar]:hidden">
+			<Card className="bg-elevation-level1 dark:bg-elevation-level2 border-border/60 min-w-0 [scrollbar-width:none] overflow-x-auto border p-1 shadow-none [-ms-overflow-style:none] sm:p-1.5 [&::-webkit-scrollbar]:hidden">
 				<Table>
 					<TableHeader>
 						<TableRow className="border-border/60 border-b hover:bg-transparent">
