@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 import { IconSlot } from "@/registry/icon/icon-library"
 import { Badge, BadgeDot } from "@/components/ui/badge"
-import { Button, IconButton } from "@/components/ui/button"
+import { Button, CompactButton, IconButton } from "@/components/ui/button"
 import { Card } from "@/registry/ui/card"
 import { Checkbox } from "@/registry/ui/checkbox"
 import {
@@ -141,7 +141,7 @@ export function RecentTransactionsTable() {
 		<Card className="bg-elevation-negative dark:bg-elevation-level1 flex min-w-0 flex-col justify-between gap-0 overflow-hidden border-0 p-0.5 shadow-none">
 			{/* Outer Card Top Header */}
 			<div className="flex flex-col gap-3 px-3 pt-1.5 pb-1.5 lg:flex-row lg:items-center lg:justify-between">
-				<div className="font-heading text-fg-secondary flex items-center gap-1.5 text-sm font-semibold tracking-wider uppercase">
+				<div className="font-heading text-fg-secondary flex items-center gap-1.5 text-sm font-medium tracking-wider uppercase">
 					<span>RECENT TRANSACTIONS</span>
 					<Tooltip>
 						<TooltipTrigger asChild>
@@ -179,12 +179,12 @@ export function RecentTransactionsTable() {
 					{/* More Options */}
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
-							<IconButton
+							<CompactButton
 								variant="ghost"
 								color="neutral"
 								aria-label="More options">
 								<IconSlot slot="threeDot" />
-							</IconButton>
+							</CompactButton>
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="center" className="w-40">
 							<DropdownMenuItem>
@@ -224,7 +224,7 @@ export function RecentTransactionsTable() {
 								return (
 									<TableHead
 										key={col.key}
-										className="text-fg-secondary bg-transparent font-semibold">
+										className="text-fg-secondary bg-transparent font-medium">
 										<button
 											type="button"
 											onClick={() => handleSort(col.key)}
@@ -238,7 +238,7 @@ export function RecentTransactionsTable() {
 									</TableHead>
 								)
 							})}
-							<TableHead className="text-fg-secondary bg-transparent pr-4 text-right font-semibold">
+							<TableHead className="text-fg-secondary bg-transparent pr-4 text-right font-medium">
 								Actions
 							</TableHead>
 						</TableRow>

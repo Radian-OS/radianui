@@ -4,7 +4,7 @@ import * as React from "react"
 import { useState } from "react"
 
 import { cn } from "@/lib/utils"
-import { Button, IconButton } from "@/components/ui/button"
+import { Button, CompactButton } from "@/components/ui/button"
 import { IconSlot } from "@/registry/icon/icon-library"
 import {
 	Card,
@@ -285,7 +285,7 @@ export function SalesTrendChart() {
 		<Card className="bg-elevation-negative dark:bg-elevation-level1 flex min-w-0 flex-1 flex-col justify-between gap-0 overflow-hidden border-0 p-0.5 shadow-none">
 			{/* Outer Card Top Header */}
 			<CardHeader className="flex flex-row items-center justify-between gap-0 px-3 pt-1.5 pb-1.5">
-				<CardTitle className="font-heading text-fg-secondary flex items-center gap-1.5 text-sm leading-normal font-semibold tracking-wider uppercase">
+				<CardTitle className="font-heading text-fg-secondary flex items-center gap-1.5 text-sm leading-normal font-medium tracking-wider uppercase">
 					<span>SALES TREND</span>
 					<Tooltip>
 						<TooltipTrigger asChild>
@@ -304,12 +304,12 @@ export function SalesTrendChart() {
 				<CardAction className="self-center">
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
-							<IconButton
+							<CompactButton
 								variant="ghost"
 								color="neutral"
 								aria-label="More options">
 								<IconSlot slot="threeDot" />
-							</IconButton>
+							</CompactButton>
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="center" className="w-40">
 							<DropdownMenuItem>

@@ -29,7 +29,7 @@ export function StatMetrics() {
 					{/* Inner White Container Box */}
 					<Card className="bg-elevation-level1 dark:bg-elevation-level2 border-border/60 flex min-w-0 flex-col justify-between gap-3 border p-4 shadow-none">
 						{/* Header Label */}
-						<div className="font-heading text-fg-tertiary text-sm leading-none font-semibold tracking-wider uppercase">
+						<div className="font-heading text-fg-secondary text-sm leading-none font-medium tracking-wider uppercase">
 							{metric.title}
 						</div>
 
@@ -73,7 +73,7 @@ export function StatMetrics() {
 															fill={
 																entry.value === peak
 																	? "var(--color-primary)"
-																	: "var(--color-fill2)"
+																	: "var(--color-fill2-alpha)"
 															}
 														/>
 													))}
@@ -110,7 +110,7 @@ export function StatMetrics() {
 								)}>
 								{metric.change}
 							</span>
-							<span className="text-fg-tertiary">{metric.changeText}</span>
+							<span className="text-fg-secondary">{metric.changeText}</span>
 						</div>
 					</div>
 				</Card>

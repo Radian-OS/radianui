@@ -4,7 +4,7 @@ import * as React from "react"
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 
 import { Badge } from "@/components/ui/badge"
-import { IconButton } from "@/components/ui/button"
+import { CompactButton } from "@/components/ui/button"
 import { IconSlot } from "@/registry/icon/icon-library"
 import { Card } from "@/registry/ui/card"
 import {
@@ -80,7 +80,7 @@ export function RevenueBreakdownCard() {
 		<Card className="bg-elevation-negative dark:bg-elevation-level1 flex min-w-0 flex-1 flex-col justify-between gap-0 overflow-hidden border-0 p-0.5 shadow-none">
 			{/* Outer Card Top Header */}
 			<div className="flex items-center justify-between gap-2 px-3 pt-1.5 pb-1.5">
-				<div className="font-heading text-fg-secondary flex items-center gap-1.5 text-sm font-semibold tracking-wider uppercase">
+				<div className="font-heading text-fg-secondary flex items-center gap-1.5 text-sm font-medium tracking-wider uppercase">
 					<span>ACQUISITION OVERVIEW</span>
 					<Tooltip>
 						<TooltipTrigger asChild>
@@ -98,12 +98,12 @@ export function RevenueBreakdownCard() {
 				</div>
 				<DropdownMenu>
 					<DropdownMenuTrigger asChild>
-						<IconButton
+						<CompactButton
 							variant="ghost"
 							color="neutral"
 							aria-label="More options">
 							<IconSlot slot="threeDot" />
-						</IconButton>
+						</CompactButton>
 					</DropdownMenuTrigger>
 					<DropdownMenuContent align="center" className="w-40">
 						<DropdownMenuItem>

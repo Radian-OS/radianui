@@ -348,12 +348,12 @@ export function DashboardSidebar({
 			<SidebarHeader className="p-2">
 				<DropdownMenu indicatorPosition="right">
 					<DropdownMenuTrigger asChild>
-						<Card className="border-border/70 bg-elevation-level1 dark:bg-elevation-level2 flex cursor-pointer flex-row items-center justify-between gap-0 rounded-xl p-2.5 shadow-none">
+						<Card className="border-border/70 bg-elevation-level1 dark:bg-elevation-level2 flex cursor-pointer flex-row items-center justify-between gap-0 rounded-xl p-2 shadow-none">
 							<div className="flex min-w-0 items-center gap-2.5">
-								<div className="flex size-9 shrink-0 items-center justify-center">
+								<div className="flex size-7 shrink-0 items-center justify-center">
 									<RadianLogo
-										width={36}
-										height={36}
+										width={28}
+										height={28}
 										className="block shrink-0"
 									/>
 								</div>
@@ -427,7 +427,7 @@ export function DashboardSidebar({
 					<React.Fragment key={group.label}>
 						{idx > 0 && <SidebarSeparator className="mx-0" />}
 						<SidebarGroup className="p-2">
-							<SidebarGroupLabel className="text-fg-tertiary px-2 py-1 text-xs font-semibold">
+							<SidebarGroupLabel className="text-fg-secondary px-2 py-1 text-xs font-normal">
 								{group.label}
 							</SidebarGroupLabel>
 							<SidebarGroupContent>
@@ -445,13 +445,8 @@ export function DashboardSidebar({
 														if (isMobile) setOpenMobile(false)
 														else if (window.innerWidth < 1024) setOpen(false)
 													}}
-													className={cn(
-														"h-8 px-2 text-sm font-medium transition-colors",
-														isActive
-															? "text-fg font-medium"
-															: "text-fg-secondary"
-													)}>
-													<IconSlot slot={item.icon} className="size-4" />
+													className="text-fg! [&>svg]:text-fg! h-8 px-2 text-sm font-medium transition-colors">
+													<IconSlot slot={item.icon} className="size-4!" />
 													<span>{item.label}</span>
 												</SidebarMenuButton>
 											</SidebarMenuItem>
@@ -468,12 +463,12 @@ export function DashboardSidebar({
 			<SidebarFooter className="p-2">
 				<DropdownMenu>
 					<DropdownMenuTrigger asChild>
-						<Card className="border-border/70 bg-elevation-level1 dark:bg-elevation-level2 flex cursor-pointer flex-row items-center justify-between gap-0 rounded-xl p-2.5 shadow-none">
+						<Card className="border-border/70 bg-elevation-level1 dark:bg-elevation-level2 flex cursor-pointer flex-row items-center justify-between gap-0 rounded-xl p-2 shadow-none">
 							<div className="flex min-w-0 items-center gap-2.5">
 								<Avatar
-									size="md"
+									size="sm"
 									rounded="square"
-									className="border-border/60 bg-fill2 shrink-0 border">
+									className="border-border/60 bg-fill2 size-7 shrink-0 border">
 									<AvatarImage
 										src="https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/2.png"
 										alt="Alex Rivera"
