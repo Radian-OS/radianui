@@ -1,78 +1,234 @@
 "use client"
 
-import { TrendingDown, TrendingUp } from "lucide-react"
-import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
+import { ArrowUp, TrendingDown, TrendingUp } from "lucide-react"
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
+import { Card, CardContent, CardHeader } from "@/registry/ui/card"
 import {
 	type ChartConfig,
 	ChartContainer,
-	ChartLegend,
-	ChartLegendContent,
 	ChartTooltip,
-	ChartTooltipContent,
 } from "@/registry/ui/chart"
 
 const chartData = [
-	{ month: "January", desktop: 186, mobile: 80 },
-	{ month: "February", desktop: 305, mobile: 230 },
-	{ month: "March", desktop: 237, mobile: 125 },
-	{ month: "April", desktop: 73, mobile: 190 },
-	{ month: "May", desktop: 209, mobile: 110 },
-	{ month: "June", desktop: 214, mobile: 140 },
+	{ month: "Jan", organic: 9.2, paid: 11.4 },
+	{ month: "Feb", organic: 14.8, paid: 10.6 },
+	{ month: "Mar", organic: 16.4, paid: 10.2 },
+	{ month: "Apr", organic: 15.3, paid: 10 },
+	{ month: "May", organic: 11.6, paid: 9.8 },
+	{ month: "Jun", organic: 9.2, paid: 10.6 },
+	{ month: "Jul", organic: 8.6, paid: 12.8 },
+	{ month: "Aug", organic: 8.9, paid: 14.6 },
+	{ month: "Sep", organic: 10.1, paid: 15 },
+	{ month: "Oct", organic: 11, paid: 14.5 },
+	{ month: "Nov", organic: 10.7, paid: 13.4 },
+	{ month: "Dec", organic: 10.2, paid: 10.8 },
 ]
 
 const chartConfig = {
-	desktop: {
-		label: "Desktop",
+	organic: {
+		label: "Organic",
 		color: "var(--color-primary)",
-		icon: TrendingDown,
-	},
-	mobile: {
-		label: "Mobile",
-		color: "var(--color-primary-border)",
 		icon: TrendingUp,
+	},
+	paid: {
+		label: "Paid",
+		color: "var(--color-primary-border)",
+		icon: TrendingDown,
 	},
 } satisfies ChartConfig
 
+function TrafficIconsTooltip({
+	active,
+	payload,
+}: {
+	active?: boolean
+	payload?: Array<{
+		payload?: (typeof chartData)[number]
+	}>
+}) {
+	if (!active || !payload?.length) {
+		return null
+	}
+
+	const point = payload[0]?.payload
+	if (!point) {
+		return null
+	}
+
+	const rows = [
+		{
+			label: chartConfig.organic.label,
+			color: "var(--color-organic)",
+			Icon: chartConfig.organic.icon,
+			value: `${point.organic}k`,
+		},
+		{
+			label: chartConfig.paid.label,
+			color: "var(--color-paid)",
+			Icon: chartConfig.paid.icon,
+			value: `${point.paid}k`,
+		},
+	]
+
+	return (
+		<div className="border-soft bg-bg flex min-w-44 flex-col gap-1.5 rounded-xl border px-3 py-2.5 shadow-[0_4px_12px_0_rgba(25,24,27,0.08)]">
+			<span className="text-fg-secondary text-xs font-medium">
+				{point.month}, 2027
+			</span>
+			<div className="flex flex-col gap-1">
+				{rows.map(({ label, color, Icon, value }) => (
+					<div key={label} className="flex items-center justify-between gap-4">
+						<div className="flex items-center gap-1.5">
+							<Icon className="size-3.5 shrink-0" style={{ color }} />
+							<span className="text-fg-secondary text-xs font-medium">
+								{label}
+							</span>
+						</div>
+						<span className="text-fg text-xs font-medium tabular-nums">
+							{value}
+						</span>
+					</div>
+				))}
+			</div>
+		</div>
+	)
+}
+
 export default function AreaChartIcon() {
 	return (
-		<ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-			<AreaChart
-				accessibilityLayer
-				data={chartData}
-				margin={{
-					left: 12,
-					right: 12,
-				}}>
-				<CartesianGrid vertical={false} />
-				<XAxis
-					dataKey="month"
-					tickLine={false}
-					axisLine={false}
-					tickMargin={8}
-					tickFormatter={(value) => value.slice(0, 3)}
-				/>
-				<ChartTooltip
-					cursor={false}
-					content={<ChartTooltipContent indicator="line" />}
-				/>
-				<Area
-					dataKey="mobile"
-					type="natural"
-					fill="var(--color-mobile)"
-					fillOpacity={0.4}
-					stroke="var(--color-mobile)"
-					stackId="a"
-				/>
-				<Area
-					dataKey="desktop"
-					type="natural"
-					fill="var(--color-desktop)"
-					fillOpacity={0.4}
-					stroke="var(--color-desktop)"
-					stackId="a"
-				/>
-				<ChartLegend content={<ChartLegendContent />} />
-			</AreaChart>
-		</ChartContainer>
+		<Card className="border-soft bg-bg flex h-[360px] w-full max-w-[540px] shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
+				<div className="flex flex-col gap-1">
+					<span className="text-fg-secondary text-sm font-medium">
+						Recurring vs one time
+					</span>
+					<div className="flex items-baseline gap-2">
+						<span className="heading-5 text-fg tabular-nums">$99.4M</span>
+						<span className="text-success-text inline-flex items-center gap-0.5 text-xs font-medium tabular-nums">
+							<ArrowUp className="size-3.5" />
+							+12.8%
+						</span>
+						<span className="text-fg-tertiary text-xs">vs. 2026</span>
+					</div>
+				</div>
+
+				<div className="flex items-center gap-3.5">
+					{Object.entries(chartConfig).map(([key, item]) => {
+						const Icon = item.icon
+						return (
+							<div key={key} className="flex items-center gap-1.5">
+								<Icon
+									className="size-3.5 shrink-0"
+									style={{ color: item.color }}
+								/>
+								<span className="text-fg-secondary text-xs font-medium">
+									{item.label}
+								</span>
+							</div>
+						)
+					})}
+				</div>
+			</CardHeader>
+
+			<CardContent className="min-h-0 w-full flex-1 p-0">
+				<ChartContainer
+					config={chartConfig}
+					initialDimension={{ width: 500, height: 250 }}
+					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-secondary aspect-auto h-full w-full">
+					<AreaChart
+						accessibilityLayer
+						data={chartData}
+						margin={{
+							top: 8,
+							right: 14,
+							left: 0,
+							bottom: 0,
+						}}>
+						<defs>
+							<linearGradient id="fillOrganicIcons" x1="0" y1="0" x2="0" y2="1">
+								<stop
+									offset="0%"
+									stopColor="var(--color-organic)"
+									stopOpacity={0.18}
+								/>
+								<stop
+									offset="100%"
+									stopColor="var(--color-organic)"
+									stopOpacity={0.04}
+								/>
+							</linearGradient>
+							<linearGradient id="fillPaidIcons" x1="0" y1="0" x2="0" y2="1">
+								<stop
+									offset="0%"
+									stopColor="var(--color-paid)"
+									stopOpacity={0.22}
+								/>
+								<stop
+									offset="100%"
+									stopColor="var(--color-paid)"
+									stopOpacity={0.04}
+								/>
+							</linearGradient>
+						</defs>
+						<CartesianGrid
+							vertical={false}
+							stroke="var(--color-soft)"
+							strokeDasharray="4 4"
+						/>
+						<XAxis
+							dataKey="month"
+							tickLine={false}
+							axisLine={false}
+							tickMargin={8}
+							interval={0}
+						/>
+						<YAxis
+							domain={[0, 20]}
+							ticks={[0, 5, 10, 15, 20]}
+							tickLine={false}
+							axisLine={false}
+							tickMargin={8}
+							width={36}
+							tickFormatter={(value) => (value === 0 ? "0" : `${value}k`)}
+						/>
+						<ChartTooltip
+							defaultIndex={3}
+							cursor={{
+								stroke: "var(--color-fg-tertiary)",
+								strokeWidth: 1,
+								strokeDasharray: "4 4",
+							}}
+							content={<TrafficIconsTooltip />}
+						/>
+						<Area
+							dataKey="paid"
+							type="natural"
+							fill="url(#fillPaidIcons)"
+							stroke="var(--color-paid)"
+							strokeWidth={1.5}
+							activeDot={{
+								r: 4,
+								fill: "var(--color-bg)",
+								stroke: "var(--color-paid)",
+								strokeWidth: 2,
+							}}
+						/>
+						<Area
+							dataKey="organic"
+							type="natural"
+							fill="url(#fillOrganicIcons)"
+							stroke="var(--color-organic)"
+							strokeWidth={1.5}
+							activeDot={{
+								r: 4,
+								fill: "var(--color-bg)",
+								stroke: "var(--color-organic)",
+								strokeWidth: 2,
+							}}
+						/>
+					</AreaChart>
+				</ChartContainer>
+			</CardContent>
+		</Card>
 	)
 }
