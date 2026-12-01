@@ -1,3 +1,4 @@
+import { ThemerMobileLock } from "./themer-mobile-lock"
 import { useThemerPickerPlacement } from "./themer-picker-placement"
 import { Button, CompactButton, IconButton } from "@/styles/default/ui/button"
 import {
@@ -56,21 +57,24 @@ export default function AppearanceModePicker({
 							Mode
 						</DrawerTitle>
 					</div>
-					<Tooltip>
-						<TooltipTrigger asChild>
-							<IconButton
-								size="md"
-								variant="ghost"
-								color="neutral"
-								className="text-fg-secondary"
-								aria-label="About appearance mode">
-								<Info />
-							</IconButton>
-						</TooltipTrigger>
-						<TooltipContent className="max-w-xs text-center" withArrow>
-							{modeDescription}
-						</TooltipContent>
-					</Tooltip>
+					<div className="flex items-center gap-2">
+						<ThemerMobileLock />
+						<Tooltip>
+							<TooltipTrigger asChild>
+								<IconButton
+									size="md"
+									variant="ghost"
+									color="neutral"
+									className="text-fg-secondary"
+									aria-label="About appearance mode">
+									<Info />
+								</IconButton>
+							</TooltipTrigger>
+							<TooltipContent className="max-w-xs text-center" withArrow>
+								{modeDescription}
+							</TooltipContent>
+						</Tooltip>
+					</div>
 				</div>
 				<div
 					role="group"
@@ -84,7 +88,7 @@ export default function AppearanceModePicker({
 						return (
 							<Button
 								key={mode}
-								size="sm"
+								size="lg"
 								variant="ghost"
 								color="neutral"
 								className={cn(
@@ -138,7 +142,10 @@ export default function AppearanceModePicker({
 					value={presetParams.defaultTheme}
 					onValueChange={(value) => setMode(value as Theme)}>
 					{modeOptions.map(([mode, label]) => (
-						<DropdownMenuRadioItem key={mode} value={mode}>
+						<DropdownMenuRadioItem
+							className="max-sm:min-h-10"
+							key={mode}
+							value={mode}>
 							{label}
 						</DropdownMenuRadioItem>
 					))}

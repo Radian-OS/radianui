@@ -1,5 +1,6 @@
 "use client"
 
+import { ThemerMobileLock } from "./themer-mobile-lock"
 import { ThemerMobilePicker } from "./themer-mobile-picker"
 import { ScrollArea } from "@/styles/default/ui/scroll-area"
 import {
@@ -201,7 +202,7 @@ function ShadeRow({
 			className={cn(
 				"group flex items-center justify-between rounded-md",
 				inDrawer
-					? "px-2.5 py-1.5"
+					? "min-h-10 px-2.5 py-1.5"
 					: "hover:bg-fill2 -mx-1.5 cursor-pointer px-1.5 py-1 transition-colors"
 			)}>
 			<div className="flex items-center gap-2.5">
@@ -492,6 +493,7 @@ function ColorPickerPopover({
 					<DropdownMenuContent align="start" className="min-w-[100px]">
 						{(["Hex", "RGB", "HSL"] as const).map((fmt) => (
 							<DropdownMenuItem
+								className={inDrawer ? "min-h-10" : undefined}
 								key={fmt}
 								onClick={() => {
 									setColorFormat(fmt)
@@ -639,6 +641,7 @@ function ColorPickerPopover({
 							Choose a color and view its generated shades.
 						</p>
 						<div className="flex items-center gap-2">
+							<ThemerMobileLock />
 							<Tooltip>
 								<TooltipTrigger asChild>
 									<IconButton

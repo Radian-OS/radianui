@@ -1,12 +1,6 @@
+import { ThemerMobileLock } from "./themer-mobile-lock"
 import { useState } from "react"
-import {
-	ChevronLeft,
-	ChevronRight,
-	Component,
-	Redo2,
-	Shuffle,
-	Undo2,
-} from "lucide-react"
+import { ChevronLeft, ChevronRight, Component } from "lucide-react"
 import { COMPONENTS_DATA } from "@/config/navigation-config"
 import {
 	DrawerClose,
@@ -21,12 +15,6 @@ import { useThemerPreset } from "@/lib/themer-preset"
 import { cn } from "@/lib/utils"
 
 const components = [...COMPONENTS_DATA].sort((a, b) => a.localeCompare(b))
-
-const actions = [
-	{ label: "Undo component changes", icon: Undo2 },
-	{ label: "Redo component changes", icon: Redo2 },
-	{ label: "Shuffle component settings", icon: Shuffle },
-]
 
 export function ThemerMobileComponents() {
 	const [selectedComponent, setSelectedComponent] = useState("Button")
@@ -53,20 +41,7 @@ export function ThemerMobileComponents() {
 						Browse the available Themer components.
 					</DrawerDescription>
 				</div>
-				<div className="flex items-center gap-2">
-					{actions.map(({ label, icon: Icon }) => (
-						<IconButton
-							key={label}
-							size="md"
-							variant="ghost"
-							color="neutral"
-							className="text-fg-secondary"
-							aria-label={label}
-							disabled>
-							<Icon />
-						</IconButton>
-					))}
-				</div>
+				<ThemerMobileLock />
 			</div>
 			<ScrollArea
 				type="auto"
@@ -79,7 +54,7 @@ export function ThemerMobileComponents() {
 							params.components[name] !== undefined
 						const row = (
 							<Button
-								size="md"
+								size="lg"
 								variant="ghost"
 								color="neutral"
 								aria-pressed={selectedComponent === name}
@@ -102,7 +77,7 @@ export function ThemerMobileComponents() {
 									)}
 								</span>
 								<ChevronRight
-									className="text-fg-tertiary ml-auto size-5!"
+									className="text-fg-secondary ml-auto size-5!"
 									aria-hidden="true"
 								/>
 							</Button>

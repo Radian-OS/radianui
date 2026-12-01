@@ -60,8 +60,12 @@ export function XavionMark({
 		<svg viewBox="26 18 28 28" className={className} aria-hidden>
 			<defs>
 				<linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-					<stop stopColor="#fff" />
-					<stop offset="1" stopColor="#fff" stopOpacity=".5" />
+					<stop stopColor="var(--color-primary-fg)" />
+					<stop
+						offset="1"
+						stopColor="var(--color-primary-fg)"
+						stopOpacity=".5"
+					/>
 				</linearGradient>
 			</defs>
 			<path fill={`url(#${id})`} d={XAVION_PATH} />
@@ -140,8 +144,12 @@ function BrandAppIcon({
 					x2="40"
 					y2="46"
 					gradientUnits="userSpaceOnUse">
-					<stop stopColor="white" />
-					<stop offset="1" stopColor="white" stopOpacity="0.75" />
+					<stop stopColor="var(--color-primary-fg)" />
+					<stop
+						offset="1"
+						stopColor="var(--color-primary-fg)"
+						stopOpacity="0.75"
+					/>
 				</linearGradient>
 			</defs>
 			<path d={SQUIRCLE_PATH} fill={fill} />
@@ -530,8 +538,8 @@ function SecurityAlertCard() {
 
 				<TransactionRow
 					leading={
-						<div className="flex size-9 items-center justify-center rounded-lg bg-white/15">
-							<IconSlot slot="globe" className="size-5 text-white" />
+						<div className="bg-primary-accent flex size-9 items-center justify-center rounded-lg">
+							<IconSlot slot="globe" className="text-primary size-5" />
 						</div>
 					}
 					title="Acme Inc."
@@ -763,8 +771,12 @@ function SmartphoneMockupCard() {
 							x2="167.684"
 							y2="245.919"
 							gradientUnits="userSpaceOnUse">
-							<stop stopColor="#fff" stopOpacity="0" />
-							<stop offset="1" stopColor="#fff" stopOpacity=".15" />
+							<stop stopColor="var(--color-primary-fg)" stopOpacity="0" />
+							<stop
+								offset="1"
+								stopColor="var(--color-primary-fg)"
+								stopOpacity=".15"
+							/>
 						</linearGradient>
 						<linearGradient
 							id="g2"
@@ -773,8 +785,12 @@ function SmartphoneMockupCard() {
 							x2="166.217"
 							y2="231.477"
 							gradientUnits="userSpaceOnUse">
-							<stop stopColor="#fff" />
-							<stop offset="1" stopColor="#fff" stopOpacity=".5" />
+							<stop stopColor="var(--color-primary-fg)" />
+							<stop
+								offset="1"
+								stopColor="var(--color-primary-fg)"
+								stopOpacity=".5"
+							/>
 						</linearGradient>
 					</defs>
 					<g filter="url(#f1)">
@@ -970,7 +986,7 @@ function TestimonialCard({ className }: { className?: string } = {}) {
 						10M+
 					</h3>
 					<div className="bg-primary flex size-10 items-center justify-center rounded-full">
-						<IconSlot slot="users-2" className="size-6 text-white" />
+						<IconSlot slot="users-2" className="text-white-inverse size-6" />
 					</div>
 				</div>
 				<p className="text-fg-tertiary text-lg font-normal">
@@ -981,10 +997,10 @@ function TestimonialCard({ className }: { className?: string } = {}) {
 			<div className="relative aspect-[576/516] shrink-0 overflow-hidden rounded-2xl bg-[linear-gradient(165deg,color-mix(in_oklab,var(--color-primary),white_10%),var(--color-primary))]">
 				<svg
 					viewBox="25.8 17.95 28.47 28.47"
-					className="absolute top-[8%] left-[7%] w-[85%] text-white/25">
+					className="text-primary-fg/25 absolute top-[8%] left-[7%] w-[85%]">
 					<path
 						fill="currentColor"
-						stroke="white"
+						stroke="var(--color-primary-fg)"
 						strokeOpacity=".1"
 						strokeWidth="0.23"
 						d={XAVION_PATH}

@@ -1,3 +1,4 @@
+import { ThemerMobileLock } from "./themer-mobile-lock"
 import { ThemerMobilePicker } from "./themer-mobile-picker"
 import {
 	ThemerDrawerContext,
@@ -230,7 +231,7 @@ function FontList({
 		count: fontRows.length,
 		getScrollElement: () =>
 			ref.current?.querySelector('[data-slot="scroll-area-viewport"]') ?? null,
-		estimateSize: () => 32,
+		estimateSize: () => (inDrawer ? 40 : 32),
 		overscan: 8,
 	})
 
@@ -272,7 +273,10 @@ function FontList({
 			<DropdownMenuContent className="min-w-[130px]" align="end">
 				<DropdownMenuRadioGroup value={category} onValueChange={setCategory}>
 					{Object.entries(CATEGORY_LABELS).map(([value, label]) => (
-						<DropdownMenuRadioItem key={value} value={value}>
+						<DropdownMenuRadioItem
+							key={value}
+							value={value}
+							className={inDrawer ? "min-h-10" : undefined}>
 							{label}
 						</DropdownMenuRadioItem>
 					))}
@@ -314,6 +318,7 @@ function FontList({
 								}}>
 								<X />
 							</IconButton>
+							<ThemerMobileLock />
 						</div>
 					) : (
 						<div className="flex touch-none items-center justify-between gap-1 px-2">
@@ -331,7 +336,8 @@ function FontList({
 									{label} font
 								</span>
 							</div>
-							<div className="flex shrink-0 items-center gap-1">
+							<div className="flex shrink-0 items-center gap-0.5">
+								<ThemerMobileLock />
 								<IconButton
 									size="md"
 									variant="ghost"

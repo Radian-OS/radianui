@@ -1,5 +1,6 @@
 "use client"
 
+import { ThemerMobileLock } from "./themer-mobile-lock"
 import { useState } from "react"
 import {
 	MobilePickerContext,
@@ -250,6 +251,7 @@ export function ThemerMobileDrawer({
 													Edit the primary color and additional color schemes.
 												</DrawerDescription>
 												<div className="flex items-center gap-2">
+													<ThemerMobileLock />
 													<IconButton
 														size="md"
 														variant="ghost"
@@ -320,6 +322,9 @@ export function ThemerMobileDrawer({
 								</DrawerDescription>
 								<ThemerDrawerContext value={true}>
 									<div className="px-3 pb-2">
+										<div className="flex justify-end">
+											<ThemerMobileLock />
+										</div>
 										<ThemerFundamentals section={panel} />
 									</div>
 								</ThemerDrawerContext>
@@ -338,15 +343,18 @@ export function ThemerMobileDrawer({
 									<DrawerDescription className="sr-only">
 										Customize your theme and preview the changes.
 									</DrawerDescription>
-									<DrawerClose>
-										<IconButton
-											size="xs"
-											color="neutral"
-											variant="ghost"
-											aria-label="Close Themer settings">
-											<X aria-hidden="true" />
-										</IconButton>
-									</DrawerClose>
+									<div className="flex items-center gap-2">
+										<ThemerMobileLock />
+										<DrawerClose>
+											<IconButton
+												size="xs"
+												color="neutral"
+												variant="ghost"
+												aria-label="Close Themer settings">
+												<X aria-hidden="true" />
+											</IconButton>
+										</DrawerClose>
+									</div>
 								</div>
 								<ThemerDrawerContext value={true}>
 									{allSettings ? (
@@ -360,7 +368,7 @@ export function ThemerMobileDrawer({
 											<div className="flex flex-col gap-3 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
 												<ThemerFundamentals section={panel} />
 												<Button
-													size="sm"
+													size="lg"
 													color="neutral"
 													variant="ghost"
 													className="w-full justify-between"

@@ -51,7 +51,10 @@ export default function PagePicker({
 			</DropdownMenuTrigger>
 			<DropdownMenuContent className="max-w-[calc(100vw-1rem)]">
 				{PREVIEW_PAGES.map((page) => (
-					<DropdownMenuItem key={page.id} onSelect={() => onSelect?.(page.id)}>
+					<DropdownMenuItem
+						key={page.id}
+						className="max-sm:min-h-10"
+						onSelect={() => onSelect?.(page.id)}>
 						{page.label}
 					</DropdownMenuItem>
 				))}

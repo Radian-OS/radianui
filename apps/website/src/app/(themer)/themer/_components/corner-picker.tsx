@@ -1,5 +1,6 @@
 "use client"
 
+import { ThemerMobileLock } from "./themer-mobile-lock"
 import { useThemerPickerPlacement } from "./themer-picker-placement"
 import { useEffect, useState } from "react"
 import { useDebouncedCallback } from "use-debounce"
@@ -198,6 +199,7 @@ export default function CornerPicker({ onBack }: { onBack?: () => void }) {
 						</DrawerTitle>
 					</div>
 					<div className="flex items-center gap-2">
+						<ThemerMobileLock />
 						<IconButton
 							size="md"
 							variant="ghost"
@@ -235,7 +237,7 @@ export default function CornerPicker({ onBack }: { onBack?: () => void }) {
 									return (
 										<Button
 											key={value}
-											size="sm"
+											size="lg"
 											variant="ghost"
 											color="neutral"
 											className={cn(
@@ -295,6 +297,7 @@ export default function CornerPicker({ onBack }: { onBack?: () => void }) {
 					onValueChange={selectPreset}>
 					{RADIUS.map((r) => (
 						<DropdownMenuRadioItem
+							className="max-sm:min-h-10"
 							key={r.value}
 							value={r.value}
 							onSelect={(e) => e.preventDefault()}>
@@ -302,6 +305,7 @@ export default function CornerPicker({ onBack }: { onBack?: () => void }) {
 						</DropdownMenuRadioItem>
 					))}
 					<DropdownMenuRadioItem
+						className="max-sm:min-h-10"
 						value="advanced"
 						onSelect={(e) => e.preventDefault()}>
 						Advanced

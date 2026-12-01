@@ -1,3 +1,4 @@
+import { ThemerMobileLock } from "./themer-mobile-lock"
 import { type CSSProperties, useState } from "react"
 import { useTheme } from "next-themes"
 import { ChevronLeft, RotateCcw, Search, Shuffle } from "lucide-react"
@@ -138,6 +139,7 @@ export function ThemerMobilePresets() {
 					Browse brand and theme presets.
 				</DrawerDescription>
 				<div className="flex items-center gap-2">
+					<ThemerMobileLock />
 					<IconButton
 						size="md"
 						variant="ghost"
