@@ -1,12 +1,5 @@
 import { useState } from "react"
-import {
-	ChevronLeft,
-	ChevronRight,
-	Component,
-	Redo2,
-	Shuffle,
-	Undo2,
-} from "lucide-react"
+import { ChevronLeft, ChevronRight, Component } from "lucide-react"
 import { COMPONENTS_DATA } from "@/config/navigation-config"
 import {
 	DrawerClose,
@@ -22,19 +15,13 @@ import { cn } from "@/lib/utils"
 
 const components = [...COMPONENTS_DATA].sort((a, b) => a.localeCompare(b))
 
-const actions = [
-	{ label: "Undo component changes", icon: Undo2 },
-	{ label: "Redo component changes", icon: Redo2 },
-	{ label: "Shuffle component settings", icon: Shuffle },
-]
-
 export function ThemerMobileComponents() {
 	const [selectedComponent, setSelectedComponent] = useState("Button")
 	const [params] = useThemerPreset()
 
 	return (
 		<div className="flex min-h-0 flex-1 flex-col pb-[env(safe-area-inset-bottom)]">
-			<div className="flex shrink-0 touch-none items-center justify-between px-3 pb-2">
+			<div className="flex shrink-0 touch-none items-center px-3 pb-2">
 				<div className="flex items-center gap-2">
 					<DrawerClose>
 						<IconButton
@@ -52,20 +39,6 @@ export function ThemerMobileComponents() {
 					<DrawerDescription className="sr-only">
 						Browse the available Themer components.
 					</DrawerDescription>
-				</div>
-				<div className="flex items-center gap-2">
-					{actions.map(({ label, icon: Icon }) => (
-						<IconButton
-							key={label}
-							size="md"
-							variant="ghost"
-							color="neutral"
-							className="text-fg-secondary"
-							aria-label={label}
-							disabled>
-							<Icon />
-						</IconButton>
-					))}
 				</div>
 			</div>
 			<ScrollArea
@@ -102,7 +75,7 @@ export function ThemerMobileComponents() {
 									)}
 								</span>
 								<ChevronRight
-									className="text-fg-tertiary ml-auto size-5!"
+									className="text-fg-secondary ml-auto size-5!"
 									aria-hidden="true"
 								/>
 							</Button>
