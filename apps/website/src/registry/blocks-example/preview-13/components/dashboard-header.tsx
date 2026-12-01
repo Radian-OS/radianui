@@ -38,7 +38,7 @@ export function DashboardHeader() {
 						</BreadcrumbItem>
 						<BreadcrumbSeparator className="text-fg-tertiary hidden items-center sm:inline-flex [&>svg]:size-3.5" />
 						<BreadcrumbItem className="inline-flex items-center">
-							<BreadcrumbPage className="text-fg font-semibold">
+							<BreadcrumbPage className="text-fg font-normal">
 								Overview
 							</BreadcrumbPage>
 						</BreadcrumbItem>
