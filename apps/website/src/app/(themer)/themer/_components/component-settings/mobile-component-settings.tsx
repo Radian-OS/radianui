@@ -1,3 +1,4 @@
+import { ThemerMobileLock } from "../themer-mobile-lock"
 import { ThemerMobilePicker } from "../themer-mobile-picker"
 import { type ReactNode, useState } from "react"
 import {
@@ -74,28 +75,31 @@ export function MobileComponentSettings<T extends string>({
 						Customize {name.toLowerCase()} in your theme.
 					</p>
 				</div>
-				{!choosingVariant && (
-					<div className="flex items-center gap-2">
-						<IconButton
-							size="md"
-							color="neutral"
-							variant="ghost"
-							className="text-fg-secondary"
-							aria-label={`Reset ${name.toLowerCase()} to Themer defaults`}
-							onClick={onReset}>
-							<RotateCcw />
-						</IconButton>
-						<IconButton
-							size="md"
-							color="neutral"
-							variant="ghost"
-							className="text-fg-secondary"
-							aria-label={`Shuffle ${name.toLowerCase()} settings`}
-							onClick={onShuffle}>
-							<Shuffle />
-						</IconButton>
-					</div>
-				)}
+				<div className="flex items-center gap-2">
+					<ThemerMobileLock />
+					{!choosingVariant && (
+						<>
+							<IconButton
+								size="md"
+								color="neutral"
+								variant="ghost"
+								className="text-fg-secondary"
+								aria-label={`Reset ${name.toLowerCase()} to Themer defaults`}
+								onClick={onReset}>
+								<RotateCcw />
+							</IconButton>
+							<IconButton
+								size="md"
+								color="neutral"
+								variant="ghost"
+								className="text-fg-secondary"
+								aria-label={`Shuffle ${name.toLowerCase()} settings`}
+								onClick={onShuffle}>
+								<Shuffle />
+							</IconButton>
+						</>
+					)}
+				</div>
 			</div>
 			<ScrollArea
 				key={choosingVariant ? "variants" : "settings"}

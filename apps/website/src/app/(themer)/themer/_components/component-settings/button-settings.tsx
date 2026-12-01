@@ -246,7 +246,10 @@ export function ButtonSettings({
 					</SelectTrigger>
 					<SelectContent>
 						{BUTTON_SIZES.map(({ value }) => (
-							<SelectItem key={value} value={value}>
+							<SelectItem
+								key={value}
+								value={value}
+								className={mobile ? "min-h-10" : undefined}>
 								{value}
 							</SelectItem>
 						))}

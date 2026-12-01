@@ -64,6 +64,7 @@ export default function IconLibraryPicker({
 
 						return (
 							<DropdownMenuRadioItem
+								className="max-sm:min-h-10"
 								key={iconLibrary.label}
 								value={iconLibrary.value}
 								onSelect={(e) => e.preventDefault()}>

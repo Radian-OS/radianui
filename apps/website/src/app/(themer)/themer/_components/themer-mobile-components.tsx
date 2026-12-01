@@ -1,3 +1,4 @@
+import { ThemerMobileLock } from "./themer-mobile-lock"
 import { useState } from "react"
 import { ChevronLeft, ChevronRight, Component } from "lucide-react"
 import { COMPONENTS_DATA } from "@/config/navigation-config"
@@ -21,7 +22,7 @@ export function ThemerMobileComponents() {
 
 	return (
 		<div className="flex min-h-0 flex-1 flex-col pb-[env(safe-area-inset-bottom)]">
-			<div className="flex shrink-0 touch-none items-center px-3 pb-2">
+			<div className="flex shrink-0 touch-none items-center justify-between px-3 pb-2">
 				<div className="flex items-center gap-2">
 					<DrawerClose>
 						<IconButton
@@ -40,6 +41,7 @@ export function ThemerMobileComponents() {
 						Browse the available Themer components.
 					</DrawerDescription>
 				</div>
+				<ThemerMobileLock />
 			</div>
 			<ScrollArea
 				type="auto"
@@ -52,7 +54,7 @@ export function ThemerMobileComponents() {
 							params.components[name] !== undefined
 						const row = (
 							<Button
-								size="md"
+								size="lg"
 								variant="ghost"
 								color="neutral"
 								aria-pressed={selectedComponent === name}

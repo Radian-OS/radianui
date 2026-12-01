@@ -1,5 +1,6 @@
 "use client"
 
+import { ThemerMobileLock } from "./themer-mobile-lock"
 import { ThemerMobilePicker } from "./themer-mobile-picker"
 import {
 	ThemerDrawerContext,
@@ -268,6 +269,7 @@ export default function BaseColorPicker({
 					</span>
 				)}
 				<div className="flex items-center gap-1">
+					{inDrawer && <ThemerMobileLock />}
 					<Tooltip>
 						<TooltipTrigger asChild>
 							<IconButton
@@ -316,7 +318,10 @@ export default function BaseColorPicker({
 						type="button"
 						onClick={opt.onSelect}
 						aria-pressed={opt.isSelected}
-						className="hover:bg-fill2 flex w-full items-center justify-between rounded-lg px-2 py-2 text-left transition-colors">
+						className={cn(
+							"hover:bg-fill2 flex w-full items-center justify-between rounded-lg px-2 py-2 text-left transition-colors",
+							inDrawer && "min-h-10"
+						)}>
 						<div className="flex items-center gap-2.5">
 							<div className="flex shrink-0 items-center -space-x-1.5">
 								{opt.dots.map((c, i) => (

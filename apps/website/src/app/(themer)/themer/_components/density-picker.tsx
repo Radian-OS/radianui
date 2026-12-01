@@ -1,3 +1,4 @@
+import { ThemerMobileLock } from "./themer-mobile-lock"
 import { useThemerPickerPlacement } from "./themer-picker-placement"
 import { Button, CompactButton, IconButton } from "@/styles/default/ui/button"
 import {
@@ -59,21 +60,24 @@ export default function DensityPicker({
 							Density
 						</DrawerTitle>
 					</div>
-					<Tooltip>
-						<TooltipTrigger asChild>
-							<IconButton
-								size="md"
-								variant="ghost"
-								color="neutral"
-								className="text-fg-secondary"
-								aria-label="About density">
-								<Info />
-							</IconButton>
-						</TooltipTrigger>
-						<TooltipContent withArrow>
-							Changes the spacing scale across your interface
-						</TooltipContent>
-					</Tooltip>
+					<div className="flex items-center gap-2">
+						<ThemerMobileLock />
+						<Tooltip>
+							<TooltipTrigger asChild>
+								<IconButton
+									size="md"
+									variant="ghost"
+									color="neutral"
+									className="text-fg-secondary"
+									aria-label="About density">
+									<Info />
+								</IconButton>
+							</TooltipTrigger>
+							<TooltipContent withArrow>
+								Changes the spacing scale across your interface
+							</TooltipContent>
+						</Tooltip>
+					</div>
 				</div>
 				<div
 					role="group"
@@ -89,7 +93,7 @@ export default function DensityPicker({
 						return (
 							<Button
 								key={value}
-								size="sm"
+								size="lg"
 								variant="ghost"
 								color="neutral"
 								className={cn(
@@ -144,6 +148,7 @@ export default function DensityPicker({
 					onValueChange={(val) => handleChange(val as DensityValue)}>
 					{DENSITIES.map((density) => (
 						<DropdownMenuRadioItem
+							className="max-sm:min-h-10"
 							key={density.value}
 							value={density.value}
 							onSelect={(e) => e.preventDefault()}>
