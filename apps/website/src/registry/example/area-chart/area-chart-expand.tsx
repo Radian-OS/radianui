@@ -97,7 +97,7 @@ function TrafficShareTooltip({
 
 export default function AreaChartExpand() {
 	return (
-		<Card className="border-soft bg-bg flex h-[360px] w-full max-w-[540px] shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+		<Card className="border-soft bg-bg flex h-90 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
 				<div className="flex flex-col gap-1">
 					<span className="text-fg-secondary text-sm font-medium">
@@ -140,7 +140,7 @@ export default function AreaChartExpand() {
 						margin={{
 							top: 8,
 							right: 14,
-							left: 0,
+							left: 4,
 							bottom: 0,
 						}}>
 						<defs>
@@ -187,7 +187,7 @@ export default function AreaChartExpand() {
 							tickLine={false}
 							axisLine={false}
 							tickMargin={8}
-							width={40}
+							width="auto"
 							tickFormatter={(value) => `${Math.round(value * 100)}%`}
 						/>
 						<ChartTooltip

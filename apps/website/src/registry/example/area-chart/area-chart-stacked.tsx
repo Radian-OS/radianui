@@ -229,7 +229,7 @@ export default function AreaChartStackedLegend() {
 						margin={{
 							top: 8,
 							right: 14,
-							left: 0,
+							left: 4,
 							bottom: 0,
 						}}>
 						<defs>
@@ -276,7 +276,7 @@ export default function AreaChartStackedLegend() {
 							tickLine={false}
 							axisLine={false}
 							tickMargin={8}
-							width={36}
+							width="auto"
 							tickFormatter={(value) => {
 								const label = Y_BREAKPOINTS[value]
 								return label === 0 ? "0" : `${label}m`

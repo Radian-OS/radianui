@@ -136,7 +136,7 @@ export default function ChartAreaStep() {
 						margin={{
 							top: 8,
 							right: 14,
-							left: 0,
+							left: 4,
 							bottom: 0,
 						}}>
 						<defs>
@@ -171,7 +171,7 @@ export default function ChartAreaStep() {
 							tickLine={false}
 							axisLine={false}
 							tickMargin={8}
-							width={36}
+							width="auto"
 							tickFormatter={(value) => `$${value}M`}
 						/>
 						<ChartTooltip

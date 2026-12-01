@@ -86,7 +86,7 @@ export default function ChartAreaAxes() {
 	const [axisMode, setAxisMode] = React.useState<AxisMode>("both")
 
 	return (
-		<Card className="border-soft bg-bg flex h-[320px] w-full max-w-[540px] shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+		<Card className="border-soft bg-bg flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
 				<div className="flex flex-col gap-1">
 					<div className="flex items-center gap-1.5 text-sm">
@@ -130,7 +130,7 @@ export default function ChartAreaAxes() {
 						margin={{
 							top: 8,
 							right: 14,
-							left: axisMode === "y" || axisMode === "both" ? 0 : 14,
+							left: axisMode === "y" || axisMode === "both" ? 4 : 14,
 							bottom: 0,
 						}}>
 						<defs>
@@ -167,7 +167,7 @@ export default function ChartAreaAxes() {
 							tickLine={false}
 							axisLine={false}
 							tickMargin={8}
-							width={36}
+							width="auto"
 							tickFormatter={(value) => `$${value}M`}
 						/>
 						<ChartTooltip

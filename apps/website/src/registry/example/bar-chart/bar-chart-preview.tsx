@@ -75,7 +75,7 @@ const rangeData: Record<
 const chartConfig = {
 	signups: {
 		label: "New signups",
-		color: "var(--color-primary)",
+		color: "var(--color-primary-border)",
 	},
 } satisfies ChartConfig
 
@@ -131,7 +131,7 @@ export default function BarChartPreview() {
 	const { total, delta, domain, ticks, data } = rangeData[range]
 
 	return (
-		<Card className="border-soft bg-bg flex h-[320px] w-full max-w-[540px] shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+		<Card className="border-soft bg-bg flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
 				<div className="flex flex-col gap-1">
 					<div className="flex items-center gap-1.5 text-sm">
@@ -175,7 +175,7 @@ export default function BarChartPreview() {
 						margin={{
 							top: 8,
 							right: 8,
-							left: 0,
+							left: 4,
 							bottom: 0,
 						}}>
 						<CartesianGrid vertical={false} stroke="var(--color-soft)" />
@@ -191,7 +191,7 @@ export default function BarChartPreview() {
 							tickLine={false}
 							axisLine={false}
 							tickMargin={8}
-							width={36}
+							width="auto"
 							tickFormatter={formatYAxisTick}
 						/>
 						<ChartTooltip
