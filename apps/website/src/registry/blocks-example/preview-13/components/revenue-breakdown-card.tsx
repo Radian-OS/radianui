@@ -77,7 +77,7 @@ export function RevenueBreakdownCard() {
 	const data = ACQUISITION_DATA[activeTab]
 
 	return (
-		<Card className="bg-elevation-negative flex min-w-0 flex-1 flex-col justify-between gap-0 overflow-hidden border-0 p-0.5 shadow-none">
+		<Card className="bg-elevation-negative dark:bg-elevation-level1 flex min-w-0 flex-1 flex-col justify-between gap-0 overflow-hidden border-0 p-0.5 shadow-none">
 			{/* Outer Card Top Header */}
 			<div className="flex items-center justify-between gap-2 px-3 pt-1.5 pb-1.5">
 				<div className="font-heading text-fg-secondary flex items-center gap-1.5 text-sm font-semibold tracking-wider uppercase">
@@ -119,7 +119,7 @@ export function RevenueBreakdownCard() {
 			</div>
 
 			{/* Inner White Box Container */}
-			<Card className="bg-elevation-level1 border-border/60 flex min-w-0 flex-1 flex-col justify-between gap-5 border p-4 shadow-none">
+			<Card className="bg-elevation-level1 dark:bg-elevation-level2 border-border/60 flex min-w-0 flex-1 flex-col justify-between gap-5 border p-4 shadow-none">
 				{/* Headline Metric & Badge */}
 				<div className="flex items-center gap-2">
 					<span className="heading-5 text-fg tabular-nums">
