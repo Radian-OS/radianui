@@ -101,17 +101,18 @@ export function RevenueBreakdownCard() {
 						<CompactButton
 							variant="ghost"
 							color="neutral"
+							className="hover:bg-fill1-alpha"
 							aria-label="More options">
 							<IconSlot slot="threeDot" />
 						</CompactButton>
 					</DropdownMenuTrigger>
 					<DropdownMenuContent align="center" className="w-40">
 						<DropdownMenuItem>
-							<IconSlot slot="file-text" />
+							<IconSlot slot="file-text" className="size-4" />
 							Export report
 						</DropdownMenuItem>
 						<DropdownMenuItem>
-							<IconSlot slot="setting" />
+							<IconSlot slot="setting" className="size-4" />
 							Chart settings
 						</DropdownMenuItem>
 					</DropdownMenuContent>
@@ -134,9 +135,12 @@ export function RevenueBreakdownCard() {
 				<Tabs
 					value={activeTab}
 					onValueChange={(val) => setActiveTab(val as AcquisitionTab)}>
-					<TabsList variant="default" className="w-full">
+					<TabsList variant="default" className="bg-fill1-alpha w-full">
 						{(["Sessions", "Signups"] as const).map((tab) => (
-							<TabsTrigger key={tab} value={tab} className="flex-1">
+							<TabsTrigger
+								key={tab}
+								value={tab}
+								className="data-[state=active]:bg-fill2-alpha flex-1 data-[state=active]:drop-shadow-none">
 								{tab}
 							</TabsTrigger>
 						))}

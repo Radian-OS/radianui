@@ -307,17 +307,18 @@ export function SalesTrendChart() {
 							<CompactButton
 								variant="ghost"
 								color="neutral"
+								className="hover:bg-fill1-alpha"
 								aria-label="More options">
 								<IconSlot slot="threeDot" />
 							</CompactButton>
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="center" className="w-40">
 							<DropdownMenuItem>
-								<IconSlot slot="file-text" />
+								<IconSlot slot="file-text" className="size-4" />
 								Export report
 							</DropdownMenuItem>
 							<DropdownMenuItem>
-								<IconSlot slot="setting" />
+								<IconSlot slot="setting" className="size-4" />
 								Chart settings
 							</DropdownMenuItem>
 						</DropdownMenuContent>
@@ -339,7 +340,7 @@ export function SalesTrendChart() {
 						{/* Middle: Legend */}
 						<div className="text-fg-secondary font-body flex items-center gap-4 text-xs font-medium">
 							<div className="flex items-center gap-1.5">
-								<span className="bg-fill2 size-2 rounded-xs" />
+								<span className="bg-fill2-alpha size-2 rounded-xs" />
 								<span className="text-[12px] tracking-wider uppercase">
 									NEW USER
 								</span>
@@ -359,9 +360,12 @@ export function SalesTrendChart() {
 								setActiveTab(val as SalesPeriod)
 								setHoveredCol(null)
 							}}>
-							<TabsList variant="default">
+							<TabsList variant="default" className="bg-fill1-alpha">
 								{(["Weekly", "Monthly", "Yearly"] as const).map((tab) => (
-									<TabsTrigger key={tab} value={tab}>
+									<TabsTrigger
+										key={tab}
+										value={tab}
+										className="data-[state=active]:bg-fill2-alpha data-[state=active]:drop-shadow-none">
 										{tab}
 									</TabsTrigger>
 								))}
@@ -516,7 +520,7 @@ export function SalesTrendChart() {
 								<div className="flex flex-col gap-2 px-2.5 py-2 text-xs">
 									<div className="text-fg-secondary flex items-center justify-between gap-4">
 										<span className="flex items-center gap-1.5">
-											<span className="bg-fill2 size-1.5 rounded-full" />
+											<span className="bg-fill2-alpha size-1.5 rounded-full" />
 											<span>New User</span>
 										</span>
 										<span className="text-fg font-semibold tabular-nums">

@@ -31,7 +31,7 @@ export function WelcomeHeader() {
 							color="neutral"
 							className="w-full justify-between sm:w-auto">
 							<span>{timeframe}</span>
-							<IconSlot slot="down" />
+							<IconSlot slot="down" className="size-4!" />
 						</Button>
 					</DropdownMenuTrigger>
 					<DropdownMenuContent align="end" className="w-32">
@@ -56,7 +56,7 @@ export function WelcomeHeader() {
 
 				{/* Primary Export CSV Button */}
 				<Button color="primary" className="col-span-2 w-full sm:w-auto">
-					<IconSlot slot="file-text" />
+					<IconSlot slot="file-text" className="size-4!" />
 					<span>Export CSV</span>
 				</Button>
 			</div>

@@ -272,15 +272,15 @@ export function UserAccountMenuContent({
 			</div>
 			<DropdownMenuDivider />
 			<DropdownMenuItem className="px-2 py-1.5">
-				<IconSlot slot="setting" className="size-5" />
+				<IconSlot slot="setting" className="size-4" />
 				Settings
 			</DropdownMenuItem>
 			<DropdownMenuItem className="px-2 py-1.5">
-				<IconSlot slot="user" className="size-5" />
+				<IconSlot slot="user" className="size-4" />
 				Manage Account
 			</DropdownMenuItem>
 			<DropdownMenuItem className="px-2 py-1.5">
-				<IconSlot slot="bot" className="size-5" />
+				<IconSlot slot="bot" className="size-4" />
 				Automations
 			</DropdownMenuItem>
 			<DropdownMenuItem className="px-2 py-1.5">
@@ -311,7 +311,7 @@ export function UserAccountMenuContent({
 			</DropdownMenuItem>
 			<DropdownMenuDivider />
 			<DropdownMenuItem className="px-2 py-1.5">
-				<IconSlot slot="logout" className="size-5" />
+				<IconSlot slot="logout" className="size-4" />
 				Logout
 			</DropdownMenuItem>
 		</DropdownMenuContent>
@@ -404,11 +404,11 @@ export function DashboardSidebar({
 						))}
 						<DropdownMenuDivider />
 						<DropdownMenuItem>
-							<IconSlot slot="plus" />
+							<IconSlot slot="plus" className="size-4" />
 							Create Workspace
 						</DropdownMenuItem>
 						<DropdownMenuItem>
-							<IconSlot slot="link" />
+							<IconSlot slot="link" className="size-4" />
 							Join with invite link
 						</DropdownMenuItem>
 					</DropdownMenuContent>
