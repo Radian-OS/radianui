@@ -129,7 +129,7 @@ export function RecentTransactionsTable() {
 				)
 			case "Refunded":
 				return (
-					<Badge color="neutral">
+					<Badge color="neutral" className="bg-fill2-alpha">
 						<BadgeDot className="bg-fg-tertiary" />
 						Refunded
 					</Badge>
@@ -140,7 +140,7 @@ export function RecentTransactionsTable() {
 	return (
 		<Card className="bg-elevation-negative dark:bg-elevation-level1 flex min-w-0 flex-col justify-between gap-0 overflow-hidden border-0 p-0.5 shadow-none">
 			{/* Outer Card Top Header */}
-			<div className="flex flex-col gap-3 px-3 pt-1.5 pb-1.5 lg:flex-row lg:items-center lg:justify-between">
+			<div className="flex flex-col gap-3 px-3 pt-1.5 pb-2 lg:flex-row lg:items-center lg:justify-between">
 				<div className="font-heading text-fg-secondary flex items-center gap-1.5 text-sm font-medium tracking-wider uppercase">
 					<span>RECENT TRANSACTIONS</span>
 					<Tooltip>
@@ -172,7 +172,7 @@ export function RecentTransactionsTable() {
 
 					{/* Add Transaction CTA */}
 					<Button color="primary">
-						<IconSlot slot="plus" />
+						<IconSlot slot="plus" className="size-4!" />
 						<span>Add Transaction</span>
 					</Button>
 
@@ -182,17 +182,18 @@ export function RecentTransactionsTable() {
 							<CompactButton
 								variant="ghost"
 								color="neutral"
+								className="hover:bg-fill1-alpha"
 								aria-label="More options">
 								<IconSlot slot="threeDot" />
 							</CompactButton>
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="center" className="w-40">
 							<DropdownMenuItem>
-								<IconSlot slot="file-text" />
+								<IconSlot slot="file-text" className="size-4" />
 								Export CSV
 							</DropdownMenuItem>
 							<DropdownMenuItem>
-								<IconSlot slot="setting" />
+								<IconSlot slot="setting" className="size-4" />
 								Table settings
 							</DropdownMenuItem>
 						</DropdownMenuContent>
@@ -206,17 +207,20 @@ export function RecentTransactionsTable() {
 					<TableHeader>
 						<TableRow className="border-border/60 border-b hover:bg-transparent">
 							<TableHead className="w-10 bg-transparent text-center">
-								<Checkbox
-									size="sm"
-									checked={
-										selectedRows.size === RECENT_TRANSACTIONS.length &&
-										RECENT_TRANSACTIONS.length > 0
-									}
-									onCheckedChange={(checked) =>
-										handleSelectAll(Boolean(checked))
-									}
-									aria-label="Select all"
-								/>
+								<div className="flex items-center justify-center">
+									<Checkbox
+										size="sm"
+										className="bg-fill1-alpha data-[state=checked]:bg-primary"
+										checked={
+											selectedRows.size === RECENT_TRANSACTIONS.length &&
+											RECENT_TRANSACTIONS.length > 0
+										}
+										onCheckedChange={(checked) =>
+											handleSelectAll(Boolean(checked))
+										}
+										aria-label="Select all"
+									/>
+								</div>
 							</TableHead>
 							{SORTABLE_COLUMNS.map((col) => {
 								const isSorted = sortKey === col.key
@@ -252,14 +256,17 @@ export function RecentTransactionsTable() {
 									key={tx.id}
 									className="hover:bg-fill1/60 border-none transition-colors">
 									<TableCell className="text-center">
-										<Checkbox
-											size="sm"
-											checked={isChecked}
-											onCheckedChange={(checked) =>
-												handleSelectRow(tx.id, Boolean(checked))
-											}
-											aria-label={`Select ${tx.id}`}
-										/>
+										<div className="flex items-center justify-center">
+											<Checkbox
+												size="sm"
+												className="bg-fill1-alpha data-[state=checked]:bg-primary"
+												checked={isChecked}
+												onCheckedChange={(checked) =>
+													handleSelectRow(tx.id, Boolean(checked))
+												}
+												aria-label={`Select ${tx.id}`}
+											/>
+										</div>
 									</TableCell>
 									<TableCell className="text-fg-secondary text-sm tabular-nums">
 										{tx.id}
@@ -286,17 +293,18 @@ export function RecentTransactionsTable() {
 												<IconButton
 													variant="outline"
 													color="neutral"
+													className="bg-fill1-alpha hover:bg-fill2-alpha"
 													aria-label="Actions">
 													<IconSlot slot="threeDot" />
 												</IconButton>
 											</DropdownMenuTrigger>
 											<DropdownMenuContent align="center" className="w-40">
 												<DropdownMenuItem>
-													<IconSlot slot="file-text" />
+													<IconSlot slot="file-text" className="size-4" />
 													View details
 												</DropdownMenuItem>
 												<DropdownMenuItem>
-													<IconSlot slot="receipt" />
+													<IconSlot slot="receipt" className="size-4" />
 													Download receipt
 												</DropdownMenuItem>
 											</DropdownMenuContent>
