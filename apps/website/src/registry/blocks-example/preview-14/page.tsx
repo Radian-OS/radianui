@@ -668,15 +668,15 @@ function UserAccountMenuContent({
 			</div>
 			<DropdownMenuDivider />
 			<DropdownMenuItem className="px-2 py-1.5">
-				<IconSlot slot="setting" className="size-5" />
+				<IconSlot slot="setting" className="size-4" />
 				Settings
 			</DropdownMenuItem>
 			<DropdownMenuItem className="px-2 py-1.5">
-				<IconSlot slot="user" className="size-5" />
+				<IconSlot slot="user" className="size-4" />
 				Manage Account
 			</DropdownMenuItem>
 			<DropdownMenuItem className="px-2 py-1.5">
-				<IconSlot slot="bot" className="size-5" />
+				<IconSlot slot="bot" className="size-4" />
 				Automations
 			</DropdownMenuItem>
 			<DropdownMenuItem className="px-2 py-1.5">
@@ -707,7 +707,7 @@ function UserAccountMenuContent({
 			</DropdownMenuItem>
 			<DropdownMenuDivider />
 			<DropdownMenuItem className="px-2 py-1.5">
-				<IconSlot slot="logout" className="size-5" />
+				<IconSlot slot="logout" className="size-4" />
 				Logout
 			</DropdownMenuItem>
 		</DropdownMenuContent>
@@ -1029,11 +1029,11 @@ function AgentSidebar({
 				</DropdownMenuCheckboxItem>
 				<DropdownMenuDivider />
 				<DropdownMenuItem>
-					<IconSlot slot="plus" />
+					<IconSlot slot="plus" className="size-4" />
 					Create Workspace
 				</DropdownMenuItem>
 				<DropdownMenuItem>
-					<IconSlot slot="link" />
+					<IconSlot slot="link" className="size-4" />
 					Join with invite link
 				</DropdownMenuItem>
 			</DropdownMenuContent>
@@ -1051,7 +1051,7 @@ function AgentSidebar({
 				} as React.CSSProperties
 			}>
 			{/* Top Account Switcher + Collapse Trigger */}
-			<SidebarHeader className="gap-3 p-0 group-data-[collapsible=icon]:items-center">
+			<SidebarHeader className="gap-3 p-0 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:gap-2">
 				<div className="group/header relative flex items-center justify-between gap-1 group-data-[collapsible=icon]:justify-center">
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
@@ -1091,7 +1091,7 @@ function AgentSidebar({
 					{/* Desktop: sidebar trigger */}
 					<Tooltip>
 						<TooltipTrigger asChild>
-							<SidebarTrigger className="z-10 hidden shrink-0 group-hover/header:opacity-100! group-data-[collapsible=icon]:absolute group-data-[collapsible=icon]:top-0 group-data-[collapsible=icon]:left-0 group-data-[collapsible=icon]:opacity-0 md:inline-flex" />
+							<SidebarTrigger className="text-fg-secondary z-10 hidden shrink-0 group-hover/header:opacity-100! group-data-[collapsible=icon]:absolute group-data-[collapsible=icon]:top-0 group-data-[collapsible=icon]:left-0 group-data-[collapsible=icon]:opacity-0 md:inline-flex" />
 						</TooltipTrigger>
 						<TooltipContent side="right" withArrow>
 							Toggle sidebar
@@ -1109,7 +1109,7 @@ function AgentSidebar({
 					</IconButton>
 				</div>
 
-				<Divider className="mx-auto hidden w-6 group-data-[collapsible=icon]:block" />
+				<Divider className="mx-auto hidden w-[42px]! group-data-[collapsible=icon]:block" />
 
 				{/* Quick Search (desktop only) */}
 				<InputWrapper
@@ -1117,7 +1117,7 @@ function AgentSidebar({
 					className="bg-fill2 hidden w-full border-transparent shadow-none group-data-[collapsible=icon]:hidden md:flex">
 					<IconSlot
 						slot="search"
-						className="text-fg-secondary size-4 shrink-0"
+						className="text-fg-secondary size-4! shrink-0"
 					/>
 					<Input
 						ref={searchInputRef}
@@ -1157,7 +1157,7 @@ function AgentSidebar({
 					</TooltipContent>
 				</Tooltip>
 
-				<Divider className="mx-auto hidden w-6 group-data-[collapsible=icon]:block" />
+				<Divider className="mx-auto hidden w-[42px]! group-data-[collapsible=icon]:block" />
 
 				{/* Quick Agent Actions */}
 				<SidebarMenu className="gap-0.5 group-data-[collapsible=icon]:items-center">
@@ -1170,7 +1170,7 @@ function AgentSidebar({
 								onNewAgent()
 								closeMobileSidebar()
 							}}>
-							<IconSlot slot="plus" className="text-fg-secondary size-4" />
+							<IconSlot slot="plus" className="text-fg-secondary size-4!" />
 							<span className="group-data-[collapsible=icon]:hidden">
 								New agent
 							</span>
@@ -1182,7 +1182,7 @@ function AgentSidebar({
 							tooltip="Automations"
 							className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
 							onClick={closeMobileSidebar}>
-							<IconSlot slot="bot" className="text-fg-secondary size-4" />
+							<IconSlot slot="bot" className="text-fg-secondary size-4!" />
 							<span className="group-data-[collapsible=icon]:hidden">
 								Automations
 							</span>
@@ -1194,7 +1194,7 @@ function AgentSidebar({
 							tooltip="Customize"
 							className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
 							onClick={closeMobileSidebar}>
-							<IconSlot slot="route" className="text-fg-secondary size-4" />
+							<IconSlot slot="route" className="text-fg-secondary size-4!" />
 							<span className="group-data-[collapsible=icon]:hidden">
 								Customize
 							</span>
@@ -1203,10 +1203,10 @@ function AgentSidebar({
 				</SidebarMenu>
 			</SidebarHeader>
 
-			<Divider className="mx-auto my-2 hidden w-6 group-data-[collapsible=icon]:block" />
+			<Divider className="mx-auto my-2 hidden w-[42px]! group-data-[collapsible=icon]:block" />
 
 			{/* Scrollable Repositories & Threads */}
-			<SidebarContent className="px-0 pt-6 pb-6 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:pt-2 group-data-[collapsible=icon]:pb-2">
+			<SidebarContent className="px-0 pt-6 pb-6 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:pt-0 group-data-[collapsible=icon]:pb-2">
 				<ScrollArea className="h-full pr-1 group-data-[collapsible=icon]:pr-0 [&_[data-slot=scroll-area-viewport]>div]:block! [&_[data-slot=scroll-area-viewport]>div]:w-full!">
 					<SidebarGroup className="w-full min-w-0 gap-1 p-0 group-data-[collapsible=icon]:gap-0 group-data-[state=collapsed]:px-0">
 						<SidebarGroupLabel className="text-fg-secondary px-2 py-1 text-xs font-medium group-data-[collapsible=icon]:hidden">
@@ -1295,11 +1295,11 @@ function AgentSidebar({
 														className="text-fg-secondary hover:text-fg-secondary! data-[active=true]:text-fg-secondary!">
 														<IconSlot
 															slot="folder"
-															className="text-fg-secondary size-4 group-data-[state=open]/collapsible:hidden"
+															className="text-fg-secondary size-4! group-data-[state=open]/collapsible:hidden"
 														/>
 														<IconSlot
 															slot="folder-open"
-															className="text-fg-secondary hidden size-4 group-data-[state=open]/collapsible:block"
+															className="text-fg-secondary hidden size-4! group-data-[state=open]/collapsible:block"
 														/>
 														<span className="text-fg-secondary truncate font-medium">
 															{repo.name}
@@ -1363,7 +1363,7 @@ function AgentSidebar({
 			</SidebarContent>
 
 			{/* Footer Theme Switch, Links & Workspace Upgrade Card */}
-			<SidebarFooter className="gap-2.5 p-0 pt-2 group-data-[collapsible=icon]:items-center">
+			<SidebarFooter className="gap-2.5 p-0 pt-2 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:gap-2">
 				{isCollapsed ? (
 					<SidebarMenu className="gap-0.5 group-data-[collapsible=icon]:items-center">
 						<SidebarMenuItem>
@@ -1381,7 +1381,7 @@ function AgentSidebar({
 								className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!">
 								<IconSlot
 									slot={themeMode === "dark" ? "moon" : "sun"}
-									className="text-fg-secondary size-4"
+									className="text-fg-secondary size-4!"
 								/>
 							</SidebarMenuButton>
 						</SidebarMenuItem>
@@ -1396,13 +1396,13 @@ function AgentSidebar({
 									value="light"
 									aria-label="Light mode"
 									className="rounded-control-md focus-visible:ring-0 focus-visible:ring-offset-0">
-									<IconSlot slot="sun" className="size-4" />
+									<IconSlot slot="sun" className="size-4!" />
 								</TabsTrigger>
 								<TabsTrigger
 									value="dark"
 									aria-label="Dark mode"
 									className="rounded-control-md focus-visible:ring-0 focus-visible:ring-offset-0">
-									<IconSlot slot="moon" className="size-4" />
+									<IconSlot slot="moon" className="size-4!" />
 								</TabsTrigger>
 							</TabsList>
 						</Tabs>
@@ -1415,7 +1415,7 @@ function AgentSidebar({
 							size="sm"
 							tooltip="Support"
 							className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!">
-							<IconSlot slot="headset" className="text-fg-secondary size-4" />
+							<IconSlot slot="headset" className="text-fg-secondary size-4!" />
 							<span className="group-data-[collapsible=icon]:hidden">
 								Support
 							</span>
@@ -1426,7 +1426,7 @@ function AgentSidebar({
 							size="sm"
 							tooltip="Settings"
 							className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!">
-							<IconSlot slot="setting" className="text-fg-secondary size-4" />
+							<IconSlot slot="setting" className="text-fg-secondary size-4!" />
 							<span className="group-data-[collapsible=icon]:hidden">
 								Settings
 							</span>
@@ -1434,7 +1434,7 @@ function AgentSidebar({
 					</SidebarMenuItem>
 				</SidebarMenu>
 
-				<Divider className="mx-auto hidden w-6 group-data-[collapsible=icon]:block" />
+				<Divider className="mx-auto hidden w-[42px]! group-data-[collapsible=icon]:block" />
 
 				{isCollapsed ? (
 					<div className="flex justify-center">{workspaceSwitcherDropdown}</div>
@@ -1443,7 +1443,7 @@ function AgentSidebar({
 						<div className="flex min-w-0 items-center gap-2">
 							{workspaceSwitcherDropdown}
 							<div className="flex min-w-0 flex-col gap-1">
-								<span className="text-fg truncate text-sm leading-none font-semibold">
+								<span className="font-heading text-fg truncate text-sm leading-none font-semibold">
 									Radian team
 								</span>
 								<span className="text-fg-secondary truncate text-xs leading-none">
@@ -1451,7 +1451,11 @@ function AgentSidebar({
 								</span>
 							</div>
 						</div>
-						<Button variant="outline" color="neutral" size="sm">
+						<Button
+							variant="outline"
+							color="neutral"
+							size="sm"
+							className="bg-fill1-alpha hover:bg-fill2-alpha">
 							Upgrade
 						</Button>
 					</Card>
@@ -1507,9 +1511,10 @@ function InspectorPanelContent({
 							onClick={() => onTabChange("Browser")}>
 							<IconSlot
 								slot="globe"
-								className={
+								className={cn(
+									"size-4!",
 									inspectorTab === "Browser" ? undefined : "text-fg-secondary"
-								}
+								)}
 							/>
 							<span>Browser</span>
 						</Button>
@@ -1523,7 +1528,10 @@ function InspectorPanelContent({
 									color="neutral"
 									size="xs"
 									aria-label="Open terminal">
-									<IconSlot slot="terminal" className="size-4" />
+									<IconSlot
+										slot="terminal"
+										className="text-fg-secondary size-4!"
+									/>
 								</IconButton>
 							</TooltipTrigger>
 							<TooltipContent withArrow>Console output</TooltipContent>
@@ -1537,7 +1545,10 @@ function InspectorPanelContent({
 									size="xs"
 									onClick={() => setIsExpanded((prev) => !prev)}
 									aria-label="Toggle expand view">
-									<IconSlot slot="maximize-2" className="size-4" />
+									<IconSlot
+										slot="maximize-2"
+										className="text-fg-secondary size-4!"
+									/>
 								</IconButton>
 							</TooltipTrigger>
 							<TooltipContent withArrow>
@@ -1552,7 +1563,10 @@ function InspectorPanelContent({
 									color="neutral"
 									size="xs"
 									aria-label="Toggle inspector">
-									<IconSlot slot="left-panel" className="size-4" />
+									<IconSlot
+										slot="left-panel"
+										className="text-fg-secondary size-4!"
+									/>
 								</IconButton>
 							</TooltipTrigger>
 							<TooltipContent withArrow>Toggle inspector</TooltipContent>
@@ -1573,7 +1587,7 @@ function InspectorPanelContent({
 						{/* Unified Uncommitted & File Switcher Stack */}
 						<div className="px-3">
 							<div className="border-border-soft bg-elevation-level1 overflow-hidden rounded-xl border">
-								<div className="flex h-8 w-full items-center justify-between px-2.5 py-1.5">
+								<div className="flex h-8 w-full items-center justify-between py-1.5 pr-1.5 pl-2.5">
 									<div className="flex items-center gap-2 text-xs">
 										<span className="text-fg-secondary font-medium">
 											12 Uncommitted changes
@@ -1592,7 +1606,10 @@ function InspectorPanelContent({
 												color="neutral"
 												size="xs"
 												aria-label="Refresh uncommitted changes">
-												<IconSlot slot="undo-2" />
+												<IconSlot
+													slot="undo-2"
+													className="text-fg-secondary size-4!"
+												/>
 											</IconButton>
 										</TooltipTrigger>
 										<TooltipContent withArrow>Sync working tree</TooltipContent>
@@ -1869,6 +1886,11 @@ export default function Preview14Page() {
 	const [inspectorTab, setInspectorTab] = useState<InspectorTab>("Changes")
 	const [selectedFileId, setSelectedFileId] = useState("button")
 	const [mobileInspectorOpen, setMobileInspectorOpen] = useState(false)
+	const [inspectorWidth, setInspectorWidth] = useState<number | null>(null)
+	const [isResizingInspector, setIsResizingInspector] = useState(false)
+	const [resizerY, setResizerY] = useState<number | null>(null)
+	const inspectorAsideRef = React.useRef<HTMLElement>(null)
+	const resizerRef = React.useRef<HTMLDivElement>(null)
 	const [isThinking, setIsThinking] = useState(false)
 	const [thinkingPhase, setThinkingPhase] = useState<
 		"prompt" | "card" | "steps" | "done"
@@ -2007,6 +2029,45 @@ export default function Preview14Page() {
 		setTimeout(() => setCopiedCode(false), 1800)
 	}
 
+	const updateResizerY = (clientY: number) => {
+		const rect = resizerRef.current?.getBoundingClientRect()
+		if (!rect) return
+		setResizerY(Math.min(rect.height - 20, Math.max(20, clientY - rect.top)))
+	}
+
+	const handleInspectorResizeStart = (
+		e: React.PointerEvent<HTMLDivElement>
+	) => {
+		e.preventDefault()
+		const startX = e.clientX
+		const defaultWidth = window.innerWidth >= 1280 ? 434 : 340
+		const startWidth = inspectorAsideRef.current?.offsetWidth ?? defaultWidth
+		setIsResizingInspector(true)
+		updateResizerY(e.clientY)
+		document.body.style.cursor = "col-resize"
+		document.body.style.userSelect = "none"
+
+		const onPointerMove = (moveEvent: PointerEvent) => {
+			const nextWidth = Math.min(
+				640,
+				Math.max(defaultWidth, startWidth - (moveEvent.clientX - startX))
+			)
+			setInspectorWidth(nextWidth === defaultWidth ? null : nextWidth)
+			updateResizerY(moveEvent.clientY)
+		}
+
+		const onPointerUp = () => {
+			setIsResizingInspector(false)
+			document.body.style.cursor = ""
+			document.body.style.userSelect = ""
+			window.removeEventListener("pointermove", onPointerMove)
+			window.removeEventListener("pointerup", onPointerUp)
+		}
+
+		window.addEventListener("pointermove", onPointerMove)
+		window.addEventListener("pointerup", onPointerUp)
+	}
+
 	const { isDark } = useIsDarkMode()
 
 	return (
@@ -2024,7 +2085,7 @@ export default function Preview14Page() {
 				/>
 
 				{/* Main Workspace Split Container */}
-				<SidebarInset className="bg-bg flex h-dvh min-w-0 flex-1 flex-row gap-3 overflow-hidden py-3 pr-3 pl-3 md:pl-4">
+				<SidebarInset className="bg-bg flex h-dvh min-w-0 flex-1 flex-row gap-2 overflow-hidden py-3 pr-2 pl-3 md:pl-4">
 					{/* Center Chat Panel */}
 					<Card className="bg-elevation-negative dark:bg-elevation-level1 relative flex min-w-0 flex-1 flex-col gap-0 overflow-hidden border-0 p-0 shadow-none">
 						{/* Mobile / Tablet Top Bar (< lg) */}
@@ -2036,7 +2097,7 @@ export default function Preview14Page() {
 									className="shrink-0 md:hidden">
 									<IconSlot slot="menu" />
 								</SidebarTrigger>
-								<span className="text-fg text-base leading-none font-semibold">
+								<span className="font-heading text-fg text-base leading-none font-semibold">
 									Agentic chat
 								</span>
 							</div>
@@ -2082,7 +2143,7 @@ export default function Preview14Page() {
 											color="neutral"
 											size="xs"
 											aria-label="Share session">
-											<IconSlot slot="upload" />
+											<IconSlot slot="upload" className="text-fg-secondary" />
 										</IconButton>
 									</TooltipTrigger>
 									<TooltipContent withArrow>Share session</TooltipContent>
@@ -2095,21 +2156,21 @@ export default function Preview14Page() {
 											color="neutral"
 											size="xs"
 											aria-label="Session options">
-											<IconSlot slot="threeDot" />
+											<IconSlot slot="threeDot" className="text-fg-secondary" />
 										</IconButton>
 									</DropdownMenuTrigger>
 									<DropdownMenuContent align="center" className="w-44">
 										<DropdownMenuItem onClick={handleNewAgent}>
-											<IconSlot slot="plus" />
+											<IconSlot slot="plus" className="size-4" />
 											New session
 										</DropdownMenuItem>
 										<DropdownMenuItem onClick={handleCopyCode}>
-											<IconSlot slot="clipboard-check" />
+											<IconSlot slot="clipboard-check" className="size-4" />
 											Copy code patch
 										</DropdownMenuItem>
 										<DropdownMenuDivider />
 										<DropdownMenuItem>
-											<IconSlot slot="pin" />
+											<IconSlot slot="pin" className="size-4" />
 											Pin thread
 										</DropdownMenuItem>
 									</DropdownMenuContent>
@@ -2119,7 +2180,7 @@ export default function Preview14Page() {
 
 						{/* Scrollable Conversation Area (bottom-aligned above composer without clipping top) */}
 						<div className="min-h-0 flex-1 [scrollbar-width:none] overflow-y-auto [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-							<div className="flex min-h-full w-full flex-col gap-3 px-3 pt-4 pb-2 sm:px-5">
+							<div className="flex min-h-full w-full flex-col gap-3 p-3">
 								<div className="mt-auto flex w-full flex-col gap-3">
 									{/* User Prompt Card (Right Aligned) */}
 									<AnimatePresence mode="wait">
@@ -2130,7 +2191,7 @@ export default function Preview14Page() {
 											exit={{ opacity: 0, y: -4 }}
 											transition={{ duration: 0.18 }}
 											className="flex justify-end">
-											<Card className="border-border-soft bg-elevation-level1 dark:bg-elevation-level2 ms-auto me-0 w-fit max-w-[85%] border px-3 py-[11px] text-sm leading-relaxed shadow-xs sm:max-w-[70%] lg:-me-1.5 lg:max-w-[calc(50%+6px)]">
+											<Card className="border-border-soft bg-elevation-level1 dark:bg-elevation-level2 ms-auto me-0 w-fit max-w-[85%] border px-3 py-[11px] text-sm leading-relaxed shadow-xs sm:max-w-[70%] lg:max-w-[50%]">
 												<span className="text-fg">{activeThread.prompt}</span>
 											</Card>
 										</motion.div>
@@ -2163,10 +2224,13 @@ export default function Preview14Page() {
 													{/* File Card Header */}
 													<div className="border-border flex h-9 items-center justify-between gap-3 border-b px-2.5">
 														<div className="flex min-w-0 items-center gap-2">
-															<Badge color="primary" size="sm">
+															<Badge
+																variant="outline"
+																color="primary"
+																size="sm">
 																{activeThread.fileLang}
 															</Badge>
-															<span className="text-fg font-body truncate text-xs font-medium">
+															<span className="text-fg-secondary font-body truncate text-xs font-medium">
 																{activeThread.fileName}
 															</span>
 														</div>
@@ -2200,7 +2264,7 @@ export default function Preview14Page() {
 																							? "check"
 																							: "clipboard-check"
 																					}
-																					className="size-3.5"
+																					className="text-fg-secondary size-3.5"
 																				/>
 																			</motion.span>
 																		</AnimatePresence>
@@ -2241,7 +2305,14 @@ export default function Preview14Page() {
 																	)
 																}
 																aria-label="Helpful response">
-																<IconSlot slot="thumbs-up" />
+																<IconSlot
+																	slot="thumbs-up"
+																	className={
+																		reaction === "up"
+																			? undefined
+																			: "text-fg-secondary"
+																	}
+																/>
 															</IconButton>
 														</TooltipTrigger>
 														<TooltipContent withArrow>Helpful</TooltipContent>
@@ -2261,7 +2332,14 @@ export default function Preview14Page() {
 																	)
 																}
 																aria-label="Needs work">
-																<IconSlot slot="thumbs-down" />
+																<IconSlot
+																	slot="thumbs-down"
+																	className={
+																		reaction === "down"
+																			? undefined
+																			: "text-fg-secondary"
+																	}
+																/>
 															</IconButton>
 														</TooltipTrigger>
 														<TooltipContent withArrow>
@@ -2281,6 +2359,7 @@ export default function Preview14Page() {
 																	slot={
 																		copiedCode ? "check" : "clipboard-check"
 																	}
+																	className="text-fg-secondary"
 																/>
 															</IconButton>
 														</TooltipTrigger>
@@ -2295,7 +2374,10 @@ export default function Preview14Page() {
 																color="neutral"
 																onClick={() => triggerThinkingCycle()}
 																aria-label="Replay agent thinking">
-																<IconSlot slot="repeat" />
+																<IconSlot
+																	slot="repeat"
+																	className="text-fg-secondary"
+																/>
 															</IconButton>
 														</TooltipTrigger>
 														<TooltipContent withArrow>
@@ -2345,7 +2427,7 @@ export default function Preview14Page() {
 						</div>
 
 						{/* Bottom Composer & Repo Status Strip */}
-						<div className="w-full shrink-0 px-3 pt-1 pb-3 sm:px-5">
+						<div className="w-full shrink-0 px-3 pt-1 pb-3">
 							<Card className="border-border-soft bg-elevation-level1 dark:bg-elevation-level2 relative gap-2 overflow-hidden border p-1.5 shadow-none">
 								<AnimatePresence>
 									{isThinking && (
@@ -2431,8 +2513,9 @@ export default function Preview14Page() {
 											<IconButton
 												variant="soft"
 												color="neutral"
+												className="bg-fill2-alpha hover:bg-fill3-alpha text-fg-secondary"
 												aria-label="Attach context">
-												<IconSlot slot="plus" />
+												<IconSlot slot="plus" className="size-4!" />
 											</IconButton>
 										</DropdownMenuTrigger>
 										<DropdownMenuContent align="start" className="w-72 p-1.5">
@@ -2568,8 +2651,9 @@ export default function Preview14Page() {
 													<IconButton
 														variant="outline"
 														color="neutral"
+														className="bg-fill1-alpha hover:bg-fill2-alpha text-fg-secondary"
 														aria-label="Voice input">
-														<IconSlot slot="mic" className="size-4" />
+														<IconSlot slot="mic" className="size-4!" />
 													</IconButton>
 												</TooltipTrigger>
 												<TooltipContent withArrow>Voice input</TooltipContent>
@@ -2579,7 +2663,7 @@ export default function Preview14Page() {
 												color="primary"
 												onClick={handleSendMessage}
 												aria-label="Send message">
-												<IconSlot slot="arrow-up" />
+												<IconSlot slot="arrow-up" className="size-4!" />
 											</IconButton>
 										</div>
 									</div>
@@ -2694,8 +2778,46 @@ export default function Preview14Page() {
 						</div>
 					</Card>
 
+					{/* Draggable Inspector Resizer (Desktop lg+) */}
+					<div
+						ref={resizerRef}
+						role="separator"
+						aria-orientation="vertical"
+						aria-label="Resize inspector panel"
+						onPointerDown={handleInspectorResizeStart}
+						onPointerEnter={(e) => updateResizerY(e.clientY)}
+						onPointerMove={(e) => updateResizerY(e.clientY)}
+						className="group/resizer relative z-20 -mx-2 hidden w-4 shrink-0 cursor-col-resize items-center justify-center select-none lg:flex">
+						<div
+							style={
+								resizerY !== null
+									? { top: `${resizerY}px`, transform: "translateY(-50%)" }
+									: undefined
+							}
+							className={cn(
+								"border-border bg-elevation-level2 pointer-events-none absolute flex h-7 w-3 items-center justify-center gap-[1.5px] rounded-md border shadow-xs transition-opacity",
+								isResizingInspector
+									? "opacity-100"
+									: "opacity-0 group-hover/resizer:opacity-100"
+							)}>
+							<span className="bg-fg-tertiary h-3 w-px rounded-full" />
+							<span className="bg-fg-tertiary h-3 w-px rounded-full" />
+							<span className="bg-fg-tertiary h-3 w-px rounded-full" />
+						</div>
+					</div>
+
 					{/* Right Inspector Panel (Desktop lg+) */}
-					<aside className="bg-bg hidden shrink-0 flex-col overflow-hidden lg:flex lg:w-[340px] xl:w-[434px]">
+					<aside
+						ref={inspectorAsideRef}
+						style={
+							inspectorWidth !== null
+								? { width: `${inspectorWidth}px` }
+								: undefined
+						}
+						className={cn(
+							"bg-bg hidden shrink-0 flex-col overflow-hidden lg:flex",
+							inspectorWidth === null && "lg:w-[340px] xl:w-[434px]"
+						)}>
 						<InspectorPanelContent
 							inspectorTab={inspectorTab}
 							onTabChange={setInspectorTab}
@@ -2714,7 +2836,7 @@ export default function Preview14Page() {
 				handle={false}>
 				<DrawerContent className="bg-bg flex h-dvh w-full max-w-md flex-col overflow-hidden p-0">
 					<div className="flex shrink-0 items-center justify-between px-4 py-3">
-						<DrawerTitle className="text-fg text-base leading-none font-semibold">
+						<DrawerTitle className="font-heading text-fg text-base leading-none font-semibold">
 							Code
 						</DrawerTitle>
 						<IconButton

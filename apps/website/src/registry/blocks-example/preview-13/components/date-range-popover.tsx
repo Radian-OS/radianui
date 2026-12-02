@@ -104,7 +104,7 @@ export function DateRangePopover({
 					color="neutral"
 					size={size}
 					className={className}>
-					<IconSlot slot="calendar" />
+					<IconSlot slot="calendar" className="size-4!" />
 					<span>{displayText}</span>
 				</Button>
 			</PopoverTrigger>

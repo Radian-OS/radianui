@@ -57,16 +57,17 @@ export function DashboardHeader() {
 				<IconButton
 					variant="outline"
 					color="neutral"
+					className="bg-fill1-alpha hover:bg-fill2-alpha text-fg-secondary"
 					aria-label="Notifications">
-					<IconSlot slot="bell" />
+					<IconSlot slot="bell" className="size-4!" />
 				</IconButton>
 
 				<IconButton
 					variant="outline"
 					color="neutral"
 					aria-label="Messages"
-					className="hidden sm:inline-flex">
-					<IconSlot slot="mail" />
+					className="bg-fill1-alpha hover:bg-fill2-alpha text-fg-secondary hidden sm:inline-flex">
+					<IconSlot slot="mail" className="size-4!" />
 				</IconButton>
 
 				<DropdownMenu>
