@@ -58,6 +58,8 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
 
+const MotionButton = motion.create(Button)
+
 function RadianLogo({ className }: { className?: string }) {
 	const gradId = React.useId()
 
@@ -962,12 +964,11 @@ export default function Preview15Page() {
 			<main id="top" className="border-soft mx-auto max-w-7xl border-x">
 				{/* Hero Section */}
 				<section className="px-4 pt-14 pb-16 sm:px-6 lg:pt-20">
-					<motion.div
-						initial={{ opacity: 0, y: 12 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.35 }}
-						className="mx-auto flex max-w-3xl flex-col items-center text-center">
-						<div className="border-soft bg-elevation-level1 inline-flex items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-xs shadow-2xs">
+					<div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+						<motion.div
+							whileHover={{ scale: 1.1 }}
+							transition={{ duration: 0.2, ease: [0.44, 0, 0.56, 1] }}
+							className="border-soft bg-elevation-level1 inline-flex cursor-pointer items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-xs shadow-2xs">
 							<Badge color="primary" size="sm">
 								New
 							</Badge>
@@ -978,10 +979,28 @@ export default function Preview15Page() {
 								slot="right"
 								className="text-fg-tertiary size-3.5 shrink-0"
 							/>
-						</div>
+						</motion.div>
 
 						<h1 className="heading-1 text-fg mt-5">
-							The planning tool for teams that ship.
+							{["The", "planning", "tool", "for", "teams", "that", "ship."].map(
+								(word, idx, arr) => (
+									<React.Fragment key={word}>
+										<motion.span
+											initial={{ opacity: 0.001, y: 14, filter: "blur(6px)" }}
+											animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+											transition={{
+												type: "spring",
+												bounce: 0,
+												duration: 0.7,
+												delay: 0.05 + idx * 0.05,
+											}}
+											className="inline-block">
+											{word}
+										</motion.span>
+										{idx < arr.length - 1 ? " " : null}
+									</React.Fragment>
+								)
+							)}
 						</h1>
 
 						<p className="text-fg-secondary mt-4 max-w-xl text-base leading-relaxed">
@@ -990,296 +1009,334 @@ export default function Preview15Page() {
 						</p>
 
 						<div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-							<Button variant="outline" color="neutral" size="lg">
-								Book a demo
-							</Button>
-							<Button color="primary" size="lg">
-								Start for free
-							</Button>
+							<MotionButton
+								variant="outline"
+								color="neutral"
+								size="lg"
+								whileTap="tap"
+								variants={{
+									tap: {
+										boxShadow: "inset 0px 2px 4px 0px rgba(0, 0, 0, 0.08)",
+									},
+								}}
+								transition={{ type: "spring", bounce: 0, duration: 0.25 }}>
+								<motion.span
+									className="inline-block"
+									variants={{ tap: { scale: 0.97 } }}
+									transition={{ type: "spring", bounce: 0, duration: 0.25 }}>
+									Book a demo
+								</motion.span>
+							</MotionButton>
+							<MotionButton
+								color="primary"
+								size="lg"
+								whileTap="tap"
+								variants={{
+									tap: {
+										boxShadow: "inset 0px 2px 4px 0px rgba(0, 0, 0, 0.25)",
+									},
+								}}
+								transition={{ type: "spring", bounce: 0, duration: 0.25 }}>
+								<motion.span
+									className="inline-block"
+									variants={{ tap: { scale: 0.97 } }}
+									transition={{ type: "spring", bounce: 0, duration: 0.25 }}>
+									Start for free
+								</motion.span>
+							</MotionButton>
 						</div>
 
 						<p className="text-fg-tertiary mt-3 text-xs">
 							Free for teams up to 10 • No card needed
 						</p>
-					</motion.div>
+					</div>
 
 					{/* Hero Interactive Roadmap Showcase */}
-					<motion.div
-						initial={{ opacity: 0, y: 18 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.45, delay: 0.1 }}
-						className="mt-10">
-						<Card className="border-soft bg-primary-accent border p-4 shadow-none sm:p-8">
-							<Card className="border-soft bg-elevation-level1 overflow-hidden border p-0 shadow-md">
-								<div className="border-soft bg-fill1 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-2.5">
-									<div className="flex items-center gap-2.5">
-										<RadianLogo />
-										<Badge color="neutral" variant="outline" size="sm">
-											Q2 2026 Roadmap
-										</Badge>
+					<div className="mt-10">
+						<Card className="border-soft bg-primary-accent overflow-hidden border p-4 shadow-none sm:p-8">
+							<motion.div
+								initial={{ opacity: 1, scale: 0.96, y: 56 }}
+								whileInView={{ opacity: 1, scale: 1, y: 0 }}
+								viewport={{ once: true, amount: 0.15 }}
+								transition={{
+									type: "spring",
+									stiffness: 500,
+									damping: 60,
+									mass: 1,
+								}}>
+								<Card className="border-soft bg-elevation-level1 overflow-hidden border p-0 shadow-md">
+									<div className="border-soft bg-fill1 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-2.5">
+										<div className="flex items-center gap-2.5">
+											<RadianLogo />
+											<Badge color="neutral" variant="outline" size="sm">
+												Q2 2026 Roadmap
+											</Badge>
+										</div>
+
+										<div className="flex items-center gap-2">
+											<InputWrapper size="sm" className="hidden w-48 sm:flex">
+												<IconSlot
+													slot="search"
+													className="text-fg-tertiary size-4 shrink-0"
+												/>
+												<Input
+													value={roadmapSearch}
+													onChange={(e) => setRoadmapSearch(e.target.value)}
+													placeholder="Filter initiatives..."
+													aria-label="Filter roadmap initiatives"
+												/>
+											</InputWrapper>
+
+											<DropdownMenu>
+												<DropdownMenuTrigger asChild>
+													<Button variant="outline" color="neutral" size="xs">
+														<span>All Teams</span>
+														<IconSlot slot="down" />
+													</Button>
+												</DropdownMenuTrigger>
+												<DropdownMenuContent align="end">
+													<DropdownMenuItem>All Teams</DropdownMenuItem>
+													<DropdownMenuItem>Platform</DropdownMenuItem>
+													<DropdownMenuItem>Core</DropdownMenuItem>
+													<DropdownMenuItem>Security</DropdownMenuItem>
+												</DropdownMenuContent>
+											</DropdownMenu>
+
+											<Tooltip>
+												<TooltipTrigger asChild>
+													<IconButton
+														variant="outline"
+														color="neutral"
+														size="xs"
+														aria-label="Share roadmap">
+														<IconSlot slot="upload" />
+													</IconButton>
+												</TooltipTrigger>
+												<TooltipContent withArrow>Share roadmap</TooltipContent>
+											</Tooltip>
+										</div>
 									</div>
 
-									<div className="flex items-center gap-2">
-										<InputWrapper size="sm" className="hidden w-48 sm:flex">
-											<IconSlot
-												slot="search"
-												className="text-fg-tertiary size-4 shrink-0"
-											/>
-											<Input
-												value={roadmapSearch}
-												onChange={(e) => setRoadmapSearch(e.target.value)}
-												placeholder="Filter initiatives..."
-												aria-label="Filter roadmap initiatives"
-											/>
-										</InputWrapper>
+									<Tabs defaultValue="timeline">
+										<div className="border-soft flex flex-wrap items-center justify-between gap-3 border-b px-4 py-2">
+											<TabsList variant="default">
+												<TabsTrigger value="timeline">Timeline</TabsTrigger>
+												<TabsTrigger value="board">Board</TabsTrigger>
+												<TabsTrigger value="list">List</TabsTrigger>
+											</TabsList>
+											<Badge color="success" size="sm">
+												<BadgeDot className="bg-success" />
+												Synced with GitHub
+											</Badge>
+										</div>
 
-										<DropdownMenu>
-											<DropdownMenuTrigger asChild>
-												<Button variant="outline" color="neutral" size="xs">
-													<span>All Teams</span>
-													<IconSlot slot="down" />
-												</Button>
-											</DropdownMenuTrigger>
-											<DropdownMenuContent align="end">
-												<DropdownMenuItem>All Teams</DropdownMenuItem>
-												<DropdownMenuItem>Platform</DropdownMenuItem>
-												<DropdownMenuItem>Core</DropdownMenuItem>
-												<DropdownMenuItem>Security</DropdownMenuItem>
-											</DropdownMenuContent>
-										</DropdownMenu>
-
-										<Tooltip>
-											<TooltipTrigger asChild>
-												<IconButton
-													variant="outline"
-													color="neutral"
-													size="xs"
-													aria-label="Share roadmap">
-													<IconSlot slot="upload" />
-												</IconButton>
-											</TooltipTrigger>
-											<TooltipContent withArrow>Share roadmap</TooltipContent>
-										</Tooltip>
-									</div>
-								</div>
-
-								<Tabs defaultValue="timeline">
-									<div className="border-soft flex flex-wrap items-center justify-between gap-3 border-b px-4 py-2">
-										<TabsList variant="default">
-											<TabsTrigger value="timeline">Timeline</TabsTrigger>
-											<TabsTrigger value="board">Board</TabsTrigger>
-											<TabsTrigger value="list">List</TabsTrigger>
-										</TabsList>
-										<Badge color="success" size="sm">
-											<BadgeDot className="bg-success" />
-											Synced with GitHub
-										</Badge>
-									</div>
-
-									<TabsContent value="timeline" className="mt-0 p-4">
-										<div className="grid gap-4 lg:grid-cols-12">
-											<div className="lg:col-span-8">
-												<ScrollArea className="w-full">
-													<div className="min-w-lg space-y-2.5">
-														{filteredRoadmap.map((item) => {
-															const isSelected =
-																item.id === activeRoadmapItem.id
-															return (
-																<div
-																	key={item.id}
-																	role="button"
-																	tabIndex={0}
-																	onClick={() => setSelectedRoadmapId(item.id)}
-																	onKeyDown={(e) => {
-																		if (e.key === "Enter" || e.key === " ") {
-																			e.preventDefault()
+										<TabsContent value="timeline" className="mt-0 p-4">
+											<div className="grid gap-4 lg:grid-cols-12">
+												<div className="lg:col-span-8">
+													<ScrollArea className="w-full">
+														<div className="min-w-lg space-y-2.5">
+															{filteredRoadmap.map((item) => {
+																const isSelected =
+																	item.id === activeRoadmapItem.id
+																return (
+																	<div
+																		key={item.id}
+																		role="button"
+																		tabIndex={0}
+																		onClick={() =>
 																			setSelectedRoadmapId(item.id)
 																		}
-																	}}
-																	className={cn(
-																		"border-soft hover:bg-fill1 grid cursor-pointer grid-cols-12 items-center gap-3 rounded-lg border p-2.5 transition-colors",
-																		isSelected && "bg-fill1"
-																	)}>
-																	<div className="col-span-5 flex items-center gap-2.5">
-																		<Avatar size="xs" rounded="circle">
-																			<AvatarImage
-																				src={item.avatar}
-																				alt={item.owner}
-																			/>
-																			<AvatarFallback>
-																				{item.initials}
-																			</AvatarFallback>
-																		</Avatar>
-																		<div className="min-w-0">
-																			<p className="text-fg truncate text-xs font-medium">
-																				{item.title}
-																			</p>
-																			<p className="text-fg-tertiary text-xs">
-																				{item.id} • {item.team}
-																			</p>
-																		</div>
-																	</div>
-
-																	<div className="col-span-5">
-																		<div className="bg-fill2 relative h-6 w-full rounded-md">
-																			<div
-																				style={{
-																					left: item.offset,
-																					width: item.span,
-																				}}
-																				className="bg-primary text-primary-fg absolute top-1 bottom-1 flex items-center justify-center rounded-sm px-2 text-xs font-medium">
-																				<span className="truncate">
-																					{item.progress}%
-																				</span>
+																		onKeyDown={(e) => {
+																			if (e.key === "Enter" || e.key === " ") {
+																				e.preventDefault()
+																				setSelectedRoadmapId(item.id)
+																			}
+																		}}
+																		className={cn(
+																			"border-soft hover:bg-fill1 grid cursor-pointer grid-cols-12 items-center gap-3 rounded-lg border p-2.5 transition-colors",
+																			isSelected && "bg-fill1"
+																		)}>
+																		<div className="col-span-5 flex items-center gap-2.5">
+																			<Avatar size="xs" rounded="circle">
+																				<AvatarImage
+																					src={item.avatar}
+																					alt={item.owner}
+																				/>
+																				<AvatarFallback>
+																					{item.initials}
+																				</AvatarFallback>
+																			</Avatar>
+																			<div className="min-w-0">
+																				<p className="text-fg truncate text-xs font-medium">
+																					{item.title}
+																				</p>
+																				<p className="text-fg-tertiary text-xs">
+																					{item.id} • {item.team}
+																				</p>
 																			</div>
 																		</div>
-																	</div>
 
-																	<div className="col-span-2 flex justify-end">
-																		<Badge
-																			size="sm"
-																			color={
-																				item.status === "Shipped"
-																					? "success"
-																					: item.status === "At Risk"
-																						? "warning"
-																						: "primary"
-																			}>
-																			{item.status}
-																		</Badge>
-																	</div>
-																</div>
-															)
-														})}
-													</div>
-													<ScrollBar orientation="horizontal" />
-												</ScrollArea>
-											</div>
+																		<div className="col-span-5">
+																			<div className="bg-fill2 relative h-6 w-full rounded-md">
+																				<div
+																					style={{
+																						left: item.offset,
+																						width: item.span,
+																					}}
+																					className="bg-primary text-primary-fg absolute top-1 bottom-1 flex items-center justify-center rounded-sm px-2 text-xs font-medium">
+																					<span className="truncate">
+																						{item.progress}%
+																					</span>
+																				</div>
+																			</div>
+																		</div>
 
-											<Card className="border-soft bg-fill1 flex flex-col justify-between border p-4 shadow-none lg:col-span-4">
-												<div>
-													<div className="flex items-center justify-between">
-														<Badge color="primary" size="sm">
-															<IconSlot slot="sparkles" />
-															Autopilot Forecast
-														</Badge>
-														<span className="text-fg-tertiary font-mono text-xs">
-															{activeRoadmapItem.id}
-														</span>
-													</div>
-													<h3 className="font-heading text-fg mt-3 text-sm font-semibold">
-														{activeRoadmapItem.title}
-													</h3>
-													<p className="text-fg-secondary mt-1 text-xs">
-														Window: {activeRoadmapItem.window}
-													</p>
-													<div className="mt-4 space-y-1.5">
-														<div className="flex justify-between text-xs">
-															<span className="text-fg-secondary">
-																Completion
-															</span>
-															<span className="text-fg font-medium">
-																{activeRoadmapItem.progress}%
+																		<div className="col-span-2 flex justify-end">
+																			<Badge
+																				size="sm"
+																				color={
+																					item.status === "Shipped"
+																						? "success"
+																						: item.status === "At Risk"
+																							? "warning"
+																							: "primary"
+																				}>
+																				{item.status}
+																			</Badge>
+																		</div>
+																	</div>
+																)
+															})}
+														</div>
+														<ScrollBar orientation="horizontal" />
+													</ScrollArea>
+												</div>
+
+												<Card className="border-soft bg-fill1 flex flex-col justify-between border p-4 shadow-none lg:col-span-4">
+													<div>
+														<div className="flex items-center justify-between">
+															<Badge color="primary" size="sm">
+																<IconSlot slot="sparkles" />
+																Autopilot Forecast
+															</Badge>
+															<span className="text-fg-tertiary font-mono text-xs">
+																{activeRoadmapItem.id}
 															</span>
 														</div>
-														<Progress value={activeRoadmapItem.progress} />
+														<h3 className="font-heading text-fg mt-3 text-sm font-semibold">
+															{activeRoadmapItem.title}
+														</h3>
+														<p className="text-fg-secondary mt-1 text-xs">
+															Window: {activeRoadmapItem.window}
+														</p>
+														<div className="mt-4 space-y-1.5">
+															<div className="flex justify-between text-xs">
+																<span className="text-fg-secondary">
+																	Completion
+																</span>
+																<span className="text-fg font-medium">
+																	{activeRoadmapItem.progress}%
+																</span>
+															</div>
+															<Progress value={activeRoadmapItem.progress} />
+														</div>
 													</div>
-												</div>
 
-												<div className="border-soft mt-4 flex items-center justify-between border-t pt-3">
-													<span className="text-fg-tertiary text-xs">
-														Owner: {activeRoadmapItem.owner}
-													</span>
-													<Button color="primary" size="xs">
-														Open cycle
-													</Button>
-												</div>
-											</Card>
-										</div>
-									</TabsContent>
-
-									<TabsContent value="board" className="mt-0 p-4">
-										<div className="grid gap-3 md:grid-cols-3">
-											{CYCLE_CARDS.map((cycle) => (
-												<Card
-													key={cycle.name}
-													className="border-soft bg-fill1 border p-4 shadow-none">
-													<div className="flex items-center justify-between">
-														<span className="text-fg text-xs font-semibold">
-															{cycle.name}
+													<div className="border-soft mt-4 flex items-center justify-between border-t pt-3">
+														<span className="text-fg-tertiary text-xs">
+															Owner: {activeRoadmapItem.owner}
 														</span>
-														<Badge
-															size="sm"
-															color={
-																cycle.status === "On Track"
-																	? "success"
-																	: cycle.status === "At Risk"
-																		? "warning"
-																		: "primary"
-															}>
-															{cycle.status}
-														</Badge>
+														<Button color="primary" size="xs">
+															Open cycle
+														</Button>
 													</div>
-													<Progress value={cycle.progress} className="mt-3" />
-													<p className="text-fg-tertiary mt-2 text-xs">
-														{cycle.issues}
-													</p>
 												</Card>
-											))}
-										</div>
-									</TabsContent>
+											</div>
+										</TabsContent>
 
-									<TabsContent value="list" className="mt-0">
-										<ScrollArea className="w-full">
-											<Table>
-												<TableHeader>
-													<TableRow>
-														<TableHead>ID</TableHead>
-														<TableHead>Initiative</TableHead>
-														<TableHead>Team</TableHead>
-														<TableHead>Status</TableHead>
-														<TableHead className="text-right">
-															Progress
-														</TableHead>
-													</TableRow>
-												</TableHeader>
-												<TableBody>
-													{filteredRoadmap.map((item) => (
-														<TableRow key={item.id}>
-															<TableCell className="font-mono text-xs">
-																{item.id}
-															</TableCell>
-															<TableCell className="font-medium">
-																{item.title}
-															</TableCell>
-															<TableCell>{item.team}</TableCell>
-															<TableCell>
-																<Badge
-																	size="sm"
-																	color={
-																		item.status === "Shipped"
-																			? "success"
-																			: item.status === "At Risk"
-																				? "warning"
-																				: "primary"
-																	}>
-																	{item.status}
-																</Badge>
-															</TableCell>
-															<TableCell className="text-right font-mono text-xs">
-																{item.progress}%
-															</TableCell>
+										<TabsContent value="board" className="mt-0 p-4">
+											<div className="grid gap-3 md:grid-cols-3">
+												{CYCLE_CARDS.map((cycle) => (
+													<Card
+														key={cycle.name}
+														className="border-soft bg-fill1 border p-4 shadow-none">
+														<div className="flex items-center justify-between">
+															<span className="text-fg text-xs font-semibold">
+																{cycle.name}
+															</span>
+															<Badge
+																size="sm"
+																color={
+																	cycle.status === "On Track"
+																		? "success"
+																		: cycle.status === "At Risk"
+																			? "warning"
+																			: "primary"
+																}>
+																{cycle.status}
+															</Badge>
+														</div>
+														<Progress value={cycle.progress} className="mt-3" />
+														<p className="text-fg-tertiary mt-2 text-xs">
+															{cycle.issues}
+														</p>
+													</Card>
+												))}
+											</div>
+										</TabsContent>
+
+										<TabsContent value="list" className="mt-0">
+											<ScrollArea className="w-full">
+												<Table>
+													<TableHeader>
+														<TableRow>
+															<TableHead>ID</TableHead>
+															<TableHead>Initiative</TableHead>
+															<TableHead>Team</TableHead>
+															<TableHead>Status</TableHead>
+															<TableHead className="text-right">
+																Progress
+															</TableHead>
 														</TableRow>
-													))}
-												</TableBody>
-											</Table>
-											<ScrollBar orientation="horizontal" />
-										</ScrollArea>
-									</TabsContent>
-								</Tabs>
-							</Card>
+													</TableHeader>
+													<TableBody>
+														{filteredRoadmap.map((item) => (
+															<TableRow key={item.id}>
+																<TableCell className="font-mono text-xs">
+																	{item.id}
+																</TableCell>
+																<TableCell className="font-medium">
+																	{item.title}
+																</TableCell>
+																<TableCell>{item.team}</TableCell>
+																<TableCell>
+																	<Badge
+																		size="sm"
+																		color={
+																			item.status === "Shipped"
+																				? "success"
+																				: item.status === "At Risk"
+																					? "warning"
+																					: "primary"
+																		}>
+																		{item.status}
+																	</Badge>
+																</TableCell>
+																<TableCell className="text-right font-mono text-xs">
+																	{item.progress}%
+																</TableCell>
+															</TableRow>
+														))}
+													</TableBody>
+												</Table>
+												<ScrollBar orientation="horizontal" />
+											</ScrollArea>
+										</TabsContent>
+									</Tabs>
+								</Card>
+							</motion.div>
 						</Card>
-					</motion.div>
+					</div>
 
 					{/* Brand Strip */}
 					<div className="mt-14 flex flex-col items-center gap-5">
