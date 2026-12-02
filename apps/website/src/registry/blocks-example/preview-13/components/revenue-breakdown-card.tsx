@@ -140,7 +140,7 @@ export function RevenueBreakdownCard() {
 							<TabsTrigger
 								key={tab}
 								value={tab}
-								className="data-[state=active]:bg-fill2-alpha flex-1 data-[state=active]:drop-shadow-none">
+								className="flex-1 data-[state=active]:drop-shadow-none">
 								{tab}
 							</TabsTrigger>
 						))}

@@ -1165,7 +1165,7 @@ function AgentSidebar({
 						<SidebarMenuButton
 							size="sm"
 							tooltip="New agent"
-							className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
+							className="text-fg-secondary hover:text-fg-secondary! data-[active=true]:text-fg-secondary! group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
 							onClick={() => {
 								onNewAgent()
 								closeMobileSidebar()
@@ -1180,7 +1180,7 @@ function AgentSidebar({
 						<SidebarMenuButton
 							size="sm"
 							tooltip="Automations"
-							className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
+							className="text-fg-secondary hover:text-fg-secondary! data-[active=true]:text-fg-secondary! group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
 							onClick={closeMobileSidebar}>
 							<IconSlot slot="bot" className="text-fg-secondary size-4!" />
 							<span className="group-data-[collapsible=icon]:hidden">
@@ -1192,7 +1192,7 @@ function AgentSidebar({
 						<SidebarMenuButton
 							size="sm"
 							tooltip="Customize"
-							className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
+							className="text-fg-secondary hover:text-fg-secondary! data-[active=true]:text-fg-secondary! group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
 							onClick={closeMobileSidebar}>
 							<IconSlot slot="route" className="text-fg-secondary size-4!" />
 							<span className="group-data-[collapsible=icon]:hidden">
@@ -1236,7 +1236,7 @@ function AgentSidebar({
 														onClick={() => openRepoMenu(repo.id)}
 														onPointerDown={(e) => e.preventDefault()}
 														aria-label={repo.name}
-														className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!">
+														className="text-fg-secondary hover:text-fg-secondary! data-[active=true]:text-fg-secondary! group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!">
 														<IconSlot
 															slot="folder"
 															className="text-fg-secondary size-4"
@@ -1378,7 +1378,7 @@ function AgentSidebar({
 									setThemeMode(themeMode === "dark" ? "light" : "dark")
 								}
 								aria-label="Toggle color theme"
-								className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!">
+								className="text-fg-secondary hover:text-fg-secondary! data-[active=true]:text-fg-secondary! group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!">
 								<IconSlot
 									slot={themeMode === "dark" ? "moon" : "sun"}
 									className="text-fg-secondary size-4!"
@@ -1414,7 +1414,7 @@ function AgentSidebar({
 						<SidebarMenuButton
 							size="sm"
 							tooltip="Support"
-							className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!">
+							className="text-fg-secondary hover:text-fg-secondary! data-[active=true]:text-fg-secondary! group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!">
 							<IconSlot slot="headset" className="text-fg-secondary size-4!" />
 							<span className="group-data-[collapsible=icon]:hidden">
 								Support
@@ -1425,7 +1425,7 @@ function AgentSidebar({
 						<SidebarMenuButton
 							size="sm"
 							tooltip="Settings"
-							className="text-fg-secondary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!">
+							className="text-fg-secondary hover:text-fg-secondary! data-[active=true]:text-fg-secondary! group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!">
 							<IconSlot slot="setting" className="text-fg-secondary size-4!" />
 							<span className="group-data-[collapsible=icon]:hidden">
 								Settings

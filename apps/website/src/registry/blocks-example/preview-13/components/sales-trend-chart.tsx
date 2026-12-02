@@ -365,7 +365,7 @@ export function SalesTrendChart() {
 									<TabsTrigger
 										key={tab}
 										value={tab}
-										className="data-[state=active]:bg-fill2-alpha data-[state=active]:drop-shadow-none">
+										className="data-[state=active]:drop-shadow-none">
 										{tab}
 									</TabsTrigger>
 								))}
