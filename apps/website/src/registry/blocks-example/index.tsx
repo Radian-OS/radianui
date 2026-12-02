@@ -304,6 +304,18 @@ export const Index: Record<string, RegistryItem> = {
     ],
     component: React.lazy(() => import("@/registry/blocks-example/preview-14/page"))
   },
+  "preview-15": {
+    name: "preview-15",
+    type: "block",
+    files: [
+          {
+                "path": "registry/blocks-example/preview-15/page.tsx",
+                "name": "page.tsx",
+                "type": "page"
+          }
+    ],
+    component: React.lazy(() => import("@/registry/blocks-example/preview-15/page"))
+  },
   "reset-email": {
     name: "reset-email",
     type: "block",
