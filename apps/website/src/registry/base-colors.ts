@@ -1,4 +1,4 @@
-export const BASE_COLORS = [
+const STANDARD_BASE_COLORS = [
 	{
 		value: "default",
 		name: "Cool Gray (Default)",
@@ -163,6 +163,21 @@ export const BASE_COLORS = [
 				"--color-fill4-alpha":
 					"color-mix(in srgb, oklch(1 0 0), transparent 80%)",
 			},
+		},
+	},
+] as const
+
+const neutralGray = STANDARD_BASE_COLORS[2]
+
+export const BASE_COLORS = [
+	...STANDARD_BASE_COLORS,
+	{
+		value: "google-neutral",
+		name: "Google Neutral",
+		type: "registry:color",
+		cssVars: {
+			light: { ...neutralGray.cssVars.light, "--color-fg": "#1E1F20" },
+			dark: { ...neutralGray.cssVars.dark, "--color-bg": "#1E1F20" },
 		},
 	},
 ] as const

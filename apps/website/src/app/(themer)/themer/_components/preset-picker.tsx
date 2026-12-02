@@ -14,17 +14,40 @@ import {
 	PopoverTrigger,
 } from "@/styles/default/ui/popover"
 import { ScrollArea } from "@/styles/default/ui/scroll-area"
-import { Info, Search } from "lucide-react"
+import { Check, Info, Search } from "lucide-react"
+import { useThemerPreset } from "@/lib/themer-preset"
+import {
+	isThemerBrandPreset,
+	useThemerBrandPresets,
+} from "@/lib/themer-brand-presets"
+import { STYLES } from "@/registry/styles"
 import { GoogleIcon, NotionIcon, SpotifyIcon, AppleIcon, XIcon } from "./icons"
+
+function BrandFavicon({ domain }: { domain: string }) {
+	return (
+		<img
+			src={`https://www.google.com/s2/favicons?sz=32&domain=${domain}`}
+			alt=""
+			width={16}
+			height={16}
+		/>
+	)
+}
 
 export const THEMER_PRESET_GROUPS = [
 	{
 		group: "Popular Brands",
 		presets: [
+			{ icon: <Info />, title: "Radian Default", value: "radian" },
 			{
 				icon: <GoogleIcon />,
 				title: "Google",
 				value: "google",
+			},
+			{
+				icon: <BrandFavicon domain="wise.com" />,
+				title: "Wise",
+				value: "wise",
 			},
 			{
 				icon: <SpotifyIcon />,
@@ -40,6 +63,16 @@ export const THEMER_PRESET_GROUPS = [
 				icon: <AppleIcon />,
 				title: "Apple",
 				value: "apple",
+			},
+			{
+				icon: <BrandFavicon domain="airbnb.com" />,
+				title: "Airbnb",
+				value: "airbnb",
+			},
+			{
+				icon: <BrandFavicon domain="uber.com" />,
+				title: "Uber",
+				value: "uber",
 			},
 			{
 				icon: <XIcon />,
@@ -81,6 +114,8 @@ function CommandInput() {
 
 export default function PresetPicker() {
 	const placement = useThemerPickerPlacement("start", 20)
+	const [params, setParams] = useThemerPreset()
+	const { activeBrand, applyBrand } = useThemerBrandPresets()
 	return (
 		<Popover>
 			<PopoverTrigger asChild>
@@ -90,7 +125,12 @@ export default function PresetPicker() {
 					color="neutral"
 					className="bg-fill1-alpha w-full justify-between rounded-[10px] p-3 select-none">
 					<span className="font-medium">Theme</span>
-					<span className="text-fg-tertiary">None</span>
+					<span className="text-fg-tertiary">
+						{THEMER_PRESET_GROUPS[0].presets.find(
+							({ value }) => value === activeBrand
+						)?.title ??
+							STYLES.find(({ value }) => value === params.style)?.name}
+					</span>
 				</Button>
 			</PopoverTrigger>
 			<PopoverContent
@@ -101,12 +141,38 @@ export default function PresetPicker() {
 					<CommandList className="max-h-none overflow-visible">
 						<CommandEmpty>No preset found.</CommandEmpty>
 						<ScrollArea className="h-[min(30rem,max(8rem,calc(var(--radix-popover-content-available-height)-3rem)))]">
+							<CommandGroup heading="Styles">
+								{STYLES.map(({ value, name }) => (
+									<CommandItem
+										key={value}
+										value={name}
+										onSelect={() => setParams({ style: value })}>
+										<span>{name}</span>
+										{params.style === value && (
+											<Check
+												className="text-fg-tertiary ml-auto"
+												aria-label="Current style"
+											/>
+										)}
+									</CommandItem>
+								))}
+							</CommandGroup>
 							{THEMER_PRESET_GROUPS.map((group) => (
 								<CommandGroup heading={group.group} key={group.group}>
 									{group.presets.map((preset) => (
-										<CommandItem key={preset.value}>
+										<CommandItem
+											key={preset.value}
+											value={preset.title}
+											disabled={!isThemerBrandPreset(preset.value)}
+											onSelect={() => applyBrand(preset.value)}>
 											{preset.icon}
 											<span>{preset.title}</span>
+											{activeBrand === preset.value && (
+												<Check
+													className="text-fg-tertiary ml-auto"
+													aria-label="Current preset"
+												/>
+											)}
 										</CommandItem>
 									))}
 								</CommandGroup>

@@ -7,3 +7,18 @@ export function useThemerPreset() {
 
 	return [params, setParams] as const
 }
+
+export function getThemerStyleClasses({
+	style,
+	radius,
+	controlRadius,
+}: Pick<
+	ReturnType<typeof useThemerPreset>[0],
+	"style" | "radius" | "controlRadius"
+>) {
+	return [
+		`style-${style}`,
+		...(radius === "default" ? [] : ["style-theme-radius"]),
+		...(controlRadius === "default" ? [] : ["style-theme-control-radius"]),
+	]
+}

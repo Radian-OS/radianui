@@ -960,11 +960,7 @@ function ControlBar() {
 					))}
 				</div>
 
-				<Button
-					type="button"
-					variant="glossy"
-					size="sm"
-					className="rounded-full">
+				<Button type="button" variant="glossy" size="sm">
 					<IconSlot slot="fullscreen" />
 					<span>Full page</span>
 				</Button>

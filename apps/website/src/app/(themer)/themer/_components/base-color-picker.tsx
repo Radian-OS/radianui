@@ -6,6 +6,8 @@ import {
 	ThemerDrawerContext,
 	useThemerPickerPlacement,
 } from "./themer-picker-placement"
+import { getActiveThemerBrandPreset } from "@/lib/themer-brand-presets"
+import { useThemerStore } from "@/lib/themer-store"
 import * as React from "react"
 import { Check, ChevronLeft, Info, Shuffle } from "lucide-react"
 import {
@@ -87,6 +89,7 @@ function resolvePrimaryHex(primaryColorValue?: string): string {
 }
 
 const SWATCH_MAP = {
+	"google-neutral": ["#d4d4d8", "#a1a1aa", "#71717a", "#3f3f46", "#1E1F20"],
 	"warm-gray": ["#d6d3d1", "#a8a29e", "#78716c", "#44403c", "#1c1917"],
 	"neutral-gray": ["#d4d4d8", "#a1a1aa", "#71717a", "#3f3f46", "#18181b"],
 	default: ["#cbd5e1", "#94a3b8", "#64748b", "#334155", "#0f172a"],
@@ -109,6 +112,7 @@ const MODE_TO_BASE: Record<Exclude<BaseMode, "auto">, BaseColorValue> = {
 const BASE_TO_MODE: Record<BaseColorValue, Exclude<BaseMode, "auto">> = {
 	default: "cool",
 	"neutral-gray": "neutral",
+	"google-neutral": "neutral",
 	"warm-gray": "warm",
 }
 
@@ -139,7 +143,11 @@ export default function BaseColorPicker({
 
 	// When primaryColor changes and in auto mode, update base color
 	React.useEffect(() => {
-		if (mode === "auto" && autoColor !== baseColor) {
+		if (
+			mode === "auto" &&
+			autoColor !== baseColor &&
+			!getActiveThemerBrandPreset(useThemerStore.getState().params)
+		) {
 			onBaseColorChangeRef.current(autoColor)
 		}
 	}, [autoColor, mode, baseColor])
@@ -160,11 +168,13 @@ export default function BaseColorPicker({
 	}
 
 	const displayName =
-		baseColor === "warm-gray"
-			? "Warm Grey"
-			: baseColor === "neutral-gray"
-				? "Neutral Grey"
-				: "Cool Grey"
+		baseColor === "google-neutral"
+			? "Google Neutral"
+			: baseColor === "warm-gray"
+				? "Warm Grey"
+				: baseColor === "neutral-gray"
+					? "Neutral Grey"
+					: "Cool Grey"
 
 	const currentSwatches = SWATCH_MAP[baseColor] || SWATCH_MAP.default
 

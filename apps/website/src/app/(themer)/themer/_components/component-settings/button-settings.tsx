@@ -211,7 +211,9 @@ export function ButtonSettings({
 				label="Radius"
 				value={buttonConfig?.radius}
 				defaultLabel={
-					params.style === "default" ? "Themer default" : "Component default"
+					params.style === "default" || params.controlRadius !== "default"
+						? "Themer default"
+						: "Component default"
 				}
 				defaultValue={dimensions?.radius}
 				presetValue={(preset) => BUTTON_RADIUS_PRESETS[preset][size]}

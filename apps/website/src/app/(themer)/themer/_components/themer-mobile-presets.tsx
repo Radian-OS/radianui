@@ -1,8 +1,8 @@
 import { ThemerMobileLock } from "./themer-mobile-lock"
 import { type CSSProperties, useState } from "react"
 import { useTheme } from "next-themes"
-import { ChevronLeft, RotateCcw, Search, Shuffle } from "lucide-react"
-import { IconButton } from "@/styles/default/ui/button"
+import { Check, ChevronLeft, RotateCcw, Search, Shuffle } from "lucide-react"
+import { Button, IconButton } from "@/styles/default/ui/button"
 import { Input } from "@/styles/default/ui/input"
 import { Tabs, TabsList, TabsTrigger } from "@/styles/default/ui/tabs"
 import {
@@ -11,11 +11,17 @@ import {
 	DrawerTitle,
 } from "@/registry/ui/drawer"
 import { useThemerStore } from "@/lib/themer-store"
+import { STYLES } from "@/registry/styles"
+import {
+	isThemerBrandPreset,
+	useThemerBrandPresets,
+} from "@/lib/themer-brand-presets"
+import { cn } from "@/lib/utils"
 import { PRIMARY_COLORS } from "@/registry/primary-colors"
 import { THEMER_PRESET_GROUPS } from "./preset-picker"
 
 type PresetAppearance =
-	| { domain: string; logo: string }
+	| { domain: string; logo?: string }
 	| { colors: readonly [string, string, string, string] }
 
 type Preset = { name: string } & PresetAppearance
@@ -23,6 +29,10 @@ type PresetId =
 	(typeof THEMER_PRESET_GROUPS)[number]["presets"][number]["value"]
 
 const presetAppearance: Record<PresetId, PresetAppearance> = {
+	radian: { colors: ["neutral", "neutral", "neutral", "neutral"] },
+	wise: { domain: "wise.com" },
+	airbnb: { domain: "airbnb.com" },
+	uber: { domain: "uber.com" },
 	google: {
 		domain: "google.com",
 		logo: "technology/icon/google",
@@ -58,6 +68,7 @@ const groups = THEMER_PRESET_GROUPS.map(({ group, presets }) => ({
 	label: group,
 	presets: presets.map(({ title, value }) => ({
 		name: title,
+		value,
 		...presetAppearance[value],
 	})),
 }))
@@ -111,9 +122,14 @@ export function ThemerMobilePresets() {
 	const presetBorder =
 		primary?.cssVars[mode]["--color-primary"] ??
 		(primaryColor.startsWith("#") ? primaryColor : "var(--color-violet-blue)")
-	const [selected, setSelected] = useState("")
+	const { activeBrand, applyBrand } = useThemerBrandPresets()
+	const style = useThemerStore((state) => state.params.style)
+	const setParams = useThemerStore((state) => state.setParams)
 	const [searchOpen, setSearchOpen] = useState(false)
 	const [query, setQuery] = useState("")
+	const visibleStyles = STYLES.filter(({ name }) =>
+		name.toLowerCase().includes(query.trim().toLowerCase())
+	)
 
 	return (
 		<div
@@ -183,6 +199,31 @@ export function ThemerMobilePresets() {
 					onChange={(event) => setQuery(event.target.value)}
 				/>
 			)}
+			{visibleStyles.length > 0 && (
+				<section className="flex flex-col gap-2">
+					<h3 className="text-fg-tertiary text-xs font-medium">Styles</h3>
+					<div className="flex flex-col">
+						{visibleStyles.map(({ value, name }) => (
+							<Button
+								key={value}
+								size="lg"
+								variant="ghost"
+								color="neutral"
+								aria-pressed={style === value}
+								onClick={() => setParams({ style: value })}
+								className={cn(
+									"w-full justify-between px-2 text-sm font-normal",
+									style === value && "bg-fill1-alpha"
+								)}>
+								{name}
+								{style === value && (
+									<Check className="text-fg-tertiary" aria-hidden="true" />
+								)}
+							</Button>
+						))}
+					</div>
+				</section>
+			)}
 			{groups.map(({ label, presets }) => {
 				const visible = presets.filter((preset) =>
 					preset.name.toLowerCase().includes(query.trim().toLowerCase())
@@ -191,7 +232,7 @@ export function ThemerMobilePresets() {
 				return (
 					<section key={label} className="flex flex-col gap-2">
 						<h3 className="text-fg-tertiary text-xs font-medium">{label}</h3>
-						<Tabs value={selected} onValueChange={setSelected}>
+						<Tabs value={activeBrand ?? ""} onValueChange={applyBrand}>
 							<TabsList
 								aria-label={label}
 								variant="ghost"
@@ -199,10 +240,19 @@ export function ThemerMobilePresets() {
 								{visible.map((preset) => (
 									<TabsTrigger
 										key={preset.name}
-										value={preset.name}
+										value={preset.value}
+										disabled={!isThemerBrandPreset(preset.value)}
 										className="text-fg-secondary data-[state=active]:bg-bg data-[state=active]:text-fg flex h-auto flex-col gap-1 rounded-[10px] border border-transparent px-4 py-2.5 text-xs leading-tight font-medium focus-visible:border-(--preset-border) focus-visible:ring-0 data-[state=active]:rounded-[10px] data-[state=active]:border-(--preset-border)">
 										<PresetIcon preset={preset} />
-										<span className="text-center">{preset.name}</span>
+										<span className="flex items-center gap-1 text-center">
+											{preset.name}
+											{activeBrand === preset.value && (
+												<Check
+													className="size-3.5"
+													aria-label="Current preset"
+												/>
+											)}
+										</span>
 									</TabsTrigger>
 								))}
 							</TabsList>

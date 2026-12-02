@@ -27,6 +27,20 @@ export type FontValue = string
 
 export const FONTS: readonly FontItem[] = [
 	{
+		value: "google-sans",
+		name: "Google Sans",
+		type: "registry:font",
+		category: "sans-serif",
+		font: {
+			family: "'Google Sans', sans-serif",
+			provider: "google",
+			subsets: ["latin"],
+			import: "Google_Sans",
+			googleFontsUrl:
+				"https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap",
+		},
+	},
+	{
 		value: "inter",
 		name: "Inter",
 		type: "registry:font",

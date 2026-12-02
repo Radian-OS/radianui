@@ -11,6 +11,28 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@layer base {
+  .style-sera.style-theme-control-radius
+    :is(.cn-btn-size-xs, .cn-btn-size-sm, .cn-icon-btn-size-xs, .cn-icon-btn-size-sm,
+        .cn-badge-size-sm, .cn-badge-size-md, .cn-badge-size-lg) {
+    border-radius: var(--radius-control-md);
+  }
+
+  .style-sera.style-theme-control-radius
+    :is(.cn-btn-size-md, .cn-btn-size-lg, .cn-btn-size-xl, .cn-btn-size-2xl,
+        .cn-icon-btn-size-md, .cn-icon-btn-size-lg, .cn-icon-btn-size-xl, .cn-icon-btn-size-2xl) {
+    border-radius: var(--radius-control-lg);
+  }
+
+  .style-sera.style-theme-radius .cn-compact-btn {
+    border-radius: var(--radius-md);
+  }
+
+  .style-sera.style-theme-radius .cn-card {
+    border-radius: var(--radius-xl);
+  }
+}
+
 @theme {
   /* primary */
   --color-primary: oklch(0.144 0.0028 247.09);

@@ -6,7 +6,7 @@ import {
 	useRef,
 } from "react"
 import { useTheme } from "next-themes"
-import { useThemerPreset } from "@/lib/themer-preset"
+import { getThemerStyleClasses, useThemerPreset } from "@/lib/themer-preset"
 import { buildRegistryConfig } from "@/registry/config"
 
 export type PreviewDimensions = {
@@ -48,7 +48,7 @@ export function ComponentPreview({
 					...cssVars.theme,
 				} as CSSProperties
 			}
-			className={`style-${params.style} border-soft bg-bg relative flex min-h-[104px] items-center justify-center gap-2 rounded-lg border p-4`}>
+			className={`${getThemerStyleClasses(params).join(" ")} border-soft bg-bg relative flex min-h-[104px] items-center justify-center gap-2 rounded-lg border p-4`}>
 			{children}
 			{defaultSample && (
 				<div

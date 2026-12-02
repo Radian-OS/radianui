@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useState } from "react"
 import { useTheme } from "next-themes"
-import { useThemerPreset } from "@/lib/themer-preset"
+import { getThemerStyleClasses, useThemerPreset } from "@/lib/themer-preset"
 import { buildRegistryConfig } from "@/registry/config"
 import { FONTS, type Font } from "@/registry/fonts"
 import { IconLibraryProvider } from "@/registry/icon/icon-library"
@@ -99,8 +99,8 @@ export function PreviewClient({ children }: { children: React.ReactNode }) {
 		style.textContent = buildThemerCssText(config?.cssVars)
 
 		removeManagedBodyClasses(document.body)
-		document.body.classList.add(`style-${params.style}`)
-	}, [config, params.style, params.density])
+		document.body.classList.add(...getThemerStyleClasses(params))
+	}, [config, params])
 
 	useFontLoader(selectedHeadingFont, "--font-heading")
 	useFontLoader(selectedBodyFont, "--font-body")
