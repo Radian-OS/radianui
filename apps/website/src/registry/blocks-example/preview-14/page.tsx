@@ -1051,7 +1051,7 @@ function AgentSidebar({
 				} as React.CSSProperties
 			}>
 			{/* Top Account Switcher + Collapse Trigger */}
-			<SidebarHeader className="gap-3 p-0 group-data-[collapsible=icon]:items-center">
+			<SidebarHeader className="gap-3 p-0 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:gap-2">
 				<div className="group/header relative flex items-center justify-between gap-1 group-data-[collapsible=icon]:justify-center">
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
@@ -1109,7 +1109,7 @@ function AgentSidebar({
 					</IconButton>
 				</div>
 
-				<Divider className="mx-auto hidden w-6 group-data-[collapsible=icon]:block" />
+				<Divider className="mx-auto hidden w-[42px]! group-data-[collapsible=icon]:block" />
 
 				{/* Quick Search (desktop only) */}
 				<InputWrapper
@@ -1157,7 +1157,7 @@ function AgentSidebar({
 					</TooltipContent>
 				</Tooltip>
 
-				<Divider className="mx-auto hidden w-6 group-data-[collapsible=icon]:block" />
+				<Divider className="mx-auto hidden w-[42px]! group-data-[collapsible=icon]:block" />
 
 				{/* Quick Agent Actions */}
 				<SidebarMenu className="gap-0.5 group-data-[collapsible=icon]:items-center">
@@ -1203,10 +1203,10 @@ function AgentSidebar({
 				</SidebarMenu>
 			</SidebarHeader>
 
-			<Divider className="mx-auto my-2 hidden w-6 group-data-[collapsible=icon]:block" />
+			<Divider className="mx-auto my-2 hidden w-[42px]! group-data-[collapsible=icon]:block" />
 
 			{/* Scrollable Repositories & Threads */}
-			<SidebarContent className="px-0 pt-6 pb-6 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:pt-2 group-data-[collapsible=icon]:pb-2">
+			<SidebarContent className="px-0 pt-6 pb-6 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:pt-0 group-data-[collapsible=icon]:pb-2">
 				<ScrollArea className="h-full pr-1 group-data-[collapsible=icon]:pr-0 [&_[data-slot=scroll-area-viewport]>div]:block! [&_[data-slot=scroll-area-viewport]>div]:w-full!">
 					<SidebarGroup className="w-full min-w-0 gap-1 p-0 group-data-[collapsible=icon]:gap-0 group-data-[state=collapsed]:px-0">
 						<SidebarGroupLabel className="text-fg-secondary px-2 py-1 text-xs font-medium group-data-[collapsible=icon]:hidden">
@@ -1363,7 +1363,7 @@ function AgentSidebar({
 			</SidebarContent>
 
 			{/* Footer Theme Switch, Links & Workspace Upgrade Card */}
-			<SidebarFooter className="gap-2.5 p-0 pt-2 group-data-[collapsible=icon]:items-center">
+			<SidebarFooter className="gap-2.5 p-0 pt-2 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:gap-2">
 				{isCollapsed ? (
 					<SidebarMenu className="gap-0.5 group-data-[collapsible=icon]:items-center">
 						<SidebarMenuItem>
@@ -1434,7 +1434,7 @@ function AgentSidebar({
 					</SidebarMenuItem>
 				</SidebarMenu>
 
-				<Divider className="mx-auto hidden w-6 group-data-[collapsible=icon]:block" />
+				<Divider className="mx-auto hidden w-[42px]! group-data-[collapsible=icon]:block" />
 
 				{isCollapsed ? (
 					<div className="flex justify-center">{workspaceSwitcherDropdown}</div>
