@@ -625,14 +625,14 @@ export default function Preview15Page() {
 														href="#top"
 														className="rounded-lg p-2">
 														<div className="flex items-center gap-2">
-															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
 																<svg
-																	width="16"
-																	height="16"
+																	width="18"
+																	height="18"
 																	viewBox="0 0 16 16"
 																	fill="none"
 																	aria-hidden="true"
-																	className="size-4">
+																	className="size-[18px]">
 																	<rect
 																		x="2"
 																		y="2"
@@ -736,8 +736,11 @@ export default function Preview15Page() {
 														href="#workflow"
 														className="rounded-lg p-2">
 														<div className="flex items-center gap-2">
-															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
-																<IconSlot slot={item.icon} className="size-4" />
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
+																<IconSlot
+																	slot={item.icon}
+																	className="size-[18px]"
+																/>
 															</span>
 															<div className="flex flex-col gap-1">
 																<div className="text-fg text-sm leading-tight font-medium">
@@ -786,8 +789,11 @@ export default function Preview15Page() {
 														href="#sync"
 														className="rounded-lg p-2">
 														<div className="flex items-center gap-2">
-															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
-																<IconSlot slot={item.icon} className="size-4" />
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
+																<IconSlot
+																	slot={item.icon}
+																	className="size-[18px]"
+																/>
 															</span>
 															<div className="flex flex-col gap-1">
 																<div className="flex items-center gap-1.5 text-sm leading-tight font-medium">
@@ -860,8 +866,11 @@ export default function Preview15Page() {
 														href="#changelog"
 														className="rounded-lg p-2">
 														<div className="flex items-center gap-2">
-															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
-																<IconSlot slot={item.icon} className="size-4" />
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
+																<IconSlot
+																	slot={item.icon}
+																	className="size-[18px]"
+																/>
 															</span>
 															<div className="flex flex-col gap-1">
 																<div className="flex items-center gap-1.5 text-sm leading-tight font-medium">
@@ -914,8 +923,11 @@ export default function Preview15Page() {
 														href="#faq"
 														className="rounded-lg p-2">
 														<div className="flex items-center gap-2">
-															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
-																<IconSlot slot={item.icon} className="size-4" />
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
+																<IconSlot
+																	slot={item.icon}
+																	className="size-[18px]"
+																/>
 															</span>
 															<div className="flex flex-col gap-1">
 																<div className="text-fg text-sm leading-tight font-medium">
@@ -996,8 +1008,11 @@ export default function Preview15Page() {
 														href="#stories"
 														className="rounded-lg p-2">
 														<div className="flex items-center gap-2">
-															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
-																<IconSlot slot={item.icon} className="size-4" />
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
+																<IconSlot
+																	slot={item.icon}
+																	className="size-[18px]"
+																/>
 															</span>
 															<div className="flex flex-col gap-1">
 																<div className="text-fg text-sm leading-tight font-medium">
@@ -1047,8 +1062,11 @@ export default function Preview15Page() {
 														href="#faq"
 														className="rounded-lg p-2">
 														<div className="flex items-center gap-2">
-															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
-																<IconSlot slot={item.icon} className="size-4" />
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
+																<IconSlot
+																	slot={item.icon}
+																	className="size-[18px]"
+																/>
 															</span>
 															<div className="flex flex-col gap-1">
 																<div className="flex items-center gap-1.5 text-sm leading-tight font-medium">
