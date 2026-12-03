@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { motion } from "motion/react"
+import { motion, useAnimationFrame, useMotionValue } from "motion/react"
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { cn } from "@/lib/utils"
 import { IconSlot } from "@/registry/icon/icon-library"
@@ -12,8 +12,8 @@ import {
 	AccordionTrigger,
 } from "@/registry/ui/accordion"
 import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar"
-import { Badge, BadgeDot } from "@/registry/ui/badge"
-import { Button, IconButton } from "@/registry/ui/button"
+import { Badge, BadgeDot } from "@/components/ui/badge"
+import { Button, IconButton } from "@/components/ui/button"
 import {
 	Card,
 	CardContent,
@@ -57,6 +57,8 @@ import {
 } from "@/registry/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
+
+const MotionButton = motion.create(Button)
 
 function RadianLogo({ className }: { className?: string }) {
 	const gradId = React.useId()
@@ -208,34 +210,46 @@ const ROADMAP_ITEMS = [
 
 const BRAND_LOGOS = [
 	{
-		name: "Vercel",
-		light:
-			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/neutral/dev/wordmark/vercel.svg",
-		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/neutral/dev/wordmark/vercel.svg",
-	},
-	{
 		name: "Linear",
 		light:
-			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/neutral/productivity/wordmark/linear.svg",
-		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/neutral/productivity/wordmark/linear.svg",
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/colored/productivity-work/wordmark/linear.svg",
+		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/productivity-work/wordmark/linear.svg",
 	},
 	{
-		name: "Supabase",
+		name: "GitHub",
 		light:
-			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/neutral/dev/wordmark/supabase.svg",
-		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/neutral/dev/wordmark/supabase.svg",
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/colored/development/wordmark/github.svg",
+		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/development/wordmark/github.svg",
 	},
 	{
-		name: "Raycast",
+		name: "PayPal",
 		light:
-			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/neutral/productivity/wordmark/raycast.svg",
-		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/neutral/productivity/wordmark/raycast.svg",
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/colored/finance-payments/wordmark/paypal.svg",
+		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/finance-payments/wordmark/paypal.svg",
 	},
 	{
-		name: "Resend",
+		name: "Airtable",
 		light:
-			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/neutral/dev/wordmark/resend.svg",
-		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/neutral/dev/wordmark/resend.svg",
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/colored/productivity-work/wordmark/airtable.svg",
+		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/productivity-work/wordmark/airtable.svg",
+	},
+	{
+		name: "ClickUp",
+		light:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/colored/productivity-work/wordmark/clickup.svg",
+		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/productivity-work/wordmark/clickup.svg",
+	},
+	{
+		name: "Next.js",
+		light:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/colored/frameworks/wordmark/nextjs.svg",
+		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/frameworks/wordmark/nextjs.svg",
+	},
+	{
+		name: "VS Code",
+		light:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/colored/technology/wordmark/vs-code.svg",
+		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/technology/wordmark/vs-code.svg",
 	},
 ]
 
@@ -304,191 +318,267 @@ const VELOCITY_CONFIG: ChartConfig = {
 }
 
 const METRICS = [
-	{ value: "4,000+", label: "Active shipping teams" },
-	{ value: "62%", label: "Faster cycle planning" },
-	{ value: "2.4x", label: "More predictable releases" },
-	{ value: "99.98%", label: "Sync & webhook uptime" },
+	{ value: "4,000+", label: "product teams plan in Ondrel" },
+	{ value: "38%", label: "fewer status meetings in the first quarter" },
+	{ value: "2.4x", label: "faster from request to release" },
+	{ value: "99.99%", label: "uptime over the last 12 months" },
 ]
 
 const CASE_STUDIES = [
 	{
-		company: "Northstar",
-		title: "How Northstar cut weekly planning meetings by 4 hours per squad.",
-		metric: "-68% meeting time",
-		avatar:
-			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/3.png",
-		author: "Elena Vance, VP Product",
+		company: "Kettlebrook",
+		industry: "Fintech",
+		title: "Kettlebrook cut its release cycle from six weeks to two.",
+		metricValue: "3x",
+		metricLabel: "more releases per quarter",
 	},
 	{
-		company: "Kinetix",
-		title:
-			"Shipping 38 consecutive weekly releases with zero slipped milestones.",
-		metric: "38-week streak",
-		avatar:
-			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/4.png",
-		author: "Marcus Reid, CTO",
+		company: "Larchway",
+		industry: "Logistics software",
+		title: "Larchway replaced four tools and a Monday meeting.",
+		metricValue: "4 → 1",
+		metricLabel: "tools replaced",
 	},
 	{
-		company: "LatticeFlow",
-		title: "Connecting 120 engineers across 6 time zones to one live roadmap.",
-		metric: "120+ engineers",
-		avatar:
-			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/5.png",
-		author: "Priya Nair, Head of Eng",
+		company: "Quillmere",
+		industry: "Healthcare software",
+		title: "Quillmere answers every customer request within a week.",
+		metricValue: "92%",
+		metricLabel: "of requests answered in 7 days",
 	},
 ]
 
 const PRICING_TIERS = [
 	{
 		name: "Free",
-		monthly: "$0",
-		annual: "$0",
-		description: "For small teams getting their first roadmap live.",
-		cta: "Get started",
+		price: "$0",
+		period: "free forever",
+		description: "For small teams getting organised.",
+		cta: "Start for free",
 		popular: false,
 		features: [
-			"Up to 5 team members",
-			"Unlimited roadmaps & cycles",
-			"GitHub & Slack integration",
+			"Up to 10 members",
+			"Unlimited requests",
+			"One roadmap and timeline",
+			"Weekly update drafts",
 			"Community support",
 		],
 	},
 	{
-		name: "Starter",
-		monthly: "$12",
-		annual: "$10",
-		description: "For growing product teams shipping every week.",
-		cta: "Start free trial",
+		name: "Team",
+		price: "$10",
+		period: "per member / month",
+		description: "For product teams that ship every week.",
+		cta: "Start a free trial",
 		popular: true,
 		features: [
-			"Unlimited team members",
-			"Automated cycle digests",
-			"Custom release notes",
-			"Priority email support",
+			"Everything in Free",
+			"Unlimited roadmaps and timelines",
+			"Dependencies and date shifting",
+			"Free guest access",
+			"Help desk and chat intake",
 		],
 	},
 	{
 		name: "Business",
-		monthly: "$24",
-		annual: "$20",
-		description: "For multi-squad orgs managing cross-team dependencies.",
-		cta: "Start free trial",
+		price: "$18",
+		period: "per member / month",
+		description: "For companies running many teams at once.",
+		cta: "Start a free trial",
 		popular: false,
 		features: [
-			"Cross-team dependency graph",
-			"Velocity & scope analytics",
-			"Guest stakeholder views",
-			"SAML SSO & audit logs",
+			"Everything in Team",
+			"Single sign-on (SAML)",
+			"Portfolio view across teams",
+			"Advanced permissions",
+			"Priority support",
 		],
 	},
 	{
 		name: "Enterprise",
-		monthly: "Custom",
-		annual: "Custom",
-		description: "For organizations requiring dedicated governance and SLAs.",
-		cta: "Contact sales",
+		price: "Custom",
+		period: "annual contract",
+		description: "For large organisations with security reviews.",
+		cta: "Talk to sales",
 		popular: false,
 		features: [
-			"SCIM provisioning & DPA",
-			"Dedicated solutions engineer",
-			"99.99% uptime SLA",
-			"Custom retention policies",
+			"Everything in Business",
+			"Audit log and data residency",
+			"A dedicated success manager",
+			"Custom contract and invoicing",
+			"99.9% uptime SLA",
 		],
 	},
 ]
 
 const FAQ_ITEMS = [
 	{
+		value: "free",
+		question: "Is the free plan really free?",
+		answer:
+			"Yes. Up to 10 members can use Ondrel with unlimited requests, one roadmap and timeline, and weekly update drafts at no cost.",
+	},
+	{
+		value: "guests",
+		question: "Do guests count as paid members?",
+		answer:
+			"No. Guest viewers and read-only stakeholders are free on Team, Business, and Enterprise plans.",
+	},
+	{
 		value: "import",
-		question: "Can we import existing issues from Linear or Jira?",
+		question: "Can we import from our current tool?",
 		answer:
 			"Yes. Ondrel includes one-click importers for Linear, Jira, and GitHub Issues, preserving assignees, labels, comments, and cycle history.",
 	},
 	{
-		value: "pricing",
-		question: "How does per-member pricing work as we grow?",
+		value: "data",
+		question: "Where is our data stored?",
 		answer:
-			"You only pay for active editors. Read-only stakeholders, executives, and guest viewers are always free.",
+			"Your workspace data is encrypted in transit and at rest, with EU and US data residency options available on Enterprise.",
 	},
 	{
-		value: "sync",
-		question: "Is GitHub sync bi-directional?",
+		value: "plans",
+		question: "Can we change plans later?",
 		answer:
-			"Yes. Linking a pull request automatically updates the issue state when PRs open, pass CI, or merge to main.",
+			"Yes. You can upgrade, downgrade, or switch billing at any time from your workspace settings.",
 	},
 	{
-		value: "security",
-		question: "What security certifications does Ondrel hold?",
+		value: "discounts",
+		question: "Do you offer discounts?",
 		answer:
-			"Ondrel is SOC 2 Type II certified, encrypts all data in transit and at rest, and supports SAML SSO and SCIM on Business and Enterprise plans.",
-	},
-	{
-		value: "trial",
-		question: "Is there a free trial for paid plans?",
-		answer:
-			"Every workspace starts with a 14-day free trial of Business features with no credit card required.",
+			"We offer discounts for early-stage startups, non-profits, and annual commitments. Reach out to our team for details.",
 	},
 ]
 
 const CHANGELOG_RELEASES = [
 	{
-		date: "May 14, 2026",
-		badge: "v2.4",
-		title: "Cycle Autopilot & Risk Forecasting",
+		date: "Sep 22, 2026",
+		badge: "v 3.0",
+		status: "New",
+		title: "Weekly updates that write themselves",
 		description:
-			"Automatically surface blocked dependencies and scope creep 72 hours before a sprint ends.",
+			"Ondrel now drafts a Friday update from the week's progress, blockers and shipped work. Review it, change a line, send it.",
 	},
 	{
-		date: "May 7, 2026",
-		badge: "v2.3",
-		title: "Bi-directional Slack Thread Triage",
+		date: "Sep 15, 2026",
+		badge: "v 2.14",
+		status: "New",
+		title: "Timeline dependencies",
 		description:
-			"Turn any Slack message into a tracked roadmap item with live status synced back to the thread.",
+			"Link two projects and moving one date shifts everything downstream, with a clear note to every owner affected.",
 	},
 	{
-		date: "Apr 29, 2026",
-		badge: "v2.2",
-		title: "Custom Stakeholder Portal",
+		date: "Sep 8, 2026",
+		badge: "v 2.13",
+		status: "Improved",
+		title: "A request inbox for support teams",
 		description:
-			"Share live milestone progress with customers and leadership without exposing internal backlog noise.",
+			"Forward tickets from your help desk and Ondrel groups duplicates, counts votes and links them to the roadmap.",
 	},
 	{
-		date: "Apr 21, 2026",
-		badge: "v2.1",
-		title: "Instant Release Note Drafting",
+		date: "Aug 28, 2026",
+		badge: "v 2.12",
+		status: "Improved",
+		title: "Search that keeps up with you",
 		description:
-			"Generate clean customer-facing changelogs directly from merged pull requests and closed cycles.",
+			"Results now arrive in under 80 ms and search understands filters like owner:maya or due:next week.",
 	},
 ]
 
-export default function Preview15Page() {
-	const [roadmapSearch, setRoadmapSearch] = React.useState("")
-	const [selectedRoadmapId, setSelectedRoadmapId] = React.useState(
-		ROADMAP_ITEMS[0].id
-	)
-	const [billingCycle, setBillingCycle] = React.useState<"monthly" | "annual">(
-		"monthly"
-	)
+const WORKFLOW_STEPS = [
+	{ id: "workflow-collect", label: "Collect requests" },
+	{ id: "workflow-plan", label: "Plan the roadmap" },
+	{ id: "workflow-track", label: "Track the work" },
+	{ id: "workflow-ship", label: "Ship and share" },
+] as const
 
-	const filteredRoadmap = React.useMemo(() => {
-		const q = roadmapSearch.trim().toLowerCase()
-		if (!q) return ROADMAP_ITEMS
-		return ROADMAP_ITEMS.filter(
-			(item) =>
-				item.title.toLowerCase().includes(q) ||
-				item.team.toLowerCase().includes(q) ||
-				item.id.toLowerCase().includes(q)
-		)
-	}, [roadmapSearch])
+function BrandMarquee() {
+	const x = useMotionValue(0)
+	const isHovered = React.useRef(false)
+	const trackRef = React.useRef<HTMLDivElement>(null)
 
-	const activeRoadmapItem =
-		ROADMAP_ITEMS.find((i) => i.id === selectedRoadmapId) ?? ROADMAP_ITEMS[0]
+	useAnimationFrame((_, delta) => {
+		if (isHovered.current || !trackRef.current) return
+		const halfWidth = trackRef.current.scrollWidth / 2
+		if (halfWidth <= 0) return
+
+		const current = x.get()
+		let next = current - (32 * delta) / 1000
+		if (Math.abs(next) >= halfWidth) {
+			next += halfWidth
+		}
+		x.set(next)
+	})
 
 	return (
-		<div className="bg-bg text-fg font-body min-h-screen w-full overflow-x-hidden">
+		<div
+			className="w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] py-1"
+			onMouseEnter={() => {
+				isHovered.current = true
+			}}
+			onMouseLeave={() => {
+				isHovered.current = false
+			}}>
+			<motion.div
+				ref={trackRef}
+				style={{ x }}
+				className="flex w-max will-change-transform">
+				{[0, 1].map((trackIdx) => (
+					<div
+						key={trackIdx}
+						className="flex shrink-0 items-center gap-12 pr-12">
+						{BRAND_LOGOS.map((brand) => (
+							<div
+								key={`${trackIdx}-${brand.name}`}
+								className="h-12 shrink-0 opacity-80">
+								<img
+									src={brand.light}
+									alt={brand.name}
+									className="h-12 w-auto dark:hidden"
+								/>
+								<img
+									src={brand.dark}
+									alt={brand.name}
+									className="hidden h-12 w-auto dark:block"
+								/>
+							</div>
+						))}
+					</div>
+				))}
+			</motion.div>
+		</div>
+	)
+}
+
+export default function Preview15Page() {
+	const [activeWorkflowIdx, setActiveWorkflowIdx] = React.useState(0)
+
+	React.useEffect(() => {
+		const elements = WORKFLOW_STEPS.map((s) => document.getElementById(s.id))
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (entry.isIntersecting) {
+						const idx = WORKFLOW_STEPS.findIndex(
+							(s) => s.id === entry.target.id
+						)
+						if (idx !== -1) setActiveWorkflowIdx(idx)
+					}
+				}
+			},
+			{ rootMargin: "-25% 0px -55% 0px", threshold: 0 }
+		)
+		for (const el of elements) {
+			if (el) observer.observe(el)
+		}
+		return () => observer.disconnect()
+	}, [])
+
+	return (
+		<div className="bg-bg text-fg font-body min-h-screen w-full overflow-x-clip">
 			{/* Top Navbar */}
 			<header className="border-soft bg-bg sticky top-0 z-30 border-b">
-				<div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+				<div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 xl:px-0">
 					<a href="#top" className="inline-flex shrink-0 items-center">
 						<RadianLogo />
 					</a>
@@ -499,59 +589,104 @@ export default function Preview15Page() {
 								<NavigationMenuTrigger>Template</NavigationMenuTrigger>
 								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg">
 									<div className="grid w-fit max-w-[calc(100vw-2rem)] grid-cols-1 gap-2 p-2 sm:grid-cols-[300px_231px]">
-										<div className="flex flex-col gap-0.5">
+										<div className="flex flex-col gap-2 pb-3">
 											<span className="text-fg-tertiary px-2 py-1 text-xs font-medium">
 												Pages
 											</span>
-											{[
-												{
-													title: "Hero 1",
-													desc: "Explore a different Hero Variant.",
-												},
-												{
-													title: "Hero 2",
-													desc: "Explore a different Hero Variant.",
-												},
-												{
-													title: "Hero 3",
-													desc: "Explore a different Hero Variant.",
-												},
-												{
-													title: "Hero 4",
-													desc: "Explore a different Hero Variant.",
-												},
-												{
-													title: "Waitlist",
-													desc: "Explore the Waitlist Page.",
-												},
-												{
-													title: "404",
-													desc: "Explore the 404 Page.",
-												},
-											].map((item) => (
-												<NavigationMenuLink
-													key={item.title}
-													href="#top"
-													className="rounded-lg p-2">
-													<div className="flex items-start gap-2.5">
-														<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-8 shrink-0 items-center justify-center rounded-md border">
-															<IconSlot slot="box" className="size-4" />
-														</span>
-														<div>
-															<div className="text-fg text-sm leading-tight font-medium">
-																{item.title}
+											<div className="flex flex-col">
+												{[
+													{
+														title: "Hero 1",
+														desc: "Explore a different Hero Variant.",
+													},
+													{
+														title: "Hero 2",
+														desc: "Explore a different Hero Variant.",
+													},
+													{
+														title: "Hero 3",
+														desc: "Explore a different Hero Variant.",
+													},
+													{
+														title: "Hero 4",
+														desc: "Explore a different Hero Variant.",
+													},
+													{
+														title: "Waitlist",
+														desc: "Explore the Waitlist Page.",
+													},
+													{
+														title: "404",
+														desc: "Explore the 404 Page.",
+													},
+												].map((item) => (
+													<NavigationMenuLink
+														key={item.title}
+														href="#top"
+														className="rounded-lg p-2">
+														<div className="flex items-center gap-2">
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
+																<svg
+																	width="16"
+																	height="16"
+																	viewBox="0 0 16 16"
+																	fill="none"
+																	aria-hidden="true"
+																	className="size-4">
+																	<rect
+																		x="2"
+																		y="2"
+																		width="5"
+																		height="5"
+																		rx="1.2"
+																		stroke="currentColor"
+																		strokeWidth="1.4"
+																	/>
+																	<rect
+																		x="9"
+																		y="2"
+																		width="5"
+																		height="5"
+																		rx="1.2"
+																		stroke="currentColor"
+																		strokeWidth="1.4"
+																	/>
+																	<rect
+																		x="2"
+																		y="9"
+																		width="5"
+																		height="5"
+																		rx="1.2"
+																		stroke="currentColor"
+																		strokeWidth="1.4"
+																	/>
+																	<rect
+																		x="9"
+																		y="9"
+																		width="5"
+																		height="5"
+																		rx="1.2"
+																		stroke="currentColor"
+																		strokeWidth="1.4"
+																	/>
+																</svg>
+															</span>
+															<div className="flex flex-col gap-1">
+																<div className="text-fg text-sm leading-tight font-medium">
+																	{item.title}
+																</div>
+																<p className="text-fg-secondary text-xs leading-snug">
+																	{item.desc}
+																</p>
 															</div>
-															<p className="text-fg-secondary text-xs leading-snug">
-																{item.desc}
-															</p>
 														</div>
-													</div>
-												</NavigationMenuLink>
-											))}
+													</NavigationMenuLink>
+												))}
+											</div>
 										</div>
-										<Card className="border-soft bg-fill1 flex h-[336px] w-[231px] flex-col justify-between overflow-hidden rounded-lg border p-2 shadow-none">
+										<Card className="border-soft bg-fill1 flex h-full w-[231px] flex-col justify-between gap-2 overflow-hidden rounded-lg border p-2 shadow-none">
 											<div className="bg-fill2 flex-1 rounded-lg" />
-											<div className="pt-2">
+											<div>
 												<div className="text-fg text-sm font-semibold">
 													Get Template
 												</div>
@@ -568,110 +703,114 @@ export default function Preview15Page() {
 							<NavigationMenuItem>
 								<NavigationMenuTrigger>Platform</NavigationMenuTrigger>
 								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg">
-									<div className="grid w-fit max-w-[calc(100vw-2rem)] grid-cols-1 gap-2 p-2 lg:grid-cols-[240px_240px_231px]">
-										<div className="flex flex-col gap-0.5">
+									<div className="grid w-fit max-w-[calc(100vw-2rem)] grid-cols-1 gap-2 p-2 lg:grid-cols-[300px_300px_220px]">
+										<div className="flex flex-col gap-2 pb-3">
 											<span className="text-fg-tertiary px-2 py-1 text-xs font-medium">
 												Product
 											</span>
-											{[
-												{
-													title: "Overview",
-													desc: "Explore what Radian offers.",
-													icon: "info" as const,
-												},
-												{
-													title: "Integrations",
-													desc: "Connect tools and sync data.",
-													icon: "link" as const,
-												},
-												{
-													title: "Pricing",
-													desc: "Review plans, usage, and costs.",
-													icon: "bar-chart" as const,
-												},
-												{
-													title: "Download",
-													desc: "Get the native desktop app.",
-													icon: "upload" as const,
-												},
-											].map((item) => (
-												<NavigationMenuLink
-													key={item.title}
-													href="#workflow"
-													className="rounded-lg p-2">
-													<div className="flex items-start gap-2.5">
-														<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-8 shrink-0 items-center justify-center rounded-md border">
-															<IconSlot slot={item.icon} className="size-4" />
-														</span>
-														<div>
-															<div className="text-fg text-sm leading-tight font-medium">
-																{item.title}
+											<div className="flex flex-col">
+												{[
+													{
+														title: "Overview",
+														desc: "Explore what Radian offers.",
+														icon: "info" as const,
+													},
+													{
+														title: "Integrations",
+														desc: "Connect tools and sync data.",
+														icon: "link" as const,
+													},
+													{
+														title: "Pricing",
+														desc: "Review plans, usage, and costs.",
+														icon: "bar-chart" as const,
+													},
+													{
+														title: "Download",
+														desc: "Get the native desktop app.",
+														icon: "upload" as const,
+													},
+												].map((item) => (
+													<NavigationMenuLink
+														key={item.title}
+														href="#workflow"
+														className="rounded-lg p-2">
+														<div className="flex items-center gap-2">
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
+																<IconSlot slot={item.icon} className="size-4" />
+															</span>
+															<div className="flex flex-col gap-1">
+																<div className="text-fg text-sm leading-tight font-medium">
+																	{item.title}
+																</div>
+																<p className="text-fg-secondary text-xs leading-snug">
+																	{item.desc}
+																</p>
 															</div>
-															<p className="text-fg-secondary text-xs leading-snug">
-																{item.desc}
-															</p>
 														</div>
-													</div>
-												</NavigationMenuLink>
-											))}
+													</NavigationMenuLink>
+												))}
+											</div>
 										</div>
 
-										<div className="flex flex-col gap-0.5">
+										<div className="flex flex-col gap-2 pb-3">
 											<span className="text-fg-tertiary px-2 py-1 text-xs font-medium">
 												Solutions
 											</span>
-											{[
-												{
-													title: "Prebuilt Templates",
-													desc: "Ship faster using templates.",
-													icon: "file-text" as const,
-												},
-												{
-													title: "API Connectors",
-													desc: "Link platforms through APIs.",
-													icon: "code" as const,
-												},
-												{
-													title: "Workflow Rules",
-													desc: "Define logic for automation.",
-													icon: "git-branch" as const,
-													isNew: true,
-												},
-												{
-													title: "Security",
-													desc: "Protect data with safeguards.",
-													icon: "shield" as const,
-												},
-											].map((item) => (
-												<NavigationMenuLink
-													key={item.title}
-													href="#sync"
-													className="rounded-lg p-2">
-													<div className="flex items-start gap-2.5">
-														<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-8 shrink-0 items-center justify-center rounded-md border">
-															<IconSlot slot={item.icon} className="size-4" />
-														</span>
-														<div>
-															<div className="flex items-center gap-1.5 text-sm leading-tight font-medium">
-																<span className="text-fg">{item.title}</span>
-																{item.isNew && (
-																	<Badge color="neutral" size="sm">
-																		NEW
-																	</Badge>
-																)}
+											<div className="flex flex-col">
+												{[
+													{
+														title: "Prebuilt Templates",
+														desc: "Ship faster using templates.",
+														icon: "file-text" as const,
+													},
+													{
+														title: "API Connectors",
+														desc: "Link platforms through APIs.",
+														icon: "code" as const,
+													},
+													{
+														title: "Workflow Rules",
+														desc: "Define logic for automation.",
+														icon: "git-branch" as const,
+														isNew: true,
+													},
+													{
+														title: "Security",
+														desc: "Protect data with safeguards.",
+														icon: "shield" as const,
+													},
+												].map((item) => (
+													<NavigationMenuLink
+														key={item.title}
+														href="#sync"
+														className="rounded-lg p-2">
+														<div className="flex items-center gap-2">
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
+																<IconSlot slot={item.icon} className="size-4" />
+															</span>
+															<div className="flex flex-col gap-1">
+																<div className="flex items-center gap-1.5 text-sm leading-tight font-medium">
+																	<span className="text-fg">{item.title}</span>
+																	{item.isNew && (
+																		<Badge color="neutral" size="sm">
+																			NEW
+																		</Badge>
+																	)}
+																</div>
+																<p className="text-fg-secondary text-xs leading-snug">
+																	{item.desc}
+																</p>
 															</div>
-															<p className="text-fg-secondary text-xs leading-snug">
-																{item.desc}
-															</p>
 														</div>
-													</div>
-												</NavigationMenuLink>
-											))}
+													</NavigationMenuLink>
+												))}
+											</div>
 										</div>
 
-										<Card className="border-soft bg-fill1 flex h-[336px] w-[231px] flex-col justify-between rounded-lg border p-2 shadow-none">
+										<Card className="border-soft bg-fill1 flex h-full min-h-[260px] w-[220px] flex-col justify-between gap-2 rounded-lg border p-2 shadow-none">
 											<div className="bg-fill2 flex-1 rounded-lg" />
-											<div className="pt-2">
+											<div>
 												<div className="text-fg text-sm font-semibold">
 													Download Radian
 												</div>
@@ -687,110 +826,114 @@ export default function Preview15Page() {
 							<NavigationMenuItem>
 								<NavigationMenuTrigger>Resources</NavigationMenuTrigger>
 								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg">
-									<div className="grid w-fit max-w-[calc(100vw-2rem)] grid-cols-1 gap-2 p-2 lg:grid-cols-[220px_220px_231px_231px]">
-										<div className="flex flex-col gap-0.5">
+									<div className="grid w-fit max-w-[calc(100vw-2rem)] grid-cols-1 gap-2 p-2 lg:grid-cols-[260px_260px_260px_260px]">
+										<div className="flex flex-col gap-2 pb-3">
 											<span className="text-fg-tertiary px-2 py-1 text-xs font-medium">
 												Updates
 											</span>
-											{[
-												{
-													title: "Blog",
-													desc: "Product updates and insights.",
-													icon: "file-text" as const,
-												},
-												{
-													title: "Changelog",
-													desc: "Release notes and changes.",
-													icon: "sparkles" as const,
-												},
-												{
-													title: "Affiliate",
-													desc: "Earn rewards by referring users.",
-													icon: "users" as const,
-													isNew: true,
-												},
-												{
-													title: "Status",
-													desc: "Platform uptime and incidents.",
-													icon: "clock" as const,
-												},
-											].map((item) => (
-												<NavigationMenuLink
-													key={item.title}
-													href="#changelog"
-													className="rounded-lg p-2">
-													<div className="flex items-start gap-2.5">
-														<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-8 shrink-0 items-center justify-center rounded-md border">
-															<IconSlot slot={item.icon} className="size-4" />
-														</span>
-														<div>
-															<div className="flex items-center gap-1.5 text-sm leading-tight font-medium">
-																<span className="text-fg">{item.title}</span>
-																{item.isNew && (
-																	<Badge color="neutral" size="sm">
-																		NEW
-																	</Badge>
-																)}
+											<div className="flex flex-col">
+												{[
+													{
+														title: "Blog",
+														desc: "Product updates and insights.",
+														icon: "file-text" as const,
+													},
+													{
+														title: "Changelog",
+														desc: "Release notes and changes.",
+														icon: "sparkles" as const,
+													},
+													{
+														title: "Affiliate",
+														desc: "Earn rewards by referring users.",
+														icon: "users" as const,
+														isNew: true,
+													},
+													{
+														title: "Status",
+														desc: "Platform uptime and incidents.",
+														icon: "clock" as const,
+													},
+												].map((item) => (
+													<NavigationMenuLink
+														key={item.title}
+														href="#changelog"
+														className="rounded-lg p-2">
+														<div className="flex items-center gap-2">
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
+																<IconSlot slot={item.icon} className="size-4" />
+															</span>
+															<div className="flex flex-col gap-1">
+																<div className="flex items-center gap-1.5 text-sm leading-tight font-medium">
+																	<span className="text-fg">{item.title}</span>
+																	{item.isNew && (
+																		<Badge color="neutral" size="sm">
+																			NEW
+																		</Badge>
+																	)}
+																</div>
+																<p className="text-fg-secondary text-xs leading-snug">
+																	{item.desc}
+																</p>
 															</div>
-															<p className="text-fg-secondary text-xs leading-snug">
-																{item.desc}
-															</p>
 														</div>
-													</div>
-												</NavigationMenuLink>
-											))}
+													</NavigationMenuLink>
+												))}
+											</div>
 										</div>
 
-										<div className="flex flex-col gap-0.5">
+										<div className="flex flex-col gap-2 pb-3">
 											<span className="text-fg-tertiary px-2 py-1 text-xs font-medium">
 												Learn
 											</span>
-											{[
-												{
-													title: "Documentation",
-													desc: "Developer docs and guides.",
-													icon: "code" as const,
-												},
-												{
-													title: "Integrations",
-													desc: "Sync external platforms.",
-													icon: "link" as const,
-												},
-												{
-													title: "Help Center",
-													desc: "Support articles and guides.",
-													icon: "info" as const,
-												},
-												{
-													title: "FAQ",
-													desc: "Answers to common questions.",
-													icon: "search" as const,
-												},
-											].map((item) => (
-												<NavigationMenuLink
-													key={item.title}
-													href="#faq"
-													className="rounded-lg p-2">
-													<div className="flex items-start gap-2.5">
-														<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-8 shrink-0 items-center justify-center rounded-md border">
-															<IconSlot slot={item.icon} className="size-4" />
-														</span>
-														<div>
-															<div className="text-fg text-sm leading-tight font-medium">
-																{item.title}
+											<div className="flex flex-col">
+												{[
+													{
+														title: "Documentation",
+														desc: "Developer docs and guides.",
+														icon: "code" as const,
+													},
+													{
+														title: "Integrations",
+														desc: "Sync external platforms.",
+														icon: "link" as const,
+													},
+													{
+														title: "Help Center",
+														desc: "Support articles and guides.",
+														icon: "info" as const,
+													},
+													{
+														title: "FAQ",
+														desc: "Answers to common questions.",
+														icon: "search" as const,
+													},
+												].map((item) => (
+													<NavigationMenuLink
+														key={item.title}
+														href="#faq"
+														className="rounded-lg p-2">
+														<div className="flex items-center gap-2">
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
+																<IconSlot slot={item.icon} className="size-4" />
+															</span>
+															<div className="flex flex-col gap-1">
+																<div className="text-fg text-sm leading-tight font-medium">
+																	{item.title}
+																</div>
+																<p className="text-fg-secondary text-xs leading-snug">
+																	{item.desc}
+																</p>
 															</div>
-															<p className="text-fg-secondary text-xs leading-snug">
-																{item.desc}
-															</p>
 														</div>
-													</div>
-												</NavigationMenuLink>
-											))}
+													</NavigationMenuLink>
+												))}
+											</div>
 										</div>
 
-										<Card className="border-soft bg-fill1 flex h-[336px] w-[231px] flex-col justify-between rounded-lg border p-2 shadow-none">
+										<Card className="border-soft bg-fill1 flex h-full min-h-[260px] w-[260px] flex-col justify-between gap-2 rounded-lg border p-2 shadow-none">
 											<div className="bg-fill2 flex-1 rounded-lg" />
-											<div className="pt-2">
+											<div>
 												<div className="text-fg text-sm font-semibold">
 													Help Center
 												</div>
@@ -801,9 +944,9 @@ export default function Preview15Page() {
 											</div>
 										</Card>
 
-										<Card className="border-soft bg-fill1 flex h-[336px] w-[231px] flex-col justify-between rounded-lg border p-2 shadow-none">
+										<Card className="border-soft bg-fill1 flex h-full min-h-[260px] w-[260px] flex-col justify-between gap-2 rounded-lg border p-2 shadow-none">
 											<div className="bg-fill2 flex-1 rounded-lg" />
-											<div className="pt-2">
+											<div>
 												<div className="text-fg text-sm font-semibold">
 													Documentation
 												</div>
@@ -820,111 +963,115 @@ export default function Preview15Page() {
 							<NavigationMenuItem>
 								<NavigationMenuTrigger>Company</NavigationMenuTrigger>
 								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg">
-									<div className="grid w-fit max-w-[calc(100vw-2rem)] grid-cols-1 gap-2 p-2 lg:grid-cols-[240px_240px_231px]">
-										<div className="flex flex-col gap-0.5">
+									<div className="grid w-fit max-w-[calc(100vw-2rem)] grid-cols-1 gap-2 p-2 lg:grid-cols-[300px_300px_220px]">
+										<div className="flex flex-col gap-2 pb-3">
 											<span className="text-fg-tertiary px-2 py-1 text-xs font-medium">
 												About
 											</span>
-											{[
-												{
-													title: "About",
-													desc: "Company mission and vision.",
-													icon: "users" as const,
-												},
-												{
-													title: "Customers",
-													desc: "Real stories and use cases.",
-													icon: "box" as const,
-												},
-												{
-													title: "Insights",
-													desc: "Trends and best practices.",
-													icon: "file-text" as const,
-												},
-												{
-													title: "Press",
-													desc: "Media coverage and news.",
-													icon: "info" as const,
-												},
-											].map((item) => (
-												<NavigationMenuLink
-													key={item.title}
-													href="#stories"
-													className="rounded-lg p-2">
-													<div className="flex items-start gap-2.5">
-														<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-8 shrink-0 items-center justify-center rounded-md border">
-															<IconSlot slot={item.icon} className="size-4" />
-														</span>
-														<div>
-															<div className="text-fg text-sm leading-tight font-medium">
-																{item.title}
+											<div className="flex flex-col">
+												{[
+													{
+														title: "About",
+														desc: "Company mission and vision.",
+														icon: "users" as const,
+													},
+													{
+														title: "Customers",
+														desc: "Real stories and use cases.",
+														icon: "box" as const,
+													},
+													{
+														title: "Insights",
+														desc: "Trends and best practices.",
+														icon: "file-text" as const,
+													},
+													{
+														title: "Press",
+														desc: "Media coverage and news.",
+														icon: "info" as const,
+													},
+												].map((item) => (
+													<NavigationMenuLink
+														key={item.title}
+														href="#stories"
+														className="rounded-lg p-2">
+														<div className="flex items-center gap-2">
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
+																<IconSlot slot={item.icon} className="size-4" />
+															</span>
+															<div className="flex flex-col gap-1">
+																<div className="text-fg text-sm leading-tight font-medium">
+																	{item.title}
+																</div>
+																<p className="text-fg-secondary text-xs leading-snug">
+																	{item.desc}
+																</p>
 															</div>
-															<p className="text-fg-secondary text-xs leading-snug">
-																{item.desc}
-															</p>
 														</div>
-													</div>
-												</NavigationMenuLink>
-											))}
+													</NavigationMenuLink>
+												))}
+											</div>
 										</div>
 
-										<div className="flex flex-col gap-0.5">
+										<div className="flex flex-col gap-2 pb-3">
 											<span className="text-fg-tertiary px-2 py-1 text-xs font-medium">
 												Connect
 											</span>
-											{[
-												{
-													title: "Community",
-													desc: "Discussions and events.",
-													icon: "sparkles" as const,
-													badge: "NEW",
-												},
-												{
-													title: "Careers",
-													desc: "Open roles and teams.",
-													icon: "briefcase" as const,
-													badge: "HIRING",
-												},
-												{
-													title: "Support",
-													desc: "Help and product assistance.",
-													icon: "inbox" as const,
-												},
-												{
-													title: "Sales",
-													desc: "Pricing and plan guidance.",
-													icon: "headset" as const,
-												},
-											].map((item) => (
-												<NavigationMenuLink
-													key={item.title}
-													href="#faq"
-													className="rounded-lg p-2">
-													<div className="flex items-start gap-2.5">
-														<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-8 shrink-0 items-center justify-center rounded-md border">
-															<IconSlot slot={item.icon} className="size-4" />
-														</span>
-														<div>
-															<div className="flex items-center gap-1.5 text-sm leading-tight font-medium">
-																<span className="text-fg">{item.title}</span>
-																{item.badge && (
-																	<Badge color="neutral" size="sm">
-																		{item.badge}
-																	</Badge>
-																)}
+											<div className="flex flex-col">
+												{[
+													{
+														title: "Community",
+														desc: "Discussions and events.",
+														icon: "sparkles" as const,
+														badge: "NEW",
+													},
+													{
+														title: "Careers",
+														desc: "Open roles and teams.",
+														icon: "briefcase" as const,
+														badge: "HIRING",
+													},
+													{
+														title: "Support",
+														desc: "Help and product assistance.",
+														icon: "inbox" as const,
+													},
+													{
+														title: "Sales",
+														desc: "Pricing and plan guidance.",
+														icon: "headset" as const,
+													},
+												].map((item) => (
+													<NavigationMenuLink
+														key={item.title}
+														href="#faq"
+														className="rounded-lg p-2">
+														<div className="flex items-center gap-2">
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
+																<IconSlot slot={item.icon} className="size-4" />
+															</span>
+															<div className="flex flex-col gap-1">
+																<div className="flex items-center gap-1.5 text-sm leading-tight font-medium">
+																	<span className="text-fg">{item.title}</span>
+																	{item.badge && (
+																		<Badge color="neutral" size="sm">
+																			{item.badge}
+																		</Badge>
+																	)}
+																</div>
+																<p className="text-fg-secondary text-xs leading-snug">
+																	{item.desc}
+																</p>
 															</div>
-															<p className="text-fg-secondary text-xs leading-snug">
-																{item.desc}
-															</p>
 														</div>
-													</div>
-												</NavigationMenuLink>
-											))}
+													</NavigationMenuLink>
+												))}
+											</div>
 										</div>
 
-										<Card className="border-soft bg-fill1 flex h-[336px] w-[231px] flex-col justify-between rounded-lg border p-2 shadow-none">
+										<Card className="border-soft bg-fill1 flex h-full min-h-[260px] w-[220px] flex-col justify-between gap-2 rounded-lg border p-2 shadow-none">
 											<div className="bg-fill2 flex-1 rounded-lg" />
-											<div className="pt-2">
+											<div>
 												<div className="text-fg text-sm font-semibold">
 													Latest Stories
 												</div>
@@ -949,606 +1096,309 @@ export default function Preview15Page() {
 					</NavigationMenu>
 
 					<div className="flex items-center gap-2">
-						<Button variant="ghost" color="neutral" size="sm">
+						<Button variant="ghost" color="neutral" size="lg">
 							Sign in
 						</Button>
-						<Button color="primary" size="sm">
+						<Button color="primary" size="lg">
 							Start for free
 						</Button>
 					</div>
 				</div>
 			</header>
 
-			<main id="top" className="border-soft mx-auto max-w-7xl border-x">
+			<main id="top">
 				{/* Hero Section */}
-				<section className="px-4 pt-14 pb-16 sm:px-6 lg:pt-20">
-					<motion.div
-						initial={{ opacity: 0, y: 12 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.35 }}
-						className="mx-auto flex max-w-3xl flex-col items-center text-center">
-						<div className="border-soft bg-elevation-level1 inline-flex items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-xs shadow-2xs">
-							<Badge color="primary" size="sm">
+				<section className="border-soft mx-auto max-w-7xl border-x px-4 pt-14 pb-0 sm:px-6 lg:pt-20">
+					<div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
+						<motion.div
+							whileHover={{ scale: 1.1 }}
+							transition={{ duration: 0.2, ease: [0.44, 0, 0.56, 1] }}
+							className="border-soft bg-elevation-level1 rounded-control-lg inline-flex cursor-pointer items-center gap-2 border py-1 pr-3 pl-1 text-xs">
+							<Badge variant="strong" color="primary" size="sm">
 								New
 							</Badge>
-							<span className="text-fg-secondary">
+							<span className="text-fg">
 								Ondrel 3.0 drafts your weekly update for you
 							</span>
 							<IconSlot
 								slot="right"
 								className="text-fg-tertiary size-3.5 shrink-0"
 							/>
-						</div>
+						</motion.div>
 
-						<h1 className="heading-1 text-fg mt-5">
-							The planning tool for teams that ship.
+						<h1 className="heading-1 text-fg">
+							{["The", "planning", "tool", "for", "teams", "that", "ship."].map(
+								(word, idx, arr) => (
+									<React.Fragment key={word}>
+										<motion.span
+											initial={{ opacity: 0.001, y: 14, filter: "blur(6px)" }}
+											animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+											transition={{
+												type: "spring",
+												bounce: 0,
+												duration: 0.7,
+												delay: 0.05 + idx * 0.05,
+											}}
+											className="inline-block">
+											{word}
+										</motion.span>
+										{idx < arr.length - 1 ? " " : null}
+									</React.Fragment>
+								)
+							)}
 						</h1>
 
-						<p className="text-fg-secondary mt-4 max-w-xl text-base leading-relaxed">
+						<p className="text-fg-secondary max-w-xl text-base leading-relaxed">
 							Requests, roadmaps and releases in one calm workspace. Everyone
 							knows what&apos;s next, and nobody has to chase an update.
 						</p>
 
-						<div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-							<Button variant="outline" color="neutral" size="lg">
-								Book a demo
-							</Button>
-							<Button color="primary" size="lg">
-								Start for free
-							</Button>
+						<div className="flex flex-wrap items-center justify-center gap-3">
+							<MotionButton
+								variant="outline"
+								color="neutral"
+								size="lg"
+								whileTap="tap"
+								variants={{
+									tap: {
+										boxShadow: "inset 0px 2px 4px 0px rgba(0, 0, 0, 0.08)",
+									},
+								}}
+								transition={{ type: "spring", bounce: 0, duration: 0.25 }}>
+								<motion.span
+									className="inline-block"
+									variants={{ tap: { scale: 0.97 } }}
+									transition={{ type: "spring", bounce: 0, duration: 0.25 }}>
+									Book a demo
+								</motion.span>
+							</MotionButton>
+							<MotionButton
+								color="primary"
+								size="lg"
+								whileTap="tap"
+								variants={{
+									tap: {
+										boxShadow: "inset 0px 2px 4px 0px rgba(0, 0, 0, 0.25)",
+									},
+								}}
+								transition={{ type: "spring", bounce: 0, duration: 0.25 }}>
+								<motion.span
+									className="inline-block"
+									variants={{ tap: { scale: 0.97 } }}
+									transition={{ type: "spring", bounce: 0, duration: 0.25 }}>
+									Start for free
+								</motion.span>
+							</MotionButton>
 						</div>
 
-						<p className="text-fg-tertiary mt-3 text-xs">
+						<p className="text-fg-secondary text-xs">
 							Free for teams up to 10 • No card needed
 						</p>
-					</motion.div>
+					</div>
 
-					{/* Hero Interactive Roadmap Showcase */}
-					<motion.div
-						initial={{ opacity: 0, y: 18 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.45, delay: 0.1 }}
-						className="mt-10">
-						<Card className="border-soft bg-primary-accent border p-4 shadow-none sm:p-8">
-							<Card className="border-soft bg-elevation-level1 overflow-hidden border p-0 shadow-md">
-								<div className="border-soft bg-fill1 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-2.5">
-									<div className="flex items-center gap-2.5">
-										<RadianLogo />
-										<Badge color="neutral" variant="outline" size="sm">
-											Q2 2026 Roadmap
-										</Badge>
-									</div>
-
-									<div className="flex items-center gap-2">
-										<InputWrapper size="sm" className="hidden w-48 sm:flex">
-											<IconSlot
-												slot="search"
-												className="text-fg-tertiary size-4 shrink-0"
-											/>
-											<Input
-												value={roadmapSearch}
-												onChange={(e) => setRoadmapSearch(e.target.value)}
-												placeholder="Filter initiatives..."
-												aria-label="Filter roadmap initiatives"
-											/>
-										</InputWrapper>
-
-										<DropdownMenu>
-											<DropdownMenuTrigger asChild>
-												<Button variant="outline" color="neutral" size="xs">
-													<span>All Teams</span>
-													<IconSlot slot="down" />
-												</Button>
-											</DropdownMenuTrigger>
-											<DropdownMenuContent align="end">
-												<DropdownMenuItem>All Teams</DropdownMenuItem>
-												<DropdownMenuItem>Platform</DropdownMenuItem>
-												<DropdownMenuItem>Core</DropdownMenuItem>
-												<DropdownMenuItem>Security</DropdownMenuItem>
-											</DropdownMenuContent>
-										</DropdownMenu>
-
-										<Tooltip>
-											<TooltipTrigger asChild>
-												<IconButton
-													variant="outline"
-													color="neutral"
-													size="xs"
-													aria-label="Share roadmap">
-													<IconSlot slot="upload" />
-												</IconButton>
-											</TooltipTrigger>
-											<TooltipContent withArrow>Share roadmap</TooltipContent>
-										</Tooltip>
-									</div>
-								</div>
-
-								<Tabs defaultValue="timeline">
-									<div className="border-soft flex flex-wrap items-center justify-between gap-3 border-b px-4 py-2">
-										<TabsList variant="default">
-											<TabsTrigger value="timeline">Timeline</TabsTrigger>
-											<TabsTrigger value="board">Board</TabsTrigger>
-											<TabsTrigger value="list">List</TabsTrigger>
-										</TabsList>
-										<Badge color="success" size="sm">
-											<BadgeDot className="bg-success" />
-											Synced with GitHub
-										</Badge>
-									</div>
-
-									<TabsContent value="timeline" className="mt-0 p-4">
-										<div className="grid gap-4 lg:grid-cols-12">
-											<div className="lg:col-span-8">
-												<ScrollArea className="w-full">
-													<div className="min-w-lg space-y-2.5">
-														{filteredRoadmap.map((item) => {
-															const isSelected =
-																item.id === activeRoadmapItem.id
-															return (
-																<div
-																	key={item.id}
-																	role="button"
-																	tabIndex={0}
-																	onClick={() => setSelectedRoadmapId(item.id)}
-																	onKeyDown={(e) => {
-																		if (e.key === "Enter" || e.key === " ") {
-																			e.preventDefault()
-																			setSelectedRoadmapId(item.id)
-																		}
-																	}}
-																	className={cn(
-																		"border-soft hover:bg-fill1 grid cursor-pointer grid-cols-12 items-center gap-3 rounded-lg border p-2.5 transition-colors",
-																		isSelected && "bg-fill1"
-																	)}>
-																	<div className="col-span-5 flex items-center gap-2.5">
-																		<Avatar size="xs" rounded="circle">
-																			<AvatarImage
-																				src={item.avatar}
-																				alt={item.owner}
-																			/>
-																			<AvatarFallback>
-																				{item.initials}
-																			</AvatarFallback>
-																		</Avatar>
-																		<div className="min-w-0">
-																			<p className="text-fg truncate text-xs font-medium">
-																				{item.title}
-																			</p>
-																			<p className="text-fg-tertiary text-xs">
-																				{item.id} • {item.team}
-																			</p>
-																		</div>
-																	</div>
-
-																	<div className="col-span-5">
-																		<div className="bg-fill2 relative h-6 w-full rounded-md">
-																			<div
-																				style={{
-																					left: item.offset,
-																					width: item.span,
-																				}}
-																				className="bg-primary text-primary-fg absolute top-1 bottom-1 flex items-center justify-center rounded-sm px-2 text-xs font-medium">
-																				<span className="truncate">
-																					{item.progress}%
-																				</span>
-																			</div>
-																		</div>
-																	</div>
-
-																	<div className="col-span-2 flex justify-end">
-																		<Badge
-																			size="sm"
-																			color={
-																				item.status === "Shipped"
-																					? "success"
-																					: item.status === "At Risk"
-																						? "warning"
-																						: "primary"
-																			}>
-																			{item.status}
-																		</Badge>
-																	</div>
-																</div>
-															)
-														})}
-													</div>
-													<ScrollBar orientation="horizontal" />
-												</ScrollArea>
-											</div>
-
-											<Card className="border-soft bg-fill1 flex flex-col justify-between border p-4 shadow-none lg:col-span-4">
-												<div>
-													<div className="flex items-center justify-between">
-														<Badge color="primary" size="sm">
-															<IconSlot slot="sparkles" />
-															Autopilot Forecast
-														</Badge>
-														<span className="text-fg-tertiary font-mono text-xs">
-															{activeRoadmapItem.id}
-														</span>
-													</div>
-													<h3 className="font-heading text-fg mt-3 text-sm font-semibold">
-														{activeRoadmapItem.title}
-													</h3>
-													<p className="text-fg-secondary mt-1 text-xs">
-														Window: {activeRoadmapItem.window}
-													</p>
-													<div className="mt-4 space-y-1.5">
-														<div className="flex justify-between text-xs">
-															<span className="text-fg-secondary">
-																Completion
-															</span>
-															<span className="text-fg font-medium">
-																{activeRoadmapItem.progress}%
-															</span>
-														</div>
-														<Progress value={activeRoadmapItem.progress} />
-													</div>
-												</div>
-
-												<div className="border-soft mt-4 flex items-center justify-between border-t pt-3">
-													<span className="text-fg-tertiary text-xs">
-														Owner: {activeRoadmapItem.owner}
-													</span>
-													<Button color="primary" size="xs">
-														Open cycle
-													</Button>
-												</div>
-											</Card>
-										</div>
-									</TabsContent>
-
-									<TabsContent value="board" className="mt-0 p-4">
-										<div className="grid gap-3 md:grid-cols-3">
-											{CYCLE_CARDS.map((cycle) => (
-												<Card
-													key={cycle.name}
-													className="border-soft bg-fill1 border p-4 shadow-none">
-													<div className="flex items-center justify-between">
-														<span className="text-fg text-xs font-semibold">
-															{cycle.name}
-														</span>
-														<Badge
-															size="sm"
-															color={
-																cycle.status === "On Track"
-																	? "success"
-																	: cycle.status === "At Risk"
-																		? "warning"
-																		: "primary"
-															}>
-															{cycle.status}
-														</Badge>
-													</div>
-													<Progress value={cycle.progress} className="mt-3" />
-													<p className="text-fg-tertiary mt-2 text-xs">
-														{cycle.issues}
-													</p>
-												</Card>
-											))}
-										</div>
-									</TabsContent>
-
-									<TabsContent value="list" className="mt-0">
-										<ScrollArea className="w-full">
-											<Table>
-												<TableHeader>
-													<TableRow>
-														<TableHead>ID</TableHead>
-														<TableHead>Initiative</TableHead>
-														<TableHead>Team</TableHead>
-														<TableHead>Status</TableHead>
-														<TableHead className="text-right">
-															Progress
-														</TableHead>
-													</TableRow>
-												</TableHeader>
-												<TableBody>
-													{filteredRoadmap.map((item) => (
-														<TableRow key={item.id}>
-															<TableCell className="font-mono text-xs">
-																{item.id}
-															</TableCell>
-															<TableCell className="font-medium">
-																{item.title}
-															</TableCell>
-															<TableCell>{item.team}</TableCell>
-															<TableCell>
-																<Badge
-																	size="sm"
-																	color={
-																		item.status === "Shipped"
-																			? "success"
-																			: item.status === "At Risk"
-																				? "warning"
-																				: "primary"
-																	}>
-																	{item.status}
-																</Badge>
-															</TableCell>
-															<TableCell className="text-right font-mono text-xs">
-																{item.progress}%
-															</TableCell>
-														</TableRow>
-													))}
-												</TableBody>
-											</Table>
-											<ScrollBar orientation="horizontal" />
-										</ScrollArea>
-									</TabsContent>
-								</Tabs>
-							</Card>
+					{/* Hero Showcase */}
+					<div className="mt-10">
+						<Card className="border-soft relative mx-auto flex h-[420px] max-w-[1248px] flex-col justify-end overflow-hidden rounded-2xl border px-4 pt-10 pb-0 shadow-none sm:h-[580px] sm:px-8 lg:h-[700px]">
+							<img
+								src="/preview-15-sky.jpg"
+								alt=""
+								className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+							/>
+							<motion.div
+								className="relative z-10 mx-auto w-full max-w-[1012px]"
+								initial={{ opacity: 1, scale: 0.96, y: 56 }}
+								whileInView={{ opacity: 1, scale: 1, y: 0 }}
+								viewport={{ once: true, amount: 0.35 }}
+								transition={{
+									type: "spring",
+									stiffness: 500,
+									damping: 60,
+									mass: 1,
+								}}>
+								<div className="border-soft bg-fill2 h-[360px] w-full rounded-t-2xl border border-b-0 sm:h-[500px] lg:h-[622px]" />
+							</motion.div>
 						</Card>
-					</motion.div>
+					</div>
 
 					{/* Brand Strip */}
-					<div className="mt-14 flex flex-col items-center gap-5">
-						<p className="text-fg-tertiary text-xs font-medium tracking-wider uppercase">
-							Trusted by product teams at
+					<div className="mt-16 flex flex-col items-center gap-7 pt-2 pb-[88px]">
+						<p className="text-fg-secondary text-center text-xs">
+							Trusted by 4,000+ product teams, from two-person startups to
+							public companies
 						</p>
-						<div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
-							{BRAND_LOGOS.map((brand) => (
-								<div key={brand.name} className="h-5 opacity-75">
-									<img
-										src={brand.light}
-										alt={brand.name}
-										className="h-5 w-auto dark:hidden"
-									/>
-									<img
-										src={brand.dark}
-										alt={brand.name}
-										className="hidden h-5 w-auto dark:block"
-									/>
-								</div>
-							))}
-						</div>
+						<BrandMarquee />
 					</div>
 				</section>
 
 				<Divider />
 
 				{/* Workflow Section (Sticky Sidebar + 4 Feature Blocks) */}
-				<section
-					id="workflow"
-					className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-					<Badge color="primary" variant="soft" size="sm">
-						THE WORKFLOW
-					</Badge>
-					<h2 className="heading-2 text-fg mt-3 max-w-4xl">
-						One workspace for the whole plan. Bugs get sorted, roadmaps take
-						shape and releases go out. No status meetings.
-					</h2>
+				<section id="workflow">
+					<div className="border-soft mx-auto flex max-w-7xl flex-col gap-5 border-x px-6 pt-20 pb-16 sm:px-16 sm:pt-[120px] sm:pb-24">
+						<p className="text-primary text-xs font-medium">How Ondrel works</p>
+						<h2 className="heading-3 text-fg max-w-4xl font-medium">
+							One workspace for the whole plan.{" "}
+							<span className="text-fg-secondary">
+								Requests come in, roadmaps take shape and releases go out. No
+								status meetings.
+							</span>
+						</h2>
+					</div>
 
-					<div className="mt-12 grid gap-10 lg:grid-cols-12">
+					<Divider />
+
+					<div className="border-soft mx-auto grid max-w-7xl border-x lg:grid-cols-[300px_1fr]">
 						{/* Left Sticky Column */}
-						<div className="lg:col-span-4">
+						<div className="border-soft px-6 py-8 lg:border-r lg:pt-16 lg:pr-8 lg:pb-16 lg:pl-10">
 							<div className="lg:sticky lg:top-24">
-								<p className="font-heading text-fg text-base font-semibold">
-									Built for speed
-								</p>
-								<p className="text-fg-secondary mt-2 text-sm leading-relaxed">
-									Every step from incoming triage to customer release stays
-									linked to live pull requests and sprint capacity.
-								</p>
-								<div className="mt-5 flex flex-col gap-2.5 text-xs">
-									{[
-										"01. Triage incoming requests",
-										"02. Plan cycles across squads",
-										"03. Track velocity & scope",
-										"04. Publish release notes",
-									].map((step) => (
-										<span key={step} className="text-fg-secondary font-medium">
-											{step}
-										</span>
-									))}
-								</div>
+								<nav
+									aria-label="Workflow steps"
+									className="flex flex-col gap-4">
+									{WORKFLOW_STEPS.map((step, idx) => {
+										const isActive = idx === activeWorkflowIdx
+										return (
+											<a
+												key={step.id}
+												href={`#${step.id}`}
+												onClick={(e) => {
+													e.preventDefault()
+													setActiveWorkflowIdx(idx)
+													document
+														.getElementById(step.id)
+														?.scrollIntoView({ behavior: "smooth" })
+												}}
+												className={cn(
+													"heading-6 flex items-center gap-3 font-medium transition-colors",
+													isActive
+														? "text-fg"
+														: "text-fg-secondary hover:text-fg"
+												)}>
+												<span
+													aria-hidden="true"
+													className={cn(
+														"h-4 w-0.5 shrink-0 transition-colors",
+														isActive ? "bg-primary" : "bg-soft"
+													)}
+												/>
+												<span>{step.label}</span>
+											</a>
+										)
+									})}
+								</nav>
 							</div>
 						</div>
 
 						{/* Right Stacked 4 Feature Blocks */}
-						<div className="flex flex-col gap-12 lg:col-span-8">
+						<div className="flex flex-col gap-28 px-6 pt-12 pb-20 sm:px-16 sm:pt-16 sm:pb-[120px]">
 							{/* Block 1: Triage */}
-							<div className="flex flex-col gap-4">
-								<div>
-									<h3 className="heading-4 text-fg">
-										Every incoming request lands in one triage queue.
-									</h3>
-									<p className="text-fg-secondary mt-1.5 text-sm">
-										Route bug reports, customer feedback, and Slack threads into
-										cycles without losing context.
-									</p>
-								</div>
-								<Card className="border-soft bg-fill1 border p-4 shadow-none">
-									<Card className="border-soft bg-elevation-level1 overflow-hidden border p-0 shadow-xs">
-										<Table>
-											<TableHeader>
-												<TableRow>
-													<TableHead>ID</TableHead>
-													<TableHead>Issue</TableHead>
-													<TableHead>Source</TableHead>
-													<TableHead className="text-right">Priority</TableHead>
-												</TableRow>
-											</TableHeader>
-											<TableBody>
-												{TRIAGE_ITEMS.map((item) => (
-													<TableRow key={item.id}>
-														<TableCell className="font-mono text-xs">
-															{item.id}
-														</TableCell>
-														<TableCell className="font-medium">
-															{item.title}
-														</TableCell>
-														<TableCell>
-															<Badge
-																color="neutral"
-																variant="outline"
-																size="sm">
-																{item.source}
-															</Badge>
-														</TableCell>
-														<TableCell className="text-right">
-															<Badge
-																size="sm"
-																color={
-																	item.priority === "Urgent"
-																		? "error"
-																		: item.priority === "High"
-																			? "warning"
-																			: "neutral"
-																}>
-																{item.priority}
-															</Badge>
-														</TableCell>
-													</TableRow>
-												))}
-											</TableBody>
-										</Table>
-									</Card>
+							<div
+								id="workflow-collect"
+								className="flex scroll-mt-24 flex-col gap-6">
+								<h3 className="heading-4 text-fg max-w-2xl font-medium">
+									Every request in one inbox.{" "}
+									<span className="text-fg-secondary">
+										Ideas from chat, email and your help desk land in one place,
+										grouped and counted.
+									</span>
+								</h3>
+								<Card className="border-soft bg-fill1 flex h-[340px] w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-6 pt-6 pb-0 shadow-none sm:h-[440px] sm:px-12 sm:pt-12">
+									<motion.div
+										className="h-full w-full"
+										initial={{ opacity: 1, scale: 0.98, y: 40 }}
+										whileInView={{ opacity: 1, scale: 1, y: 0 }}
+										viewport={{ once: true, amount: 0.25 }}
+										transition={{
+											type: "spring",
+											stiffness: 500,
+											damping: 60,
+											mass: 1,
+										}}>
+										<div className="border-soft bg-fill3 h-full w-full rounded-t-2xl border border-b-0" />
+									</motion.div>
 								</Card>
 							</div>
 
 							{/* Block 2: Sprint Cycles */}
-							<div className="flex flex-col gap-4">
-								<div>
-									<h3 className="heading-4 text-fg">
-										Plan sprints across teams without spreadsheets or guesswork.
-									</h3>
-									<p className="text-fg-secondary mt-1.5 text-sm">
-										Balance workload across squads and spot overloaded cycles at
-										a glance.
-									</p>
-								</div>
-								<Card className="border-soft bg-fill1 border p-4 shadow-none">
-									<div className="grid gap-3 sm:grid-cols-3">
-										{CYCLE_CARDS.map((cycle) => (
-											<Card
-												key={cycle.name}
-												className="border-soft bg-elevation-level1 border p-4 shadow-xs">
-												<Badge
-													size="sm"
-													color={
-														cycle.status === "On Track"
-															? "success"
-															: cycle.status === "At Risk"
-																? "warning"
-																: "primary"
-													}>
-													{cycle.status}
-												</Badge>
-												<p className="font-heading text-fg mt-2.5 text-sm font-semibold">
-													{cycle.name}
-												</p>
-												<p className="text-fg-tertiary text-xs">
-													{cycle.dates}
-												</p>
-												<Progress value={cycle.progress} className="mt-3" />
-												<p className="text-fg-secondary mt-2 text-xs">
-													{cycle.issues}
-												</p>
-											</Card>
-										))}
-									</div>
+							<div
+								id="workflow-plan"
+								className="flex scroll-mt-24 flex-col gap-6">
+								<h3 className="heading-4 text-fg max-w-2xl font-medium">
+									Plan cycles without spreadsheets.{" "}
+									<span className="text-fg-secondary">
+										Balance workload across squads and spot overloaded sprints
+										at a glance.
+									</span>
+								</h3>
+								<Card className="border-soft bg-fill1 flex h-[340px] w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-6 pt-6 pb-0 shadow-none sm:h-[440px] sm:px-12 sm:pt-12">
+									<motion.div
+										className="h-full w-full"
+										initial={{ opacity: 1, scale: 0.98, y: 40 }}
+										whileInView={{ opacity: 1, scale: 1, y: 0 }}
+										viewport={{ once: true, amount: 0.25 }}
+										transition={{
+											type: "spring",
+											stiffness: 500,
+											damping: 60,
+											mass: 1,
+										}}>
+										<div className="border-soft bg-fill3 h-full w-full rounded-t-2xl border border-b-0" />
+									</motion.div>
 								</Card>
 							</div>
 
 							{/* Block 3: Velocity Chart */}
-							<div className="flex flex-col gap-4">
-								<div>
-									<h3 className="heading-4 text-fg">
-										Track velocity and scope creep before a deadline slips.
-									</h3>
-									<p className="text-fg-secondary mt-1.5 text-sm">
+							<div
+								id="workflow-track"
+								className="flex scroll-mt-24 flex-col gap-6">
+								<h3 className="heading-4 text-fg max-w-2xl font-medium">
+									Track velocity before deadlines slip.{" "}
+									<span className="text-fg-secondary">
 										Compare planned vs. shipped points across every cycle with
 										live burn-up trends.
-									</p>
-								</div>
-								<Card className="border-soft bg-fill1 border p-4 shadow-none">
-									<div className="grid gap-4 md:grid-cols-12">
-										<Card className="border-soft bg-elevation-level1 border p-4 shadow-xs md:col-span-8">
-											<ChartContainer
-												config={VELOCITY_CONFIG}
-												className="h-48 w-full">
-												<AreaChart
-													data={VELOCITY_DATA}
-													margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-													<CartesianGrid
-														vertical={false}
-														strokeDasharray="3 3"
-													/>
-													<XAxis
-														dataKey="week"
-														tickLine={false}
-														axisLine={false}
-													/>
-													<YAxis tickLine={false} axisLine={false} width={30} />
-													<ChartTooltip content={<ChartTooltipContent />} />
-													<Area
-														type="monotone"
-														dataKey="planned"
-														stroke="var(--color-planned)"
-														fill="var(--color-planned)"
-														fillOpacity={0.1}
-														strokeWidth={2}
-													/>
-													<Area
-														type="monotone"
-														dataKey="shipped"
-														stroke="var(--color-shipped)"
-														fill="var(--color-shipped)"
-														fillOpacity={0.18}
-														strokeWidth={2}
-													/>
-												</AreaChart>
-											</ChartContainer>
-										</Card>
-
-										<Card className="border-soft bg-elevation-level1 flex flex-col justify-between border p-4 shadow-xs md:col-span-4">
-											<div>
-												<span className="text-fg-tertiary text-xs uppercase">
-													Cycle Completion
-												</span>
-												<p className="heading-2 text-fg mt-1">87%</p>
-											</div>
-											<div>
-												<Progress value={87} />
-												<p className="text-fg-secondary mt-2 text-xs">
-													Ahead of 5-week target
-												</p>
-											</div>
-										</Card>
-									</div>
+									</span>
+								</h3>
+								<Card className="border-soft bg-fill1 flex h-[340px] w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-6 pt-6 pb-0 shadow-none sm:h-[440px] sm:px-12 sm:pt-12">
+									<motion.div
+										className="h-full w-full"
+										initial={{ opacity: 1, scale: 0.98, y: 40 }}
+										whileInView={{ opacity: 1, scale: 1, y: 0 }}
+										viewport={{ once: true, amount: 0.25 }}
+										transition={{
+											type: "spring",
+											stiffness: 500,
+											damping: 60,
+											mass: 1,
+										}}>
+										<div className="border-soft bg-fill3 h-full w-full rounded-t-2xl border border-b-0" />
+									</motion.div>
 								</Card>
 							</div>
 
 							{/* Block 4: Release Notes */}
-							<div className="flex flex-col gap-4">
-								<div>
-									<h3 className="heading-4 text-fg">
-										Release notes write themselves the moment a cycle ships.
-									</h3>
-									<p className="text-fg-secondary mt-1.5 text-sm">
+							<div
+								id="workflow-ship"
+								className="flex scroll-mt-24 flex-col gap-6">
+								<h3 className="heading-4 text-fg max-w-2xl font-medium">
+									Release notes write themselves.{" "}
+									<span className="text-fg-secondary">
 										Turn completed milestones into clean changelogs ready for
 										customers and stakeholders.
-									</p>
-								</div>
-								<Card className="border-soft bg-primary-accent border p-5 shadow-none">
-									<Card className="border-soft bg-elevation-level1 border p-4 shadow-sm">
-										<div className="flex flex-wrap items-center justify-between gap-2">
-											<Badge color="success" size="sm">
-												Release v2.4 Ready
-											</Badge>
-											<Button color="primary" size="xs">
-												Publish changelog
-											</Button>
-										</div>
-										<p className="font-heading text-fg mt-3 text-sm font-semibold">
-											Q2 Platform &amp; Sync Engine
-										</p>
-										<p className="text-fg-secondary mt-1 text-xs leading-relaxed">
-											14 pull requests merged • WebSocket latency reduced by 42%
-											• Webhook replay inspector now live.
-										</p>
-									</Card>
+									</span>
+								</h3>
+								<Card className="border-soft bg-fill1 flex h-[340px] w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-6 pt-6 pb-0 shadow-none sm:h-[440px] sm:px-12 sm:pt-12">
+									<motion.div
+										className="h-full w-full"
+										initial={{ opacity: 1, scale: 0.98, y: 40 }}
+										whileInView={{ opacity: 1, scale: 1, y: 0 }}
+										viewport={{ once: true, amount: 0.25 }}
+										transition={{
+											type: "spring",
+											stiffness: 500,
+											damping: 60,
+											mass: 1,
+										}}>
+										<div className="border-soft bg-fill3 h-full w-full rounded-t-2xl border border-b-0" />
+									</motion.div>
 								</Card>
 							</div>
 						</div>
@@ -1558,12 +1408,16 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* 4-Column Metrics Strip */}
-				<section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-					<div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
+				<section className="border-soft mx-auto max-w-7xl border-x">
+					<div className="divide-soft grid grid-cols-1 divide-y sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
 						{METRICS.map((metric) => (
-							<div key={metric.label}>
-								<p className="heading-2 text-fg tabular-nums">{metric.value}</p>
-								<p className="text-fg-secondary mt-1 text-sm">{metric.label}</p>
+							<div
+								key={metric.label}
+								className="flex flex-col gap-3 px-6 py-10 sm:px-8 lg:px-10 lg:py-12">
+								<p className="heading-3 text-fg font-medium tabular-nums">
+									{metric.value}
+								</p>
+								<p className="text-fg-secondary text-sm">{metric.label}</p>
 							</div>
 						))}
 					</div>
@@ -1572,117 +1426,142 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* Stay in Sync Section */}
-				<section id="sync" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-					<div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-						<div className="flex flex-col gap-4 lg:col-span-6">
-							<Badge color="primary" variant="soft" size="sm" className="w-fit">
-								STAY IN SYNC
-							</Badge>
-							<h2 className="heading-2 text-fg">
-								Work flows where your team already is.
-							</h2>
-							<p className="text-fg-secondary text-sm leading-relaxed">
-								Keep engineering, design, and leadership aligned with real-time
-								digests and automatic PR status sync.
-							</p>
-							<div className="mt-2 flex flex-col gap-3">
+				<section id="sync" className="border-soft mx-auto max-w-7xl border-x">
+					<div className="grid lg:grid-cols-12 lg:items-stretch">
+						<div className="flex flex-col justify-center px-4 py-12 sm:px-6 lg:col-span-6 lg:px-12 lg:py-16">
+							<div className="flex flex-col gap-5">
+								<p className="text-primary text-xs font-medium">New in 3.0</p>
+								<h2 className="heading-4 text-fg font-medium">
+									Your Friday update, already written.{" "}
+									<span className="text-fg-secondary">
+										Ondrel reads the week and drafts a short note for every
+										project. You edit a line and press send.
+									</span>
+								</h2>
+							</div>
+
+							<div className="mt-8 flex flex-col gap-5">
 								{[
-									"Bi-directional GitHub & Linear sync",
-									"Instant Slack cycle digests",
-									"Zero manual status updates",
+									{
+										icon: "sparkles" as const,
+										title: "Drafted from real progress",
+										description:
+											"Built from shipped work, moved dates and open blockers. Nothing is invented.",
+									},
+									{
+										icon: "inbox" as const,
+										title: "Sent where people read",
+										description:
+											"Post to a chat channel, email a list, or both. Different teams, different days.",
+									},
+									{
+										icon: "users" as const,
+										title: "Written for the reader",
+										description:
+											"Leadership gets the summary, the team gets the detail, customers get what they asked for.",
+									},
 								].map((item) => (
-									<div key={item} className="flex items-center gap-2.5 text-sm">
-										<IconSlot
-											slot="check"
-											className="text-success size-4 shrink-0"
-										/>
-										<span className="text-fg">{item}</span>
+									<div key={item.title} className="flex items-start gap-3.5">
+										<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-8 shrink-0 items-center justify-center rounded-lg border">
+											<IconSlot slot={item.icon} className="size-4" />
+										</span>
+										<div className="flex flex-col gap-1">
+											<p className="text-fg text-sm font-medium">
+												{item.title}
+											</p>
+											<p className="text-fg-secondary text-sm leading-relaxed">
+												{item.description}
+											</p>
+										</div>
 									</div>
 								))}
 							</div>
 						</div>
 
-						<Card className="border-soft bg-primary-accent border p-6 shadow-none lg:col-span-6">
-							<Card className="border-soft bg-elevation-level1 border p-4 shadow-md">
-								<div className="flex items-start gap-3">
-									<Avatar size="sm" rounded="circle">
-										<AvatarImage
-											src="https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/1.png"
-											alt="Maya Lin"
-										/>
-										<AvatarFallback>ML</AvatarFallback>
-									</Avatar>
-									<div className="flex-1">
-										<div className="flex items-center justify-between gap-2">
-											<span className="text-fg text-xs font-semibold">
-												Ondrel Bot • #product-shipping
-											</span>
-											<span className="text-fg-tertiary text-xs">Just now</span>
-										</div>
-										<p className="text-fg-secondary mt-1.5 text-xs leading-relaxed">
-											PR #814 merged by @maya →{" "}
-											<strong className="text-fg">OND-142 API v3</strong> moved
-											to 72% complete.
-										</p>
-										<div className="mt-3 flex items-center gap-2">
-											<Button color="primary" size="xs">
-												View cycle
-											</Button>
-											<Button variant="outline" color="neutral" size="xs">
-												Dismiss
-											</Button>
-										</div>
-									</div>
-								</div>
-							</Card>
-						</Card>
+						<div className="p-6 lg:col-span-6">
+							<div className="relative flex min-h-[380px] items-center justify-center overflow-hidden rounded-2xl p-8 sm:min-h-[480px] sm:p-12 lg:min-h-[540px]">
+								<div
+									aria-hidden="true"
+									className="pointer-events-none absolute inset-0"
+									style={{
+										background:
+											"radial-gradient(circle at 18% 22%, rgba(251, 182, 206, 0.72), transparent 52%), radial-gradient(circle at 82% 20%, rgba(196, 181, 253, 0.7), transparent 50%), radial-gradient(circle at 42% 58%, rgba(167, 243, 208, 0.65), transparent 52%), radial-gradient(circle at 78% 82%, rgba(147, 197, 253, 0.75), transparent 52%), radial-gradient(circle at 20% 85%, rgba(253, 230, 138, 0.55), transparent 50%), #f8fafc",
+									}}
+								/>
+								<img
+									src="/gradient-grain.webp"
+									alt=""
+									className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-overlay"
+								/>
+								<div className="border-soft bg-fill2 relative z-10 h-[280px] w-full max-w-md rounded-2xl border sm:h-[320px]" />
+							</div>
+						</div>
 					</div>
 				</section>
 
 				<Divider />
 
 				{/* Customer Stories */}
-				<section id="stories" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-					<Badge color="neutral" variant="outline" size="sm">
-						CUSTOMER STORIES
-					</Badge>
-					<h2 className="heading-2 text-fg mt-3 max-w-3xl">
-						Teams that stopped chasing updates. Here is what changed for them.
-					</h2>
+				<section
+					id="stories"
+					className="border-soft mx-auto flex max-w-7xl flex-col gap-14 border-x px-6 py-20 sm:px-16 sm:py-[120px]">
+					<div className="flex flex-wrap items-end justify-between gap-4">
+						<div className="flex flex-col gap-5">
+							<p className="text-primary text-xs font-medium">Customers</p>
+							<h2 className="heading-3 text-fg max-w-3xl font-medium">
+								Teams that stopped chasing updates.{" "}
+								<span className="text-fg-secondary">
+									Here is what changed for them.
+								</span>
+							</h2>
+						</div>
+						<Button asChild variant="ghost" color="neutral" size="sm">
+							<a href="#stories">
+								All customer stories
+								<IconSlot slot="right" className="size-3.5" />
+							</a>
+						</Button>
+					</div>
 
-					<div className="mt-8 grid gap-5 md:grid-cols-3">
+					<div className="grid gap-5 md:grid-cols-3">
 						{CASE_STUDIES.map((story) => (
-							<Card
+							<motion.div
 								key={story.company}
-								className="border-soft bg-elevation-level1 flex flex-col justify-between border shadow-none">
-								<CardHeader>
-									<div className="bg-fill2 mb-2 h-36 w-full rounded-lg" />
-									<Badge
-										color="neutral"
-										variant="outline"
-										size="sm"
-										className="w-fit">
-										{story.company}
-									</Badge>
-									<CardTitle className="mt-2">{story.title}</CardTitle>
-								</CardHeader>
-								<CardFooter className="border-soft flex items-center justify-between border-t pt-4">
-									<div className="flex items-center gap-2.5">
-										<Avatar size="xs" rounded="circle">
-											<AvatarImage src={story.avatar} alt={story.author} />
-											<AvatarFallback>ON</AvatarFallback>
-										</Avatar>
-										<span className="text-fg-secondary text-xs">
-											{story.author}
-										</span>
+								whileHover={{
+									scale: 1.1,
+									y: -4,
+									zIndex: 10,
+									boxShadow: "0px 24px 48px -24px rgba(21, 23, 28, 0.25)",
+								}}
+								transition={{ type: "spring", bounce: 0, duration: 0.35 }}
+								className="relative rounded-xl">
+								<Card className="border-soft bg-elevation-level1 flex h-full cursor-pointer flex-col justify-between gap-[18px] border px-3 pt-3 pb-6 shadow-none">
+									<div className="bg-fill2 h-48 w-full rounded-lg" />
+									<div className="flex flex-1 flex-col justify-between gap-2.5 px-2">
+										<div className="flex flex-col gap-2.5">
+											<div className="flex items-center justify-between gap-2 text-xs">
+												<span className="text-fg font-medium">
+													{story.company}
+												</span>
+												<span className="text-fg-secondary">
+													{story.industry}
+												</span>
+											</div>
+											<p className="heading-6 text-fg font-medium">
+												{story.title}
+											</p>
+										</div>
+										<div className="border-soft flex items-baseline gap-2 border-t pt-3">
+											<span className="heading-6 text-primary font-medium tabular-nums">
+												{story.metricValue}
+											</span>
+											<span className="text-fg-secondary text-xs">
+												{story.metricLabel}
+											</span>
+										</div>
 									</div>
-									<a
-										href="#stories"
-										className="text-primary text-xs font-medium">
-										Read →
-									</a>
-								</CardFooter>
-							</Card>
+								</Card>
+							</motion.div>
 						))}
 					</div>
 				</section>
@@ -1690,262 +1569,456 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* Centered Pull Quote */}
-				<section className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6">
-					<Badge color="neutral" variant="outline" size="sm">
-						WHY ONDREL
-					</Badge>
-					<h2 className="heading-2 text-fg mt-4">
-						“We used to spend Monday agreeing on what was due. Now the roadmap
-						is true, and Monday is for building.”
-					</h2>
-					<p className="text-fg-secondary mt-4 text-sm">
-						Elena Vance — VP of Product, Northstar
-					</p>
-				</section>
+				<div className="border-soft mx-auto max-w-7xl border-x">
+					<section className="mx-auto flex max-w-[1248px] flex-col items-center gap-8 px-6 py-28 text-center sm:px-16">
+						<svg
+							width="32"
+							height="32"
+							viewBox="0 0 32 32"
+							fill="none"
+							aria-hidden="true"
+							className="text-primary size-8 shrink-0">
+							<path
+								d="M6.5 8.5H13V16.5C13 20.09 10.09 23 6.5 23V20C8.43 20 10 18.43 10 16.5V15H6.5V8.5ZM18.5 8.5H25V16.5C25 20.09 22.09 23 18.5 23V20C20.43 20 22 18.43 22 16.5V15H18.5V8.5Z"
+								stroke="currentColor"
+								strokeWidth="1.75"
+								strokeLinejoin="round"
+							/>
+						</svg>
+						<h2 className="heading-3 text-fg max-w-4xl font-medium">
+							We used to spend Monday agreeing on what was true. Now the roadmap
+							is true, and Monday is for building.
+						</h2>
+						<p className="text-xs">
+							<span className="text-fg font-medium">Nadia Okafor</span>{" "}
+							<span className="text-fg-secondary">
+								· VP of Product · Kettlebrook
+							</span>
+						</p>
+					</section>
+				</div>
 
 				<Divider />
 
 				{/* 4-Column Pricing Section */}
-				<section id="pricing" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-					<div className="flex flex-wrap items-end justify-between gap-4">
-						<div>
-							<Badge color="primary" variant="soft" size="sm">
-								PRICING
-							</Badge>
-							<h2 className="heading-2 text-fg mt-3 max-w-2xl">
-								Free for small teams. Simple per member pricing when you grow.
+				<div className="border-soft mx-auto max-w-7xl border-x">
+					<section
+						id="pricing"
+						className="mx-auto flex max-w-[1248px] flex-col gap-14 px-6 py-20 sm:px-16 sm:py-[120px]">
+						<div className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
+							<p className="text-primary text-xs font-medium">Pricing</p>
+							<h2 className="heading-3 text-fg font-medium">
+								Free for small teams.{" "}
+								<span className="text-fg-secondary">
+									Simple per-member pricing when you grow.
+								</span>
 							</h2>
 						</div>
-						<Tabs
-							value={billingCycle}
-							onValueChange={(v) => setBillingCycle(v as "monthly" | "annual")}>
-							<TabsList variant="default">
-								<TabsTrigger value="monthly">Monthly</TabsTrigger>
-								<TabsTrigger value="annual">Annual (Save 17%)</TabsTrigger>
-							</TabsList>
-						</Tabs>
-					</div>
 
-					<div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-						{PRICING_TIERS.map((tier) => (
-							<Card
-								key={tier.name}
-								className={cn(
-									"bg-elevation-level1 flex flex-col justify-between border shadow-none",
-									tier.popular ? "border-primary-border" : "border-soft"
-								)}>
-								<CardHeader>
-									<div className="flex items-center justify-between">
-										<CardTitle>{tier.name}</CardTitle>
-										{tier.popular && (
-											<Badge color="primary" size="sm">
-												Popular
-											</Badge>
-										)}
-									</div>
-									<div className="mt-2 flex items-baseline gap-1">
-										<span className="heading-2 text-fg">
-											{billingCycle === "annual" ? tier.annual : tier.monthly}
-										</span>
-										{tier.monthly !== "Custom" && (
-											<span className="text-fg-tertiary text-xs">/ member</span>
-										)}
-									</div>
-									<CardDescription className="mt-1">
-										{tier.description}
-									</CardDescription>
-								</CardHeader>
-
-								<CardContent className="flex flex-col gap-2.5">
-									<Button
-										color={tier.popular ? "primary" : "neutral"}
-										variant={tier.popular ? "strong" : "outline"}
-										className="w-full">
-										{tier.cta}
-									</Button>
-									<div className="mt-2 flex flex-col gap-2">
-										{tier.features.map((feat) => (
-											<div
-												key={feat}
-												className="flex items-center gap-2 text-xs">
-												<IconSlot
-													slot="check"
-													className="text-success size-3.5 shrink-0"
-												/>
-												<span className="text-fg-secondary">{feat}</span>
+						<div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+							{PRICING_TIERS.map((tier) => (
+								<motion.div
+									key={tier.name}
+									whileHover={{
+										scale: 1.1,
+										y: -4,
+										zIndex: 10,
+										boxShadow: "0px 24px 48px -24px rgba(21, 23, 28, 0.25)",
+									}}
+									transition={{ type: "spring", bounce: 0, duration: 0.35 }}
+									className="relative rounded-xl">
+									<Card className="border-soft bg-elevation-level1 flex h-full flex-col gap-10 border p-6 shadow-none">
+										<div className="flex flex-col gap-5">
+											<div className="flex flex-col gap-2">
+												<div className="flex items-center justify-between gap-2">
+													<CardTitle className="heading-6 text-fg font-medium">
+														{tier.name}
+													</CardTitle>
+													{tier.popular && (
+														<Badge color="primary" size="sm">
+															Most popular
+														</Badge>
+													)}
+												</div>
+												<CardDescription className="text-fg-secondary text-sm leading-relaxed">
+													{tier.description}
+												</CardDescription>
 											</div>
-										))}
-									</div>
-								</CardContent>
-							</Card>
-						))}
-					</div>
-				</section>
+
+											<div>
+												{tier.price === "Custom" ? (
+													<div>
+														<span className="heading-2 text-fg block font-medium">
+															{tier.price}
+														</span>
+														<span className="text-fg-secondary mt-1 block text-xs">
+															{tier.period}
+														</span>
+													</div>
+												) : (
+													<div className="flex items-baseline gap-2">
+														<span className="heading-2 text-fg font-medium tabular-nums">
+															{tier.price}
+														</span>
+														<span className="text-fg-secondary text-xs">
+															{tier.period}
+														</span>
+													</div>
+												)}
+											</div>
+
+											<MotionButton
+												color="primary"
+												whileTap="tap"
+												variants={{
+													tap: {
+														boxShadow:
+															"inset 0px 2px 4px 0px rgba(0, 0, 0, 0.25)",
+													},
+												}}
+												transition={{
+													type: "spring",
+													bounce: 0,
+													duration: 0.25,
+												}}
+												className="w-full">
+												<motion.span
+													className="inline-block"
+													variants={{ tap: { scale: 0.97 } }}
+													transition={{
+														type: "spring",
+														bounce: 0,
+														duration: 0.25,
+													}}>
+													{tier.cta}
+												</motion.span>
+											</MotionButton>
+										</div>
+
+										<div className="flex flex-col gap-2.5">
+											{tier.features.map((feat) => (
+												<div
+													key={feat}
+													className="flex items-center gap-2 text-xs">
+													<IconSlot
+														slot="check"
+														className="text-primary size-3.5 shrink-0"
+													/>
+													<span className="text-fg-secondary">{feat}</span>
+												</div>
+											))}
+										</div>
+									</Card>
+								</motion.div>
+							))}
+						</div>
+					</section>
+				</div>
 
 				<Divider />
 
 				{/* FAQ Section */}
-				<section id="faq" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-					<div className="grid gap-8 lg:grid-cols-12">
-						<div className="lg:col-span-5">
-							<Badge color="neutral" variant="outline" size="sm">
-								FAQ
-							</Badge>
-							<h2 className="heading-2 text-fg mt-3">
-								Answers before you ask.
-							</h2>
-							<p className="text-fg-secondary mt-3 text-sm">
-								Everything you need to know about migrating, pricing, and
-								security.
-							</p>
-							<Button variant="outline" color="neutral" className="mt-5">
-								Contact support
-							</Button>
-						</div>
+				<div className="border-soft mx-auto max-w-7xl border-x">
+					<section
+						id="faq"
+						className="mx-auto max-w-[1248px] px-6 py-20 sm:px-16 sm:py-[120px]">
+						<div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+							<div className="flex flex-col items-start gap-6 lg:col-span-4">
+								<p className="text-primary text-xs font-medium">Questions</p>
+								<h2 className="heading-3 text-fg font-medium">
+									Answers before you ask.
+								</h2>
+								<p className="text-fg-secondary text-sm leading-relaxed">
+									Can&apos;t find what you need? Our team replies within one
+									working day.
+								</p>
+								<MotionButton
+									variant="outline"
+									color="neutral"
+									whileTap="tap"
+									variants={{
+										tap: {
+											boxShadow: "inset 0px 2px 4px 0px rgba(0, 0, 0, 0.08)",
+										},
+									}}
+									transition={{ type: "spring", bounce: 0, duration: 0.25 }}>
+									<motion.span
+										className="inline-block"
+										variants={{ tap: { scale: 0.97 } }}
+										transition={{ type: "spring", bounce: 0, duration: 0.25 }}>
+										Contact us
+									</motion.span>
+								</MotionButton>
+							</div>
 
-						<div className="lg:col-span-7">
-							<Accordion type="single" collapsible defaultValue="import">
-								{FAQ_ITEMS.map((item) => (
-									<AccordionItem key={item.value} value={item.value}>
-										<AccordionTrigger>{item.question}</AccordionTrigger>
-										<AccordionContent>{item.answer}</AccordionContent>
-									</AccordionItem>
-								))}
-							</Accordion>
+							<div className="lg:col-span-8">
+								<Accordion
+									type="single"
+									collapsible
+									variant="open"
+									indicator="plus-minus"
+									className="border-soft border-y">
+									{FAQ_ITEMS.map((item) => (
+										<AccordionItem
+											key={item.value}
+											value={item.value}
+											className="border-soft">
+											<AccordionTrigger className="group heading-6 text-fg py-[22px] font-medium [&>.AccordionPlus]:hidden">
+												{item.question}
+												<IconButton
+													asChild
+													variant="outline"
+													color="neutral"
+													size="xs"
+													className="pointer-events-none shrink-0">
+													<span>
+														<IconSlot
+															slot="plus"
+															className="size-3.5 transition-transform duration-200 group-data-[state=open]:rotate-45"
+														/>
+													</span>
+												</IconButton>
+											</AccordionTrigger>
+											<AccordionContent className="text-fg-secondary pb-5 text-sm">
+												{item.answer}
+											</AccordionContent>
+										</AccordionItem>
+									))}
+								</Accordion>
+							</div>
 						</div>
-					</div>
-				</section>
+					</section>
+				</div>
 
 				<Divider />
 
 				{/* Changelog List */}
-				<section
-					id="changelog"
-					className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-					<Badge color="primary" variant="soft" size="sm">
-						CHANGELOG
-					</Badge>
-					<h2 className="heading-2 text-fg mt-3">
-						Shipped this month. A new release every week.
-					</h2>
-
-					<div className="divide-soft mt-8 divide-y">
-						{CHANGELOG_RELEASES.map((release) => (
-							<div
-								key={release.badge}
-								className="grid items-center gap-6 py-6 md:grid-cols-12">
-								<span className="text-fg-tertiary text-xs md:col-span-3">
-									{release.date}
-								</span>
-								<div className="md:col-span-6">
-									<div className="flex items-center gap-2">
-										<Badge color="primary" variant="soft" size="sm">
-											{release.badge}
-										</Badge>
-										<h3 className="font-heading text-fg text-base font-semibold">
-											{release.title}
-										</h3>
-									</div>
-									<p className="text-fg-secondary mt-1.5 text-sm">
-										{release.description}
-									</p>
-								</div>
-								<div className="md:col-span-3">
-									<div className="bg-fill2 h-24 w-full rounded-lg" />
-								</div>
+				<div className="border-soft mx-auto max-w-7xl border-x">
+					<section
+						id="changelog"
+						className="mx-auto flex max-w-[1248px] flex-col gap-14 px-6 py-20 sm:px-16 sm:py-[120px]">
+						<div className="flex flex-wrap items-end justify-between gap-4">
+							<div className="flex flex-col gap-5">
+								<p className="text-primary text-xs font-medium">Changelog</p>
+								<h2 className="heading-3 text-fg max-w-3xl font-medium">
+									Shipped this month.{" "}
+									<span className="text-fg-secondary">
+										A new release every week.
+									</span>
+								</h2>
 							</div>
-						))}
-					</div>
-				</section>
-
-				{/* Bottom CTA Banner */}
-				<section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
-					<Card className="border-soft bg-primary-accent border px-6 py-14 text-center shadow-none sm:px-12">
-						<h2 className="heading-1 text-fg">Plan less. Ship more.</h2>
-						<p className="text-fg-secondary mx-auto mt-3 max-w-lg text-base">
-							Start your workspace in under two minutes and ship your next cycle
-							with clarity.
-						</p>
-						<div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-							<Button variant="outline" color="neutral" size="lg">
-								View demo
-							</Button>
-							<Button color="primary" size="lg">
-								Start free
+							<Button asChild variant="ghost" color="neutral" size="sm">
+								<a href="#changelog">
+									See every update
+									<IconSlot slot="right" className="size-3.5" />
+								</a>
 							</Button>
 						</div>
-					</Card>
-				</section>
+
+						<div className="divide-soft border-soft divide-y border-y">
+							{CHANGELOG_RELEASES.map((release) => (
+								<motion.div
+									key={release.badge}
+									whileHover={{ x: 6, scale: 1.1 }}
+									transition={{ type: "spring", bounce: 0, duration: 0.35 }}
+									className="grid cursor-pointer items-start gap-8 py-8 md:grid-cols-12 md:gap-12">
+									<div className="flex flex-col items-start gap-2.5 md:col-span-2">
+										<span className="text-fg-secondary text-xs">
+											{release.date}
+										</span>
+										<Badge color="neutral" variant="outline" size="sm">
+											{release.badge}
+										</Badge>
+									</div>
+									<div className="flex flex-col gap-2.5 md:col-span-6">
+										<span className="text-primary inline-flex items-center gap-1.5 text-xs font-medium">
+											<span className="bg-primary inline-block size-1.5 rounded-full" />
+											{release.status}
+										</span>
+										<h3 className="heading-5 text-fg font-medium">
+											{release.title}
+										</h3>
+										<p className="text-fg-secondary text-sm leading-relaxed">
+											{release.description}
+										</p>
+									</div>
+									<div className="md:col-span-4">
+										<motion.div
+											initial={{ opacity: 1, scale: 0.96, y: 40 }}
+											whileInView={{ opacity: 1, scale: 1, y: 0 }}
+											viewport={{ once: true, amount: 0.25 }}
+											transition={{
+												type: "spring",
+												stiffness: 500,
+												damping: 60,
+												mass: 1,
+											}}
+											className="bg-fill2 h-[150px] w-full rounded-xl"
+										/>
+									</div>
+								</motion.div>
+							))}
+						</div>
+					</section>
+				</div>
+
+				<Divider />
+
+				{/* Bottom CTA Banner */}
+				<div className="border-soft mx-auto max-w-7xl border-x">
+					<section className="p-6">
+						<Card className="border-soft relative flex min-h-[340px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border px-6 py-16 text-center shadow-none sm:min-h-[400px] sm:px-12 lg:h-[466px]">
+							<div
+								aria-hidden="true"
+								className="pointer-events-none absolute inset-0"
+								style={{
+									background:
+										"linear-gradient(180deg, rgba(147, 197, 253, 0.72) 0%, rgba(196, 181, 253, 0.58) 55%, rgba(244, 182, 210, 0.72) 100%)",
+								}}
+							/>
+							<img
+								src="/preview-15-sky.jpg"
+								alt=""
+								className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55 mix-blend-soft-light"
+							/>
+							<div className="relative z-10 flex flex-col items-center">
+								<h2 className="heading-1 text-fg font-medium">
+									Plan less. Ship more.
+								</h2>
+								<p className="text-fg-secondary mx-auto mt-4 max-w-md text-base">
+									Set up your first roadmap in ten minutes. Free for teams up to
+									10.
+								</p>
+								<div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+									<MotionButton
+										variant="outline"
+										color="neutral"
+										size="lg"
+										whileTap="tap"
+										variants={{
+											tap: {
+												boxShadow: "inset 0px 2px 4px 0px rgba(0, 0, 0, 0.08)",
+											},
+										}}
+										transition={{ type: "spring", bounce: 0, duration: 0.25 }}>
+										<motion.span
+											className="inline-block"
+											variants={{ tap: { scale: 0.97 } }}
+											transition={{
+												type: "spring",
+												bounce: 0,
+												duration: 0.25,
+											}}>
+											Book a demo
+										</motion.span>
+									</MotionButton>
+									<MotionButton
+										color="primary"
+										size="lg"
+										whileTap="tap"
+										variants={{
+											tap: {
+												boxShadow: "inset 0px 2px 4px 0px rgba(0, 0, 0, 0.25)",
+											},
+										}}
+										transition={{ type: "spring", bounce: 0, duration: 0.25 }}>
+										<motion.span
+											className="inline-block"
+											variants={{ tap: { scale: 0.97 } }}
+											transition={{
+												type: "spring",
+												bounce: 0,
+												duration: 0.25,
+											}}>
+											Start for free
+										</motion.span>
+									</MotionButton>
+								</div>
+							</div>
+						</Card>
+					</section>
+				</div>
 			</main>
 
 			{/* Footer */}
-			<footer className="border-soft bg-fill1 border-t">
-				<div className="mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-6">
-					<div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
-						<div className="lg:col-span-2">
-							<RadianLogo />
-							<p className="text-fg-secondary mt-3 max-w-xs text-sm">
-								The planning tool for product and engineering teams that ship.
+			<footer className="border-soft bg-bg border-t">
+				<div className="border-soft mx-auto max-w-7xl border-x">
+					<div className="mx-auto max-w-[1248px] px-6 pt-16 pb-12 sm:px-16 sm:pt-20 sm:pb-16">
+						<div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-5">
+							<div className="flex flex-col items-start gap-5 lg:col-span-2">
+								<RadianLogo />
+								<p className="text-fg-secondary max-w-xs text-sm leading-relaxed">
+									The planning tool for teams that ship. Requests, roadmaps and
+									releases in one calm workspace.
+								</p>
+								<Badge color="neutral" variant="outline" size="sm">
+									<BadgeDot className="bg-primary" />
+									All systems normal
+								</Badge>
+							</div>
+
+							<div className="flex flex-col gap-3.5 text-sm">
+								<span className="font-heading text-fg font-semibold">
+									Product
+								</span>
+								<a href="#workflow" className="text-fg-secondary hover:text-fg">
+									Features
+								</a>
+								<a href="#pricing" className="text-fg-secondary hover:text-fg">
+									Pricing
+								</a>
+								<a
+									href="#changelog"
+									className="text-fg-secondary hover:text-fg">
+									Changelog
+								</a>
+							</div>
+
+							<div className="flex flex-col gap-3.5 text-sm">
+								<span className="font-heading text-fg font-semibold">
+									Company
+								</span>
+								<a href="#stories" className="text-fg-secondary hover:text-fg">
+									Customers
+								</a>
+								<a href="#faq" className="text-fg-secondary hover:text-fg">
+									Contact
+								</a>
+								<a href="#top" className="text-fg-secondary hover:text-fg">
+									Book a demo
+								</a>
+							</div>
+
+							<div className="flex flex-col gap-3.5 text-sm">
+								<span className="font-heading text-fg font-semibold">
+									Follow
+								</span>
+								<a href="#top" className="text-fg-secondary hover:text-fg">
+									X (Twitter)
+								</a>
+								<a href="#top" className="text-fg-secondary hover:text-fg">
+									LinkedIn
+								</a>
+								<a href="#top" className="text-fg-secondary hover:text-fg">
+									GitHub
+								</a>
+							</div>
+						</div>
+
+						<div className="pointer-events-none mt-8 overflow-hidden select-none">
+							<p className="font-heading text-fg-tertiary/15 text-center text-[22vw] leading-none font-semibold tracking-tight xl:text-[320px]">
+								Radian
 							</p>
 						</div>
-
-						<div className="flex flex-col gap-2 text-sm">
-							<span className="font-heading text-fg font-semibold">
-								Product
-							</span>
-							<a href="#workflow" className="text-fg-secondary hover:text-fg">
-								Roadmaps
-							</a>
-							<a href="#workflow" className="text-fg-secondary hover:text-fg">
-								Cycles
-							</a>
-							<a href="#changelog" className="text-fg-secondary hover:text-fg">
-								Changelog
-							</a>
-						</div>
-
-						<div className="flex flex-col gap-2 text-sm">
-							<span className="font-heading text-fg font-semibold">
-								Company
-							</span>
-							<a href="#stories" className="text-fg-secondary hover:text-fg">
-								Customers
-							</a>
-							<a href="#pricing" className="text-fg-secondary hover:text-fg">
-								Pricing
-							</a>
-							<a href="#faq" className="text-fg-secondary hover:text-fg">
-								Security
-							</a>
-						</div>
-
-						<div className="flex flex-col gap-2 text-sm">
-							<span className="font-heading text-fg font-semibold">
-								Resources
-							</span>
-							<a href="#faq" className="text-fg-secondary hover:text-fg">
-								FAQ
-							</a>
-							<a href="#sync" className="text-fg-secondary hover:text-fg">
-								Integrations
-							</a>
-							<a href="#top" className="text-fg-secondary hover:text-fg">
-								Documentation
-							</a>
-						</div>
 					</div>
+				</div>
 
-					<div className="mt-10 select-none">
-						<p className="font-heading text-fg-tertiary text-center text-6xl font-semibold tracking-tight opacity-20 sm:text-8xl">
-							Ondrel
-						</p>
-					</div>
-
-					<Divider className="my-6" />
-
-					<div className="text-fg-tertiary flex flex-wrap items-center justify-between gap-4 text-xs">
-						<span>© 2026 Ondrel. Built with RadianUI.</span>
-						<span>Free for teams up to 5 • SOC 2 Type II</span>
+				<div className="border-soft border-t">
+					<div className="border-soft mx-auto max-w-7xl border-x">
+						<div className="text-fg-secondary mx-auto flex max-w-[1248px] flex-wrap items-center justify-between gap-4 px-6 py-5 text-xs sm:px-16">
+							<span>© 2026 Radian, Inc. All rights reserved.</span>
+							<span>Made for teams that ship.</span>
+						</div>
 					</div>
 				</div>
 			</footer>
