@@ -1127,7 +1127,7 @@ export default function Preview15Page() {
 							variant="ghost"
 							color="neutral"
 							size="lg"
-							className="lg:hidden"
+							className="-mr-2.5 lg:hidden"
 							onClick={() => setMobileMenuOpen((prev) => !prev)}
 							aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
 							aria-expanded={mobileMenuOpen}>
@@ -1140,7 +1140,7 @@ export default function Preview15Page() {
 				</div>
 
 				{mobileMenuOpen && (
-					<div className="border-soft bg-bg fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t px-4 pt-2 pb-8 sm:px-6 lg:hidden">
+					<div className="border-soft bg-bg fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col overflow-y-auto border-t px-4 pt-2 pb-6 sm:px-6 lg:hidden">
 						<nav aria-label="Mobile navigation">
 							<Accordion
 								type="single"
@@ -1153,7 +1153,7 @@ export default function Preview15Page() {
 										Template
 									</AccordionTrigger>
 									<AccordionContent className="pb-4">
-										<span className="text-fg-tertiary block px-2 py-1 text-xs font-medium">
+										<span className="text-fg-tertiary block py-1 text-xs font-medium">
 											Pages
 										</span>
 										<div className="mt-1 flex flex-col">
@@ -1310,7 +1310,7 @@ export default function Preview15Page() {
 												},
 											].map((group) => (
 												<div key={group.label}>
-													<span className="text-fg-tertiary block px-2 py-1 text-xs font-medium">
+													<span className="text-fg-tertiary block py-1 text-xs font-medium">
 														{group.label}
 													</span>
 													<div className="flex flex-col">
@@ -1412,7 +1412,7 @@ export default function Preview15Page() {
 												},
 											].map((group) => (
 												<div key={group.label}>
-													<span className="text-fg-tertiary block px-2 py-1 text-xs font-medium">
+													<span className="text-fg-tertiary block py-1 text-xs font-medium">
 														{group.label}
 													</span>
 													<div className="flex flex-col">
@@ -1515,7 +1515,7 @@ export default function Preview15Page() {
 												},
 											].map((group) => (
 												<div key={group.label}>
-													<span className="text-fg-tertiary block px-2 py-1 text-xs font-medium">
+													<span className="text-fg-tertiary block py-1 text-xs font-medium">
 														{group.label}
 													</span>
 													<div className="flex flex-col">
@@ -1559,12 +1559,12 @@ export default function Preview15Page() {
 							<a
 								href="#pricing"
 								onClick={() => setMobileMenuOpen(false)}
-								className="heading-5 text-fg hover:text-primary border-soft block border-b py-4 transition-colors">
+								className="heading-5 text-fg hover:text-primary block py-4 font-medium transition-colors">
 								Pricing
 							</a>
 						</nav>
 
-						<div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+						<div className="border-soft mt-auto grid grid-cols-1 gap-3 border-t pt-4 sm:grid-cols-2">
 							<Button
 								variant="outline"
 								color="neutral"
@@ -2016,7 +2016,7 @@ export default function Preview15Page() {
 								</span>
 							</h2>
 						</div>
-						<Button asChild variant="ghost" color="neutral" size="sm">
+						<Button asChild variant="link" color="neutral" size="sm">
 							<a href="#stories">
 								All customer stories
 								<IconSlot slot="right" className="size-3.5" />
@@ -2304,7 +2304,7 @@ export default function Preview15Page() {
 									</span>
 								</h2>
 							</div>
-							<Button asChild variant="ghost" color="neutral" size="sm">
+							<Button asChild variant="link" color="neutral" size="sm">
 								<a href="#changelog">
 									See every update
 									<IconSlot slot="right" className="size-3.5" />
