@@ -577,7 +577,7 @@ export default function Preview15Page() {
 		<div className="bg-bg text-fg font-body min-h-screen w-screen max-w-[100vw] overflow-x-clip">
 			{/* Top Navbar */}
 			<header className="border-soft bg-bg sticky top-0 z-30 border-b">
-				<div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 xl:px-0">
+				<div className="mx-4 flex h-16 max-w-7xl items-center justify-between gap-4 min-[1312px]:mx-auto">
 					<a href="#top" className="inline-flex shrink-0 items-center">
 						<RadianLogo />
 					</a>
@@ -1587,7 +1587,7 @@ export default function Preview15Page() {
 
 			<main id="top" className="w-full min-w-0 overflow-x-clip">
 				{/* Hero Section */}
-				<section className="border-soft mx-auto w-full max-w-7xl border-x pt-10 pb-0 sm:pt-14 lg:pt-20">
+				<section className="border-soft mx-4 max-w-7xl border-x pt-10 pb-0 min-[1312px]:mx-auto sm:pt-14 lg:pt-20">
 					<div className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-4 text-center sm:px-6">
 						<motion.div
 							whileHover={{ scale: 1.1 }}
@@ -1717,7 +1717,7 @@ export default function Preview15Page() {
 
 				{/* Workflow Section (Sticky Sidebar + 4 Feature Blocks) */}
 				<section id="workflow">
-					<div className="border-soft mx-auto flex max-w-7xl flex-col gap-5 border-x px-4 pt-14 pb-10 sm:px-8 sm:pt-20 sm:pb-16 lg:px-16 lg:pt-[120px] lg:pb-24">
+					<div className="border-soft mx-4 flex max-w-7xl flex-col gap-5 border-x px-5 pt-14 pb-10 min-[1312px]:mx-auto sm:pt-20 sm:pb-16 lg:px-16 lg:pt-[120px] lg:pb-24">
 						<p className="text-primary text-xs font-medium">How Ondrel works</p>
 						<h2 className="heading-3 text-fg max-w-4xl">
 							One workspace for the whole plan.{" "}
@@ -1730,7 +1730,7 @@ export default function Preview15Page() {
 
 					<Divider />
 
-					<div className="border-soft mx-auto grid max-w-7xl border-x lg:grid-cols-[300px_1fr]">
+					<div className="border-soft mx-4 grid max-w-7xl border-x min-[1312px]:mx-auto lg:grid-cols-[300px_1fr]">
 						{/* Left Sticky Column */}
 						<div className="border-soft hidden px-6 py-8 lg:block lg:border-r lg:pt-16 lg:pr-8 lg:pb-16 lg:pl-10">
 							<div className="lg:sticky lg:top-24">
@@ -1772,7 +1772,7 @@ export default function Preview15Page() {
 						</div>
 
 						{/* Right Stacked 4 Feature Blocks */}
-						<div className="flex min-w-0 flex-col gap-12 px-4 pt-8 pb-14 sm:gap-20 sm:px-8 sm:pt-12 sm:pb-20 lg:gap-28 lg:px-16 lg:pt-16 lg:pb-[120px]">
+						<div className="flex min-w-0 flex-col gap-12 px-5 pt-8 pb-14 sm:gap-20 sm:pt-12 sm:pb-20 lg:gap-28 lg:px-16 lg:pt-16 lg:pb-[120px]">
 							{/* Block 1: Triage */}
 							<div
 								id="workflow-collect"
@@ -1907,12 +1907,12 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* 4-Column Metrics Strip */}
-				<section className="border-soft mx-auto max-w-7xl border-x">
+				<section className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<div className="divide-soft grid grid-cols-1 divide-y sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
 						{METRICS.map((metric) => (
 							<div
 								key={metric.label}
-								className="flex flex-col gap-3 px-4 py-8 sm:px-8 lg:px-10 lg:py-12">
+								className="flex flex-col gap-3 px-5 py-8 lg:px-10 lg:py-12">
 								<p className="heading-3 text-fg tabular-nums">{metric.value}</p>
 								<p className="text-fg-secondary text-sm">{metric.label}</p>
 							</div>
@@ -1923,9 +1923,11 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* Stay in Sync Section */}
-				<section id="sync" className="border-soft mx-auto max-w-7xl border-x">
+				<section
+					id="sync"
+					className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<div className="grid lg:grid-cols-12 lg:items-stretch">
-						<div className="flex min-w-0 flex-col justify-center px-4 py-10 sm:px-8 sm:py-12 lg:col-span-6 lg:px-12 lg:py-16">
+						<div className="flex min-w-0 flex-col justify-center px-5 py-14 lg:col-span-6 lg:px-12 lg:py-16">
 							<div className="flex flex-col gap-5">
 								<p className="text-primary text-xs font-medium">New in 3.0</p>
 								<h2 className="heading-4 text-fg">
@@ -2005,7 +2007,7 @@ export default function Preview15Page() {
 				{/* Customer Stories */}
 				<section
 					id="stories"
-					className="border-soft mx-auto flex max-w-7xl flex-col gap-10 border-x px-4 py-14 sm:gap-14 sm:px-8 sm:py-20 lg:px-16 lg:py-[120px]">
+					className="border-soft mx-4 flex max-w-7xl flex-col gap-10 border-x px-5 py-16 min-[1312px]:mx-auto sm:gap-14 lg:px-16 lg:py-[120px]">
 					<div className="flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
 						<div className="flex flex-col gap-5">
 							<p className="text-primary text-xs font-medium">Customers</p>
@@ -2068,8 +2070,8 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* Centered Pull Quote */}
-				<div className="border-soft mx-auto max-w-7xl border-x">
-					<section className="mx-auto flex max-w-[1248px] flex-col items-center gap-6 px-4 py-16 text-center sm:gap-8 sm:px-8 sm:py-24 lg:px-16 lg:py-28">
+				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
+					<section className="mx-auto flex max-w-[1248px] flex-col items-center gap-6 px-5 py-16 text-center sm:gap-8 lg:px-16 lg:py-28">
 						<svg
 							width="32"
 							height="32"
@@ -2100,10 +2102,10 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* 4-Column Pricing Section */}
-				<div className="border-soft mx-auto max-w-7xl border-x">
+				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<section
 						id="pricing"
-						className="mx-auto flex max-w-[1248px] flex-col gap-10 px-4 py-14 sm:gap-14 sm:px-8 sm:py-20 lg:px-16 lg:py-[120px]">
+						className="mx-auto flex max-w-[1248px] flex-col gap-10 px-5 py-16 sm:gap-14 lg:px-16 lg:py-[120px]">
 						<div className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
 							<p className="text-primary text-xs font-medium">Pricing</p>
 							<h2 className="heading-3 text-fg">
@@ -2217,10 +2219,10 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* FAQ Section */}
-				<div className="border-soft mx-auto max-w-7xl border-x">
+				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<section
 						id="faq"
-						className="mx-auto max-w-[1248px] px-4 py-14 sm:px-8 sm:py-20 lg:px-16 lg:py-[120px]">
+						className="mx-auto max-w-[1248px] px-5 py-16 lg:px-16 lg:py-[120px]">
 						<div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
 							<div className="flex flex-col items-start gap-6 lg:col-span-4">
 								<p className="text-primary text-xs font-medium">Questions</p>
@@ -2290,10 +2292,10 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* Changelog List */}
-				<div className="border-soft mx-auto max-w-7xl border-x">
+				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<section
 						id="changelog"
-						className="mx-auto flex max-w-[1248px] flex-col gap-10 px-4 py-14 sm:gap-14 sm:px-8 sm:py-20 lg:px-16 lg:py-[120px]">
+						className="mx-auto flex max-w-[1248px] flex-col gap-10 px-5 py-16 sm:gap-14 lg:px-16 lg:py-[120px]">
 						<div className="flex flex-wrap items-end justify-between gap-4">
 							<div className="flex flex-col gap-5">
 								<p className="text-primary text-xs font-medium">Changelog</p>
@@ -2360,7 +2362,7 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* Bottom CTA Banner */}
-				<div className="border-soft mx-auto max-w-7xl border-x">
+				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<section className="p-4 sm:p-6">
 						<Card className="border-soft relative isolate flex min-h-[340px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border px-6 py-16 text-center shadow-none sm:min-h-[400px] sm:px-12 lg:h-[466px]">
 							<div
@@ -2439,9 +2441,9 @@ export default function Preview15Page() {
 
 			{/* Footer */}
 			<footer className="border-soft bg-bg border-t">
-				<div className="border-soft mx-auto max-w-7xl border-x">
-					<div className="mx-auto max-w-[1248px] px-4 pt-12 pb-10 sm:px-8 sm:pt-16 sm:pb-12 lg:px-16 lg:pt-20 lg:pb-16">
-						<div className="grid gap-8 sm:grid-cols-2 sm:gap-12 lg:grid-cols-5">
+				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
+					<div className="mx-auto max-w-[1248px] px-5 pt-12 pb-4 sm:pt-16 sm:pb-8 lg:px-16 lg:pt-20 lg:pb-12">
+						<div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-5 lg:gap-12">
 							<div className="flex flex-col items-start gap-5 lg:col-span-2">
 								<RadianLogo />
 								<p className="text-fg-secondary max-w-xs text-sm">
@@ -2501,18 +2503,18 @@ export default function Preview15Page() {
 								</a>
 							</div>
 						</div>
+					</div>
 
-						<div className="pointer-events-none mt-8 overflow-hidden select-none">
-							<p className="font-heading text-fg-tertiary/15 text-center text-[22vw] leading-none font-semibold tracking-tight xl:text-[320px]">
-								Radian
-							</p>
-						</div>
+					<div className="pointer-events-none overflow-hidden pb-4 select-none sm:pb-6 lg:pb-8">
+						<p className="font-heading text-fg-tertiary/15 text-center text-[26vw] leading-none font-semibold tracking-tight sm:text-[27vw] xl:text-[360px]">
+							Radian
+						</p>
 					</div>
 				</div>
 
 				<div className="border-soft border-t">
-					<div className="border-soft mx-auto max-w-7xl border-x">
-						<div className="text-fg-secondary mx-auto flex max-w-[1248px] flex-wrap items-center justify-between gap-4 px-4 py-5 text-xs sm:px-8 lg:px-16">
+					<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
+						<div className="text-fg-secondary mx-auto flex max-w-[1248px] flex-col items-start gap-2 px-5 py-5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-4 lg:px-16">
 							<span>© 2026 Radian, Inc. All rights reserved.</span>
 							<span>Made for teams that ship.</span>
 						</div>
