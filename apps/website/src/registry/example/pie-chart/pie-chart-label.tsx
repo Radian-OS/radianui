@@ -2,53 +2,155 @@
 
 import { Pie, PieChart } from "recharts"
 import {
+	Card,
+	CardContent,
+	CardDescription,
+	CardFooter,
+	CardHeader,
+	CardTitle,
+} from "@/registry/ui/card"
+import {
 	type ChartConfig,
 	ChartContainer,
 	ChartTooltip,
-	ChartTooltipContent,
 } from "@/registry/ui/chart"
 
-const chartData = [
-	{ browser: "chrome", visitors: 275, fill: "var(--color-chrome)" },
-	{ browser: "safari", visitors: 200, fill: "var(--color-safari)" },
-	{ browser: "firefox", visitors: 187, fill: "var(--color-firefox)" },
-	{ browser: "edge", visitors: 173, fill: "var(--color-edge)" },
-	{ browser: "other", visitors: 90, fill: "var(--color-other)" },
+type ReasonSlice = {
+	key: string
+	reason: string
+	deals: number
+	share: number
+	fill: string
+}
+
+const chartData: ReasonSlice[] = [
+	{
+		key: "timing",
+		reason: "Bad Timing",
+		deals: 275,
+		share: 52,
+		fill: "var(--color-timing)",
+	},
+	{
+		key: "competitor",
+		reason: "Went with Competitor",
+		deals: 183,
+		share: 35,
+		fill: "var(--color-competitor)",
+	},
+	{
+		key: "decision",
+		reason: "No Decision",
+		deals: 72,
+		share: 14,
+		fill: "var(--color-decision)",
+	},
 ]
 
 const chartConfig = {
-	visitors: {
-		label: "Visitors",
+	deals: {
+		label: "Deals",
 	},
-	chrome: {
-		label: "Chrome",
+	timing: {
+		label: "Bad Timing",
 		color: "var(--color-primary)",
 	},
-	safari: {
-		label: "Safari",
+	competitor: {
+		label: "Went with Competitor",
 		color: "var(--color-primary-hover)",
 	},
-	firefox: {
-		label: "Firefox",
+	decision: {
+		label: "No Decision",
 		color: "var(--color-primary-border)",
-	},
-	edge: {
-		label: "Edge",
-		color: "var(--color-primary-focus)",
-	},
-	other: {
-		label: "Other",
-		color: "var(--color-primary-accent)",
 	},
 } satisfies ChartConfig
 
+function ReasonTooltip({
+	active,
+	payload,
+}: {
+	active?: boolean
+	payload?: Array<{
+		payload?: ReasonSlice
+	}>
+}) {
+	if (!active || !payload?.length) {
+		return null
+	}
+
+	const slice = payload[0]?.payload
+	if (!slice) {
+		return null
+	}
+
+	return (
+		<div className="border-soft bg-bg flex items-center gap-3 rounded-lg border px-2.5 py-1.5 shadow-[0_4px_12px_0_rgba(25,24,27,0.08)]">
+			<div className="flex items-center gap-1.5">
+				<span
+					className="size-2.5 shrink-0 rounded-[3px]"
+					style={{ backgroundColor: slice.fill }}
+				/>
+				<span className="text-fg-secondary text-xs font-medium whitespace-nowrap">
+					{slice.reason}
+				</span>
+			</div>
+			<span className="text-fg text-xs font-medium whitespace-nowrap tabular-nums">
+				{slice.share}%
+			</span>
+		</div>
+	)
+}
+
 export default function PieChartLabel() {
 	return (
-		<ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-			<PieChart>
-				<ChartTooltip content={<ChartTooltipContent hideLabel />} />
-				<Pie data={chartData} dataKey="visitors" label nameKey="browser" />
-			</PieChart>
-		</ChartContainer>
+		<Card className="border-soft bg-bg flex w-full max-w-100 shrink-0 flex-col items-center gap-6 rounded-xl border p-5 shadow-none">
+			<CardHeader className="flex w-full flex-col items-start gap-1 p-0">
+				<CardTitle className="text-fg text-base font-semibold">
+					Lost Deals Analysis
+				</CardTitle>
+				<CardDescription className="text-fg-secondary text-sm">
+					Learn why deals are lost and spot recurring patterns
+				</CardDescription>
+			</CardHeader>
+
+			<CardContent className="flex w-full items-center justify-center p-0">
+				<ChartContainer
+					config={chartConfig}
+					initialDimension={{ width: 360, height: 210 }}
+					className="aspect-auto h-52 w-full">
+					<PieChart>
+						<ChartTooltip
+							defaultIndex={0}
+							cursor={false}
+							content={<ReasonTooltip />}
+						/>
+						<Pie
+							data={chartData}
+							dataKey="deals"
+							nameKey="reason"
+							startAngle={90}
+							endAngle={-270}
+							outerRadius={70}
+							stroke="none"
+							label
+						/>
+					</PieChart>
+				</ChartContainer>
+			</CardContent>
+
+			<CardFooter className="flex w-full flex-wrap items-center justify-center gap-4 p-0">
+				{chartData.map((item) => (
+					<div key={item.key} className="flex items-center gap-1.5">
+						<span
+							className="size-2.5 shrink-0 rounded-[3px]"
+							style={{ backgroundColor: item.fill }}
+						/>
+						<span className="text-fg-secondary text-xs font-medium">
+							{item.reason}
+						</span>
+					</div>
+				))}
+			</CardFooter>
+		</Card>
 	)
 }
