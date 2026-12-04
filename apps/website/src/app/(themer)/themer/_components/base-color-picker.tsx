@@ -146,7 +146,7 @@ export default function BaseColorPicker({
 		if (
 			mode === "auto" &&
 			autoColor !== baseColor &&
-			!getActiveThemerBrandPreset(useThemerStore.getState().params)
+			!getActiveThemerBrandPreset(useThemerStore.getState().params, true)
 		) {
 			onBaseColorChangeRef.current(autoColor)
 		}

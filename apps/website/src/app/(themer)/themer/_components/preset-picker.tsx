@@ -84,15 +84,16 @@ export const THEMER_PRESET_GROUPS = [
 	{
 		group: "Pre Built Themes",
 		presets: [
-			{ icon: <Info />, title: "Forest", value: "forest" },
-			{ icon: <Info />, title: "Ocean", value: "ocean" },
-			{ icon: <Info />, title: "Sunset", value: "sunset" },
-			{ icon: <Info />, title: "Midnight", value: "midnight" },
-			{ icon: <Info />, title: "Desert", value: "desert" },
-			{ icon: <Info />, title: "Tundra", value: "tundra" },
-			{ icon: <Info />, title: "Galaxy", value: "galaxy" },
-			{ icon: <Info />, title: "Volcanic", value: "volcanic" },
-			{ icon: <Info />, title: "Coral", value: "coral" },
+			{ icon: <Info />, title: "Mivona", value: "mivona" },
+			{ icon: <Info />, title: "Debcon", value: "debcon" },
+			{ icon: <Info />, title: "Solara", value: "solara" },
+			{ icon: <Info />, title: "Rivo", value: "rivo" },
+			{ icon: <Info />, title: "Avexis", value: "avexis" },
+			{ icon: <Info />, title: "Nexoria", value: "nexoria" },
+			{ icon: <Info />, title: "Nomi", value: "nomi" },
+			{ icon: <Info />, title: "Avenzo", value: "avenzo" },
+			{ icon: <Info />, title: "Xavion", value: "xavion" },
+			{ icon: <Info />, title: "Qubio", value: "qubio" },
 		],
 	},
 ] as const
@@ -126,7 +127,7 @@ export default function PresetPicker() {
 					className="bg-fill1-alpha w-full justify-between rounded-[10px] p-3 select-none">
 					<span className="font-medium">Theme</span>
 					<span className="text-fg-tertiary">
-						{THEMER_PRESET_GROUPS[0].presets.find(
+						{THEMER_PRESET_GROUPS.flatMap(({ presets }) => [...presets]).find(
 							({ value }) => value === activeBrand
 						)?.title ??
 							STYLES.find(({ value }) => value === params.style)?.name}

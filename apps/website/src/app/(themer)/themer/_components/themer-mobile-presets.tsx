@@ -1,7 +1,14 @@
 import { ThemerMobileLock } from "./themer-mobile-lock"
 import { type CSSProperties, useState } from "react"
 import { useTheme } from "next-themes"
-import { Check, ChevronLeft, RotateCcw, Search, Shuffle } from "lucide-react"
+import {
+	Check,
+	ChevronLeft,
+	RotateCcw,
+	Search,
+	Shuffle,
+	Type,
+} from "lucide-react"
 import { Button, IconButton } from "@/styles/default/ui/button"
 import { Input } from "@/styles/default/ui/input"
 import { Tabs, TabsList, TabsTrigger } from "@/styles/default/ui/tabs"
@@ -24,11 +31,14 @@ type PresetAppearance =
 	| { domain: string; logo?: string }
 	| { colors: readonly [string, string, string, string] }
 
-type Preset = { name: string } & PresetAppearance
+type Preset = { name: string } & (
+	| PresetAppearance
+	| { colors?: never; domain?: never }
+)
 type PresetId =
 	(typeof THEMER_PRESET_GROUPS)[number]["presets"][number]["value"]
 
-const presetAppearance: Record<PresetId, PresetAppearance> = {
+const presetAppearance: Partial<Record<PresetId, PresetAppearance>> = {
 	radian: { colors: ["neutral", "neutral", "neutral", "neutral"] },
 	wise: { domain: "wise.com" },
 	airbnb: { domain: "airbnb.com" },
@@ -53,15 +63,6 @@ const presetAppearance: Record<PresetId, PresetAppearance> = {
 		domain: "x.com",
 		logo: "social-content/icon/x",
 	},
-	forest: { colors: ["emerald", "green", "amber", "teal"] },
-	ocean: { colors: ["blue", "cyan", "teal", "violet-blue"] },
-	sunset: { colors: ["orange", "red", "amber", "fuchsia"] },
-	midnight: { colors: ["violet-blue", "neutral", "purple", "blue"] },
-	desert: { colors: ["amber", "orange", "yellow", "rose"] },
-	tundra: { colors: ["light-blue", "cyan", "neutral", "blue"] },
-	galaxy: { colors: ["purple", "fuchsia", "violet-blue", "cyan"] },
-	volcanic: { colors: ["red", "orange", "amber", "neutral"] },
-	coral: { colors: ["rose", "orange", "red", "teal"] },
 }
 
 const groups = THEMER_PRESET_GROUPS.map(({ group, presets }) => ({
@@ -74,7 +75,7 @@ const groups = THEMER_PRESET_GROUPS.map(({ group, presets }) => ({
 }))
 
 function PresetIcon({ preset }: { preset: Preset }) {
-	if ("domain" in preset) {
+	if ("domain" in preset && preset.domain) {
 		const fallback = `https://www.google.com/s2/favicons?sz=32&domain=${preset.domain}`
 		return (
 			<img
@@ -83,7 +84,7 @@ function PresetIcon({ preset }: { preset: Preset }) {
 				height={20}
 				className="size-5 object-contain"
 				src={
-					preset.logo
+					"logo" in preset && preset.logo
 						? `https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/colored/${preset.logo}.svg`
 						: fallback
 				}
@@ -94,6 +95,9 @@ function PresetIcon({ preset }: { preset: Preset }) {
 			/>
 		)
 	}
+
+	if (!("colors" in preset) || !preset.colors)
+		return <Type className="size-5" aria-hidden="true" />
 
 	return (
 		<span

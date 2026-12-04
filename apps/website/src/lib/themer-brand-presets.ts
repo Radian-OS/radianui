@@ -91,7 +91,87 @@ const presets = {
 		bodyFont: "figtree",
 		defaultTheme: "dark",
 	},
-} satisfies Record<string, Fundamentals>
+	mivona: {
+		headingFont: "fraunces",
+		bodyFont: "manrope",
+		radius: "rounded",
+		controlRadius: "rounded",
+		density: "relaxed",
+		iconLibrary: "hugeicons",
+	},
+	debcon: {
+		headingFont: "space-grotesk",
+		bodyFont: "ibm-plex-sans",
+		radius: "flat",
+		controlRadius: "flat",
+		density: "compact",
+		iconLibrary: "tabler",
+	},
+	solara: {
+		headingFont: "outfit",
+		bodyFont: "nunito-sans",
+		radius: "fun",
+		controlRadius: "fun",
+		density: "spacious",
+		iconLibrary: "phosphor",
+	},
+	rivo: {
+		headingFont: "manrope",
+		bodyFont: "inter",
+		radius: "rounded",
+		controlRadius: "rounded",
+		density: "cozy",
+		iconLibrary: "lucide",
+	},
+	avexis: {
+		headingFont: "nunito",
+		bodyFont: "dm-sans",
+		radius: "fun",
+		controlRadius: "fun",
+		density: "relaxed",
+		iconLibrary: "hugeicons",
+	},
+	nexoria: {
+		headingFont: "sora",
+		bodyFont: "inter",
+		radius: "default",
+		controlRadius: "default",
+		density: "cozy",
+		iconLibrary: "phosphor",
+	},
+	nomi: {
+		headingFont: "plus-jakarta-sans",
+		bodyFont: "geist",
+		radius: "flat",
+		controlRadius: "flat",
+		density: "compact",
+		iconLibrary: "tabler",
+	},
+	avenzo: {
+		headingFont: "urbanist",
+		bodyFont: "manrope",
+		radius: "default",
+		controlRadius: "default",
+		density: "default",
+		iconLibrary: "lucide",
+	},
+	xavion: {
+		headingFont: "space-grotesk",
+		bodyFont: "outfit",
+		radius: "fun",
+		controlRadius: "fun",
+		density: "spacious",
+		iconLibrary: "phosphor",
+	},
+	qubio: {
+		headingFont: "dm-serif-display",
+		bodyFont: "dm-sans",
+		radius: "rounded",
+		controlRadius: "rounded",
+		density: "relaxed",
+		iconLibrary: "hugeicons",
+	},
+} satisfies Record<string, Partial<Fundamentals>>
 
 type BrandPreset = keyof typeof presets
 
@@ -99,26 +179,34 @@ export function isThemerBrandPreset(id: string): id is BrandPreset {
 	return Object.hasOwn(presets, id)
 }
 
-export function getActiveThemerBrandPreset(params: ThemerConfig) {
-	return Object.entries(presets).find(([, preset]) =>
-		(Object.keys(preset) as (keyof Fundamentals)[]).every((key) => {
-			const value = preset[key]
-			if (key === "extraColorSchemes") {
-				return (
-					preset.extraColorSchemes.length === params.extraColorSchemes.length &&
-					preset.extraColorSchemes.every(
-						(color, i) =>
-							color.toLowerCase() === params.extraColorSchemes[i].toLowerCase()
+export function getActiveThemerBrandPreset(
+	params: ThemerConfig,
+	requirePalette = false
+) {
+	return Object.entries<Partial<Fundamentals>>(presets).find(
+		([, preset]) =>
+			(!requirePalette || preset.primaryColor !== undefined) &&
+			(Object.keys(preset) as (keyof Fundamentals)[]).every((key) => {
+				const value = preset[key]
+				if (key === "extraColorSchemes") {
+					return (
+						preset.extraColorSchemes !== undefined &&
+						preset.extraColorSchemes.length ===
+							params.extraColorSchemes.length &&
+						preset.extraColorSchemes.every(
+							(color, i) =>
+								color.toLowerCase() ===
+								params.extraColorSchemes[i].toLowerCase()
+						)
 					)
-				)
-			}
-			if (key === "primaryColor")
-				return (
-					preset.primaryColor.toLowerCase() ===
-					params.primaryColor.toLowerCase()
-				)
-			return value === params[key]
-		})
+				}
+				if (key === "primaryColor")
+					return (
+						preset.primaryColor?.toLowerCase() ===
+						params.primaryColor.toLowerCase()
+					)
+				return value === params[key]
+			})
 	)?.[0]
 }
 
@@ -132,7 +220,7 @@ export function useThemerBrandPresets() {
 			if (!isThemerBrandPreset(id)) return
 			const preset = presets[id]
 			setParams(preset)
-			setTheme(preset.defaultTheme)
+			if ("defaultTheme" in preset) setTheme(preset.defaultTheme)
 		},
 	}
 }
