@@ -1803,25 +1803,24 @@ export default function Preview15Page() {
 										grouped and counted.
 									</span>
 								</h3>
-								<Card className="border-soft bg-fill1 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:px-12 sm:pt-12 lg:aspect-auto lg:h-[440px]">
-									<div
-										aria-hidden="true"
-										className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
-									/>
-									<motion.div
-										className="relative z-10 h-full w-full"
-										initial={{ opacity: 1, scale: 0.98, y: 40 }}
-										whileInView={{ opacity: 1, scale: 1, y: 0 }}
-										viewport={{ once: true, amount: 0.15 }}
-										transition={{
-											type: "spring",
-											stiffness: 500,
-											damping: 60,
-											mass: 1,
-										}}>
-										<div className="border-soft bg-elevation-level1 h-full w-full rounded-t-2xl border border-b-0" />
-									</motion.div>
-								</Card>
+								<motion.div
+									initial={{ opacity: 1, scale: 0.98, y: 40 }}
+									whileInView={{ opacity: 1, scale: 1, y: 0 }}
+									viewport={{ once: true, amount: 0.15 }}
+									transition={{
+										type: "spring",
+										stiffness: 500,
+										damping: 60,
+										mass: 1,
+									}}>
+									<Card className="border-soft bg-fill1 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:px-12 sm:pt-12 lg:aspect-auto lg:h-[440px]">
+										<div
+											aria-hidden="true"
+											className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
+										/>
+										<div className="border-soft bg-elevation-level1 relative z-10 h-full w-full rounded-t-2xl border border-b-0" />
+									</Card>
+								</motion.div>
 							</div>
 
 							{/* Block 2: Sprint Cycles */}
@@ -1835,25 +1834,24 @@ export default function Preview15Page() {
 										at a glance.
 									</span>
 								</h3>
-								<Card className="border-soft bg-fill1 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:px-12 sm:pt-12 lg:aspect-auto lg:h-[351px]">
-									<div
-										aria-hidden="true"
-										className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
-									/>
-									<motion.div
-										className="relative z-10 h-full w-full"
-										initial={{ opacity: 1, scale: 0.98, y: 40 }}
-										whileInView={{ opacity: 1, scale: 1, y: 0 }}
-										viewport={{ once: true, amount: 0.15 }}
-										transition={{
-											type: "spring",
-											stiffness: 500,
-											damping: 60,
-											mass: 1,
-										}}>
-										<div className="border-soft bg-elevation-level1 h-full w-full rounded-t-2xl border border-b-0" />
-									</motion.div>
-								</Card>
+								<motion.div
+									initial={{ opacity: 1, scale: 0.98, y: 40 }}
+									whileInView={{ opacity: 1, scale: 1, y: 0 }}
+									viewport={{ once: true, amount: 0.15 }}
+									transition={{
+										type: "spring",
+										stiffness: 500,
+										damping: 60,
+										mass: 1,
+									}}>
+									<Card className="border-soft bg-fill1 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:px-12 sm:pt-12 lg:aspect-auto lg:h-[351px]">
+										<div
+											aria-hidden="true"
+											className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
+										/>
+										<div className="border-soft bg-elevation-level1 relative z-10 h-full w-full rounded-t-2xl border border-b-0" />
+									</Card>
+								</motion.div>
 							</div>
 
 							{/* Block 3: Velocity Chart */}
@@ -1867,25 +1865,24 @@ export default function Preview15Page() {
 										live burn-up trends.
 									</span>
 								</h3>
-								<Card className="border-soft bg-fill1 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border p-4 shadow-none sm:p-10 lg:aspect-auto lg:h-[538px]">
-									<div
-										aria-hidden="true"
-										className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
-									/>
-									<motion.div
-										className="relative z-10 h-full w-full"
-										initial={{ opacity: 1, scale: 0.98, y: 40 }}
-										whileInView={{ opacity: 1, scale: 1, y: 0 }}
-										viewport={{ once: true, amount: 0.15 }}
-										transition={{
-											type: "spring",
-											stiffness: 500,
-											damping: 60,
-											mass: 1,
-										}}>
-										<div className="border-soft bg-elevation-level1 h-full w-full rounded-2xl border" />
-									</motion.div>
-								</Card>
+								<motion.div
+									initial={{ opacity: 1, scale: 0.98, y: 40 }}
+									whileInView={{ opacity: 1, scale: 1, y: 0 }}
+									viewport={{ once: true, amount: 0.15 }}
+									transition={{
+										type: "spring",
+										stiffness: 500,
+										damping: 60,
+										mass: 1,
+									}}>
+									<Card className="border-soft bg-fill1 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border p-4 shadow-none sm:p-10 lg:aspect-auto lg:h-[538px]">
+										<div
+											aria-hidden="true"
+											className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
+										/>
+										<div className="border-soft bg-elevation-level1 relative z-10 h-full w-full rounded-2xl border" />
+									</Card>
+								</motion.div>
 							</div>
 
 							{/* Block 4: Release Notes */}
@@ -1899,25 +1896,24 @@ export default function Preview15Page() {
 										customers and stakeholders.
 									</span>
 								</h3>
-								<Card className="border-soft bg-fill1 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:px-12 sm:pt-12 lg:aspect-auto lg:h-[428px]">
-									<div
-										aria-hidden="true"
-										className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
-									/>
-									<motion.div
-										className="relative z-10 h-full w-full"
-										initial={{ opacity: 1, scale: 0.98, y: 40 }}
-										whileInView={{ opacity: 1, scale: 1, y: 0 }}
-										viewport={{ once: true, amount: 0.15 }}
-										transition={{
-											type: "spring",
-											stiffness: 500,
-											damping: 60,
-											mass: 1,
-										}}>
-										<div className="border-soft bg-elevation-level1 h-full w-full rounded-t-2xl border border-b-0" />
-									</motion.div>
-								</Card>
+								<motion.div
+									initial={{ opacity: 1, scale: 0.98, y: 40 }}
+									whileInView={{ opacity: 1, scale: 1, y: 0 }}
+									viewport={{ once: true, amount: 0.15 }}
+									transition={{
+										type: "spring",
+										stiffness: 500,
+										damping: 60,
+										mass: 1,
+									}}>
+									<Card className="border-soft bg-fill1 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:px-12 sm:pt-12 lg:aspect-auto lg:h-[428px]">
+										<div
+											aria-hidden="true"
+											className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
+										/>
+										<div className="border-soft bg-elevation-level1 relative z-10 h-full w-full rounded-t-2xl border border-b-0" />
+									</Card>
+								</motion.div>
 							</div>
 						</div>
 					</div>
