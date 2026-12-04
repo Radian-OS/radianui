@@ -1927,7 +1927,7 @@ export default function Preview15Page() {
 
 				{/* 4-Column Metrics Strip */}
 				<section className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
-					<div className="divide-soft grid grid-cols-1 divide-y sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+					<div className="divide-soft grid grid-cols-1 divide-y lg:grid-cols-4 lg:divide-x lg:divide-y-0">
 						{METRICS.map((metric) => (
 							<div
 								key={metric.label}
