@@ -1,7 +1,17 @@
 "use client"
 
 import * as React from "react"
+import { Box } from "lucide-react"
 import { Scatter, ScatterChart, XAxis, YAxis } from "recharts"
+import { Button } from "@/registry/ui/button"
+import {
+	Card,
+	CardAction,
+	CardContent,
+	CardDescription,
+	CardHeader,
+	CardTitle,
+} from "@/registry/ui/card"
 import {
 	type ChartConfig,
 	ChartContainer,
@@ -226,94 +236,114 @@ export default function ContributionsCardPreview() {
 	const data = React.useMemo(() => generateContributions(), [])
 
 	return (
-		<div className="flex w-full flex-col gap-2 p-2">
-			<div className="w-full overflow-x-auto">
-				<div className="min-w-[780px]">
-					<ChartContainer
-						config={chartConfig}
-						className="aspect-auto h-[195px] w-full">
-						<ScatterChart margin={{ top: 56, right: 10, bottom: 0, left: 0 }}>
-							<XAxis
-								type="number"
-								dataKey="week"
-								domain={[-0.5, 51.5]}
-								ticks={MONTH_TICKS}
-								tickFormatter={(tick) => MONTH_NAMES[tick] ?? ""}
-								interval={0}
-								tickLine={false}
-								axisLine={false}
-								tick={{ fontSize: 11, fill: "var(--color-fg-secondary)" }}
-							/>
-							<YAxis
-								type="number"
-								dataKey="dayIndex"
-								domain={[-0.5, 6.5]}
-								ticks={[1, 3, 5]}
-								tickFormatter={(val) =>
-									val === 1 ? "Mon" : val === 3 ? "Wed" : val === 5 ? "Fri" : ""
-								}
-								width={36}
-								interval={0}
-								tickLine={false}
-								axisLine={false}
-								tick={{ fontSize: 11, fill: "var(--color-fg-secondary)" }}
-								reversed
-							/>
-							<ChartTooltip
-								cursor={false}
-								offset={0}
-								isAnimationActive={false}
-								animationDuration={0}
-								allowEscapeViewBox={{ x: true, y: true }}
-								content={({ active, payload }) => {
-									if (!active || !payload?.length) return null
-									const item = payload[0]?.payload as
-										| ContributionPoint
-										| undefined
-									if (!item) return null
-
-									return (
-										<div className="border-border bg-bg pointer-events-none min-w-36 -translate-x-1/2 -translate-y-[calc(100%+8px)] rounded-lg border px-2.5 py-1.5 text-xs shadow-xl">
-											<div className="flex flex-col gap-0.5">
-												<span className="text-fg font-semibold">
-													{item.count > 0
-														? `${item.count} contributions`
-														: "No contributions"}
-												</span>
-												<span className="text-fg-tertiary text-[11px]">
-													{new Date(item.date).toLocaleDateString("en-US", {
-														weekday: "short",
-														month: "short",
-														day: "numeric",
-														year: "numeric",
-													})}
-												</span>
-											</div>
-										</div>
-									)
-								}}
-							/>
-							<Scatter
-								data={data}
-								shape={renderContributionCell}
-								isAnimationActive={false}
-							/>
-						</ScatterChart>
-					</ChartContainer>
+		<Card className="border-soft bg-bg w-full flex-col items-start gap-5 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+			<CardHeader className="grid w-full grid-cols-[1fr_auto] items-center gap-2 p-0">
+				<div className="flex flex-col gap-1">
+					<CardTitle className="text-fg">Activity</CardTitle>
+					<CardDescription>
+						246 Contributions to project in the last year
+					</CardDescription>
 				</div>
-			</div>
-			<div className="text-fg-secondary flex items-center justify-between px-3 text-xs">
-				<span>958 contributions in the last year</span>
+				<CardAction className="row-span-1">
+					<Button variant="outline" color="neutral" size="sm" className="gap-2">
+						Button Label <Box className="size-4" />
+					</Button>
+				</CardAction>
+			</CardHeader>
+			<CardContent className="w-full p-0">
+				<div className="w-full overflow-x-auto">
+					<div className="min-w-[560px]">
+						<ChartContainer
+							config={chartConfig}
+							className="aspect-auto h-[195px] w-full">
+							<ScatterChart margin={{ top: 56, right: 10, bottom: 0, left: 0 }}>
+								<XAxis
+									type="number"
+									dataKey="week"
+									domain={[-0.5, 51.5]}
+									ticks={MONTH_TICKS}
+									tickFormatter={(tick) => MONTH_NAMES[tick] ?? ""}
+									interval={0}
+									tickLine={false}
+									axisLine={false}
+									tick={{ fontSize: 11, fill: "var(--color-fg-secondary)" }}
+								/>
+								<YAxis
+									type="number"
+									dataKey="dayIndex"
+									domain={[-0.5, 6.5]}
+									ticks={[1, 3, 5]}
+									tickFormatter={(val) =>
+										val === 1
+											? "Mon"
+											: val === 3
+												? "Wed"
+												: val === 5
+													? "Fri"
+													: ""
+									}
+									width={36}
+									interval={0}
+									tickLine={false}
+									axisLine={false}
+									tick={{ fontSize: 11, fill: "var(--color-fg-secondary)" }}
+									reversed
+								/>
+								<ChartTooltip
+									cursor={false}
+									offset={0}
+									isAnimationActive={false}
+									animationDuration={0}
+									allowEscapeViewBox={{ x: true, y: true }}
+									content={({ active, payload }) => {
+										if (!active || !payload?.length) return null
+										const item = payload[0]?.payload as
+											| ContributionPoint
+											| undefined
+										if (!item) return null
+
+										return (
+											<div className="border-border bg-bg pointer-events-none min-w-36 -translate-x-1/2 -translate-y-[calc(100%+8px)] rounded-lg border px-2.5 py-1.5 text-xs shadow-xl">
+												<div className="flex flex-col gap-0.5">
+													<span className="text-fg font-semibold">
+														{item.count > 0
+															? `${item.count} contributions`
+															: "No contributions"}
+													</span>
+													<span className="text-fg-tertiary text-[11px]">
+														{new Date(item.date).toLocaleDateString("en-US", {
+															weekday: "short",
+															month: "short",
+															day: "numeric",
+															year: "numeric",
+														})}
+													</span>
+												</div>
+											</div>
+										)
+									}}
+								/>
+								<Scatter
+									data={data}
+									shape={renderContributionCell}
+									isAnimationActive={false}
+								/>
+							</ScatterChart>
+						</ChartContainer>
+					</div>
+				</div>
+			</CardContent>
+			<div className="text-fg-secondary flex w-full items-center justify-between text-xs">
+				<span>Less</span>
 				<div className="flex items-center gap-1.5">
-					<span>Less</span>
 					<span className="bg-fill2 size-2.5 rounded-[2px]" />
 					<span className="bg-primary/20 size-2.5 rounded-[2px]" />
 					<span className="bg-primary/45 size-2.5 rounded-[2px]" />
 					<span className="bg-primary/70 size-2.5 rounded-[2px]" />
 					<span className="bg-primary size-2.5 rounded-[2px]" />
-					<span>More</span>
 				</div>
+				<span>More</span>
 			</div>
-		</div>
+		</Card>
 	)
 }

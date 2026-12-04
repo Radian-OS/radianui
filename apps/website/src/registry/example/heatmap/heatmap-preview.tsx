@@ -1,112 +1,98 @@
 "use client"
 
-import * as React from "react"
-import { Calendar } from "lucide-react"
 import { Scatter, ScatterChart, XAxis, YAxis } from "recharts"
 import {
 	Card,
-	CardAction,
 	CardContent,
 	CardDescription,
 	CardFooter,
 	CardHeader,
 	CardTitle,
-} from "@/styles/default/ui/card"
+} from "@/registry/ui/card"
 import {
 	type ChartConfig,
 	ChartContainer,
 	ChartTooltip,
 } from "@/registry/ui/chart"
-import { cn } from "@/lib/utils"
+
+type HeatmapLevel = 0 | 1 | 2 | 3 | 4
 
 type HeatmapPoint = {
 	day: string
 	dayIndex: number
 	hour: string
 	hourIndex: number
-	users: number
-	level: 0 | 1 | 2 | 3 | 4
+	calls: number
+	level: HeatmapLevel
 }
 
-const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-const HOURS = [
-	"00",
-	"02",
-	"04",
-	"06",
-	"08",
-	"10",
-	"12",
-	"14",
-	"16",
-	"18",
-	"20",
-	"22",
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+const HOURS = ["12 AM", "2 AM", "4 AM", "6 AM", "8 AM", "10 AM", "12 PM"]
+
+const LEVEL_COLORS: Record<HeatmapLevel, string> = {
+	0: "var(--color-primary-accent)",
+	1: "var(--color-primary-focus)",
+	2: "var(--color-primary-hover)",
+	3: "var(--color-primary-text)",
+	4: "var(--color-primary)",
+}
+
+// Rows correspond to HOURS (top to bottom: 12 AM .. 12 PM), columns to DAYS (Sun .. Sat)
+const PATTERN: HeatmapLevel[][] = [
+	[4, 0, 2, 4, 0, 2, 0],
+	[0, 0, 2, 1, 0, 0, 2],
+	[0, 1, 1, 3, 0, 2, 1],
+	[1, 1, 1, 1, 1, 1, 2],
+	[4, 1, 0, 0, 2, 0, 2],
+	[0, 0, 2, 0, 1, 3, 1],
+	[3, 0, 2, 0, 1, 1, 1],
 ]
 
-function generateHeatmapData(): HeatmapPoint[] {
-	const pattern: (0 | 1 | 2 | 3 | 4)[][] = [
-		[0, 0, 0, 0, 1, 2, 2, 4, 3, 2, 1, 0],
-		[0, 0, 0, 0, 1, 2, 3, 4, 3, 2, 1, 0],
-		[0, 0, 0, 0, 1, 2, 3, 4, 3, 2, 1, 0],
-		[0, 0, 0, 0, 1, 2, 4, 4, 3, 2, 1, 0],
-		[0, 0, 0, 0, 1, 2, 3, 3, 2, 2, 1, 0],
-		[0, 0, 0, 0, 0, 1, 1, 2, 2, 1, 0, 0],
-		[0, 0, 0, 0, 0, 1, 1, 2, 2, 1, 0, 0],
-	]
+const heatmapData: HeatmapPoint[] = HOURS.flatMap((hour, hIndex) =>
+	DAYS.map((day, dIndex) => {
+		const level = PATTERN[hIndex][dIndex]
+		const calls =
+			day === "Mon" && hour === "6 AM"
+				? 132
+				: level === 4
+					? 340 + ((dIndex * 19 + hIndex * 11) % 60)
+					: level === 3
+						? 240 + ((dIndex * 17 + hIndex * 13) % 50)
+						: level === 2
+							? 160 + ((dIndex * 13 + hIndex * 7) % 45)
+							: level === 1
+								? 110 + ((dIndex * 11 + hIndex * 5) % 35)
+								: 18 + ((dIndex * 7 + hIndex * 3) % 25)
 
-	const data: HeatmapPoint[] = []
-
-	for (let d = 0; d < DAYS.length; d++) {
-		for (let h = 0; h < HOURS.length; h++) {
-			const level = pattern[d][h]
-			let baseCount = 0
-			if (level === 4) baseCount = 138 + ((d * 7 + h * 3) % 19)
-			else if (level === 3) baseCount = 92 + ((d * 5 + h * 4) % 15)
-			else if (level === 2) baseCount = 54 + ((d * 4 + h * 2) % 12)
-			else if (level === 1) baseCount = 24 + ((d * 3 + h) % 8)
-			else baseCount = 4 + ((d + h) % 4)
-
-			data.push({
-				day: DAYS[d],
-				dayIndex: d,
-				hour: HOURS[h],
-				hourIndex: h,
-				users: baseCount,
-				level,
-			})
+		return {
+			day,
+			dayIndex: dIndex,
+			hour,
+			hourIndex: HOURS.length - 1 - hIndex,
+			calls,
+			level,
 		}
-	}
-
-	return data
-}
+	})
+)
 
 const chartConfig = {
-	users: {
-		label: "Active Users",
+	calls: {
+		label: "Calls",
 		color: "var(--color-primary)",
 	},
 } satisfies ChartConfig
 
-const renderHeatmapCell = (props: any) => {
+function renderHeatmapCell(props: {
+	cx?: number
+	cy?: number
+	payload?: HeatmapPoint
+}) {
 	const { cx, cy, payload } = props
-	if (cx == null || cy == null) return null
+	if (cx == null || cy == null || !payload) return null
 
-	const width = 32
-	const height = 20
-	const rx = 4
-	const level = payload?.level ?? 0
-
-	const fillClass =
-		level === 0
-			? "fill-fill2"
-			: level === 1
-				? "fill-primary/25"
-				: level === 2
-					? "fill-primary/50"
-					: level === 3
-						? "fill-primary/75"
-						: "fill-primary"
+	const width = 54
+	const height = 22
+	const fill = LEVEL_COLORS[payload.level]
 
 	return (
 		<rect
@@ -114,110 +100,97 @@ const renderHeatmapCell = (props: any) => {
 			y={cy - height / 2}
 			width={width}
 			height={height}
-			rx={rx}
-			ry={rx}
-			className={cn(
-				fillClass,
-				"hover:stroke-primary cursor-pointer hover:stroke-[1.5px] hover:opacity-90 focus:outline-none"
-			)}
+			rx={5}
+			ry={5}
+			fill={fill}
+			className="transition-opacity hover:opacity-80"
 		/>
 	)
 }
 
 export default function HeatmapPreview() {
-	const data = React.useMemo(() => generateHeatmapData(), [])
-
 	return (
-		<Card className="w-full max-w-xl">
-			<CardHeader className="pb-3">
-				<CardTitle className="flex items-baseline gap-2">
-					<span className="text-2xl font-bold tracking-tight">1,890</span>
-					<span className="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-500">
-						+5.2%
-					</span>
+		<Card className="border-soft bg-bg flex w-full max-w-[532px] shrink-0 flex-col gap-5 rounded-xl border p-5 shadow-none">
+			<CardHeader className="border-soft flex w-full flex-col items-start gap-1 border-b p-0 pb-4">
+				<CardTitle className="text-fg text-base font-semibold">
+					Customer Activity
 				</CardTitle>
-				<CardDescription>Active users</CardDescription>
-				<CardAction>
-					<div className="border-border bg-fill1 text-fg flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium">
-						<Calendar className="text-fg-secondary size-3.5" />
-						<span>Last 7 days</span>
-					</div>
-				</CardAction>
+				<CardDescription className="text-fg-secondary text-sm">
+					See when customers are most active throughout the week.
+				</CardDescription>
 			</CardHeader>
-			<CardContent className="p-0">
-				<div className="w-full overflow-x-auto pb-2">
-					<div className="min-w-[500px] px-4">
-						<ChartContainer
-							config={chartConfig}
-							className="aspect-auto h-[260px] w-full">
-							<ScatterChart margin={{ top: 58, right: 10, bottom: 0, left: 0 }}>
-								<XAxis
-									type="number"
-									dataKey="hourIndex"
-									domain={[-0.5, 11.5]}
-									ticks={[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-									tickFormatter={(val) => HOURS[val] ?? ""}
-									interval={0}
-									tickLine={false}
-									axisLine={false}
-									tick={{ fontSize: 11, fill: "var(--color-fg-secondary)" }}
-								/>
-								<YAxis
-									type="number"
-									dataKey="dayIndex"
-									domain={[-0.5, 6.5]}
-									ticks={[0, 1, 2, 3, 4, 5, 6]}
-									tickFormatter={(val) => DAYS[val] ?? ""}
-									width={36}
-									interval={0}
-									tickLine={false}
-									axisLine={false}
-									tick={{ fontSize: 11, fill: "var(--color-fg-secondary)" }}
-									reversed
-								/>
-								<ChartTooltip
-									cursor={false}
-									offset={0}
-									isAnimationActive={false}
-									animationDuration={0}
-									allowEscapeViewBox={{ x: true, y: true }}
-									content={({ active, payload }) => {
-										if (!active || !payload?.length) return null
-										const item = payload[0]?.payload as HeatmapPoint | undefined
-										if (!item) return null
 
-										return (
-											<div className="border-border bg-bg pointer-events-none min-w-32 -translate-x-1/2 -translate-y-[calc(100%+12px)] rounded-lg border px-2.5 py-1.5 text-xs shadow-xl">
-												<div className="flex flex-col gap-0.5">
-													<span className="text-fg font-semibold">
-														{item.users.toLocaleString()} active users
-													</span>
-													<span className="text-fg-tertiary text-[11px]">
-														{item.day} at {item.hour}:00
-													</span>
-												</div>
-											</div>
-										)
-									}}
-								/>
-								<Scatter
-									data={data}
-									shape={renderHeatmapCell}
-									isAnimationActive={false}
-								/>
-							</ScatterChart>
-						</ChartContainer>
-					</div>
-				</div>
+			<CardContent className="w-full p-0">
+				<ChartContainer
+					config={chartConfig}
+					initialDimension={{ width: 492, height: 224 }}
+					className="h-[224px] w-full">
+					<ScatterChart margin={{ top: 10, right: 16, bottom: 4, left: 4 }}>
+						<XAxis
+							type="number"
+							dataKey="dayIndex"
+							domain={[-0.5, 6.5]}
+							ticks={[0, 1, 2, 3, 4, 5, 6]}
+							tickFormatter={(val) => DAYS[val] ?? ""}
+							tickLine={false}
+							axisLine={false}
+							tick={{ fontSize: 12, fill: "var(--color-fg-secondary)" }}
+						/>
+						<YAxis
+							type="number"
+							dataKey="hourIndex"
+							domain={[-0.5, 6.5]}
+							ticks={[0, 1, 2, 3, 4, 5, 6]}
+							tickFormatter={(val) => HOURS[HOURS.length - 1 - val] ?? ""}
+							tickLine={false}
+							axisLine={false}
+							width={44}
+							tick={{ fontSize: 12, fill: "var(--color-fg-secondary)" }}
+						/>
+						<ChartTooltip
+							cursor={false}
+							content={({ active, payload }) => {
+								if (!active || !payload?.length) return null
+								const data = payload[0].payload as HeatmapPoint
+								return (
+									<div className="border-soft bg-bg flex min-w-32 flex-col gap-1.5 rounded-lg border px-3 py-2 shadow-md">
+										<span className="text-fg-secondary text-xs font-medium">
+											{data.day}, {data.hour}
+										</span>
+										<div className="flex items-center gap-2">
+											<span
+												className="size-2.5 shrink-0 rounded-[3px]"
+												style={{ backgroundColor: LEVEL_COLORS[data.level] }}
+											/>
+											<span className="text-fg text-xs font-medium tabular-nums">
+												{data.calls} Calls
+											</span>
+										</div>
+									</div>
+								)
+							}}
+						/>
+						<Scatter
+							data={heatmapData}
+							shape={renderHeatmapCell}
+							isAnimationActive={false}
+						/>
+					</ScatterChart>
+				</ChartContainer>
 			</CardContent>
-			<CardFooter className="text-fg-secondary justify-end gap-1.5 border-t py-3 text-xs">
-				<span>Less</span>
-				<span className="bg-fill2 size-3 rounded-[3px]" />
-				<span className="bg-primary/25 size-3 rounded-[3px]" />
-				<span className="bg-primary/50 size-3 rounded-[3px]" />
-				<span className="bg-primary/75 size-3 rounded-[3px]" />
-				<span className="bg-primary size-3 rounded-[3px]" />
-				<span>More</span>
+
+			<CardFooter className="border-soft flex w-full items-center justify-start gap-2 border-t p-0 pt-4">
+				<span className="text-fg-secondary text-xs">Less Activity</span>
+				<div className="flex items-center gap-1.5">
+					{([0, 1, 2, 3, 4] as HeatmapLevel[]).map((level) => (
+						<span
+							key={level}
+							className="size-3.5 rounded-[3px]"
+							style={{ backgroundColor: LEVEL_COLORS[level] }}
+						/>
+					))}
+				</div>
+				<span className="text-fg-secondary text-xs">More Activity</span>
 			</CardFooter>
 		</Card>
 	)
