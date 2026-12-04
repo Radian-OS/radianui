@@ -1945,7 +1945,7 @@ export default function Preview15Page() {
 					className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<div className="grid lg:grid-cols-12 lg:items-stretch">
 						<div className="flex min-w-0 flex-col justify-center px-5 py-14 lg:col-span-6 lg:pt-24 lg:pr-14 lg:pb-24 lg:pl-16">
-							<div className="flex flex-col gap-5">
+							<div className="flex flex-col gap-8">
 								<p className="text-primary text-xs font-medium">New in 3.0</p>
 								<h2 className="heading-4 text-fg font-medium">
 									Your Friday update, already written.{" "}
