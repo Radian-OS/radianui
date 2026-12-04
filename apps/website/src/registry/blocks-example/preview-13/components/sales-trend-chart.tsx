@@ -252,12 +252,12 @@ export function SalesTrendChart() {
 
 	// Grid layout constants
 	const totalRows = 25
-	const gridStartX = 46
+	const gridStartX = 34
 	const colStep = 8.15
 	const cellW = 6.6
 	const cellH = 6.1
 	const rowStep = 7.5
-	const baselineY = 194 // row 0 y-position
+	const baselineY = 182 // row 0 y-position
 
 	const yTicks = view.yLabels.map((label, idx) => {
 		const rowIdx = (view.yLabels.length - 1 - idx) * 4
@@ -276,10 +276,7 @@ export function SalesTrendChart() {
 	const activeY = baselineY - Math.max(activeTotalHeight, 2) * rowStep
 	const isRightSide = activeColIndex > 32
 
-	const months = view.axisLabels.map((item) => ({
-		name: item.name,
-		x: gridStartX + item.colIndex * colStep + cellW / 2,
-	}))
+	const months = view.axisLabels.map((item) => item.name)
 
 	return (
 		<Card className="bg-elevation-negative dark:bg-elevation-level1 flex min-w-0 flex-1 flex-col justify-between gap-0 overflow-hidden border-0 p-0.5 shadow-none">
@@ -328,7 +325,7 @@ export function SalesTrendChart() {
 
 			{/* Inner White Box Container */}
 			<CardContent className="flex min-w-0 flex-1 flex-col p-0">
-				<Card className="bg-elevation-level1 dark:bg-elevation-level2 border-border/60 flex min-w-0 flex-1 flex-col justify-between border p-4 shadow-none">
+				<Card className="bg-elevation-level1 dark:bg-elevation-level2 border-border/60 flex min-w-0 flex-1 flex-col gap-7 border p-4 shadow-none">
 					{/* Subheader: Revenue, Legend & Capsule Tabs */}
 					<CardHeader className="flex flex-wrap items-center justify-between gap-3 p-0">
 						{/* Left: Total Revenue */}
@@ -374,11 +371,11 @@ export function SalesTrendChart() {
 					</CardHeader>
 
 					{/* ── Main Chart Area with Waffle Grid ── */}
-					<CardContent className="relative mt-3 w-full min-w-0 [scrollbar-width:none] overflow-x-auto px-0 pt-1 pb-3 [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-						<div className="relative min-w-[530px]">
+					<CardContent className="relative w-full min-w-0 [scrollbar-width:none] overflow-x-auto px-0 pt-0 pb-0 [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+						<div className="relative min-w-[518px]">
 							<svg
-								viewBox="0 0 535 220"
-								className="aspect-[535/220] h-auto w-full overflow-visible select-none"
+								viewBox="0 0 505 204"
+								className="aspect-[505/204] h-auto w-full overflow-visible select-none"
 								onMouseLeave={() => setHoveredCol(null)}>
 								{/* 58 Columns x 23 Rows Waffle Grid */}
 								{columns.map((col, cIdx) => {
@@ -433,9 +430,9 @@ export function SalesTrendChart() {
 									<rect
 										key={`hit-${cIdx}`}
 										x={gridStartX + cIdx * colStep - (colStep - cellW) / 2}
-										y="10"
+										y="2"
 										width={colStep}
-										height="188"
+										height="184"
 										fill="transparent"
 										className="cursor-pointer"
 										onMouseEnter={() => setHoveredCol(cIdx)}
@@ -445,9 +442,9 @@ export function SalesTrendChart() {
 								{/* Vertical Dashed Guideline at active column */}
 								<line
 									x1={activeX}
-									y1="10"
+									y1="2"
 									x2={activeX}
-									y2="197"
+									y2="185"
 									stroke="currentColor"
 									strokeWidth="1"
 									strokeDasharray="2.5 2.5"
@@ -480,36 +477,39 @@ export function SalesTrendChart() {
 									className="text-fg-tertiary pointer-events-none absolute w-6 text-right text-xs leading-none font-medium tabular-nums select-none"
 									style={{
 										left: "0%",
-										top: `${(tick.y / 220) * 100}%`,
+										top: `${(tick.y / 204) * 100}%`,
 										transform: "translate(0, -50%)",
 									}}>
 									{tick.label}
 								</span>
 							))}
 
-							{/* X-Axis HTML Month Labels (strictly 12px medium, unaffected by SVG scaling/stretching) */}
-							{months.map((m) => (
-								<span
-									key={m.name}
-									className={cn(
-										"pointer-events-none absolute text-xs leading-none font-medium transition-colors select-none",
-										m.name === activeCol.month ? "text-fg" : "text-fg-tertiary"
-									)}
-									style={{
-										left: `${(m.x / 535) * 100}%`,
-										top: `${(210 / 220) * 100}%`,
-										transform: "translate(-50%, -50%)",
-									}}>
-									{m.name}
-								</span>
-							))}
+							{/* X-Axis HTML Month Labels (strictly 12px medium, evenly spaced across the waffle grid) */}
+							<div
+								className="pointer-events-none absolute right-0 flex items-center justify-between select-none"
+								style={{
+									left: `${(gridStartX / 505) * 100}%`,
+									top: `${(198 / 204) * 100}%`,
+									transform: "translateY(-50%)",
+								}}>
+								{months.map((name) => (
+									<span
+										key={name}
+										className={cn(
+											"text-xs leading-none font-medium transition-colors",
+											name === activeCol.month ? "text-fg" : "text-fg-tertiary"
+										)}>
+										{name}
+									</span>
+								))}
+							</div>
 
 							{/* Interactive Tooltip Card at Active Column */}
 							<div
 								className="border-border/80 bg-elevation-level2/95 pointer-events-none absolute z-20 min-w-44 rounded-lg border p-1 text-xs shadow-xl backdrop-blur-md transition-all duration-75"
 								style={{
-									left: `${(activeX / 535) * 100}%`,
-									top: `${(activeY / 220) * 100}%`,
+									left: `${(activeX / 505) * 100}%`,
+									top: `${(activeY / 204) * 100}%`,
 									transform: isRightSide
 										? "translate(-108%, -50%)"
 										: "translate(12px, -50%)",

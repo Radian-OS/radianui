@@ -212,44 +212,44 @@ const BRAND_LOGOS = [
 	{
 		name: "Linear",
 		light:
-			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/colored/productivity-work/wordmark/linear.svg",
-		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/productivity-work/wordmark/linear.svg",
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/neutral/productivity-work/wordmark/linear.svg",
+		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/neutral/productivity-work/wordmark/linear.svg",
 	},
 	{
 		name: "GitHub",
 		light:
-			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/colored/development/wordmark/github.svg",
-		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/development/wordmark/github.svg",
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/neutral/development/wordmark/github.svg",
+		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/neutral/development/wordmark/github.svg",
 	},
 	{
 		name: "PayPal",
 		light:
-			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/colored/finance-payments/wordmark/paypal.svg",
-		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/finance-payments/wordmark/paypal.svg",
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/neutral/finance-payments/wordmark/paypal.svg",
+		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/neutral/finance-payments/wordmark/paypal.svg",
 	},
 	{
 		name: "Airtable",
 		light:
-			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/colored/productivity-work/wordmark/airtable.svg",
-		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/productivity-work/wordmark/airtable.svg",
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/neutral/productivity-work/wordmark/airtable.svg",
+		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/neutral/productivity-work/wordmark/airtable.svg",
 	},
 	{
 		name: "ClickUp",
 		light:
-			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/colored/productivity-work/wordmark/clickup.svg",
-		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/productivity-work/wordmark/clickup.svg",
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/neutral/productivity-work/wordmark/clickup.svg",
+		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/neutral/productivity-work/wordmark/clickup.svg",
 	},
 	{
 		name: "Next.js",
 		light:
-			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/colored/frameworks/wordmark/nextjs.svg",
-		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/frameworks/wordmark/nextjs.svg",
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/neutral/frameworks/wordmark/nextjs.svg",
+		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/neutral/frameworks/wordmark/nextjs.svg",
 	},
 	{
 		name: "VS Code",
 		light:
-			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/colored/technology/wordmark/vs-code.svg",
-		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/technology/wordmark/vs-code.svg",
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/light/neutral/technology/wordmark/vs-code.svg",
+		dark: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/neutral/technology/wordmark/vs-code.svg",
 	},
 ]
 
@@ -512,7 +512,7 @@ function BrandMarquee() {
 
 	return (
 		<div
-			className="w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] py-1"
+			className="w-full max-w-full min-w-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] py-1"
 			onMouseEnter={() => {
 				isHovered.current = true
 			}}
@@ -524,9 +524,7 @@ function BrandMarquee() {
 				style={{ x }}
 				className="flex w-max will-change-transform">
 				{[0, 1].map((trackIdx) => (
-					<div
-						key={trackIdx}
-						className="flex shrink-0 items-center gap-12 pr-12">
+					<div key={trackIdx} className="flex shrink-0 items-center gap-6 pr-6">
 						{BRAND_LOGOS.map((brand) => (
 							<div
 								key={`${trackIdx}-${brand.name}`}
@@ -552,6 +550,7 @@ function BrandMarquee() {
 
 export default function Preview15Page() {
 	const [activeWorkflowIdx, setActiveWorkflowIdx] = React.useState(0)
+	const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
 
 	React.useEffect(() => {
 		const elements = WORKFLOW_STEPS.map((s) => document.getElementById(s.id))
@@ -575,15 +574,15 @@ export default function Preview15Page() {
 	}, [])
 
 	return (
-		<div className="bg-bg text-fg font-body min-h-screen w-full overflow-x-clip">
+		<div className="bg-bg text-fg font-body min-h-screen w-screen max-w-[100vw] overflow-x-clip">
 			{/* Top Navbar */}
 			<header className="border-soft bg-bg sticky top-0 z-30 border-b">
-				<div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 xl:px-0">
+				<div className="mx-4 flex h-16 max-w-7xl items-center justify-between gap-4 min-[1312px]:mx-auto">
 					<a href="#top" className="inline-flex shrink-0 items-center">
 						<RadianLogo />
 					</a>
 
-					<NavigationMenu viewport={false} className="hidden md:flex">
+					<NavigationMenu viewport={false} className="hidden lg:flex">
 						<NavigationMenuList className="items-center">
 							<NavigationMenuItem>
 								<NavigationMenuTrigger>Template</NavigationMenuTrigger>
@@ -625,14 +624,14 @@ export default function Preview15Page() {
 														href="#top"
 														className="rounded-lg p-2">
 														<div className="flex items-center gap-2">
-															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
 																<svg
-																	width="16"
-																	height="16"
+																	width="18"
+																	height="18"
 																	viewBox="0 0 16 16"
 																	fill="none"
 																	aria-hidden="true"
-																	className="size-4">
+																	className="size-[18px]">
 																	<rect
 																		x="2"
 																		y="2"
@@ -672,10 +671,10 @@ export default function Preview15Page() {
 																</svg>
 															</span>
 															<div className="flex flex-col gap-1">
-																<div className="text-fg text-sm leading-tight font-medium">
+																<div className="text-fg text-sm font-medium">
 																	{item.title}
 																</div>
-																<p className="text-fg-secondary text-xs leading-snug">
+																<p className="text-fg-secondary text-xs">
 																	{item.desc}
 																</p>
 															</div>
@@ -736,14 +735,17 @@ export default function Preview15Page() {
 														href="#workflow"
 														className="rounded-lg p-2">
 														<div className="flex items-center gap-2">
-															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
-																<IconSlot slot={item.icon} className="size-4" />
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
+																<IconSlot
+																	slot={item.icon}
+																	className="size-[18px]"
+																/>
 															</span>
 															<div className="flex flex-col gap-1">
-																<div className="text-fg text-sm leading-tight font-medium">
+																<div className="text-fg text-sm font-medium">
 																	{item.title}
 																</div>
-																<p className="text-fg-secondary text-xs leading-snug">
+																<p className="text-fg-secondary text-xs">
 																	{item.desc}
 																</p>
 															</div>
@@ -786,11 +788,14 @@ export default function Preview15Page() {
 														href="#sync"
 														className="rounded-lg p-2">
 														<div className="flex items-center gap-2">
-															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
-																<IconSlot slot={item.icon} className="size-4" />
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
+																<IconSlot
+																	slot={item.icon}
+																	className="size-[18px]"
+																/>
 															</span>
 															<div className="flex flex-col gap-1">
-																<div className="flex items-center gap-1.5 text-sm leading-tight font-medium">
+																<div className="flex items-center gap-1.5 text-sm font-medium">
 																	<span className="text-fg">{item.title}</span>
 																	{item.isNew && (
 																		<Badge color="neutral" size="sm">
@@ -798,7 +803,7 @@ export default function Preview15Page() {
 																		</Badge>
 																	)}
 																</div>
-																<p className="text-fg-secondary text-xs leading-snug">
+																<p className="text-fg-secondary text-xs">
 																	{item.desc}
 																</p>
 															</div>
@@ -860,11 +865,14 @@ export default function Preview15Page() {
 														href="#changelog"
 														className="rounded-lg p-2">
 														<div className="flex items-center gap-2">
-															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
-																<IconSlot slot={item.icon} className="size-4" />
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
+																<IconSlot
+																	slot={item.icon}
+																	className="size-[18px]"
+																/>
 															</span>
 															<div className="flex flex-col gap-1">
-																<div className="flex items-center gap-1.5 text-sm leading-tight font-medium">
+																<div className="flex items-center gap-1.5 text-sm font-medium">
 																	<span className="text-fg">{item.title}</span>
 																	{item.isNew && (
 																		<Badge color="neutral" size="sm">
@@ -872,7 +880,7 @@ export default function Preview15Page() {
 																		</Badge>
 																	)}
 																</div>
-																<p className="text-fg-secondary text-xs leading-snug">
+																<p className="text-fg-secondary text-xs">
 																	{item.desc}
 																</p>
 															</div>
@@ -914,14 +922,17 @@ export default function Preview15Page() {
 														href="#faq"
 														className="rounded-lg p-2">
 														<div className="flex items-center gap-2">
-															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
-																<IconSlot slot={item.icon} className="size-4" />
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
+																<IconSlot
+																	slot={item.icon}
+																	className="size-[18px]"
+																/>
 															</span>
 															<div className="flex flex-col gap-1">
-																<div className="text-fg text-sm leading-tight font-medium">
+																<div className="text-fg text-sm font-medium">
 																	{item.title}
 																</div>
-																<p className="text-fg-secondary text-xs leading-snug">
+																<p className="text-fg-secondary text-xs">
 																	{item.desc}
 																</p>
 															</div>
@@ -996,14 +1007,17 @@ export default function Preview15Page() {
 														href="#stories"
 														className="rounded-lg p-2">
 														<div className="flex items-center gap-2">
-															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
-																<IconSlot slot={item.icon} className="size-4" />
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
+																<IconSlot
+																	slot={item.icon}
+																	className="size-[18px]"
+																/>
 															</span>
 															<div className="flex flex-col gap-1">
-																<div className="text-fg text-sm leading-tight font-medium">
+																<div className="text-fg text-sm font-medium">
 																	{item.title}
 																</div>
-																<p className="text-fg-secondary text-xs leading-snug">
+																<p className="text-fg-secondary text-xs">
 																	{item.desc}
 																</p>
 															</div>
@@ -1047,11 +1061,14 @@ export default function Preview15Page() {
 														href="#faq"
 														className="rounded-lg p-2">
 														<div className="flex items-center gap-2">
-															<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-9 shrink-0 items-center justify-center rounded-lg border">
-																<IconSlot slot={item.icon} className="size-4" />
+															<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
+																<IconSlot
+																	slot={item.icon}
+																	className="size-[18px]"
+																/>
 															</span>
 															<div className="flex flex-col gap-1">
-																<div className="flex items-center gap-1.5 text-sm leading-tight font-medium">
+																<div className="flex items-center gap-1.5 text-sm font-medium">
 																	<span className="text-fg">{item.title}</span>
 																	{item.badge && (
 																		<Badge color="neutral" size="sm">
@@ -1059,7 +1076,7 @@ export default function Preview15Page() {
 																		</Badge>
 																	)}
 																</div>
-																<p className="text-fg-secondary text-xs leading-snug">
+																<p className="text-fg-secondary text-xs">
 																	{item.desc}
 																</p>
 															</div>
@@ -1096,28 +1113,490 @@ export default function Preview15Page() {
 					</NavigationMenu>
 
 					<div className="flex items-center gap-2">
-						<Button variant="ghost" color="neutral" size="lg">
+						<Button
+							variant="ghost"
+							color="neutral"
+							size="lg"
+							className="hidden lg:inline-flex">
 							Sign in
 						</Button>
-						<Button color="primary" size="lg">
+						<Button color="primary" size="lg" className="hidden lg:inline-flex">
 							Start for free
 						</Button>
+						<IconButton
+							variant="ghost"
+							color="neutral"
+							size="lg"
+							className="-mr-2.5 lg:hidden"
+							onClick={() => setMobileMenuOpen((prev) => !prev)}
+							aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+							aria-expanded={mobileMenuOpen}>
+							<IconSlot
+								slot={mobileMenuOpen ? "cross" : "menu"}
+								className="size-5"
+							/>
+						</IconButton>
 					</div>
 				</div>
+
+				{mobileMenuOpen && (
+					<div className="border-soft bg-bg fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col overflow-y-auto border-t px-4 pt-2 pb-6 sm:px-6 lg:hidden">
+						<nav aria-label="Mobile navigation">
+							<Accordion
+								type="single"
+								collapsible
+								variant="open"
+								indicator="chevron"
+								className="border-soft border-b">
+								<AccordionItem value="template" className="border-soft">
+									<AccordionTrigger className="heading-5 text-fg py-4">
+										Template
+									</AccordionTrigger>
+									<AccordionContent className="pb-4">
+										<span className="text-fg-tertiary block py-1 text-xs font-medium">
+											Pages
+										</span>
+										<div className="mt-1 flex flex-col">
+											{[
+												{
+													title: "Hero 1",
+													desc: "Explore a different Hero Variant.",
+												},
+												{
+													title: "Hero 2",
+													desc: "Explore a different Hero Variant.",
+												},
+												{
+													title: "Hero 3",
+													desc: "Explore a different Hero Variant.",
+												},
+												{
+													title: "Hero 4",
+													desc: "Explore a different Hero Variant.",
+												},
+												{
+													title: "Waitlist",
+													desc: "Explore the Waitlist Page.",
+												},
+												{
+													title: "404",
+													desc: "Explore the 404 Page.",
+												},
+											].map((item) => (
+												<a
+													key={item.title}
+													href="#top"
+													onClick={() => setMobileMenuOpen(false)}
+													className="hover:bg-fill1 flex items-center gap-3 rounded-lg p-2 transition-colors">
+													<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
+														<svg
+															width="18"
+															height="18"
+															viewBox="0 0 16 16"
+															fill="none"
+															aria-hidden="true"
+															className="size-[18px]">
+															<rect
+																x="2"
+																y="2"
+																width="5"
+																height="5"
+																rx="1.2"
+																stroke="currentColor"
+																strokeWidth="1.4"
+															/>
+															<rect
+																x="9"
+																y="2"
+																width="5"
+																height="5"
+																rx="1.2"
+																stroke="currentColor"
+																strokeWidth="1.4"
+															/>
+															<rect
+																x="2"
+																y="9"
+																width="5"
+																height="5"
+																rx="1.2"
+																stroke="currentColor"
+																strokeWidth="1.4"
+															/>
+															<rect
+																x="9"
+																y="9"
+																width="5"
+																height="5"
+																rx="1.2"
+																stroke="currentColor"
+																strokeWidth="1.4"
+															/>
+														</svg>
+													</span>
+													<div className="flex flex-col gap-0.5">
+														<span className="text-fg text-sm font-medium">
+															{item.title}
+														</span>
+														<span className="text-fg-secondary text-xs">
+															{item.desc}
+														</span>
+													</div>
+												</a>
+											))}
+										</div>
+									</AccordionContent>
+								</AccordionItem>
+
+								<AccordionItem value="product" className="border-soft">
+									<AccordionTrigger className="heading-5 text-fg py-4">
+										Product
+									</AccordionTrigger>
+									<AccordionContent className="pb-4">
+										<div className="flex flex-col gap-4">
+											{[
+												{
+													label: "Core",
+													href: "#workflow",
+													items: [
+														{
+															title: "Overview",
+															desc: "Explore what Radian offers.",
+															icon: "info" as const,
+														},
+														{
+															title: "Integrations",
+															desc: "Connect tools and sync data.",
+															icon: "link" as const,
+														},
+														{
+															title: "Pricing",
+															desc: "Review plans, usage, and costs.",
+															icon: "bar-chart" as const,
+														},
+														{
+															title: "Download",
+															desc: "Get the native desktop app.",
+															icon: "upload" as const,
+														},
+													],
+												},
+												{
+													label: "Features",
+													href: "#sync",
+													items: [
+														{
+															title: "Prebuilt Templates",
+															desc: "Ship faster using templates.",
+															icon: "file-text" as const,
+														},
+														{
+															title: "API Connectors",
+															desc: "Link platforms through APIs.",
+															icon: "code" as const,
+														},
+														{
+															title: "Workflow Rules",
+															desc: "Define logic for automation.",
+															icon: "git-branch" as const,
+															badge: "NEW",
+														},
+														{
+															title: "Security",
+															desc: "Protect data with safeguards.",
+															icon: "shield" as const,
+														},
+													],
+												},
+											].map((group) => (
+												<div key={group.label}>
+													<span className="text-fg-tertiary block py-1 text-xs font-medium">
+														{group.label}
+													</span>
+													<div className="flex flex-col">
+														{group.items.map((item) => (
+															<a
+																key={item.title}
+																href={group.href}
+																onClick={() => setMobileMenuOpen(false)}
+																className="hover:bg-fill1 flex items-center gap-3 rounded-lg p-2 transition-colors">
+																<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
+																	<IconSlot
+																		slot={item.icon}
+																		className="size-[18px]"
+																	/>
+																</span>
+																<div className="flex flex-col gap-0.5">
+																	<div className="flex items-center gap-1.5 text-sm font-medium">
+																		<span className="text-fg">
+																			{item.title}
+																		</span>
+																		{"badge" in item && item.badge && (
+																			<Badge color="neutral" size="sm">
+																				{item.badge}
+																			</Badge>
+																		)}
+																	</div>
+																	<span className="text-fg-secondary text-xs">
+																		{item.desc}
+																	</span>
+																</div>
+															</a>
+														))}
+													</div>
+												</div>
+											))}
+										</div>
+									</AccordionContent>
+								</AccordionItem>
+
+								<AccordionItem value="resources" className="border-soft">
+									<AccordionTrigger className="heading-5 text-fg py-4">
+										Resources
+									</AccordionTrigger>
+									<AccordionContent className="pb-4">
+										<div className="flex flex-col gap-4">
+											{[
+												{
+													label: "Explore",
+													href: "#changelog",
+													items: [
+														{
+															title: "Blog",
+															desc: "Product updates and insights.",
+															icon: "file-text" as const,
+														},
+														{
+															title: "Changelog",
+															desc: "Release notes and changes.",
+															icon: "sparkles" as const,
+														},
+														{
+															title: "Affiliate",
+															desc: "Earn rewards by referring users.",
+															icon: "users" as const,
+															badge: "NEW",
+														},
+														{
+															title: "Status",
+															desc: "Platform uptime and incidents.",
+															icon: "clock" as const,
+														},
+													],
+												},
+												{
+													label: "Learn",
+													href: "#faq",
+													items: [
+														{
+															title: "Documentation",
+															desc: "Developer docs and guides.",
+															icon: "code" as const,
+														},
+														{
+															title: "Integrations",
+															desc: "Sync external platforms.",
+															icon: "link" as const,
+														},
+														{
+															title: "Help Center",
+															desc: "Support articles and guides.",
+															icon: "info" as const,
+														},
+														{
+															title: "FAQ",
+															desc: "Answers to common questions.",
+															icon: "search" as const,
+														},
+													],
+												},
+											].map((group) => (
+												<div key={group.label}>
+													<span className="text-fg-tertiary block py-1 text-xs font-medium">
+														{group.label}
+													</span>
+													<div className="flex flex-col">
+														{group.items.map((item) => (
+															<a
+																key={item.title}
+																href={group.href}
+																onClick={() => setMobileMenuOpen(false)}
+																className="hover:bg-fill1 flex items-center gap-3 rounded-lg p-2 transition-colors">
+																<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
+																	<IconSlot
+																		slot={item.icon}
+																		className="size-[18px]"
+																	/>
+																</span>
+																<div className="flex flex-col gap-0.5">
+																	<div className="flex items-center gap-1.5 text-sm font-medium">
+																		<span className="text-fg">
+																			{item.title}
+																		</span>
+																		{"badge" in item && item.badge && (
+																			<Badge color="neutral" size="sm">
+																				{item.badge}
+																			</Badge>
+																		)}
+																	</div>
+																	<span className="text-fg-secondary text-xs">
+																		{item.desc}
+																	</span>
+																</div>
+															</a>
+														))}
+													</div>
+												</div>
+											))}
+										</div>
+									</AccordionContent>
+								</AccordionItem>
+
+								<AccordionItem value="company" className="border-soft">
+									<AccordionTrigger className="heading-5 text-fg py-4">
+										Company
+									</AccordionTrigger>
+									<AccordionContent className="pb-4">
+										<div className="flex flex-col gap-4">
+											{[
+												{
+													label: "Company",
+													href: "#stories",
+													items: [
+														{
+															title: "About",
+															desc: "Company mission and vision.",
+															icon: "users" as const,
+														},
+														{
+															title: "Customers",
+															desc: "Real stories and use cases.",
+															icon: "box" as const,
+														},
+														{
+															title: "Insights",
+															desc: "Trends and best practices.",
+															icon: "file-text" as const,
+														},
+														{
+															title: "Press",
+															desc: "Media coverage and news.",
+															icon: "info" as const,
+														},
+													],
+												},
+												{
+													label: "Connect",
+													href: "#faq",
+													items: [
+														{
+															title: "Community",
+															desc: "Discussions and events.",
+															icon: "sparkles" as const,
+															badge: "NEW",
+														},
+														{
+															title: "Careers",
+															desc: "Open roles and teams.",
+															icon: "briefcase" as const,
+															badge: "HIRING",
+														},
+														{
+															title: "Support",
+															desc: "Help and product assistance.",
+															icon: "inbox" as const,
+														},
+														{
+															title: "Sales",
+															desc: "Pricing and plan guidance.",
+															icon: "headset" as const,
+														},
+													],
+												},
+											].map((group) => (
+												<div key={group.label}>
+													<span className="text-fg-tertiary block py-1 text-xs font-medium">
+														{group.label}
+													</span>
+													<div className="flex flex-col">
+														{group.items.map((item) => (
+															<a
+																key={item.title}
+																href={group.href}
+																onClick={() => setMobileMenuOpen(false)}
+																className="hover:bg-fill1 flex items-center gap-3 rounded-lg p-2 transition-colors">
+																<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
+																	<IconSlot
+																		slot={item.icon}
+																		className="size-[18px]"
+																	/>
+																</span>
+																<div className="flex flex-col gap-0.5">
+																	<div className="flex items-center gap-1.5 text-sm font-medium">
+																		<span className="text-fg">
+																			{item.title}
+																		</span>
+																		{"badge" in item && item.badge && (
+																			<Badge color="neutral" size="sm">
+																				{item.badge}
+																			</Badge>
+																		)}
+																	</div>
+																	<span className="text-fg-secondary text-xs">
+																		{item.desc}
+																	</span>
+																</div>
+															</a>
+														))}
+													</div>
+												</div>
+											))}
+										</div>
+									</AccordionContent>
+								</AccordionItem>
+							</Accordion>
+
+							<a
+								href="#pricing"
+								onClick={() => setMobileMenuOpen(false)}
+								className="heading-5 text-fg hover:text-primary block py-4 font-medium transition-colors">
+								Pricing
+							</a>
+						</nav>
+
+						<div className="border-soft mt-auto grid grid-cols-1 gap-3 border-t pt-4 sm:grid-cols-2">
+							<Button
+								variant="outline"
+								color="neutral"
+								size="lg"
+								className="w-full"
+								onClick={() => setMobileMenuOpen(false)}>
+								Sign in
+							</Button>
+							<Button
+								color="primary"
+								size="lg"
+								className="w-full"
+								onClick={() => setMobileMenuOpen(false)}>
+								Start for free
+							</Button>
+						</div>
+					</div>
+				)}
 			</header>
 
-			<main id="top">
+			<main id="top" className="w-full min-w-0 overflow-x-clip">
 				{/* Hero Section */}
-				<section className="border-soft mx-auto max-w-7xl border-x px-4 pt-14 pb-0 sm:px-6 lg:pt-20">
-					<div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
+				<section className="border-soft mx-4 max-w-7xl border-x pt-10 pb-0 min-[1312px]:mx-auto sm:pt-14 lg:pt-20">
+					<div className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-4 text-center sm:px-6">
 						<motion.div
 							whileHover={{ scale: 1.1 }}
 							transition={{ duration: 0.2, ease: [0.44, 0, 0.56, 1] }}
-							className="border-soft bg-elevation-level1 rounded-control-lg inline-flex cursor-pointer items-center gap-2 border py-1 pr-3 pl-1 text-xs">
+							className="border-soft bg-elevation-level1 rounded-control-lg inline-flex max-w-full cursor-pointer items-center gap-2 border py-1 pr-3 pl-1 text-xs">
 							<Badge variant="strong" color="primary" size="sm">
 								New
 							</Badge>
-							<span className="text-fg">
+							<span className="text-fg truncate">
 								Ondrel 3.0 drafts your weekly update for you
 							</span>
 							<IconSlot
@@ -1148,7 +1627,7 @@ export default function Preview15Page() {
 							)}
 						</h1>
 
-						<p className="text-fg-secondary max-w-xl text-base leading-relaxed">
+						<p className="text-fg-secondary max-w-xl text-base">
 							Requests, roadmaps and releases in one calm workspace. Everyone
 							knows what&apos;s next, and nobody has to chase an update.
 						</p>
@@ -1198,11 +1677,15 @@ export default function Preview15Page() {
 
 					{/* Hero Showcase */}
 					<div className="mt-10">
-						<Card className="border-soft relative mx-auto flex h-[420px] max-w-[1248px] flex-col justify-end overflow-hidden rounded-2xl border px-4 pt-10 pb-0 shadow-none sm:h-[580px] sm:px-8 lg:h-[700px]">
+						<Card className="border-soft relative isolate flex h-[320px] w-full flex-col justify-end overflow-hidden rounded-2xl border px-4 pt-6 pb-0 shadow-none sm:h-[540px] sm:px-8 sm:pt-10 lg:h-[700px]">
 							<img
 								src="/preview-15-sky.jpg"
 								alt=""
 								className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+							/>
+							<div
+								aria-hidden="true"
+								className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
 							/>
 							<motion.div
 								className="relative z-10 mx-auto w-full max-w-[1012px]"
@@ -1215,14 +1698,14 @@ export default function Preview15Page() {
 									damping: 60,
 									mass: 1,
 								}}>
-								<div className="border-soft bg-fill2 h-[360px] w-full rounded-t-2xl border border-b-0 sm:h-[500px] lg:h-[622px]" />
+								<div className="border-soft bg-fill2 h-[270px] w-full rounded-t-2xl border border-b-0 sm:h-[470px] lg:h-[622px]" />
 							</motion.div>
 						</Card>
 					</div>
 
 					{/* Brand Strip */}
-					<div className="mt-16 flex flex-col items-center gap-7 pt-2 pb-[88px]">
-						<p className="text-fg-secondary text-center text-xs">
+					<div className="mt-10 flex w-full min-w-0 flex-col items-center gap-7 overflow-hidden pt-2 pb-12 sm:mt-16 sm:pb-[88px]">
+						<p className="text-fg-secondary px-4 text-center text-xs sm:px-6">
 							Trusted by 4,000+ product teams, from two-person startups to
 							public companies
 						</p>
@@ -1234,9 +1717,9 @@ export default function Preview15Page() {
 
 				{/* Workflow Section (Sticky Sidebar + 4 Feature Blocks) */}
 				<section id="workflow">
-					<div className="border-soft mx-auto flex max-w-7xl flex-col gap-5 border-x px-6 pt-20 pb-16 sm:px-16 sm:pt-[120px] sm:pb-24">
+					<div className="border-soft mx-4 flex max-w-7xl flex-col gap-5 border-x px-5 pt-14 pb-10 min-[1312px]:mx-auto sm:pt-20 sm:pb-16 lg:px-16 lg:pt-[120px] lg:pb-24">
 						<p className="text-primary text-xs font-medium">How Ondrel works</p>
-						<h2 className="heading-3 text-fg max-w-4xl font-medium">
+						<h2 className="heading-3 text-fg max-w-4xl">
 							One workspace for the whole plan.{" "}
 							<span className="text-fg-secondary">
 								Requests come in, roadmaps take shape and releases go out. No
@@ -1247,13 +1730,13 @@ export default function Preview15Page() {
 
 					<Divider />
 
-					<div className="border-soft mx-auto grid max-w-7xl border-x lg:grid-cols-[300px_1fr]">
+					<div className="border-soft mx-4 grid max-w-7xl border-x min-[1312px]:mx-auto lg:grid-cols-[300px_1fr]">
 						{/* Left Sticky Column */}
-						<div className="border-soft px-6 py-8 lg:border-r lg:pt-16 lg:pr-8 lg:pb-16 lg:pl-10">
+						<div className="border-soft hidden px-6 py-8 lg:block lg:border-r lg:pt-16 lg:pr-8 lg:pb-16 lg:pl-10">
 							<div className="lg:sticky lg:top-24">
 								<nav
 									aria-label="Workflow steps"
-									className="flex flex-col gap-4">
+									className="flex flex-row flex-wrap gap-x-6 gap-y-3 lg:flex-col lg:gap-4">
 									{WORKFLOW_STEPS.map((step, idx) => {
 										const isActive = idx === activeWorkflowIdx
 										return (
@@ -1268,7 +1751,7 @@ export default function Preview15Page() {
 														?.scrollIntoView({ behavior: "smooth" })
 												}}
 												className={cn(
-													"heading-6 flex items-center gap-3 font-medium transition-colors",
+													"heading-6 flex items-center gap-3 transition-colors",
 													isActive
 														? "text-fg"
 														: "text-fg-secondary hover:text-fg"
@@ -1289,21 +1772,25 @@ export default function Preview15Page() {
 						</div>
 
 						{/* Right Stacked 4 Feature Blocks */}
-						<div className="flex flex-col gap-28 px-6 pt-12 pb-20 sm:px-16 sm:pt-16 sm:pb-[120px]">
+						<div className="flex min-w-0 flex-col gap-12 px-5 pt-8 pb-14 sm:gap-20 sm:pt-12 sm:pb-20 lg:gap-28 lg:px-16 lg:pt-16 lg:pb-[120px]">
 							{/* Block 1: Triage */}
 							<div
 								id="workflow-collect"
 								className="flex scroll-mt-24 flex-col gap-6">
-								<h3 className="heading-4 text-fg max-w-2xl font-medium">
+								<h3 className="heading-4 text-fg max-w-2xl">
 									Every request in one inbox.{" "}
 									<span className="text-fg-secondary">
 										Ideas from chat, email and your help desk land in one place,
 										grouped and counted.
 									</span>
 								</h3>
-								<Card className="border-soft bg-fill1 flex h-[340px] w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-6 pt-6 pb-0 shadow-none sm:h-[440px] sm:px-12 sm:pt-12">
+								<Card className="border-soft bg-fill1 relative isolate flex h-[280px] w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:h-[400px] sm:px-12 sm:pt-12 lg:h-[440px]">
+									<div
+										aria-hidden="true"
+										className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
+									/>
 									<motion.div
-										className="h-full w-full"
+										className="relative z-10 h-full w-full"
 										initial={{ opacity: 1, scale: 0.98, y: 40 }}
 										whileInView={{ opacity: 1, scale: 1, y: 0 }}
 										viewport={{ once: true, amount: 0.25 }}
@@ -1322,16 +1809,20 @@ export default function Preview15Page() {
 							<div
 								id="workflow-plan"
 								className="flex scroll-mt-24 flex-col gap-6">
-								<h3 className="heading-4 text-fg max-w-2xl font-medium">
+								<h3 className="heading-4 text-fg max-w-2xl">
 									Plan cycles without spreadsheets.{" "}
 									<span className="text-fg-secondary">
 										Balance workload across squads and spot overloaded sprints
 										at a glance.
 									</span>
 								</h3>
-								<Card className="border-soft bg-fill1 flex h-[340px] w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-6 pt-6 pb-0 shadow-none sm:h-[440px] sm:px-12 sm:pt-12">
+								<Card className="border-soft bg-fill1 relative isolate flex h-[240px] w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:h-[310px] sm:px-12 sm:pt-12 lg:h-[351px]">
+									<div
+										aria-hidden="true"
+										className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
+									/>
 									<motion.div
-										className="h-full w-full"
+										className="relative z-10 h-full w-full"
 										initial={{ opacity: 1, scale: 0.98, y: 40 }}
 										whileInView={{ opacity: 1, scale: 1, y: 0 }}
 										viewport={{ once: true, amount: 0.25 }}
@@ -1350,16 +1841,20 @@ export default function Preview15Page() {
 							<div
 								id="workflow-track"
 								className="flex scroll-mt-24 flex-col gap-6">
-								<h3 className="heading-4 text-fg max-w-2xl font-medium">
+								<h3 className="heading-4 text-fg max-w-2xl">
 									Track velocity before deadlines slip.{" "}
 									<span className="text-fg-secondary">
 										Compare planned vs. shipped points across every cycle with
 										live burn-up trends.
 									</span>
 								</h3>
-								<Card className="border-soft bg-fill1 flex h-[340px] w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-6 pt-6 pb-0 shadow-none sm:h-[440px] sm:px-12 sm:pt-12">
+								<Card className="border-soft bg-fill1 relative isolate flex h-[320px] w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border p-4 shadow-none sm:h-[440px] sm:p-10 lg:h-[538px]">
+									<div
+										aria-hidden="true"
+										className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
+									/>
 									<motion.div
-										className="h-full w-full"
+										className="relative z-10 h-full w-full"
 										initial={{ opacity: 1, scale: 0.98, y: 40 }}
 										whileInView={{ opacity: 1, scale: 1, y: 0 }}
 										viewport={{ once: true, amount: 0.25 }}
@@ -1369,7 +1864,7 @@ export default function Preview15Page() {
 											damping: 60,
 											mass: 1,
 										}}>
-										<div className="border-soft bg-fill3 h-full w-full rounded-t-2xl border border-b-0" />
+										<div className="border-soft bg-fill3 h-full w-full rounded-2xl border" />
 									</motion.div>
 								</Card>
 							</div>
@@ -1378,16 +1873,20 @@ export default function Preview15Page() {
 							<div
 								id="workflow-ship"
 								className="flex scroll-mt-24 flex-col gap-6">
-								<h3 className="heading-4 text-fg max-w-2xl font-medium">
+								<h3 className="heading-4 text-fg max-w-2xl">
 									Release notes write themselves.{" "}
 									<span className="text-fg-secondary">
 										Turn completed milestones into clean changelogs ready for
 										customers and stakeholders.
 									</span>
 								</h3>
-								<Card className="border-soft bg-fill1 flex h-[340px] w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-6 pt-6 pb-0 shadow-none sm:h-[440px] sm:px-12 sm:pt-12">
+								<Card className="border-soft bg-fill1 relative isolate flex h-[280px] w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:h-[380px] sm:px-12 sm:pt-12 lg:h-[428px]">
+									<div
+										aria-hidden="true"
+										className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
+									/>
 									<motion.div
-										className="h-full w-full"
+										className="relative z-10 h-full w-full"
 										initial={{ opacity: 1, scale: 0.98, y: 40 }}
 										whileInView={{ opacity: 1, scale: 1, y: 0 }}
 										viewport={{ once: true, amount: 0.25 }}
@@ -1408,15 +1907,13 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* 4-Column Metrics Strip */}
-				<section className="border-soft mx-auto max-w-7xl border-x">
+				<section className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<div className="divide-soft grid grid-cols-1 divide-y sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
 						{METRICS.map((metric) => (
 							<div
 								key={metric.label}
-								className="flex flex-col gap-3 px-6 py-10 sm:px-8 lg:px-10 lg:py-12">
-								<p className="heading-3 text-fg font-medium tabular-nums">
-									{metric.value}
-								</p>
+								className="flex flex-col gap-3 px-5 py-8 lg:px-10 lg:py-12">
+								<p className="heading-3 text-fg tabular-nums">{metric.value}</p>
 								<p className="text-fg-secondary text-sm">{metric.label}</p>
 							</div>
 						))}
@@ -1426,12 +1923,14 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* Stay in Sync Section */}
-				<section id="sync" className="border-soft mx-auto max-w-7xl border-x">
+				<section
+					id="sync"
+					className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<div className="grid lg:grid-cols-12 lg:items-stretch">
-						<div className="flex flex-col justify-center px-4 py-12 sm:px-6 lg:col-span-6 lg:px-12 lg:py-16">
+						<div className="flex min-w-0 flex-col justify-center px-5 py-14 lg:col-span-6 lg:px-12 lg:py-16">
 							<div className="flex flex-col gap-5">
 								<p className="text-primary text-xs font-medium">New in 3.0</p>
-								<h2 className="heading-4 text-fg font-medium">
+								<h2 className="heading-4 text-fg">
 									Your Friday update, already written.{" "}
 									<span className="text-fg-secondary">
 										Ondrel reads the week and drafts a short note for every
@@ -1469,7 +1968,7 @@ export default function Preview15Page() {
 											<p className="text-fg text-sm font-medium">
 												{item.title}
 											</p>
-											<p className="text-fg-secondary text-sm leading-relaxed">
+											<p className="text-fg-secondary text-sm">
 												{item.description}
 											</p>
 										</div>
@@ -1478,8 +1977,8 @@ export default function Preview15Page() {
 							</div>
 						</div>
 
-						<div className="p-6 lg:col-span-6">
-							<div className="relative flex min-h-[380px] items-center justify-center overflow-hidden rounded-2xl p-8 sm:min-h-[480px] sm:p-12 lg:min-h-[540px]">
+						<div className="p-4 sm:p-6 lg:col-span-6">
+							<div className="relative isolate flex min-h-[300px] items-center justify-center overflow-hidden rounded-2xl p-4 sm:min-h-[440px] sm:p-10 lg:min-h-[540px] lg:p-12">
 								<div
 									aria-hidden="true"
 									className="pointer-events-none absolute inset-0"
@@ -1493,7 +1992,11 @@ export default function Preview15Page() {
 									alt=""
 									className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-overlay"
 								/>
-								<div className="border-soft bg-fill2 relative z-10 h-[280px] w-full max-w-md rounded-2xl border sm:h-[320px]" />
+								<div
+									aria-hidden="true"
+									className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
+								/>
+								<div className="border-soft bg-fill2 relative z-10 h-[220px] w-full max-w-md rounded-2xl border sm:h-[280px] lg:h-[320px]" />
 							</div>
 						</div>
 					</div>
@@ -1504,18 +2007,18 @@ export default function Preview15Page() {
 				{/* Customer Stories */}
 				<section
 					id="stories"
-					className="border-soft mx-auto flex max-w-7xl flex-col gap-14 border-x px-6 py-20 sm:px-16 sm:py-[120px]">
-					<div className="flex flex-wrap items-end justify-between gap-4">
+					className="border-soft mx-4 flex max-w-7xl flex-col gap-10 border-x px-5 py-16 min-[1312px]:mx-auto sm:gap-14 lg:px-16 lg:py-[120px]">
+					<div className="flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
 						<div className="flex flex-col gap-5">
 							<p className="text-primary text-xs font-medium">Customers</p>
-							<h2 className="heading-3 text-fg max-w-3xl font-medium">
+							<h2 className="heading-3 text-fg max-w-3xl">
 								Teams that stopped chasing updates.{" "}
 								<span className="text-fg-secondary">
 									Here is what changed for them.
 								</span>
 							</h2>
 						</div>
-						<Button asChild variant="ghost" color="neutral" size="sm">
+						<Button asChild variant="link" color="neutral" size="sm">
 							<a href="#stories">
 								All customer stories
 								<IconSlot slot="right" className="size-3.5" />
@@ -1547,12 +2050,10 @@ export default function Preview15Page() {
 													{story.industry}
 												</span>
 											</div>
-											<p className="heading-6 text-fg font-medium">
-												{story.title}
-											</p>
+											<p className="heading-6 text-fg">{story.title}</p>
 										</div>
 										<div className="border-soft flex items-baseline gap-2 border-t pt-3">
-											<span className="heading-6 text-primary font-medium tabular-nums">
+											<span className="heading-6 text-primary tabular-nums">
 												{story.metricValue}
 											</span>
 											<span className="text-fg-secondary text-xs">
@@ -1569,8 +2070,8 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* Centered Pull Quote */}
-				<div className="border-soft mx-auto max-w-7xl border-x">
-					<section className="mx-auto flex max-w-[1248px] flex-col items-center gap-8 px-6 py-28 text-center sm:px-16">
+				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
+					<section className="mx-auto flex max-w-[1248px] flex-col items-center gap-6 px-5 py-16 text-center sm:gap-8 lg:px-16 lg:py-28">
 						<svg
 							width="32"
 							height="32"
@@ -1585,7 +2086,7 @@ export default function Preview15Page() {
 								strokeLinejoin="round"
 							/>
 						</svg>
-						<h2 className="heading-3 text-fg max-w-4xl font-medium">
+						<h2 className="heading-3 text-fg max-w-4xl">
 							We used to spend Monday agreeing on what was true. Now the roadmap
 							is true, and Monday is for building.
 						</h2>
@@ -1601,13 +2102,13 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* 4-Column Pricing Section */}
-				<div className="border-soft mx-auto max-w-7xl border-x">
+				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<section
 						id="pricing"
-						className="mx-auto flex max-w-[1248px] flex-col gap-14 px-6 py-20 sm:px-16 sm:py-[120px]">
+						className="mx-auto flex max-w-[1248px] flex-col gap-10 px-5 py-16 sm:gap-14 lg:px-16 lg:py-[120px]">
 						<div className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
 							<p className="text-primary text-xs font-medium">Pricing</p>
-							<h2 className="heading-3 text-fg font-medium">
+							<h2 className="heading-3 text-fg">
 								Free for small teams.{" "}
 								<span className="text-fg-secondary">
 									Simple per-member pricing when you grow.
@@ -1631,7 +2132,7 @@ export default function Preview15Page() {
 										<div className="flex flex-col gap-5">
 											<div className="flex flex-col gap-2">
 												<div className="flex items-center justify-between gap-2">
-													<CardTitle className="heading-6 text-fg font-medium">
+													<CardTitle className="heading-6 text-fg">
 														{tier.name}
 													</CardTitle>
 													{tier.popular && (
@@ -1640,7 +2141,7 @@ export default function Preview15Page() {
 														</Badge>
 													)}
 												</div>
-												<CardDescription className="text-fg-secondary text-sm leading-relaxed">
+												<CardDescription className="text-fg-secondary text-sm">
 													{tier.description}
 												</CardDescription>
 											</div>
@@ -1648,7 +2149,7 @@ export default function Preview15Page() {
 											<div>
 												{tier.price === "Custom" ? (
 													<div>
-														<span className="heading-2 text-fg block font-medium">
+														<span className="heading-2 text-fg block">
 															{tier.price}
 														</span>
 														<span className="text-fg-secondary mt-1 block text-xs">
@@ -1657,7 +2158,7 @@ export default function Preview15Page() {
 													</div>
 												) : (
 													<div className="flex items-baseline gap-2">
-														<span className="heading-2 text-fg font-medium tabular-nums">
+														<span className="heading-2 text-fg tabular-nums">
 															{tier.price}
 														</span>
 														<span className="text-fg-secondary text-xs">
@@ -1718,17 +2219,15 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* FAQ Section */}
-				<div className="border-soft mx-auto max-w-7xl border-x">
+				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<section
 						id="faq"
-						className="mx-auto max-w-[1248px] px-6 py-20 sm:px-16 sm:py-[120px]">
+						className="mx-auto max-w-[1248px] px-5 py-16 lg:px-16 lg:py-[120px]">
 						<div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
 							<div className="flex flex-col items-start gap-6 lg:col-span-4">
 								<p className="text-primary text-xs font-medium">Questions</p>
-								<h2 className="heading-3 text-fg font-medium">
-									Answers before you ask.
-								</h2>
-								<p className="text-fg-secondary text-sm leading-relaxed">
+								<h2 className="heading-3 text-fg">Answers before you ask.</h2>
+								<p className="text-fg-secondary text-sm">
 									Can&apos;t find what you need? Our team replies within one
 									working day.
 								</p>
@@ -1763,7 +2262,7 @@ export default function Preview15Page() {
 											key={item.value}
 											value={item.value}
 											className="border-soft">
-											<AccordionTrigger className="group heading-6 text-fg py-[22px] font-medium [&>.AccordionPlus]:hidden">
+											<AccordionTrigger className="group heading-6 text-fg gap-4 py-[22px] [&>.AccordionPlus]:hidden">
 												{item.question}
 												<IconButton
 													asChild
@@ -1793,21 +2292,21 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* Changelog List */}
-				<div className="border-soft mx-auto max-w-7xl border-x">
+				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<section
 						id="changelog"
-						className="mx-auto flex max-w-[1248px] flex-col gap-14 px-6 py-20 sm:px-16 sm:py-[120px]">
+						className="mx-auto flex max-w-[1248px] flex-col gap-10 px-5 py-16 sm:gap-14 lg:px-16 lg:py-[120px]">
 						<div className="flex flex-wrap items-end justify-between gap-4">
 							<div className="flex flex-col gap-5">
 								<p className="text-primary text-xs font-medium">Changelog</p>
-								<h2 className="heading-3 text-fg max-w-3xl font-medium">
+								<h2 className="heading-3 text-fg max-w-3xl">
 									Shipped this month.{" "}
 									<span className="text-fg-secondary">
 										A new release every week.
 									</span>
 								</h2>
 							</div>
-							<Button asChild variant="ghost" color="neutral" size="sm">
+							<Button asChild variant="link" color="neutral" size="sm">
 								<a href="#changelog">
 									See every update
 									<IconSlot slot="right" className="size-3.5" />
@@ -1821,7 +2320,7 @@ export default function Preview15Page() {
 									key={release.badge}
 									whileHover={{ x: 6, scale: 1.1 }}
 									transition={{ type: "spring", bounce: 0, duration: 0.35 }}
-									className="grid cursor-pointer items-start gap-8 py-8 md:grid-cols-12 md:gap-12">
+									className="grid cursor-pointer items-start gap-6 py-8 md:grid-cols-12 md:gap-6 lg:gap-12">
 									<div className="flex flex-col items-start gap-2.5 md:col-span-2">
 										<span className="text-fg-secondary text-xs">
 											{release.date}
@@ -1835,10 +2334,8 @@ export default function Preview15Page() {
 											<span className="bg-primary inline-block size-1.5 rounded-full" />
 											{release.status}
 										</span>
-										<h3 className="heading-5 text-fg font-medium">
-											{release.title}
-										</h3>
-										<p className="text-fg-secondary text-sm leading-relaxed">
+										<h3 className="heading-5 text-fg">{release.title}</h3>
+										<p className="text-fg-secondary text-sm">
 											{release.description}
 										</p>
 									</div>
@@ -1865,9 +2362,9 @@ export default function Preview15Page() {
 				<Divider />
 
 				{/* Bottom CTA Banner */}
-				<div className="border-soft mx-auto max-w-7xl border-x">
-					<section className="p-6">
-						<Card className="border-soft relative flex min-h-[340px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border px-6 py-16 text-center shadow-none sm:min-h-[400px] sm:px-12 lg:h-[466px]">
+				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
+					<section className="p-4 sm:p-6">
+						<Card className="border-soft relative isolate flex min-h-[340px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border px-6 py-16 text-center shadow-none sm:min-h-[400px] sm:px-12 lg:h-[466px]">
 							<div
 								aria-hidden="true"
 								className="pointer-events-none absolute inset-0"
@@ -1881,10 +2378,12 @@ export default function Preview15Page() {
 								alt=""
 								className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55 mix-blend-soft-light"
 							/>
+							<div
+								aria-hidden="true"
+								className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
+							/>
 							<div className="relative z-10 flex flex-col items-center">
-								<h2 className="heading-1 text-fg font-medium">
-									Plan less. Ship more.
-								</h2>
+								<h2 className="heading-1 text-fg">Plan less. Ship more.</h2>
 								<p className="text-fg-secondary mx-auto mt-4 max-w-md text-base">
 									Set up your first roadmap in ten minutes. Free for teams up to
 									10.
@@ -1942,12 +2441,12 @@ export default function Preview15Page() {
 
 			{/* Footer */}
 			<footer className="border-soft bg-bg border-t">
-				<div className="border-soft mx-auto max-w-7xl border-x">
-					<div className="mx-auto max-w-[1248px] px-6 pt-16 pb-12 sm:px-16 sm:pt-20 sm:pb-16">
-						<div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-5">
+				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
+					<div className="mx-auto max-w-[1248px] px-5 pt-12 pb-4 sm:pt-16 sm:pb-8 lg:px-16 lg:pt-20 lg:pb-12">
+						<div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-5 lg:gap-12">
 							<div className="flex flex-col items-start gap-5 lg:col-span-2">
 								<RadianLogo />
-								<p className="text-fg-secondary max-w-xs text-sm leading-relaxed">
+								<p className="text-fg-secondary max-w-xs text-sm">
 									The planning tool for teams that ship. Requests, roadmaps and
 									releases in one calm workspace.
 								</p>
@@ -2004,18 +2503,18 @@ export default function Preview15Page() {
 								</a>
 							</div>
 						</div>
+					</div>
 
-						<div className="pointer-events-none mt-8 overflow-hidden select-none">
-							<p className="font-heading text-fg-tertiary/15 text-center text-[22vw] leading-none font-semibold tracking-tight xl:text-[320px]">
-								Radian
-							</p>
-						</div>
+					<div className="pointer-events-none overflow-hidden pb-4 select-none sm:pb-6 lg:pb-8">
+						<p className="font-heading text-fg-tertiary/15 text-center text-[26vw] leading-none font-semibold tracking-tight sm:text-[27vw] xl:text-[360px]">
+							Radian
+						</p>
 					</div>
 				</div>
 
 				<div className="border-soft border-t">
-					<div className="border-soft mx-auto max-w-7xl border-x">
-						<div className="text-fg-secondary mx-auto flex max-w-[1248px] flex-wrap items-center justify-between gap-4 px-6 py-5 text-xs sm:px-16">
+					<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
+						<div className="text-fg-secondary mx-auto flex max-w-[1248px] flex-col items-start gap-2 px-5 py-5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-4 lg:px-16">
 							<span>© 2026 Radian, Inc. All rights reserved.</span>
 							<span>Made for teams that ship.</span>
 						</div>
