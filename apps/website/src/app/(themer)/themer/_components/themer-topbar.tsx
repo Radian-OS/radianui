@@ -132,7 +132,8 @@ export function ThemerTopbar({
 					color="neutral"
 					className="max-sm:size-9 max-sm:p-2 sm:border-transparent max-sm:[&>svg]:size-5"
 					aria-label="Toggle theme"
-					title="Toggle theme"
+					title="Toggle theme (D)"
+					aria-keyshortcuts="D"
 					onClick={toggleTheme}>
 					{mounted && resolvedTheme === "dark" ? <Sun /> : <Moon />}
 				</IconButton>
