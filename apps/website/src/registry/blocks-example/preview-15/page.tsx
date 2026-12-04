@@ -597,7 +597,7 @@ export default function Preview15Page() {
 						<NavigationMenuList className="items-center">
 							<NavigationMenuItem>
 								<NavigationMenuTrigger>Template</NavigationMenuTrigger>
-								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg">
+								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:shadow-[0px_4px_16px_-4px_rgba(21,23,28,0.04)]!">
 									<div className="grid w-fit max-w-[calc(100vw-2rem)] grid-cols-1 gap-2 p-2 sm:grid-cols-[300px_231px]">
 										<div className="flex flex-col gap-2 pb-3">
 											<span className="text-fg-tertiary px-2 py-1 text-xs font-medium">
@@ -712,7 +712,7 @@ export default function Preview15Page() {
 
 							<NavigationMenuItem>
 								<NavigationMenuTrigger>Platform</NavigationMenuTrigger>
-								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg">
+								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:shadow-[0px_4px_16px_-4px_rgba(21,23,28,0.04)]!">
 									<div className="grid w-fit max-w-[calc(100vw-2rem)] grid-cols-1 gap-2 p-2 lg:grid-cols-[300px_300px_220px]">
 										<div className="flex flex-col gap-2 pb-3">
 											<span className="text-fg-tertiary px-2 py-1 text-xs font-medium">
@@ -841,7 +841,7 @@ export default function Preview15Page() {
 
 							<NavigationMenuItem>
 								<NavigationMenuTrigger>Resources</NavigationMenuTrigger>
-								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg">
+								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:shadow-[0px_4px_16px_-4px_rgba(21,23,28,0.04)]!">
 									<div className="grid w-fit max-w-[calc(100vw-2rem)] grid-cols-1 gap-2 p-2 lg:grid-cols-[260px_260px_260px_260px]">
 										<div className="flex flex-col gap-2 pb-3">
 											<span className="text-fg-tertiary px-2 py-1 text-xs font-medium">
@@ -984,7 +984,7 @@ export default function Preview15Page() {
 
 							<NavigationMenuItem>
 								<NavigationMenuTrigger>Company</NavigationMenuTrigger>
-								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg">
+								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:shadow-[0px_4px_16px_-4px_rgba(21,23,28,0.04)]!">
 									<div className="grid w-fit max-w-[calc(100vw-2rem)] grid-cols-1 gap-2 p-2 lg:grid-cols-[300px_300px_220px]">
 										<div className="flex flex-col gap-2 pb-3">
 											<span className="text-fg-tertiary px-2 py-1 text-xs font-medium">
