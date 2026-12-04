@@ -512,7 +512,7 @@ function BrandMarquee() {
 
 	return (
 		<div
-			className="w-full max-w-full min-w-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] py-1"
+			className="w-full max-w-full min-w-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] py-1 sm:[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
 			onMouseEnter={() => {
 				isHovered.current = true
 			}}
@@ -524,20 +524,22 @@ function BrandMarquee() {
 				style={{ x }}
 				className="flex w-max will-change-transform">
 				{[0, 1].map((trackIdx) => (
-					<div key={trackIdx} className="flex shrink-0 items-center gap-6 pr-6">
+					<div
+						key={trackIdx}
+						className="flex shrink-0 items-center gap-4 pr-4 sm:gap-6 sm:pr-6">
 						{BRAND_LOGOS.map((brand) => (
 							<div
 								key={`${trackIdx}-${brand.name}`}
-								className="h-12 shrink-0 opacity-80">
+								className="h-8 shrink-0 opacity-80 sm:h-12">
 								<img
 									src={brand.light}
 									alt={brand.name}
-									className="h-12 w-auto dark:hidden"
+									className="h-8 w-auto sm:h-12 dark:hidden"
 								/>
 								<img
 									src={brand.dark}
 									alt={brand.name}
-									className="hidden h-12 w-auto dark:block"
+									className="hidden h-8 w-auto sm:h-12 dark:block"
 								/>
 							</div>
 						))}
@@ -551,6 +553,15 @@ function BrandMarquee() {
 export default function Preview15Page() {
 	const [activeWorkflowIdx, setActiveWorkflowIdx] = React.useState(0)
 	const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
+	const [isDesktop, setIsDesktop] = React.useState(false)
+
+	React.useEffect(() => {
+		const mq = window.matchMedia("(min-width: 1024px)")
+		setIsDesktop(mq.matches)
+		const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches)
+		mq.addEventListener("change", onChange)
+		return () => mq.removeEventListener("change", onChange)
+	}, [])
 
 	React.useEffect(() => {
 		const elements = WORKFLOW_STEPS.map((s) => document.getElementById(s.id))
@@ -1677,7 +1688,7 @@ export default function Preview15Page() {
 
 					{/* Hero Showcase */}
 					<div className="mt-10">
-						<Card className="border-soft relative isolate flex h-[320px] w-full flex-col justify-end overflow-hidden rounded-2xl border px-4 pt-6 pb-0 shadow-none sm:h-[540px] sm:px-8 sm:pt-10 lg:h-[700px]">
+						<Card className="border-soft relative isolate flex h-[540px] w-full flex-col justify-end overflow-hidden rounded-2xl border px-4 pt-6 pb-0 shadow-none sm:px-8 sm:pt-10 lg:h-[700px]">
 							<img
 								src="/preview-15-sky.jpg"
 								alt=""
@@ -1691,14 +1702,14 @@ export default function Preview15Page() {
 								className="relative z-10 mx-auto w-full max-w-[1012px]"
 								initial={{ opacity: 1, scale: 0.96, y: 56 }}
 								whileInView={{ opacity: 1, scale: 1, y: 0 }}
-								viewport={{ once: true, amount: 0.35 }}
+								viewport={{ once: true, amount: 0.1 }}
 								transition={{
 									type: "spring",
 									stiffness: 500,
 									damping: 60,
 									mass: 1,
 								}}>
-								<div className="border-soft bg-fill2 h-[270px] w-full rounded-t-2xl border border-b-0 sm:h-[470px] lg:h-[622px]" />
+								<div className="border-soft bg-elevation-level1 h-[470px] w-full rounded-t-2xl border border-b-0 lg:h-[622px]" />
 							</motion.div>
 						</Card>
 					</div>
@@ -1719,7 +1730,7 @@ export default function Preview15Page() {
 				<section id="workflow">
 					<div className="border-soft mx-4 flex max-w-7xl flex-col gap-5 border-x px-5 pt-14 pb-10 min-[1312px]:mx-auto sm:pt-20 sm:pb-16 lg:px-16 lg:pt-[120px] lg:pb-24">
 						<p className="text-primary text-xs font-medium">How Ondrel works</p>
-						<h2 className="heading-3 text-fg max-w-4xl">
+						<h2 className="heading-3 text-fg max-w-4xl font-medium">
 							One workspace for the whole plan.{" "}
 							<span className="text-fg-secondary">
 								Requests come in, roadmaps take shape and releases go out. No
@@ -1751,18 +1762,26 @@ export default function Preview15Page() {
 														?.scrollIntoView({ behavior: "smooth" })
 												}}
 												className={cn(
-													"heading-6 flex items-center gap-3 transition-colors",
+													"heading-6 flex items-center gap-3 font-medium transition-colors",
 													isActive
 														? "text-fg"
 														: "text-fg-secondary hover:text-fg"
 												)}>
 												<span
 													aria-hidden="true"
-													className={cn(
-														"h-4 w-0.5 shrink-0 transition-colors",
-														isActive ? "bg-primary" : "bg-soft"
+													className="bg-soft relative h-6 w-0.5 shrink-0 overflow-hidden rounded-full">
+													{isActive && (
+														<motion.span
+															layoutId="workflow-active-pill"
+															transition={{
+																type: "spring",
+																stiffness: 500,
+																damping: 40,
+															}}
+															className="bg-primary absolute inset-0 rounded-full"
+														/>
 													)}
-												/>
+												</span>
 												<span>{step.label}</span>
 											</a>
 										)
@@ -1777,14 +1796,14 @@ export default function Preview15Page() {
 							<div
 								id="workflow-collect"
 								className="flex scroll-mt-24 flex-col gap-6">
-								<h3 className="heading-4 text-fg max-w-2xl">
+								<h3 className="heading-4 text-fg max-w-2xl font-medium">
 									Every request in one inbox.{" "}
 									<span className="text-fg-secondary">
 										Ideas from chat, email and your help desk land in one place,
 										grouped and counted.
 									</span>
 								</h3>
-								<Card className="border-soft bg-fill1 relative isolate flex h-[280px] w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:h-[400px] sm:px-12 sm:pt-12 lg:h-[440px]">
+								<Card className="border-soft bg-fill1 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:px-12 sm:pt-12 lg:aspect-auto lg:h-[440px]">
 									<div
 										aria-hidden="true"
 										className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
@@ -1793,14 +1812,14 @@ export default function Preview15Page() {
 										className="relative z-10 h-full w-full"
 										initial={{ opacity: 1, scale: 0.98, y: 40 }}
 										whileInView={{ opacity: 1, scale: 1, y: 0 }}
-										viewport={{ once: true, amount: 0.25 }}
+										viewport={{ once: true, amount: 0.15 }}
 										transition={{
 											type: "spring",
 											stiffness: 500,
 											damping: 60,
 											mass: 1,
 										}}>
-										<div className="border-soft bg-fill3 h-full w-full rounded-t-2xl border border-b-0" />
+										<div className="border-soft bg-elevation-level1 h-full w-full rounded-t-2xl border border-b-0" />
 									</motion.div>
 								</Card>
 							</div>
@@ -1809,14 +1828,14 @@ export default function Preview15Page() {
 							<div
 								id="workflow-plan"
 								className="flex scroll-mt-24 flex-col gap-6">
-								<h3 className="heading-4 text-fg max-w-2xl">
+								<h3 className="heading-4 text-fg max-w-2xl font-medium">
 									Plan cycles without spreadsheets.{" "}
 									<span className="text-fg-secondary">
 										Balance workload across squads and spot overloaded sprints
 										at a glance.
 									</span>
 								</h3>
-								<Card className="border-soft bg-fill1 relative isolate flex h-[240px] w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:h-[310px] sm:px-12 sm:pt-12 lg:h-[351px]">
+								<Card className="border-soft bg-fill1 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:px-12 sm:pt-12 lg:aspect-auto lg:h-[351px]">
 									<div
 										aria-hidden="true"
 										className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
@@ -1825,14 +1844,14 @@ export default function Preview15Page() {
 										className="relative z-10 h-full w-full"
 										initial={{ opacity: 1, scale: 0.98, y: 40 }}
 										whileInView={{ opacity: 1, scale: 1, y: 0 }}
-										viewport={{ once: true, amount: 0.25 }}
+										viewport={{ once: true, amount: 0.15 }}
 										transition={{
 											type: "spring",
 											stiffness: 500,
 											damping: 60,
 											mass: 1,
 										}}>
-										<div className="border-soft bg-fill3 h-full w-full rounded-t-2xl border border-b-0" />
+										<div className="border-soft bg-elevation-level1 h-full w-full rounded-t-2xl border border-b-0" />
 									</motion.div>
 								</Card>
 							</div>
@@ -1841,14 +1860,14 @@ export default function Preview15Page() {
 							<div
 								id="workflow-track"
 								className="flex scroll-mt-24 flex-col gap-6">
-								<h3 className="heading-4 text-fg max-w-2xl">
+								<h3 className="heading-4 text-fg max-w-2xl font-medium">
 									Track velocity before deadlines slip.{" "}
 									<span className="text-fg-secondary">
 										Compare planned vs. shipped points across every cycle with
 										live burn-up trends.
 									</span>
 								</h3>
-								<Card className="border-soft bg-fill1 relative isolate flex h-[320px] w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border p-4 shadow-none sm:h-[440px] sm:p-10 lg:h-[538px]">
+								<Card className="border-soft bg-fill1 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border p-4 shadow-none sm:p-10 lg:aspect-auto lg:h-[538px]">
 									<div
 										aria-hidden="true"
 										className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
@@ -1857,14 +1876,14 @@ export default function Preview15Page() {
 										className="relative z-10 h-full w-full"
 										initial={{ opacity: 1, scale: 0.98, y: 40 }}
 										whileInView={{ opacity: 1, scale: 1, y: 0 }}
-										viewport={{ once: true, amount: 0.25 }}
+										viewport={{ once: true, amount: 0.15 }}
 										transition={{
 											type: "spring",
 											stiffness: 500,
 											damping: 60,
 											mass: 1,
 										}}>
-										<div className="border-soft bg-fill3 h-full w-full rounded-2xl border" />
+										<div className="border-soft bg-elevation-level1 h-full w-full rounded-2xl border" />
 									</motion.div>
 								</Card>
 							</div>
@@ -1873,14 +1892,14 @@ export default function Preview15Page() {
 							<div
 								id="workflow-ship"
 								className="flex scroll-mt-24 flex-col gap-6">
-								<h3 className="heading-4 text-fg max-w-2xl">
+								<h3 className="heading-4 text-fg max-w-2xl font-medium">
 									Release notes write themselves.{" "}
 									<span className="text-fg-secondary">
 										Turn completed milestones into clean changelogs ready for
 										customers and stakeholders.
 									</span>
 								</h3>
-								<Card className="border-soft bg-fill1 relative isolate flex h-[280px] w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:h-[380px] sm:px-12 sm:pt-12 lg:h-[428px]">
+								<Card className="border-soft bg-fill1 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:px-12 sm:pt-12 lg:aspect-auto lg:h-[428px]">
 									<div
 										aria-hidden="true"
 										className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
@@ -1889,14 +1908,14 @@ export default function Preview15Page() {
 										className="relative z-10 h-full w-full"
 										initial={{ opacity: 1, scale: 0.98, y: 40 }}
 										whileInView={{ opacity: 1, scale: 1, y: 0 }}
-										viewport={{ once: true, amount: 0.25 }}
+										viewport={{ once: true, amount: 0.15 }}
 										transition={{
 											type: "spring",
 											stiffness: 500,
 											damping: 60,
 											mass: 1,
 										}}>
-										<div className="border-soft bg-fill3 h-full w-full rounded-t-2xl border border-b-0" />
+										<div className="border-soft bg-elevation-level1 h-full w-full rounded-t-2xl border border-b-0" />
 									</motion.div>
 								</Card>
 							</div>
@@ -1913,7 +1932,9 @@ export default function Preview15Page() {
 							<div
 								key={metric.label}
 								className="flex flex-col gap-3 px-5 py-8 lg:px-10 lg:py-12">
-								<p className="heading-3 text-fg tabular-nums">{metric.value}</p>
+								<p className="heading-2 text-fg font-medium tabular-nums">
+									{metric.value}
+								</p>
 								<p className="text-fg-secondary text-sm">{metric.label}</p>
 							</div>
 						))}
@@ -1927,10 +1948,10 @@ export default function Preview15Page() {
 					id="sync"
 					className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<div className="grid lg:grid-cols-12 lg:items-stretch">
-						<div className="flex min-w-0 flex-col justify-center px-5 py-14 lg:col-span-6 lg:px-12 lg:py-16">
+						<div className="flex min-w-0 flex-col justify-center px-5 py-14 lg:col-span-6 lg:pt-24 lg:pr-14 lg:pb-24 lg:pl-16">
 							<div className="flex flex-col gap-5">
 								<p className="text-primary text-xs font-medium">New in 3.0</p>
-								<h2 className="heading-4 text-fg">
+								<h2 className="heading-4 text-fg font-medium">
 									Your Friday update, already written.{" "}
 									<span className="text-fg-secondary">
 										Ondrel reads the week and drafts a short note for every
@@ -1961,14 +1982,14 @@ export default function Preview15Page() {
 									},
 								].map((item) => (
 									<div key={item.title} className="flex items-start gap-3.5">
-										<span className="border-soft bg-fill1 text-fg-secondary inline-flex size-8 shrink-0 items-center justify-center rounded-lg border">
+										<span className="border-soft bg-fill1 text-fg inline-flex size-8 shrink-0 items-center justify-center rounded-lg border">
 											<IconSlot slot={item.icon} className="size-4" />
 										</span>
 										<div className="flex flex-col gap-1">
 											<p className="text-fg text-sm font-medium">
 												{item.title}
 											</p>
-											<p className="text-fg-secondary text-sm">
+											<p className="text-fg-secondary text-sm font-normal">
 												{item.description}
 											</p>
 										</div>
@@ -1996,7 +2017,19 @@ export default function Preview15Page() {
 									aria-hidden="true"
 									className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
 								/>
-								<div className="border-soft bg-fill2 relative z-10 h-[220px] w-full max-w-md rounded-2xl border sm:h-[280px] lg:h-[320px]" />
+								<motion.div
+									className="relative z-10 w-full max-w-md"
+									initial={{ opacity: 1, scale: 0.98, y: 40 }}
+									whileInView={{ opacity: 1, scale: 1, y: 0 }}
+									viewport={{ once: true, amount: 0.15 }}
+									transition={{
+										type: "spring",
+										stiffness: 500,
+										damping: 60,
+										mass: 1,
+									}}>
+									<div className="border-soft bg-elevation-level1 h-[220px] w-full rounded-2xl border sm:h-[280px] lg:h-[320px]" />
+								</motion.div>
 							</div>
 						</div>
 					</div>
@@ -2011,7 +2044,7 @@ export default function Preview15Page() {
 					<div className="flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
 						<div className="flex flex-col gap-5">
 							<p className="text-primary text-xs font-medium">Customers</p>
-							<h2 className="heading-3 text-fg max-w-3xl">
+							<h2 className="heading-3 text-fg max-w-3xl font-medium">
 								Teams that stopped chasing updates.{" "}
 								<span className="text-fg-secondary">
 									Here is what changed for them.
@@ -2021,7 +2054,7 @@ export default function Preview15Page() {
 						<Button asChild variant="link" color="neutral" size="sm">
 							<a href="#stories">
 								All customer stories
-								<IconSlot slot="right" className="size-3.5" />
+								<IconSlot slot="arrow-right" className="size-3.5" />
 							</a>
 						</Button>
 					</div>
@@ -2030,12 +2063,16 @@ export default function Preview15Page() {
 						{CASE_STUDIES.map((story) => (
 							<motion.div
 								key={story.company}
-								whileHover={{
-									scale: 1.1,
-									y: -4,
-									zIndex: 10,
-									boxShadow: "0px 24px 48px -24px rgba(21, 23, 28, 0.25)",
-								}}
+								whileHover={
+									isDesktop
+										? {
+												scale: 1.02,
+												y: -3,
+												zIndex: 10,
+												boxShadow: "0px 20px 40px -24px rgba(21, 23, 28, 0.14)",
+											}
+										: undefined
+								}
 								transition={{ type: "spring", bounce: 0, duration: 0.35 }}
 								className="relative rounded-xl">
 								<Card className="border-soft bg-elevation-level1 flex h-full cursor-pointer flex-col justify-between gap-[18px] border px-3 pt-3 pb-6 shadow-none">
@@ -2050,10 +2087,12 @@ export default function Preview15Page() {
 													{story.industry}
 												</span>
 											</div>
-											<p className="heading-6 text-fg">{story.title}</p>
+											<p className="heading-6 text-fg font-medium">
+												{story.title}
+											</p>
 										</div>
 										<div className="border-soft flex items-baseline gap-2 border-t pt-3">
-											<span className="heading-6 text-primary tabular-nums">
+											<span className="heading-6 text-primary font-medium tabular-nums">
 												{story.metricValue}
 											</span>
 											<span className="text-fg-secondary text-xs">
@@ -2086,7 +2125,7 @@ export default function Preview15Page() {
 								strokeLinejoin="round"
 							/>
 						</svg>
-						<h2 className="heading-3 text-fg max-w-4xl">
+						<h2 className="heading-3 text-fg max-w-4xl font-medium">
 							We used to spend Monday agreeing on what was true. Now the roadmap
 							is true, and Monday is for building.
 						</h2>
@@ -2108,7 +2147,7 @@ export default function Preview15Page() {
 						className="mx-auto flex max-w-[1248px] flex-col gap-10 px-5 py-16 sm:gap-14 lg:px-16 lg:py-[120px]">
 						<div className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
 							<p className="text-primary text-xs font-medium">Pricing</p>
-							<h2 className="heading-3 text-fg">
+							<h2 className="heading-3 text-fg font-medium">
 								Free for small teams.{" "}
 								<span className="text-fg-secondary">
 									Simple per-member pricing when you grow.
@@ -2120,28 +2159,33 @@ export default function Preview15Page() {
 							{PRICING_TIERS.map((tier) => (
 								<motion.div
 									key={tier.name}
-									whileHover={{
-										scale: 1.1,
-										y: -4,
-										zIndex: 10,
-										boxShadow: "0px 24px 48px -24px rgba(21, 23, 28, 0.25)",
-									}}
+									whileHover={
+										isDesktop
+											? {
+													scale: 1.02,
+													y: -3,
+													zIndex: 10,
+													boxShadow:
+														"0px 20px 40px -24px rgba(21, 23, 28, 0.14)",
+												}
+											: undefined
+									}
 									transition={{ type: "spring", bounce: 0, duration: 0.35 }}
 									className="relative rounded-xl">
 									<Card className="border-soft bg-elevation-level1 flex h-full flex-col gap-10 border p-6 shadow-none">
 										<div className="flex flex-col gap-5">
 											<div className="flex flex-col gap-2">
 												<div className="flex items-center justify-between gap-2">
-													<CardTitle className="heading-6 text-fg">
+													<CardTitle className="heading-6 text-fg font-medium">
 														{tier.name}
 													</CardTitle>
 													{tier.popular && (
 														<Badge color="primary" size="sm">
-															Most popular
+															Popular
 														</Badge>
 													)}
 												</div>
-												<CardDescription className="text-fg-secondary text-sm">
+												<CardDescription className="text-fg-secondary text-sm font-normal">
 													{tier.description}
 												</CardDescription>
 											</div>
@@ -2149,7 +2193,7 @@ export default function Preview15Page() {
 											<div>
 												{tier.price === "Custom" ? (
 													<div>
-														<span className="heading-2 text-fg block">
+														<span className="heading-2 text-fg block font-medium">
 															{tier.price}
 														</span>
 														<span className="text-fg-secondary mt-1 block text-xs">
@@ -2158,7 +2202,7 @@ export default function Preview15Page() {
 													</div>
 												) : (
 													<div className="flex items-baseline gap-2">
-														<span className="heading-2 text-fg tabular-nums">
+														<span className="heading-2 text-fg font-medium tabular-nums">
 															{tier.price}
 														</span>
 														<span className="text-fg-secondary text-xs">
@@ -2226,7 +2270,9 @@ export default function Preview15Page() {
 						<div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
 							<div className="flex flex-col items-start gap-6 lg:col-span-4">
 								<p className="text-primary text-xs font-medium">Questions</p>
-								<h2 className="heading-3 text-fg">Answers before you ask.</h2>
+								<h2 className="heading-3 text-fg font-medium">
+									Answers before you ask.
+								</h2>
 								<p className="text-fg-secondary text-sm">
 									Can&apos;t find what you need? Our team replies within one
 									working day.
@@ -2262,7 +2308,7 @@ export default function Preview15Page() {
 											key={item.value}
 											value={item.value}
 											className="border-soft">
-											<AccordionTrigger className="group heading-6 text-fg gap-4 py-[22px] [&>.AccordionPlus]:hidden">
+											<AccordionTrigger className="group heading-6 text-fg gap-4 py-[22px] max-lg:text-[18px] max-lg:leading-6 [&>.AccordionPlus]:hidden">
 												{item.question}
 												<IconButton
 													asChild
@@ -2299,7 +2345,7 @@ export default function Preview15Page() {
 						<div className="flex flex-wrap items-end justify-between gap-4">
 							<div className="flex flex-col gap-5">
 								<p className="text-primary text-xs font-medium">Changelog</p>
-								<h2 className="heading-3 text-fg max-w-3xl">
+								<h2 className="heading-3 text-fg max-w-3xl font-medium">
 									Shipped this month.{" "}
 									<span className="text-fg-secondary">
 										A new release every week.
@@ -2309,23 +2355,21 @@ export default function Preview15Page() {
 							<Button asChild variant="link" color="neutral" size="sm">
 								<a href="#changelog">
 									See every update
-									<IconSlot slot="right" className="size-3.5" />
+									<IconSlot slot="arrow-right" className="size-3.5" />
 								</a>
 							</Button>
 						</div>
 
 						<div className="divide-soft border-soft divide-y border-y">
 							{CHANGELOG_RELEASES.map((release) => (
-								<motion.div
+								<div
 									key={release.badge}
-									whileHover={{ x: 6, scale: 1.1 }}
-									transition={{ type: "spring", bounce: 0, duration: 0.35 }}
-									className="grid cursor-pointer items-start gap-6 py-8 md:grid-cols-12 md:gap-6 lg:gap-12">
+									className="grid items-start gap-6 py-8 md:grid-cols-12 md:gap-6 lg:gap-12">
 									<div className="flex flex-col items-start gap-2.5 md:col-span-2">
 										<span className="text-fg-secondary text-xs">
 											{release.date}
 										</span>
-										<Badge color="neutral" variant="outline" size="sm">
+										<Badge color="neutral" variant="soft" size="sm">
 											{release.badge}
 										</Badge>
 									</div>
@@ -2334,7 +2378,9 @@ export default function Preview15Page() {
 											<span className="bg-primary inline-block size-1.5 rounded-full" />
 											{release.status}
 										</span>
-										<h3 className="heading-5 text-fg">{release.title}</h3>
+										<h3 className="heading-6 text-fg font-medium">
+											{release.title}
+										</h3>
 										<p className="text-fg-secondary text-sm">
 											{release.description}
 										</p>
@@ -2343,17 +2389,17 @@ export default function Preview15Page() {
 										<motion.div
 											initial={{ opacity: 1, scale: 0.96, y: 40 }}
 											whileInView={{ opacity: 1, scale: 1, y: 0 }}
-											viewport={{ once: true, amount: 0.25 }}
+											viewport={{ once: true, amount: 0.15 }}
 											transition={{
 												type: "spring",
 												stiffness: 500,
 												damping: 60,
 												mass: 1,
 											}}
-											className="bg-fill2 h-[150px] w-full rounded-xl"
+											className="bg-fill2 h-[150px] w-full rounded-xl md:ml-auto md:w-[240px]"
 										/>
 									</div>
-								</motion.div>
+								</div>
 							))}
 						</div>
 					</section>
@@ -2382,13 +2428,15 @@ export default function Preview15Page() {
 								aria-hidden="true"
 								className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
 							/>
-							<div className="relative z-10 flex flex-col items-center">
-								<h2 className="heading-1 text-fg">Plan less. Ship more.</h2>
-								<p className="text-fg-secondary mx-auto mt-4 max-w-md text-base">
+							<div className="relative z-10 flex flex-col items-center gap-6">
+								<h2 className="heading-1 text-fg font-medium">
+									Plan less. Ship more.
+								</h2>
+								<p className="text-fg mx-auto max-w-md text-base">
 									Set up your first roadmap in ten minutes. Free for teams up to
 									10.
 								</p>
-								<div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+								<div className="flex flex-wrap items-center justify-center gap-3">
 									<MotionButton
 										variant="outline"
 										color="neutral"
@@ -2442,71 +2490,89 @@ export default function Preview15Page() {
 			{/* Footer */}
 			<footer className="border-soft bg-bg border-t">
 				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
-					<div className="mx-auto max-w-[1248px] px-5 pt-12 pb-4 sm:pt-16 sm:pb-8 lg:px-16 lg:pt-20 lg:pb-12">
-						<div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-5 lg:gap-12">
-							<div className="flex flex-col items-start gap-5 lg:col-span-2">
+					<div className="mx-auto max-w-[1248px] px-5 pt-12 pb-4 sm:pt-16 sm:pb-8 lg:px-16 lg:pt-20 lg:pb-16">
+						<div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-12">
+							<div className="flex flex-col items-start gap-5 lg:w-[496px] lg:shrink-0">
 								<RadianLogo />
 								<p className="text-fg-secondary max-w-xs text-sm">
 									The planning tool for teams that ship. Requests, roadmaps and
 									releases in one calm workspace.
 								</p>
-								<Badge color="neutral" variant="outline" size="sm">
+								<Badge color="neutral" variant="outline" size="md">
 									<BadgeDot className="bg-primary" />
 									All systems normal
 								</Badge>
 							</div>
 
-							<div className="flex flex-col gap-3.5 text-sm">
-								<span className="font-heading text-fg font-semibold">
-									Product
-								</span>
-								<a href="#workflow" className="text-fg-secondary hover:text-fg">
-									Features
-								</a>
-								<a href="#pricing" className="text-fg-secondary hover:text-fg">
-									Pricing
-								</a>
-								<a
-									href="#changelog"
-									className="text-fg-secondary hover:text-fg">
-									Changelog
-								</a>
-							</div>
+							<div className="grid grid-cols-1 gap-8 sm:gap-10 lg:flex-1 lg:grid-cols-3 lg:gap-12">
+								<div className="flex flex-col gap-3.5 text-sm">
+									<span className="font-heading text-fg text-xs font-medium">
+										Product
+									</span>
+									<a
+										href="#workflow"
+										className="text-fg-secondary hover:text-fg -mx-2 inline-flex h-8 items-center p-2 md:mx-0 md:inline md:h-auto md:p-0">
+										Features
+									</a>
+									<a
+										href="#pricing"
+										className="text-fg-secondary hover:text-fg -mx-2 inline-flex h-8 items-center p-2 md:mx-0 md:inline md:h-auto md:p-0">
+										Pricing
+									</a>
+									<a
+										href="#changelog"
+										className="text-fg-secondary hover:text-fg -mx-2 inline-flex h-8 items-center p-2 md:mx-0 md:inline md:h-auto md:p-0">
+										Changelog
+									</a>
+								</div>
 
-							<div className="flex flex-col gap-3.5 text-sm">
-								<span className="font-heading text-fg font-semibold">
-									Company
-								</span>
-								<a href="#stories" className="text-fg-secondary hover:text-fg">
-									Customers
-								</a>
-								<a href="#faq" className="text-fg-secondary hover:text-fg">
-									Contact
-								</a>
-								<a href="#top" className="text-fg-secondary hover:text-fg">
-									Book a demo
-								</a>
-							</div>
+								<div className="flex flex-col gap-3.5 text-sm">
+									<span className="font-heading text-fg text-xs font-medium">
+										Company
+									</span>
+									<a
+										href="#stories"
+										className="text-fg-secondary hover:text-fg -mx-2 inline-flex h-8 items-center p-2 md:mx-0 md:inline md:h-auto md:p-0">
+										Customers
+									</a>
+									<a
+										href="#faq"
+										className="text-fg-secondary hover:text-fg -mx-2 inline-flex h-8 items-center p-2 md:mx-0 md:inline md:h-auto md:p-0">
+										Contact
+									</a>
+									<a
+										href="#top"
+										className="text-fg-secondary hover:text-fg -mx-2 inline-flex h-8 items-center p-2 md:mx-0 md:inline md:h-auto md:p-0">
+										Book a demo
+									</a>
+								</div>
 
-							<div className="flex flex-col gap-3.5 text-sm">
-								<span className="font-heading text-fg font-semibold">
-									Follow
-								</span>
-								<a href="#top" className="text-fg-secondary hover:text-fg">
-									X (Twitter)
-								</a>
-								<a href="#top" className="text-fg-secondary hover:text-fg">
-									LinkedIn
-								</a>
-								<a href="#top" className="text-fg-secondary hover:text-fg">
-									GitHub
-								</a>
+								<div className="flex flex-col gap-3.5 text-sm">
+									<span className="font-heading text-fg text-xs font-medium">
+										Follow
+									</span>
+									<a
+										href="#top"
+										className="text-fg-secondary hover:text-fg -mx-2 inline-flex h-8 items-center p-2 md:mx-0 md:inline md:h-auto md:p-0">
+										X (Twitter)
+									</a>
+									<a
+										href="#top"
+										className="text-fg-secondary hover:text-fg -mx-2 inline-flex h-8 items-center p-2 md:mx-0 md:inline md:h-auto md:p-0">
+										LinkedIn
+									</a>
+									<a
+										href="#top"
+										className="text-fg-secondary hover:text-fg -mx-2 inline-flex h-8 items-center p-2 md:mx-0 md:inline md:h-auto md:p-0">
+										GitHub
+									</a>
+								</div>
 							</div>
 						</div>
 					</div>
 
-					<div className="pointer-events-none overflow-hidden pb-4 select-none sm:pb-6 lg:pb-8">
-						<p className="font-heading text-fg-tertiary/15 text-center text-[26vw] leading-none font-semibold tracking-tight sm:text-[27vw] xl:text-[360px]">
+					<div className="pointer-events-none overflow-hidden pb-3 select-none sm:pb-4">
+						<p className="font-heading text-fg-tertiary/20 [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.55)_65%,black_100%)] text-center text-[26vw] leading-[0.82] font-semibold tracking-tight sm:text-[27vw] xl:text-[360px]">
 							Radian
 						</p>
 					</div>
