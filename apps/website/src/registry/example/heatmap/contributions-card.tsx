@@ -28,6 +28,7 @@ type ContributionPoint = {
 }
 
 const MONTH_TICKS = [0, 5, 9, 13, 18, 22, 26, 31, 35, 39, 44, 48]
+const WEEKS_TO_SHOW = 30
 const MONTH_NAMES: Record<number, string> = {
 	0: "Jan",
 	5: "Feb",
@@ -42,6 +43,14 @@ const MONTH_NAMES: Record<number, string> = {
 	44: "Nov",
 	48: "Dec",
 }
+const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+const LEVEL_COLORS = [
+	"var(--color-primary-accent)",
+	"var(--color-primary-focus)",
+	"var(--color-primary-hover)",
+	"var(--color-primary-text)",
+	"var(--color-primary)",
+]
 
 function generateContributions(): ContributionPoint[] {
 	const values: ContributionPoint[] = []
@@ -155,7 +164,7 @@ function generateContributions(): ContributionPoint[] {
 		"47-1",
 	])
 
-	for (let w = 0; w < 52; w++) {
+	for (let w = 0; w < WEEKS_TO_SHOW; w++) {
 		for (let d = 0; d < 7; d++) {
 			const dayOffset = w * 7 + d
 			const currentDate = new Date(baseDate)
@@ -201,20 +210,9 @@ const renderContributionCell = (props: any) => {
 	const { cx, cy, payload } = props
 	if (cx == null || cy == null) return null
 
-	const size = 11
+	const size = 14
 	const rx = 2.5
 	const level = payload?.level ?? 0
-
-	const fillClass =
-		level === 0
-			? "fill-fill2"
-			: level === 1
-				? "fill-primary/20"
-				: level === 2
-					? "fill-primary/45"
-					: level === 3
-						? "fill-primary/70"
-						: "fill-primary"
 
 	return (
 		<rect
@@ -224,8 +222,8 @@ const renderContributionCell = (props: any) => {
 			height={size}
 			rx={rx}
 			ry={rx}
+			fill={LEVEL_COLORS[level]}
 			className={cn(
-				fillClass,
 				"hover:stroke-primary cursor-pointer hover:stroke-[1.5px] hover:opacity-85 focus:outline-none"
 			)}
 		/>
@@ -236,10 +234,10 @@ export default function ContributionsCardPreview() {
 	const data = React.useMemo(() => generateContributions(), [])
 
 	return (
-		<Card className="border-soft bg-bg w-full flex-col items-start gap-5 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+		<Card className="border-soft bg-bg w-full max-w-[640px] flex-col items-start gap-2 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="grid w-full grid-cols-[1fr_auto] items-center gap-2 p-0">
 				<div className="flex flex-col gap-1">
-					<CardTitle className="text-fg">Activity</CardTitle>
+					<CardTitle>Activity</CardTitle>
 					<CardDescription>
 						246 Contributions to project in the last year
 					</CardDescription>
@@ -251,96 +249,94 @@ export default function ContributionsCardPreview() {
 				</CardAction>
 			</CardHeader>
 			<CardContent className="w-full p-0">
-				<div className="w-full overflow-x-auto">
-					<div className="min-w-[560px]">
-						<ChartContainer
-							config={chartConfig}
-							className="aspect-auto h-[195px] w-full">
-							<ScatterChart margin={{ top: 56, right: 10, bottom: 0, left: 0 }}>
-								<XAxis
-									type="number"
-									dataKey="week"
-									domain={[-0.5, 51.5]}
-									ticks={MONTH_TICKS}
-									tickFormatter={(tick) => MONTH_NAMES[tick] ?? ""}
-									interval={0}
-									tickLine={false}
-									axisLine={false}
-									tick={{ fontSize: 11, fill: "var(--color-fg-secondary)" }}
-								/>
-								<YAxis
-									type="number"
-									dataKey="dayIndex"
-									domain={[-0.5, 6.5]}
-									ticks={[1, 3, 5]}
-									tickFormatter={(val) =>
-										val === 1
-											? "Mon"
-											: val === 3
-												? "Wed"
-												: val === 5
-													? "Fri"
-													: ""
-									}
-									width={36}
-									interval={0}
-									tickLine={false}
-									axisLine={false}
-									tick={{ fontSize: 11, fill: "var(--color-fg-secondary)" }}
-									reversed
-								/>
-								<ChartTooltip
-									cursor={false}
-									offset={0}
-									isAnimationActive={false}
-									animationDuration={0}
-									allowEscapeViewBox={{ x: true, y: true }}
-									content={({ active, payload }) => {
-										if (!active || !payload?.length) return null
-										const item = payload[0]?.payload as
-											| ContributionPoint
-											| undefined
-										if (!item) return null
+				<ChartContainer
+					config={chartConfig}
+					className="aspect-auto h-48 w-full">
+					<ScatterChart margin={{ top: 4, right: 10, bottom: 0, left: 0 }}>
+						<XAxis
+							type="number"
+							dataKey="week"
+							domain={[-0.5, WEEKS_TO_SHOW - 0.5]}
+							ticks={MONTH_TICKS.filter((tick) => tick < WEEKS_TO_SHOW)}
+							tickFormatter={(tick) => MONTH_NAMES[tick] ?? ""}
+							interval={0}
+							tickLine={false}
+							axisLine={false}
+							tick={{ fontSize: 11, fill: "var(--color-fg-secondary)" }}
+						/>
+						<YAxis
+							type="number"
+							dataKey="dayIndex"
+							domain={[-0.5, 6.5]}
+							ticks={[0, 1, 2, 3, 4, 5, 6]}
+							tickFormatter={(val) => DAY_NAMES[val] ?? ""}
+							width={36}
+							interval={0}
+							tickLine={false}
+							axisLine={false}
+							tick={{ fontSize: 11, fill: "var(--color-fg-secondary)" }}
+							reversed
+						/>
+						<ChartTooltip
+							cursor={false}
+							offset={0}
+							isAnimationActive={false}
+							animationDuration={0}
+							allowEscapeViewBox={{ x: true, y: true }}
+							content={({ active, payload }) => {
+								if (!active || !payload?.length) return null
+								const item = payload[0]?.payload as
+									| ContributionPoint
+									| undefined
+								if (!item) return null
 
-										return (
-											<div className="border-border bg-bg pointer-events-none min-w-36 -translate-x-1/2 -translate-y-[calc(100%+8px)] rounded-lg border px-2.5 py-1.5 text-xs shadow-xl">
-												<div className="flex flex-col gap-0.5">
-													<span className="text-fg font-semibold">
-														{item.count > 0
-															? `${item.count} contributions`
-															: "No contributions"}
-													</span>
-													<span className="text-fg-tertiary text-[11px]">
-														{new Date(item.date).toLocaleDateString("en-US", {
-															weekday: "short",
-															month: "short",
-															day: "numeric",
-															year: "numeric",
-														})}
-													</span>
-												</div>
-											</div>
-										)
-									}}
-								/>
-								<Scatter
-									data={data}
-									shape={renderContributionCell}
-									isAnimationActive={false}
-								/>
-							</ScatterChart>
-						</ChartContainer>
-					</div>
-				</div>
+								return (
+									<div
+										className={cn(
+											"border-border bg-bg pointer-events-none min-w-36 -translate-y-[calc(100%+8px)] rounded-lg border px-2.5 py-1.5 text-xs shadow-xl",
+											item.week < 4
+												? "translate-x-2"
+												: item.week >= WEEKS_TO_SHOW - 4
+													? "-translate-x-[calc(100%+8px)]"
+													: "-translate-x-1/2"
+										)}>
+										<div className="flex flex-col gap-0.5">
+											<span className="text-fg font-semibold">
+												{item.count > 0
+													? `${item.count} contributions`
+													: "No contributions"}
+											</span>
+											<span className="text-fg-tertiary text-[11px]">
+												{new Date(item.date).toLocaleDateString("en-US", {
+													weekday: "short",
+													month: "short",
+													day: "numeric",
+													year: "numeric",
+												})}
+											</span>
+										</div>
+									</div>
+								)
+							}}
+						/>
+						<Scatter
+							data={data}
+							shape={renderContributionCell}
+							isAnimationActive={false}
+						/>
+					</ScatterChart>
+				</ChartContainer>
 			</CardContent>
-			<div className="text-fg-secondary flex w-full items-center justify-between text-xs">
+			<div className="text-fg-secondary flex w-full items-center justify-start gap-2 text-xs">
 				<span>Less</span>
 				<div className="flex items-center gap-1.5">
-					<span className="bg-fill2 size-2.5 rounded-[2px]" />
-					<span className="bg-primary/20 size-2.5 rounded-[2px]" />
-					<span className="bg-primary/45 size-2.5 rounded-[2px]" />
-					<span className="bg-primary/70 size-2.5 rounded-[2px]" />
-					<span className="bg-primary size-2.5 rounded-[2px]" />
+					{LEVEL_COLORS.map((color, level) => (
+						<span
+							key={level}
+							className="size-2.5 rounded-[2px]"
+							style={{ backgroundColor: color }}
+						/>
+					))}
 				</div>
 				<span>More</span>
 			</div>

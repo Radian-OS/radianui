@@ -14,6 +14,7 @@ import {
 	ChartContainer,
 	ChartTooltip,
 } from "@/registry/ui/chart"
+import { cn } from "@/lib/utils"
 
 type HeatmapLevel = 0 | 1 | 2 | 3 | 4
 
@@ -110,7 +111,7 @@ function renderHeatmapCell(props: {
 
 export default function HeatmapPreview() {
 	return (
-		<Card className="border-soft bg-bg flex w-full max-w-[532px] shrink-0 flex-col gap-5 rounded-xl border p-5 shadow-none">
+		<Card className="border-soft bg-bg flex w-full max-w-133 shrink-0 flex-col gap-5 rounded-xl border p-5 shadow-none">
 			<CardHeader className="border-soft flex w-full flex-col items-start gap-1 border-b p-0 pb-4">
 				<CardTitle className="text-fg text-base font-semibold">
 					Customer Activity
@@ -124,7 +125,7 @@ export default function HeatmapPreview() {
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 492, height: 224 }}
-					className="h-[224px] w-full">
+					className="h-56 w-full">
 					<ScatterChart margin={{ top: 10, right: 16, bottom: 4, left: 4 }}>
 						<XAxis
 							type="number"
@@ -141,7 +142,9 @@ export default function HeatmapPreview() {
 							dataKey="hourIndex"
 							domain={[-0.5, 6.5]}
 							ticks={[0, 1, 2, 3, 4, 5, 6]}
-							tickFormatter={(val) => HOURS[HOURS.length - 1 - val] ?? ""}
+							tickFormatter={(val) =>
+								(HOURS[HOURS.length - 1 - val] ?? "").replace(" ", "\u00a0")
+							}
 							tickLine={false}
 							axisLine={false}
 							width={44}
@@ -149,11 +152,23 @@ export default function HeatmapPreview() {
 						/>
 						<ChartTooltip
 							cursor={false}
+							offset={0}
+							isAnimationActive={false}
+							animationDuration={0}
+							allowEscapeViewBox={{ x: true, y: true }}
 							content={({ active, payload }) => {
 								if (!active || !payload?.length) return null
 								const data = payload[0].payload as HeatmapPoint
 								return (
-									<div className="border-soft bg-bg flex min-w-32 flex-col gap-1.5 rounded-lg border px-3 py-2 shadow-md">
+									<div
+										className={cn(
+											"border-soft bg-bg pointer-events-none flex min-w-32 -translate-y-[calc(100%+8px)] flex-col gap-1.5 rounded-lg border px-3 py-2 shadow-md",
+											data.dayIndex <= 1
+												? "translate-x-2"
+												: data.dayIndex >= 5
+													? "-translate-x-[calc(100%+8px)]"
+													: "-translate-x-1/2"
+										)}>
 										<span className="text-fg-secondary text-xs font-medium">
 											{data.day}, {data.hour}
 										</span>
