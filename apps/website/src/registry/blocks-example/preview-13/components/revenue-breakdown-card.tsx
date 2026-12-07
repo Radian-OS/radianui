@@ -120,7 +120,7 @@ export function RevenueBreakdownCard() {
 			</div>
 
 			{/* Inner White Box Container */}
-			<Card className="bg-elevation-level1 dark:bg-elevation-level2 border-border/60 flex min-w-0 flex-1 flex-col justify-between gap-5 border p-4 shadow-none">
+			<Card className="bg-elevation-level2 border-border/60 flex min-w-0 flex-1 flex-col justify-between gap-5 border p-4 shadow-none">
 				{/* Headline Metric & Badge */}
 				<div className="flex items-center gap-2">
 					<span className="heading-5 text-fg tabular-nums">

@@ -348,7 +348,7 @@ export function DashboardSidebar({
 			<SidebarHeader className="p-2">
 				<DropdownMenu indicatorPosition="right">
 					<DropdownMenuTrigger asChild>
-						<Card className="border-border/70 bg-elevation-level1 dark:bg-elevation-level2 flex cursor-pointer flex-row items-center justify-between gap-0 rounded-xl p-2 shadow-none">
+						<Card className="border-border/70 bg-elevation-level2 flex cursor-pointer flex-row items-center justify-between gap-0 rounded-xl p-2 shadow-none">
 							<div className="flex min-w-0 items-center gap-2.5">
 								<div className="flex size-7 shrink-0 items-center justify-center">
 									<RadianLogo
@@ -463,7 +463,7 @@ export function DashboardSidebar({
 			<SidebarFooter className="p-2">
 				<DropdownMenu>
 					<DropdownMenuTrigger asChild>
-						<Card className="border-border/70 bg-elevation-level1 dark:bg-elevation-level2 flex cursor-pointer flex-row items-center justify-between gap-0 rounded-xl p-2 shadow-none">
+						<Card className="border-border/70 bg-elevation-level2 flex cursor-pointer flex-row items-center justify-between gap-0 rounded-xl p-2 shadow-none">
 							<div className="flex min-w-0 items-center gap-2.5">
 								<Avatar
 									size="sm"

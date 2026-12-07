@@ -1615,7 +1615,7 @@ export default function Preview15Page() {
 
 					{/* Hero Showcase */}
 					<div className="mt-16">
-						<Card className="border-soft relative isolate flex h-[540px] w-full flex-col justify-end overflow-hidden rounded-2xl border px-4 pt-6 pb-0 shadow-none sm:px-8 sm:pt-10 lg:h-[700px]">
+						<Card className="border-soft relative isolate flex h-[540px] w-full flex-col justify-end overflow-hidden rounded-2xl border [mask-image:radial-gradient(white,black)] px-4 pt-6 pb-0 shadow-none sm:px-8 sm:pt-10 lg:h-[700px]">
 							<img
 								src="/preview-15-sky.jpg"
 								alt=""
@@ -1629,7 +1629,7 @@ export default function Preview15Page() {
 								className="relative z-10 mx-auto w-full max-w-[1012px]"
 								initial={{ opacity: 1, scale: 0.96, y: 56 }}
 								whileInView={{ opacity: 1, scale: 1, y: 0 }}
-								viewport={{ once: true, amount: 0.1 }}
+								viewport={{ once: false, amount: 0.1 }}
 								transition={{
 									type: "spring",
 									stiffness: 500,
@@ -1733,19 +1733,15 @@ export default function Preview15Page() {
 								<motion.div
 									initial={{ opacity: 1, scale: 0.98, y: 40 }}
 									whileInView={{ opacity: 1, scale: 1, y: 0 }}
-									viewport={{ once: true, amount: 0.15 }}
+									viewport={{ once: false, amount: 0.15 }}
 									transition={{
 										type: "spring",
 										stiffness: 500,
 										damping: 60,
 										mass: 1,
 									}}>
-									<Card className="border-soft bg-fill1 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:px-12 sm:pt-12 lg:aspect-auto lg:h-[440px]">
-										<div
-											aria-hidden="true"
-											className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
-										/>
-										<div className="border-soft bg-elevation-level1 relative z-10 h-full w-full rounded-t-2xl border border-b-0" />
+									<Card className="bg-primary/10 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border-0 p-4 shadow-none sm:p-10 lg:aspect-auto lg:h-[400px]">
+										<div className="bg-elevation-level1 relative z-10 h-full w-full rounded-2xl" />
 									</Card>
 								</motion.div>
 							</div>
@@ -1764,19 +1760,15 @@ export default function Preview15Page() {
 								<motion.div
 									initial={{ opacity: 1, scale: 0.98, y: 40 }}
 									whileInView={{ opacity: 1, scale: 1, y: 0 }}
-									viewport={{ once: true, amount: 0.15 }}
+									viewport={{ once: false, amount: 0.15 }}
 									transition={{
 										type: "spring",
 										stiffness: 500,
 										damping: 60,
 										mass: 1,
 									}}>
-									<Card className="border-soft bg-fill1 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:px-12 sm:pt-12 lg:aspect-auto lg:h-[351px]">
-										<div
-											aria-hidden="true"
-											className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
-										/>
-										<div className="border-soft bg-elevation-level1 relative z-10 h-full w-full rounded-t-2xl border border-b-0" />
+									<Card className="bg-primary/10 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border-0 p-4 shadow-none sm:p-10 lg:aspect-auto lg:h-[400px]">
+										<div className="bg-elevation-level1 relative z-10 h-full w-full rounded-2xl" />
 									</Card>
 								</motion.div>
 							</div>
@@ -1795,19 +1787,15 @@ export default function Preview15Page() {
 								<motion.div
 									initial={{ opacity: 1, scale: 0.98, y: 40 }}
 									whileInView={{ opacity: 1, scale: 1, y: 0 }}
-									viewport={{ once: true, amount: 0.15 }}
+									viewport={{ once: false, amount: 0.15 }}
 									transition={{
 										type: "spring",
 										stiffness: 500,
 										damping: 60,
 										mass: 1,
 									}}>
-									<Card className="border-soft bg-fill1 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border p-4 shadow-none sm:p-10 lg:aspect-auto lg:h-[538px]">
-										<div
-											aria-hidden="true"
-											className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
-										/>
-										<div className="border-soft bg-elevation-level1 relative z-10 h-full w-full rounded-2xl border" />
+									<Card className="bg-primary/10 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border-0 p-4 shadow-none sm:p-10 lg:aspect-auto lg:h-[400px]">
+										<div className="bg-elevation-level1 relative z-10 h-full w-full rounded-2xl" />
 									</Card>
 								</motion.div>
 							</div>
@@ -1826,19 +1814,15 @@ export default function Preview15Page() {
 								<motion.div
 									initial={{ opacity: 1, scale: 0.98, y: 40 }}
 									whileInView={{ opacity: 1, scale: 1, y: 0 }}
-									viewport={{ once: true, amount: 0.15 }}
+									viewport={{ once: false, amount: 0.15 }}
 									transition={{
 										type: "spring",
 										stiffness: 500,
 										damping: 60,
 										mass: 1,
 									}}>
-									<Card className="border-soft bg-fill1 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border px-4 pt-4 pb-0 shadow-none sm:px-12 sm:pt-12 lg:aspect-auto lg:h-[428px]">
-										<div
-											aria-hidden="true"
-											className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
-										/>
-										<div className="border-soft bg-elevation-level1 relative z-10 h-full w-full rounded-t-2xl border border-b-0" />
+									<Card className="bg-primary/10 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border-0 p-4 shadow-none sm:p-10 lg:aspect-auto lg:h-[400px]">
+										<div className="bg-elevation-level1 relative z-10 h-full w-full rounded-2xl" />
 									</Card>
 								</motion.div>
 							</div>
@@ -1906,7 +1890,11 @@ export default function Preview15Page() {
 								].map((item) => (
 									<div key={item.title} className="flex items-start gap-3.5">
 										<span className="border-soft bg-fill1 text-fg inline-flex size-8 shrink-0 items-center justify-center rounded-lg border">
-											<IconSlot slot={item.icon} className="size-4" />
+											<IconSlot
+												slot={item.icon}
+												className="size-4"
+												strokeWidth={1.2}
+											/>
 										</span>
 										<div className="flex flex-col gap-1">
 											<p className="text-fg text-sm font-medium">
@@ -1922,7 +1910,7 @@ export default function Preview15Page() {
 						</div>
 
 						<div className="p-4 sm:p-6 lg:col-span-6">
-							<div className="relative isolate flex h-[480px] w-full items-center justify-center overflow-hidden rounded-2xl p-4 sm:h-auto sm:min-h-[440px] sm:p-10 lg:ml-auto lg:h-[640px] lg:w-[604px] lg:p-12">
+							<div className="relative isolate flex h-[480px] w-full items-center justify-center overflow-hidden rounded-2xl [mask-image:radial-gradient(white,black)] p-4 sm:h-auto sm:min-h-[440px] sm:p-10 lg:ml-auto lg:h-[640px] lg:w-[604px] lg:p-12">
 								<div
 									aria-hidden="true"
 									className="pointer-events-none absolute inset-0 dark:opacity-25"
@@ -1944,7 +1932,7 @@ export default function Preview15Page() {
 									className="relative z-10 w-full max-w-[440px]"
 									initial={{ opacity: 1, scale: 0.98, y: 40 }}
 									whileInView={{ opacity: 1, scale: 1, y: 0 }}
-									viewport={{ once: true, amount: 0.15 }}
+									viewport={{ once: false, amount: 0.15 }}
 									transition={{
 										type: "spring",
 										stiffness: 500,
@@ -2002,11 +1990,11 @@ export default function Preview15Page() {
 										: undefined
 								}
 								transition={{ type: "spring", bounce: 0, duration: 0.35 }}
-								className="relative rounded-xl">
+								className="relative rounded-xl will-change-transform">
 								<Card className="border-soft bg-elevation-level1 flex h-full cursor-pointer flex-col justify-between gap-[18px] border px-3 pt-3 pb-6 shadow-none">
 									<div className="bg-fill2 h-48 w-full rounded-lg" />
-									<div className="flex flex-1 flex-col justify-between gap-2.5 px-2">
-										<div className="flex flex-col gap-2.5">
+									<div className="flex flex-1 flex-col justify-between gap-3.5 px-2">
+										<div className="flex flex-col gap-3.5">
 											<div className="flex items-center justify-between gap-2 text-xs">
 												<span className="text-fg font-medium">
 													{story.company}
@@ -2086,7 +2074,7 @@ export default function Preview15Page() {
 											: undefined
 									}
 									transition={{ type: "spring", bounce: 0, duration: 0.35 }}
-									className="relative rounded-xl">
+									className="relative rounded-xl will-change-transform">
 									<Card className="border-soft bg-elevation-level1 flex h-full flex-col gap-5 border p-6 shadow-none">
 										<div className="flex flex-col gap-5">
 											<div className="flex flex-col gap-5">
@@ -2110,9 +2098,6 @@ export default function Preview15Page() {
 													<div>
 														<span className="heading-2 text-fg block font-medium">
 															{tier.price}
-														</span>
-														<span className="text-fg-secondary mt-1 block text-xs">
-															{tier.period}
 														</span>
 													</div>
 												) : (
@@ -2231,7 +2216,7 @@ export default function Preview15Page() {
 													variant="outline"
 													color="neutral"
 													size="xs"
-													className="pointer-events-none shrink-0">
+													className="group-data-[state=open]:bg-fill2! pointer-events-none shrink-0 transition-colors group-data-[state=open]:border-transparent!">
 													<span>
 														<IconSlot
 															slot="plus"
@@ -2312,7 +2297,7 @@ export default function Preview15Page() {
 											<motion.div
 												initial={{ opacity: 1, scale: 0.96, y: 40 }}
 												whileInView={{ opacity: 1, scale: 1, y: 0 }}
-												viewport={{ once: true, amount: 0.15 }}
+												viewport={{ once: false, amount: 0.15 }}
 												transition={{
 													type: "spring",
 													stiffness: 500,
@@ -2335,16 +2320,17 @@ export default function Preview15Page() {
 				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<section className="p-4 sm:p-6">
 						<motion.div
+							className="will-change-transform"
 							initial={{ opacity: 1, scale: 0.94, y: 40 }}
 							whileInView={{ opacity: 1, scale: 1, y: 0 }}
-							viewport={{ once: true, amount: 0.15 }}
+							viewport={{ once: false, amount: 0.15 }}
 							transition={{
 								type: "spring",
 								stiffness: 500,
 								damping: 60,
 								mass: 1,
 							}}>
-							<Card className="border-soft relative isolate flex h-[395px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border px-6 py-16 text-center shadow-none sm:h-auto sm:min-h-[400px] sm:px-12 lg:h-[466px]">
+							<Card className="border-soft relative isolate flex h-[395px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border [mask-image:radial-gradient(white,black)] px-6 py-16 text-center shadow-none sm:h-auto sm:min-h-[400px] sm:px-12 lg:h-[466px]">
 								<div
 									aria-hidden="true"
 									className="pointer-events-none absolute inset-0 dark:opacity-25"
@@ -2363,10 +2349,8 @@ export default function Preview15Page() {
 									className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
 								/>
 								<div className="relative z-10 flex flex-col items-center gap-6">
-									<h2 className="heading-1 text-fg font-medium">
-										Plan less. Ship more.
-									</h2>
-									<p className="text-fg mx-auto max-w-md text-base">
+									<h2 className="heading-1 text-fg">Plan less. Ship more.</h2>
+									<p className="text-fg mx-auto max-w-md text-base font-medium">
 										Set up your first roadmap in ten minutes. Free for teams up
 										to 10.
 									</p>
@@ -2441,7 +2425,7 @@ export default function Preview15Page() {
 						<div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-12">
 							<div className="flex flex-col items-start gap-5 lg:w-[496px] lg:shrink-0">
 								<RadianLogo />
-								<p className="text-fg-secondary max-w-xs text-sm">
+								<p className="text-fg-secondary max-w-xs text-sm font-medium">
 									The planning tool for teams that ship. Requests, roadmaps and
 									releases in one calm workspace.
 								</p>
