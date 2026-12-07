@@ -2283,43 +2283,46 @@ export default function Preview15Page() {
 
 						<div className="divide-soft border-soft divide-y border-y">
 							{CHANGELOG_RELEASES.map((release) => (
-								<div
-									key={release.badge}
-									className="grid items-start gap-6 py-8 lg:grid-cols-12 lg:gap-12">
-									<div className="flex flex-row items-center gap-3 lg:col-span-2 lg:flex-col lg:items-start lg:gap-2.5">
-										<span className="text-fg-secondary text-xs">
-											{release.date}
-										</span>
-										<Badge color="neutral" variant="soft" size="sm">
-											{release.badge}
-										</Badge>
-									</div>
-									<div className="flex flex-col gap-2.5 lg:col-span-6">
-										<span className="text-primary inline-flex items-center gap-1.5 text-xs font-medium">
-											<span className="bg-primary inline-block size-1.5 rounded-full" />
-											{release.status}
-										</span>
-										<h3 className="heading-6 text-fg font-medium">
-											{release.title}
-										</h3>
-										<p className="text-fg-secondary text-sm">
-											{release.description}
-										</p>
-									</div>
-									<div className="lg:col-span-4">
-										<motion.div
-											initial={{ opacity: 1, scale: 0.96, y: 40 }}
-											whileInView={{ opacity: 1, scale: 1, y: 0 }}
-											viewport={{ once: true, amount: 0.15 }}
-											transition={{
-												type: "spring",
-												stiffness: 500,
-												damping: 60,
-												mass: 1,
-											}}
-											className="bg-fill2 aspect-video w-full rounded-xl lg:ml-auto lg:aspect-auto lg:h-[150px] lg:w-[240px]"
-										/>
-									</div>
+								<div key={release.badge}>
+									<motion.div
+										whileHover={isDesktop ? { scale: 1.04 } : undefined}
+										transition={{ type: "spring", bounce: 0, duration: 0.35 }}
+										className="grid cursor-pointer items-start gap-6 py-8 lg:grid-cols-12 lg:gap-12">
+										<div className="flex flex-row items-center gap-3 lg:col-span-2 lg:flex-col lg:items-start lg:gap-2.5">
+											<span className="text-fg-secondary text-xs">
+												{release.date}
+											</span>
+											<Badge color="neutral" variant="soft" size="sm">
+												{release.badge}
+											</Badge>
+										</div>
+										<div className="flex flex-col gap-2.5 lg:col-span-6">
+											<span className="text-primary inline-flex items-center gap-1.5 text-xs font-medium">
+												<span className="bg-primary inline-block size-1.5 rounded-full" />
+												{release.status}
+											</span>
+											<h3 className="heading-6 text-fg font-medium">
+												{release.title}
+											</h3>
+											<p className="text-fg-secondary text-sm">
+												{release.description}
+											</p>
+										</div>
+										<div className="lg:col-span-4">
+											<motion.div
+												initial={{ opacity: 1, scale: 0.96, y: 40 }}
+												whileInView={{ opacity: 1, scale: 1, y: 0 }}
+												viewport={{ once: true, amount: 0.15 }}
+												transition={{
+													type: "spring",
+													stiffness: 500,
+													damping: 60,
+													mass: 1,
+												}}
+												className="bg-fill2 aspect-video w-full rounded-xl lg:ml-auto lg:aspect-auto lg:h-[150px] lg:w-[240px]"
+											/>
+										</div>
+									</motion.div>
 								</div>
 							))}
 						</div>
