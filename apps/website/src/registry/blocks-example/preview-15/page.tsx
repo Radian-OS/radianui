@@ -318,33 +318,33 @@ const VELOCITY_CONFIG: ChartConfig = {
 }
 
 const METRICS = [
-	{ value: "4,000+", label: "product teams plan in Radian" },
-	{ value: "38%", label: "fewer status meetings in the first quarter" },
-	{ value: "2.4x", label: "faster from request to release" },
-	{ value: "99.99%", label: "uptime over the last 12 months" },
+	{ value: "40+", label: "Developer tools" },
+	{ value: "12k+", label: "Developers using the platform" },
+	{ value: "250k+", label: "Tools used" },
+	{ value: "99.9%", label: "Platform uptime" },
 ]
 
 const CASE_STUDIES = [
 	{
-		company: "Kettlebrook",
-		industry: "Fintech",
-		title: "Kettlebrook cut its release cycle from six weeks to two.",
-		metricValue: "3x",
-		metricLabel: "more releases per quarter",
+		company: "Writing code",
+		industry: "Snippets",
+		title: "Keep snippets, commands and useful references within reach.",
+		metricValue: "40+",
+		metricLabel: "ready-to-use tools",
 	},
 	{
-		company: "Larchway",
-		industry: "Logistics software",
-		title: "Larchway replaced four tools and a Monday meeting.",
-		metricValue: "4 → 1",
-		metricLabel: "tools replaced",
+		company: "Debugging issues",
+		industry: "Validation",
+		title: "Find errors, validate data and troubleshoot faster.",
+		metricValue: "2.4x",
+		metricLabel: "faster troubleshooting",
 	},
 	{
-		company: "Quillmere",
-		industry: "Healthcare software",
-		title: "Quillmere answers every customer request within a week.",
-		metricValue: "92%",
-		metricLabel: "of requests answered in 7 days",
+		company: "Testing APIs",
+		industry: "Endpoints",
+		title: "Inspect requests and responses without the extra hassle.",
+		metricValue: "99.9%",
+		metricLabel: "reliable uptime",
 	},
 ]
 
@@ -353,14 +353,14 @@ const PRICING_TIERS = [
 		name: "Free",
 		price: "$0",
 		period: "free forever",
-		description: "For small teams getting organised.",
+		description: "For solo developers getting started.",
 		cta: "Start for free",
 		popular: false,
 		features: [
-			"Up to 10 members",
-			"Unlimited requests",
-			"One roadmap and timeline",
-			"Weekly update drafts",
+			"40+ core developer tools",
+			"Unlimited JSON & code formatting",
+			"Local snippet storage",
+			"Basic API request testing",
 			"Community support",
 		],
 	},
@@ -368,29 +368,29 @@ const PRICING_TIERS = [
 		name: "Team",
 		price: "$10",
 		period: "per member / month",
-		description: "For product teams that ship every week.",
+		description: "For developers who ship every day.",
 		cta: "Start a free trial",
 		popular: true,
 		features: [
 			"Everything in Free",
-			"Unlimited roadmaps and timelines",
-			"Dependencies and date shifting",
-			"Free guest access",
-			"Help desk and chat intake",
+			"Cloud-synced snippet collections",
+			"Saved API environments & headers",
+			"Shareable debug links",
+			"Regex & payload history",
 		],
 	},
 	{
 		name: "Business",
 		price: "$18",
 		period: "per member / month",
-		description: "For companies running many teams at once.",
+		description: "For engineering teams working together.",
 		cta: "Start a free trial",
 		popular: false,
 		features: [
 			"Everything in Team",
 			"Single sign-on (SAML)",
-			"Portfolio view across teams",
-			"Advanced permissions",
+			"Shared team snippet libraries",
+			"Role-based access controls",
 			"Priority support",
 		],
 	},
@@ -413,40 +413,34 @@ const PRICING_TIERS = [
 
 const FAQ_ITEMS = [
 	{
+		value: "tools",
+		question: "What tools are included?",
+		answer:
+			"You get 40+ everyday utilities including a JSON formatter, API tester, regex tester, snippet manager, encoders, diff checker and more.",
+	},
+	{
 		value: "free",
-		question: "Is the free plan really free?",
+		question: "Is the platform free to use?",
 		answer:
-			"Yes. Up to 10 members can use Radian with unlimited requests, one roadmap and timeline, and weekly update drafts at no cost.",
+			"Yes. All core formatting, validation, debugging and API testing tools are free to use with no time limit.",
 	},
 	{
-		value: "guests",
-		question: "Do guests count as paid members?",
+		value: "account",
+		question: "Do I need an account to use the tools?",
 		answer:
-			"No. Guest viewers and read-only stakeholders are free on Team, Business, and Enterprise plans.",
+			"No. You can run formatters, validators and testers right away without signing up. Create an account only if you want to sync snippets across devices.",
 	},
 	{
-		value: "import",
-		question: "Can we import from our current tool?",
+		value: "snippets",
+		question: "Can I save my code snippets?",
 		answer:
-			"Yes. Radian includes one-click importers for Linear, Jira, and GitHub Issues, preserving assignees, labels, comments, and cycle history.",
+			"Yes. Save frequently used commands, queries and code snippets with tags and instant search so they are always within reach.",
 	},
 	{
-		value: "data",
-		question: "Where is our data stored?",
+		value: "languages",
+		question: "Which programming languages are supported?",
 		answer:
-			"Your workspace data is encrypted in transit and at rest, with EU and US data residency options available on Enterprise.",
-	},
-	{
-		value: "plans",
-		question: "Can we change plans later?",
-		answer:
-			"Yes. You can upgrade, downgrade, or switch billing at any time from your workspace settings.",
-	},
-	{
-		value: "discounts",
-		question: "Do you offer discounts?",
-		answer:
-			"We offer discounts for early-stage startups, non-profits, and annual commitments. Reach out to our team for details.",
+			"We support JSON, TypeScript, JavaScript, Python, Go, SQL, HTML, CSS, YAML, Markdown and common shell formats.",
 	},
 ]
 
@@ -454,42 +448,42 @@ const CHANGELOG_RELEASES = [
 	{
 		date: "Sep 22, 2026",
 		badge: "v 3.0",
-		status: "New",
-		title: "Weekly updates that write themselves",
+		status: "Improved",
+		title: "JSON Formatter",
 		description:
-			"Radian now drafts a Friday update from the week's progress, blockers and shipped work. Review it, change a line, send it.",
+			"Spot invalid syntax with clearer errors and improved validation. Navigate complex JSON structures and catch issues early.",
 	},
 	{
 		date: "Sep 15, 2026",
 		badge: "v 2.14",
 		status: "New",
-		title: "Timeline dependencies",
+		title: "API Tester",
 		description:
-			"Link two projects and moving one date shifts everything downstream, with a clear note to every owner affected.",
+			"Configure custom request headers with greater flexibility. Test auth, content types and inspect responses in one place.",
 	},
 	{
 		date: "Sep 8, 2026",
 		badge: "v 2.13",
-		status: "Improved",
-		title: "A request inbox for support teams",
+		status: "New",
+		title: "Snippet Manager",
 		description:
-			"Forward tickets from your help desk and Radian groups duplicates, counts votes and links them to the roadmap.",
+			"Organize your saved code snippets with custom tags and quickly find specific functions, examples or reusable code using the improved search experience.",
 	},
 	{
 		date: "Aug 28, 2026",
 		badge: "v 2.12",
-		status: "Improved",
-		title: "Search that keeps up with you",
+		status: "New",
+		title: "Regex Tester",
 		description:
-			"Results now arrive in under 80 ms and search understands filters like owner:maya or due:next week.",
+			"Test regular expressions as you type with instant match results. Experiment and refine patterns without re-running code.",
 	},
 ]
 
 const WORKFLOW_STEPS = [
-	{ id: "workflow-collect", label: "Collect requests" },
-	{ id: "workflow-plan", label: "Plan the roadmap" },
-	{ id: "workflow-track", label: "Track the work" },
-	{ id: "workflow-ship", label: "Ship and share" },
+	{ id: "workflow-collect", label: "Format & validate" },
+	{ id: "workflow-plan", label: "Test APIs" },
+	{ id: "workflow-track", label: "Save snippets" },
+	{ id: "workflow-ship", label: "Debug issues" },
 ] as const
 
 function BrandMarquee() {
@@ -596,38 +590,44 @@ export default function Preview15Page() {
 					<NavigationMenu viewport={false} className="hidden lg:flex">
 						<NavigationMenuList className="items-center">
 							<NavigationMenuItem>
-								<NavigationMenuTrigger>Template</NavigationMenuTrigger>
+								<NavigationMenuTrigger>Tools</NavigationMenuTrigger>
 								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:shadow-[0px_2px_8px_-2px_rgba(21,23,28,0.02)]!">
 									<div className="grid w-fit max-w-[calc(100vw-2rem)] grid-cols-1 gap-2 p-2 sm:grid-cols-[300px_231px]">
 										<div className="flex flex-col gap-2 pb-3">
 											<span className="text-fg-tertiary px-2 py-1 text-xs font-medium">
-												Pages
+												Core Tools
 											</span>
 											<div className="flex flex-col">
 												{[
 													{
-														title: "Hero 1",
-														desc: "Explore a different Hero Variant.",
+														title: "JSON Formatter",
+														desc: "Clean up and validate JSON.",
+														icon: "code" as const,
 													},
 													{
-														title: "Hero 2",
-														desc: "Explore a different Hero Variant.",
+														title: "API Tester",
+														desc: "Send requests and inspect responses.",
+														icon: "link" as const,
 													},
 													{
-														title: "Hero 3",
-														desc: "Explore a different Hero Variant.",
+														title: "Snippet Manager",
+														desc: "Save and reuse common code.",
+														icon: "file-text" as const,
 													},
 													{
-														title: "Hero 4",
-														desc: "Explore a different Hero Variant.",
+														title: "Regex Tester",
+														desc: "Test patterns with instant matches.",
+														icon: "search" as const,
 													},
 													{
-														title: "Waitlist",
-														desc: "Explore the Waitlist Page.",
+														title: "Syntax Checker",
+														desc: "Catch code errors before shipping.",
+														icon: "check" as const,
 													},
 													{
-														title: "404",
-														desc: "Explore the 404 Page.",
+														title: "All Tools",
+														desc: "Explore all 40+ developer utilities.",
+														icon: "dashboard" as const,
 													},
 												].map((item) => (
 													<NavigationMenuLink
@@ -637,7 +637,7 @@ export default function Preview15Page() {
 														<div className="flex items-center gap-2">
 															<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
 																<IconSlot
-																	slot="dashboard"
+																	slot={item.icon}
 																	className="size-[18px]"
 																/>
 															</span>
@@ -658,11 +658,11 @@ export default function Preview15Page() {
 											<div className="bg-elevation-level2 border-soft flex-1 rounded-lg border" />
 											<div>
 												<div className="text-fg text-sm font-semibold">
-													Get Template
+													Radian 3.0
 												</div>
 												<p className="text-fg-secondary mt-1 text-xs">
-													You&apos;ll be redirected to secure checkout provided
-													by Polar.
+													Explore all your everyday dev tools in one unified
+													workspace.
 												</p>
 											</div>
 										</Card>
@@ -687,18 +687,18 @@ export default function Preview15Page() {
 													},
 													{
 														title: "Integrations",
-														desc: "Connect tools and sync data.",
-														icon: "link" as const,
+														desc: "Connect your editor and Git.",
+														icon: "blocks" as const,
 													},
 													{
 														title: "Pricing",
 														desc: "Review plans, usage, and costs.",
-														icon: "bar-chart" as const,
+														icon: "card" as const,
 													},
 													{
 														title: "Download",
 														desc: "Get the native desktop app.",
-														icon: "upload" as const,
+														icon: "inbox" as const,
 													},
 												].map((item) => (
 													<NavigationMenuLink
@@ -733,24 +733,24 @@ export default function Preview15Page() {
 											<div className="flex flex-col">
 												{[
 													{
-														title: "Prebuilt Templates",
-														desc: "Ship faster using templates.",
-														icon: "file-text" as const,
+														title: "Team Libraries",
+														desc: "Share snippets across your team.",
+														icon: "folder" as const,
 													},
 													{
-														title: "API Connectors",
-														desc: "Link platforms through APIs.",
+														title: "API Environments",
+														desc: "Manage shared headers and endpoints.",
 														icon: "code" as const,
 													},
 													{
-														title: "Workflow Rules",
-														desc: "Define logic for automation.",
-														icon: "git-branch" as const,
+														title: "Debug Logs",
+														desc: "Share request and payload history.",
+														icon: "terminal" as const,
 														isNew: true,
 													},
 													{
 														title: "Security",
-														desc: "Protect data with safeguards.",
+														desc: "SAML SSO and audit logging.",
 														icon: "shield" as const,
 													},
 												].map((item) => (
@@ -811,24 +811,24 @@ export default function Preview15Page() {
 												{[
 													{
 														title: "Blog",
-														desc: "Product updates and insights.",
+														desc: "Engineering tips and product news.",
 														icon: "file-text" as const,
 													},
 													{
 														title: "Changelog",
-														desc: "Release notes and changes.",
-														icon: "sparkles" as const,
+														desc: "Fresh updates and tool releases.",
+														icon: "clock" as const,
 													},
 													{
 														title: "Affiliate",
-														desc: "Earn rewards by referring users.",
-														icon: "users" as const,
+														desc: "Earn rewards for referring devs.",
+														icon: "sparkles" as const,
 														isNew: true,
 													},
 													{
 														title: "Status",
 														desc: "Platform uptime and incidents.",
-														icon: "clock" as const,
+														icon: "bar-chart" as const,
 													},
 												].map((item) => (
 													<NavigationMenuLink
@@ -869,17 +869,17 @@ export default function Preview15Page() {
 												{[
 													{
 														title: "Documentation",
-														desc: "Developer docs and guides.",
-														icon: "code" as const,
+														desc: "Developer docs and tool guides.",
+														icon: "book" as const,
 													},
 													{
 														title: "Integrations",
-														desc: "Sync external platforms.",
+														desc: "Connect IDEs and external tools.",
 														icon: "link" as const,
 													},
 													{
 														title: "Help Center",
-														desc: "Support articles and guides.",
+														desc: "Support articles and setup guides.",
 														icon: "info" as const,
 													},
 													{
@@ -933,8 +933,7 @@ export default function Preview15Page() {
 													Documentation
 												</div>
 												<p className="text-fg-secondary mt-1 text-xs">
-													Technical guides for APIs, integrations, and
-													workflows.
+													Technical guides for APIs, snippets, and workflows.
 												</p>
 											</div>
 										</Card>
@@ -954,23 +953,23 @@ export default function Preview15Page() {
 												{[
 													{
 														title: "About",
-														desc: "Company mission and vision.",
-														icon: "users" as const,
+														desc: "Built for teams that ship.",
+														icon: "building" as const,
 													},
 													{
 														title: "Customers",
-														desc: "Real stories and use cases.",
-														icon: "box" as const,
+														desc: "Real stories from dev teams.",
+														icon: "quote" as const,
 													},
 													{
 														title: "Insights",
-														desc: "Trends and best practices.",
-														icon: "file-text" as const,
+														desc: "Workflows and coding best practices.",
+														icon: "lightbulb" as const,
 													},
 													{
 														title: "Press",
-														desc: "Media coverage and news.",
-														icon: "info" as const,
+														desc: "Media coverage and brand assets.",
+														icon: "megaphone" as const,
 													},
 												].map((item) => (
 													<NavigationMenuLink
@@ -1006,25 +1005,25 @@ export default function Preview15Page() {
 												{[
 													{
 														title: "Community",
-														desc: "Discussions and events.",
-														icon: "sparkles" as const,
+														desc: "Developer discussions and events.",
+														icon: "messages-square" as const,
 														badge: "NEW",
 													},
 													{
 														title: "Careers",
-														desc: "Open roles and teams.",
+														desc: "Open roles and engineering teams.",
 														icon: "briefcase" as const,
 														badge: "HIRING",
 													},
 													{
 														title: "Support",
-														desc: "Help and product assistance.",
-														icon: "inbox" as const,
+														desc: "Direct help from our team.",
+														icon: "headset" as const,
 													},
 													{
 														title: "Sales",
-														desc: "Pricing and plan guidance.",
-														icon: "headset" as const,
+														desc: "Custom plans and security reviews.",
+														icon: "calendar-check" as const,
 													},
 												].map((item) => (
 													<NavigationMenuLink
@@ -1064,7 +1063,7 @@ export default function Preview15Page() {
 													Latest Stories
 												</div>
 												<p className="text-fg-secondary mt-1 text-xs">
-													Read from our Blog for updates, insights and company
+													Read our blog for tool updates, workflows, and company
 													news.
 												</p>
 											</div>
@@ -1533,7 +1532,7 @@ export default function Preview15Page() {
 								New
 							</Badge>
 							<span className="text-fg truncate">
-								Radian 3.0 drafts your weekly update for you
+								Radian 3.0 brings your everyday dev tools together
 							</span>
 							<IconSlot
 								slot="right"
@@ -1542,30 +1541,35 @@ export default function Preview15Page() {
 						</motion.div>
 
 						<h1 className="heading-1 text-fg">
-							{["The", "planning", "tool", "for", "teams", "that", "ship."].map(
-								(word, idx, arr) => (
-									<React.Fragment key={word}>
-										<motion.span
-											initial={{ opacity: 0.001, y: 14, filter: "blur(6px)" }}
-											animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-											transition={{
-												type: "spring",
-												bounce: 0,
-												duration: 0.7,
-												delay: 0.05 + idx * 0.05,
-											}}
-											className="inline-block">
-											{word}
-										</motion.span>
-										{idx < arr.length - 1 ? " " : null}
-									</React.Fragment>
-								)
-							)}
+							{[
+								"The",
+								"everyday",
+								"toolkit",
+								"for",
+								"software",
+								"developers.",
+							].map((word, idx, arr) => (
+								<React.Fragment key={word}>
+									<motion.span
+										initial={{ opacity: 0.001, y: 14, filter: "blur(6px)" }}
+										animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+										transition={{
+											type: "spring",
+											bounce: 0,
+											duration: 0.7,
+											delay: 0.05 + idx * 0.05,
+										}}
+										className="inline-block">
+										{word}
+									</motion.span>
+									{idx < arr.length - 1 ? " " : null}
+								</React.Fragment>
+							))}
 						</h1>
 
 						<p className="text-fg-secondary max-w-xl text-base">
-							Requests, roadmaps and releases in one calm workspace. Everyone
-							knows what&apos;s next, and nobody has to chase an update.
+							Everything you need for coding, debugging and testing, brought
+							together in one place.
 						</p>
 
 						<div className="flex flex-wrap items-center justify-center gap-3">
@@ -1609,7 +1613,7 @@ export default function Preview15Page() {
 						</div>
 
 						<p className="text-fg-secondary text-xs">
-							Free for teams up to 10 • No card needed
+							Free to start • No account required
 						</p>
 					</div>
 
@@ -1644,8 +1648,8 @@ export default function Preview15Page() {
 					{/* Brand Strip */}
 					<div className="mt-10 flex w-full min-w-0 flex-col items-center gap-7 overflow-hidden pt-2 pb-12 sm:mt-16 sm:pb-[88px]">
 						<p className="text-fg-secondary px-4 text-center text-xs sm:px-6">
-							Trusted by 4,000+ product teams, from two-person startups to
-							public companies
+							Trusted by 12,000+ developers, from solo builders to engineering
+							teams
 						</p>
 						<BrandMarquee />
 					</div>
@@ -1658,10 +1662,10 @@ export default function Preview15Page() {
 					<div className="border-soft mx-4 flex max-w-7xl flex-col gap-5 border-x px-5 pt-14 pb-10 min-[1312px]:mx-auto sm:pt-20 sm:pb-16 lg:px-16 lg:pt-[120px] lg:pb-24">
 						<p className="text-primary text-xs font-medium">How Radian works</p>
 						<h2 className="heading-3 text-fg max-w-4xl font-medium">
-							One workspace for the whole plan.{" "}
+							Everything you need to ship.{" "}
 							<span className="text-fg-secondary">
-								Requests come in, roadmaps take shape and releases go out. No
-								status meetings.
+								Write, test, debug and manage everyday tasks without breaking
+								flow.
 							</span>
 						</h2>
 					</div>
@@ -1724,10 +1728,10 @@ export default function Preview15Page() {
 								id="workflow-collect"
 								className="flex scroll-mt-24 flex-col gap-6">
 								<h3 className="heading-4 text-fg max-w-2xl font-medium">
-									Every request in one inbox.{" "}
+									Format and validate code.{" "}
 									<span className="text-fg-secondary">
-										Ideas from chat, email and your help desk land in one place,
-										grouped and counted.
+										Clean up JSON, check syntax and make your code easier to
+										read.
 									</span>
 								</h3>
 								<motion.div
@@ -1751,10 +1755,9 @@ export default function Preview15Page() {
 								id="workflow-plan"
 								className="flex scroll-mt-24 flex-col gap-6">
 								<h3 className="heading-4 text-fg max-w-2xl font-medium">
-									Plan cycles without spreadsheets.{" "}
+									Test APIs without switching tools.{" "}
 									<span className="text-fg-secondary">
-										Balance workload across squads and spot overloaded sprints
-										at a glance.
+										Send requests, inspect responses and troubleshoot endpoints.
 									</span>
 								</h3>
 								<motion.div
@@ -1778,10 +1781,9 @@ export default function Preview15Page() {
 								id="workflow-track"
 								className="flex scroll-mt-24 flex-col gap-6">
 								<h3 className="heading-4 text-fg max-w-2xl font-medium">
-									Track velocity before deadlines slip.{" "}
+									Keep your useful snippets close.{" "}
 									<span className="text-fg-secondary">
-										Compare planned vs. shipped points across every cycle with
-										live burn-up trends.
+										Save frequently used code, commands and references.
 									</span>
 								</h3>
 								<motion.div
@@ -1805,10 +1807,10 @@ export default function Preview15Page() {
 								id="workflow-ship"
 								className="flex scroll-mt-24 flex-col gap-6">
 								<h3 className="heading-4 text-fg max-w-2xl font-medium">
-									Release notes write themselves.{" "}
+									Debug with less guesswork.{" "}
 									<span className="text-fg-secondary">
-										Turn completed milestones into clean changelogs ready for
-										customers and stakeholders.
+										Identify errors, test expressions and troubleshoot common
+										issues.
 									</span>
 								</h3>
 								<motion.div
@@ -1857,12 +1859,12 @@ export default function Preview15Page() {
 					<div className="grid lg:grid-cols-12 lg:items-stretch">
 						<div className="flex min-w-0 flex-col justify-center px-5 py-14 lg:col-span-6 lg:pt-24 lg:pr-14 lg:pb-24 lg:pl-16">
 							<div className="flex flex-col gap-8">
-								<p className="text-primary text-xs font-medium">New in 3.0</p>
+								<p className="text-primary text-xs font-medium">Workflow</p>
 								<h2 className="heading-4 text-fg font-medium">
-									Your Friday update, already written.{" "}
+									Your daily workflow, simplified.{" "}
 									<span className="text-fg-secondary">
-										Radian reads the week and drafts a short note for every
-										project. You edit a line and press send.
+										Track work, save references and use everyday tools in one
+										place.
 									</span>
 								</h2>
 							</div>
@@ -1871,21 +1873,21 @@ export default function Preview15Page() {
 								{[
 									{
 										icon: "sparkles" as const,
-										title: "Drafted from real progress",
+										title: "Format & validate",
 										description:
-											"Built from shipped work, moved dates and open blockers. Nothing is invented.",
+											"Clean up JSON, test expressions and check syntax in seconds.",
 									},
 									{
 										icon: "inbox" as const,
-										title: "Sent where people read",
+										title: "Inspect & debug",
 										description:
-											"Post to a chat channel, email a list, or both. Different teams, different days.",
+											"Send API requests, inspect payloads and troubleshoot errors faster.",
 									},
 									{
 										icon: "users" as const,
-										title: "Written for the reader",
+										title: "Save & reuse",
 										description:
-											"Leadership gets the summary, the team gets the detail, customers get what they asked for.",
+											"Keep your go-to commands, queries and snippets within reach.",
 									},
 								].map((item) => (
 									<div key={item.title} className="flex items-start gap-3.5">
@@ -1954,11 +1956,11 @@ export default function Preview15Page() {
 					className="border-soft mx-4 flex max-w-7xl flex-col gap-10 border-x px-5 py-16 min-[1312px]:mx-auto sm:gap-14 lg:px-16 lg:py-[120px]">
 					<div className="flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
 						<div className="flex flex-col gap-5">
-							<p className="text-primary text-xs font-medium">Customers</p>
+							<p className="text-primary text-xs font-medium">Highlights</p>
 							<h2 className="heading-3 text-fg max-w-3xl font-medium">
-								Teams that stopped chasing updates.{" "}
+								The little things{" "}
 								<span className="text-fg-secondary">
-									Here is what changed for them.
+									that make development easier.
 								</span>
 							</h2>
 						</div>
@@ -2029,13 +2031,15 @@ export default function Preview15Page() {
 					<section className="mx-auto flex max-w-[1248px] flex-col items-center gap-6 px-5 py-16 text-center sm:gap-8 lg:px-16 lg:py-28">
 						<IconSlot slot="quote" className="text-primary size-8 shrink-0" />
 						<h2 className="heading-3 text-fg max-w-4xl font-medium">
-							We used to spend Monday agreeing on what was true. Now the roadmap
-							is true, and Monday is for building.
+							We used to spend more time switching between tools than actually
+							getting things done. Now the everyday stuff just works.
 						</h2>
 						<p className="text-xs">
-							<span className="text-fg font-medium">Nadia Okafor</span>{" "}
+							<span className="text-fg font-medium">
+								Senior Software Engineer
+							</span>{" "}
 							<span className="text-fg-secondary">
-								· VP of Product · Kettlebrook
+								· Developer Platform Team
 							</span>
 						</p>
 					</section>
@@ -2051,9 +2055,9 @@ export default function Preview15Page() {
 						<div className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
 							<p className="text-primary text-xs font-medium">Pricing</p>
 							<h2 className="heading-3 text-fg font-medium">
-								Free for small teams.{" "}
+								Tools for every developer.{" "}
 								<span className="text-fg-secondary">
-									Simple per-member pricing when you grow.
+									Start free. Unlock more as you grow.
 								</span>
 							</h2>
 						</div>
@@ -2172,7 +2176,7 @@ export default function Preview15Page() {
 							<div className="flex flex-col items-start gap-6 lg:col-span-4">
 								<p className="text-primary text-xs font-medium">Questions</p>
 								<h2 className="heading-3 text-fg font-medium">
-									Answers before you ask.
+									Got questions? We&apos;ve got answers.
 								</h2>
 								<p className="text-fg-secondary text-sm">
 									Can&apos;t find what you need? Our team replies within one
@@ -2247,9 +2251,9 @@ export default function Preview15Page() {
 							<div className="flex flex-col gap-5">
 								<p className="text-primary text-xs font-medium">Changelog</p>
 								<h2 className="heading-3 text-fg max-w-3xl font-medium">
-									Shipped this month.{" "}
+									Fresh updates.{" "}
 									<span className="text-fg-secondary">
-										A new release every week.
+										Better developer tools.
 									</span>
 								</h2>
 							</div>
@@ -2349,10 +2353,12 @@ export default function Preview15Page() {
 									className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
 								/>
 								<div className="relative z-10 flex flex-col items-center gap-6">
-									<h2 className="heading-1 text-fg">Plan less. Ship more.</h2>
+									<h2 className="heading-1 text-fg">
+										Build better. Work smarter.
+									</h2>
 									<p className="text-fg mx-auto max-w-md text-base font-medium">
-										Set up your first roadmap in ten minutes. Free for teams up
-										to 10.
+										All your everyday developer tools, right where you need
+										them.
 									</p>
 									<div className="flex flex-wrap items-center justify-center gap-3">
 										<MotionButton
@@ -2426,8 +2432,8 @@ export default function Preview15Page() {
 							<div className="flex flex-col items-start gap-5 lg:w-[496px] lg:shrink-0">
 								<RadianLogo />
 								<p className="text-fg-secondary max-w-xs text-sm font-medium">
-									The planning tool for teams that ship. Requests, roadmaps and
-									releases in one calm workspace.
+									The everyday toolkit for software developers. Coding,
+									debugging and testing in one place.
 								</p>
 								<Badge color="neutral" variant="outline" size="md">
 									<BadgeDot className="bg-primary" />
