@@ -17,7 +17,7 @@ type Fundamentals = Pick<
 >
 
 const defaults: Fundamentals = {
-	primaryColor: "neutral",
+	primaryColor: "violet-blue",
 	extraColorSchemes: [],
 	baseColor: "default",
 	headingFont: "geist",
@@ -92,6 +92,7 @@ const presets = {
 		defaultTheme: "dark",
 	},
 	mivona: {
+		primaryColor: "red",
 		headingFont: "fraunces",
 		bodyFont: "manrope",
 		radius: "rounded",
@@ -100,6 +101,7 @@ const presets = {
 		iconLibrary: "hugeicons",
 	},
 	debcon: {
+		primaryColor: "orange",
 		headingFont: "space-grotesk",
 		bodyFont: "ibm-plex-sans",
 		radius: "flat",
@@ -108,6 +110,7 @@ const presets = {
 		iconLibrary: "tabler",
 	},
 	solara: {
+		primaryColor: "amber",
 		headingFont: "outfit",
 		bodyFont: "nunito-sans",
 		radius: "fun",
@@ -116,6 +119,7 @@ const presets = {
 		iconLibrary: "phosphor",
 	},
 	rivo: {
+		primaryColor: "neon",
 		headingFont: "manrope",
 		bodyFont: "inter",
 		radius: "rounded",
@@ -124,6 +128,7 @@ const presets = {
 		iconLibrary: "lucide",
 	},
 	avexis: {
+		primaryColor: "emerald",
 		headingFont: "nunito",
 		bodyFont: "dm-sans",
 		radius: "fun",
@@ -132,6 +137,7 @@ const presets = {
 		iconLibrary: "hugeicons",
 	},
 	nexoria: {
+		primaryColor: "teal",
 		headingFont: "sora",
 		bodyFont: "inter",
 		radius: "default",
@@ -140,6 +146,7 @@ const presets = {
 		iconLibrary: "phosphor",
 	},
 	nomi: {
+		primaryColor: "light-blue",
 		headingFont: "plus-jakarta-sans",
 		bodyFont: "geist",
 		radius: "flat",
@@ -148,6 +155,7 @@ const presets = {
 		iconLibrary: "tabler",
 	},
 	avenzo: {
+		primaryColor: "violet-blue",
 		headingFont: "urbanist",
 		bodyFont: "manrope",
 		radius: "default",
@@ -156,6 +164,7 @@ const presets = {
 		iconLibrary: "lucide",
 	},
 	xavion: {
+		primaryColor: "dark-orchid",
 		headingFont: "space-grotesk",
 		bodyFont: "outfit",
 		radius: "fun",
@@ -164,6 +173,7 @@ const presets = {
 		iconLibrary: "phosphor",
 	},
 	qubio: {
+		primaryColor: "rose",
 		headingFont: "dm-serif-display",
 		bodyFont: "dm-sans",
 		radius: "rounded",
@@ -181,11 +191,11 @@ export function isThemerBrandPreset(id: string): id is BrandPreset {
 
 export function getActiveThemerBrandPreset(
 	params: ThemerConfig,
-	requirePalette = false
+	requireBaseColor = false
 ) {
 	return Object.entries<Partial<Fundamentals>>(presets).find(
 		([, preset]) =>
-			(!requirePalette || preset.primaryColor !== undefined) &&
+			(!requireBaseColor || preset.baseColor !== undefined) &&
 			(Object.keys(preset) as (keyof Fundamentals)[]).every((key) => {
 				const value = preset[key]
 				if (key === "extraColorSchemes") {

@@ -39,7 +39,9 @@ type PresetId =
 	(typeof THEMER_PRESET_GROUPS)[number]["presets"][number]["value"]
 
 const presetAppearance: Partial<Record<PresetId, PresetAppearance>> = {
-	radian: { colors: ["neutral", "neutral", "neutral", "neutral"] },
+	radian: {
+		colors: ["violet-blue", "violet-blue", "violet-blue", "violet-blue"],
+	},
 	wise: { domain: "wise.com" },
 	airbnb: { domain: "airbnb.com" },
 	uber: { domain: "uber.com" },
