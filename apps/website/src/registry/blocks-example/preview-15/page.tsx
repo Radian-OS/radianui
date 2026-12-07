@@ -318,7 +318,7 @@ const VELOCITY_CONFIG: ChartConfig = {
 }
 
 const METRICS = [
-	{ value: "4,000+", label: "product teams plan in Ondrel" },
+	{ value: "4,000+", label: "product teams plan in Radian" },
 	{ value: "38%", label: "fewer status meetings in the first quarter" },
 	{ value: "2.4x", label: "faster from request to release" },
 	{ value: "99.99%", label: "uptime over the last 12 months" },
@@ -416,7 +416,7 @@ const FAQ_ITEMS = [
 		value: "free",
 		question: "Is the free plan really free?",
 		answer:
-			"Yes. Up to 10 members can use Ondrel with unlimited requests, one roadmap and timeline, and weekly update drafts at no cost.",
+			"Yes. Up to 10 members can use Radian with unlimited requests, one roadmap and timeline, and weekly update drafts at no cost.",
 	},
 	{
 		value: "guests",
@@ -428,7 +428,7 @@ const FAQ_ITEMS = [
 		value: "import",
 		question: "Can we import from our current tool?",
 		answer:
-			"Yes. Ondrel includes one-click importers for Linear, Jira, and GitHub Issues, preserving assignees, labels, comments, and cycle history.",
+			"Yes. Radian includes one-click importers for Linear, Jira, and GitHub Issues, preserving assignees, labels, comments, and cycle history.",
 	},
 	{
 		value: "data",
@@ -457,7 +457,7 @@ const CHANGELOG_RELEASES = [
 		status: "New",
 		title: "Weekly updates that write themselves",
 		description:
-			"Ondrel now drafts a Friday update from the week's progress, blockers and shipped work. Review it, change a line, send it.",
+			"Radian now drafts a Friday update from the week's progress, blockers and shipped work. Review it, change a line, send it.",
 	},
 	{
 		date: "Sep 15, 2026",
@@ -473,7 +473,7 @@ const CHANGELOG_RELEASES = [
 		status: "Improved",
 		title: "A request inbox for support teams",
 		description:
-			"Forward tickets from your help desk and Ondrel groups duplicates, counts votes and links them to the roadmap.",
+			"Forward tickets from your help desk and Radian groups duplicates, counts votes and links them to the roadmap.",
 	},
 	{
 		date: "Aug 28, 2026",
@@ -597,7 +597,7 @@ export default function Preview15Page() {
 						<NavigationMenuList className="items-center">
 							<NavigationMenuItem>
 								<NavigationMenuTrigger>Template</NavigationMenuTrigger>
-								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:shadow-[0px_4px_16px_-4px_rgba(21,23,28,0.04)]!">
+								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:shadow-[0px_2px_8px_-2px_rgba(21,23,28,0.02)]!">
 									<div className="grid w-fit max-w-[calc(100vw-2rem)] grid-cols-1 gap-2 p-2 sm:grid-cols-[300px_231px]">
 										<div className="flex flex-col gap-2 pb-3">
 											<span className="text-fg-tertiary px-2 py-1 text-xs font-medium">
@@ -695,7 +695,7 @@ export default function Preview15Page() {
 											</div>
 										</div>
 										<Card className="border-soft bg-fill1 flex h-full w-[231px] flex-col justify-between gap-2 overflow-hidden rounded-lg border p-2 shadow-none">
-											<div className="bg-fill2 flex-1 rounded-lg" />
+											<div className="bg-elevation-level1 flex-1 rounded-lg" />
 											<div>
 												<div className="text-fg text-sm font-semibold">
 													Get Template
@@ -712,7 +712,7 @@ export default function Preview15Page() {
 
 							<NavigationMenuItem>
 								<NavigationMenuTrigger>Platform</NavigationMenuTrigger>
-								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:shadow-[0px_4px_16px_-4px_rgba(21,23,28,0.04)]!">
+								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:shadow-[0px_2px_8px_-2px_rgba(21,23,28,0.02)]!">
 									<div className="grid w-fit max-w-[calc(100vw-2rem)] grid-cols-1 gap-2 p-2 lg:grid-cols-[300px_300px_220px]">
 										<div className="flex flex-col gap-2 pb-3">
 											<span className="text-fg-tertiary px-2 py-1 text-xs font-medium">
@@ -825,7 +825,7 @@ export default function Preview15Page() {
 										</div>
 
 										<Card className="border-soft bg-fill1 flex h-full min-h-[260px] w-[220px] flex-col justify-between gap-2 rounded-lg border p-2 shadow-none">
-											<div className="bg-fill2 flex-1 rounded-lg" />
+											<div className="bg-elevation-level1 flex-1 rounded-lg" />
 											<div>
 												<div className="text-fg text-sm font-semibold">
 													Download Radian
@@ -841,7 +841,7 @@ export default function Preview15Page() {
 
 							<NavigationMenuItem>
 								<NavigationMenuTrigger>Resources</NavigationMenuTrigger>
-								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:shadow-[0px_4px_16px_-4px_rgba(21,23,28,0.04)]!">
+								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:shadow-[0px_2px_8px_-2px_rgba(21,23,28,0.02)]!">
 									<div className="grid w-fit max-w-[calc(100vw-2rem)] grid-cols-1 gap-2 p-2 lg:grid-cols-[260px_260px_260px_260px]">
 										<div className="flex flex-col gap-2 pb-3">
 											<span className="text-fg-tertiary px-2 py-1 text-xs font-medium">
@@ -954,7 +954,7 @@ export default function Preview15Page() {
 										</div>
 
 										<Card className="border-soft bg-fill1 flex h-full min-h-[260px] w-[260px] flex-col justify-between gap-2 rounded-lg border p-2 shadow-none">
-											<div className="bg-fill2 flex-1 rounded-lg" />
+											<div className="bg-elevation-level1 flex-1 rounded-lg" />
 											<div>
 												<div className="text-fg text-sm font-semibold">
 													Help Center
@@ -967,7 +967,7 @@ export default function Preview15Page() {
 										</Card>
 
 										<Card className="border-soft bg-fill1 flex h-full min-h-[260px] w-[260px] flex-col justify-between gap-2 rounded-lg border p-2 shadow-none">
-											<div className="bg-fill2 flex-1 rounded-lg" />
+											<div className="bg-elevation-level1 flex-1 rounded-lg" />
 											<div>
 												<div className="text-fg text-sm font-semibold">
 													Documentation
@@ -984,7 +984,7 @@ export default function Preview15Page() {
 
 							<NavigationMenuItem>
 								<NavigationMenuTrigger>Company</NavigationMenuTrigger>
-								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:shadow-[0px_4px_16px_-4px_rgba(21,23,28,0.04)]!">
+								<NavigationMenuContent className="p-0 group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:shadow-[0px_2px_8px_-2px_rgba(21,23,28,0.02)]!">
 									<div className="grid w-fit max-w-[calc(100vw-2rem)] grid-cols-1 gap-2 p-2 lg:grid-cols-[300px_300px_220px]">
 										<div className="flex flex-col gap-2 pb-3">
 											<span className="text-fg-tertiary px-2 py-1 text-xs font-medium">
@@ -1098,7 +1098,7 @@ export default function Preview15Page() {
 										</div>
 
 										<Card className="border-soft bg-fill1 flex h-full min-h-[260px] w-[220px] flex-col justify-between gap-2 rounded-lg border p-2 shadow-none">
-											<div className="bg-fill2 flex-1 rounded-lg" />
+											<div className="bg-elevation-level1 flex-1 rounded-lg" />
 											<div>
 												<div className="text-fg text-sm font-semibold">
 													Latest Stories
@@ -1164,7 +1164,7 @@ export default function Preview15Page() {
 										Template
 									</AccordionTrigger>
 									<AccordionContent className="pb-4">
-										<span className="text-fg-tertiary block py-1 text-xs font-medium">
+										<span className="text-fg-tertiary block px-2 py-1 text-xs font-medium">
 											Pages
 										</span>
 										<div className="mt-1 flex flex-col">
@@ -1321,7 +1321,7 @@ export default function Preview15Page() {
 												},
 											].map((group) => (
 												<div key={group.label}>
-													<span className="text-fg-tertiary block py-1 text-xs font-medium">
+													<span className="text-fg-tertiary block px-2 py-1 text-xs font-medium">
 														{group.label}
 													</span>
 													<div className="flex flex-col">
@@ -1423,7 +1423,7 @@ export default function Preview15Page() {
 												},
 											].map((group) => (
 												<div key={group.label}>
-													<span className="text-fg-tertiary block py-1 text-xs font-medium">
+													<span className="text-fg-tertiary block px-2 py-1 text-xs font-medium">
 														{group.label}
 													</span>
 													<div className="flex flex-col">
@@ -1526,7 +1526,7 @@ export default function Preview15Page() {
 												},
 											].map((group) => (
 												<div key={group.label}>
-													<span className="text-fg-tertiary block py-1 text-xs font-medium">
+													<span className="text-fg-tertiary block px-2 py-1 text-xs font-medium">
 														{group.label}
 													</span>
 													<div className="flex flex-col">
@@ -1608,7 +1608,7 @@ export default function Preview15Page() {
 								New
 							</Badge>
 							<span className="text-fg truncate">
-								Ondrel 3.0 drafts your weekly update for you
+								Radian 3.0 drafts your weekly update for you
 							</span>
 							<IconSlot
 								slot="right"
@@ -1729,7 +1729,7 @@ export default function Preview15Page() {
 				{/* Workflow Section (Sticky Sidebar + 4 Feature Blocks) */}
 				<section id="workflow">
 					<div className="border-soft mx-4 flex max-w-7xl flex-col gap-5 border-x px-5 pt-14 pb-10 min-[1312px]:mx-auto sm:pt-20 sm:pb-16 lg:px-16 lg:pt-[120px] lg:pb-24">
-						<p className="text-primary text-xs font-medium">How Ondrel works</p>
+						<p className="text-primary text-xs font-medium">How Radian works</p>
 						<h2 className="heading-3 text-fg max-w-4xl font-medium">
 							One workspace for the whole plan.{" "}
 							<span className="text-fg-secondary">
@@ -1950,7 +1950,7 @@ export default function Preview15Page() {
 								<h2 className="heading-4 text-fg font-medium">
 									Your Friday update, already written.{" "}
 									<span className="text-fg-secondary">
-										Ondrel reads the week and drafts a short note for every
+										Radian reads the week and drafts a short note for every
 										project. You edit a line and press send.
 									</span>
 								</h2>
@@ -1995,7 +1995,7 @@ export default function Preview15Page() {
 						</div>
 
 						<div className="p-4 sm:p-6 lg:col-span-6">
-							<div className="relative isolate flex min-h-[300px] items-center justify-center overflow-hidden rounded-2xl p-4 sm:min-h-[440px] sm:p-10 lg:min-h-[540px] lg:p-12">
+							<div className="relative isolate flex h-[480px] w-full items-center justify-center overflow-hidden rounded-2xl p-4 sm:h-auto sm:min-h-[440px] sm:p-10 lg:ml-auto lg:h-[640px] lg:w-[604px] lg:p-12">
 								<div
 									aria-hidden="true"
 									className="pointer-events-none absolute inset-0"
@@ -2014,7 +2014,7 @@ export default function Preview15Page() {
 									className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
 								/>
 								<motion.div
-									className="relative z-10 w-full max-w-md"
+									className="relative z-10 w-full max-w-[440px]"
 									initial={{ opacity: 1, scale: 0.98, y: 40 }}
 									whileInView={{ opacity: 1, scale: 1, y: 0 }}
 									viewport={{ once: true, amount: 0.15 }}
@@ -2024,7 +2024,7 @@ export default function Preview15Page() {
 										damping: 60,
 										mass: 1,
 									}}>
-									<div className="border-soft bg-elevation-level1 h-[220px] w-full rounded-2xl border sm:h-[280px] lg:h-[320px]" />
+									<div className="border-soft bg-elevation-level1 h-[220px] w-full rounded-2xl border p-5 sm:h-[280px] lg:h-[301px]" />
 								</motion.div>
 							</div>
 						</div>
@@ -2047,7 +2047,12 @@ export default function Preview15Page() {
 								</span>
 							</h2>
 						</div>
-						<Button asChild variant="link" color="neutral" size="sm">
+						<Button
+							asChild
+							variant="link"
+							color="neutral"
+							size="sm"
+							className="font-normal">
 							<a href="#stories">
 								All customer stories
 								<IconSlot slot="arrow-right" className="size-3.5" />
@@ -2338,7 +2343,7 @@ export default function Preview15Page() {
 					<section
 						id="changelog"
 						className="mx-auto flex max-w-[1248px] flex-col gap-10 px-5 py-16 sm:gap-14 lg:px-16 lg:py-[120px]">
-						<div className="flex flex-wrap items-end justify-between gap-4">
+						<div className="flex flex-wrap items-end justify-between gap-10">
 							<div className="flex flex-col gap-5">
 								<p className="text-primary text-xs font-medium">Changelog</p>
 								<h2 className="heading-3 text-fg max-w-3xl font-medium">
@@ -2348,7 +2353,12 @@ export default function Preview15Page() {
 									</span>
 								</h2>
 							</div>
-							<Button asChild variant="link" color="neutral" size="sm">
+							<Button
+								asChild
+								variant="link"
+								color="neutral"
+								size="sm"
+								className="font-normal">
 								<a href="#changelog">
 									See every update
 									<IconSlot slot="arrow-right" className="size-3.5" />
@@ -2360,8 +2370,8 @@ export default function Preview15Page() {
 							{CHANGELOG_RELEASES.map((release) => (
 								<div
 									key={release.badge}
-									className="grid items-start gap-6 py-8 md:grid-cols-12 md:gap-6 lg:gap-12">
-									<div className="flex flex-col items-start gap-2.5 md:col-span-2">
+									className="grid items-start gap-6 py-8 lg:grid-cols-12 lg:gap-12">
+									<div className="flex flex-row items-center gap-3 lg:col-span-2 lg:flex-col lg:items-start lg:gap-2.5">
 										<span className="text-fg-secondary text-xs">
 											{release.date}
 										</span>
@@ -2369,7 +2379,7 @@ export default function Preview15Page() {
 											{release.badge}
 										</Badge>
 									</div>
-									<div className="flex flex-col gap-2.5 md:col-span-6">
+									<div className="flex flex-col gap-2.5 lg:col-span-6">
 										<span className="text-primary inline-flex items-center gap-1.5 text-xs font-medium">
 											<span className="bg-primary inline-block size-1.5 rounded-full" />
 											{release.status}
@@ -2381,7 +2391,7 @@ export default function Preview15Page() {
 											{release.description}
 										</p>
 									</div>
-									<div className="md:col-span-4">
+									<div className="lg:col-span-4">
 										<motion.div
 											initial={{ opacity: 1, scale: 0.96, y: 40 }}
 											whileInView={{ opacity: 1, scale: 1, y: 0 }}
@@ -2392,7 +2402,7 @@ export default function Preview15Page() {
 												damping: 60,
 												mass: 1,
 											}}
-											className="bg-fill2 h-[150px] w-full rounded-xl md:ml-auto md:w-[240px]"
+											className="bg-fill2 aspect-video w-full rounded-xl lg:ml-auto lg:aspect-auto lg:h-[150px] lg:w-[240px]"
 										/>
 									</div>
 								</div>
@@ -2406,7 +2416,7 @@ export default function Preview15Page() {
 				{/* Bottom CTA Banner */}
 				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<section className="p-4 sm:p-6">
-						<Card className="border-soft relative isolate flex min-h-[340px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border px-6 py-16 text-center shadow-none sm:min-h-[400px] sm:px-12 lg:h-[466px]">
+						<Card className="border-soft relative isolate flex h-[395px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border px-6 py-16 text-center shadow-none sm:h-auto sm:min-h-[400px] sm:px-12 lg:h-[466px]">
 							<div
 								aria-hidden="true"
 								className="pointer-events-none absolute inset-0"
@@ -2567,8 +2577,8 @@ export default function Preview15Page() {
 						</div>
 					</div>
 
-					<div className="pointer-events-none overflow-hidden pb-3 select-none sm:pb-4">
-						<p className="font-heading text-fg-tertiary/20 [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.55)_65%,black_100%)] text-center text-[26vw] leading-[0.82] font-semibold tracking-tight sm:text-[27vw] xl:text-[360px]">
+					<div className="pointer-events-none overflow-hidden pb-1 select-none sm:pb-1.5">
+						<p className="font-heading text-fg-tertiary/20 [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.55)_65%,black_100%)] text-center text-[26vw] leading-[0.76] font-semibold tracking-tight sm:text-[27vw] xl:text-[360px]">
 							Radian
 						</p>
 					</div>
