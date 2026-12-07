@@ -30,7 +30,7 @@ const tabsListStyles = cva(
 				full: "data-[orientation=horizontal]:w-full data-[orientation=horizontal]:items-stretch data-[orientation=horizontal]:*:flex-1",
 			}, // default medium
 			variant: {
-				default: "bg-fill2",
+				default: "bg-fill1",
 				open: "border-border data-[orientation=horizontal]:border-b data-[orientation=vertical]:border-r",
 				ghost: "",
 			},
