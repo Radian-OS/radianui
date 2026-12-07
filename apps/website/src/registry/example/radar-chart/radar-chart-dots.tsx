@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { Spade } from "lucide-react"
 import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts"
 import { Card, CardContent, CardHeader } from "@/registry/ui/card"
 import {
@@ -27,28 +26,28 @@ type TraitPoint = {
 
 const rangeData: Record<RangeKey, TraitPoint[]> = {
 	"7d": [
-		{ trait: "Aggression", jake: 68 },
-		{ trait: "Bluffing", jake: 58 },
-		{ trait: "Risk taker", jake: 61 },
-		{ trait: "Tilt", jake: 70 },
-		{ trait: "Patience", jake: 64 },
-		{ trait: "Loss rate", jake: 66 },
+		{ trait: "Chrome", jake: 68 },
+		{ trait: "Safari", jake: 58 },
+		{ trait: "Edge", jake: 61 },
+		{ trait: "Brave", jake: 70 },
+		{ trait: "Opera", jake: 64 },
+		{ trait: "Firefox", jake: 66 },
 	],
 	"30d": [
-		{ trait: "Aggression", jake: 64 },
-		{ trait: "Bluffing", jake: 51 },
-		{ trait: "Risk taker", jake: 62 },
-		{ trait: "Tilt", jake: 76 },
-		{ trait: "Patience", jake: 68 },
-		{ trait: "Loss rate", jake: 72 },
+		{ trait: "Chrome", jake: 64 },
+		{ trait: "Safari", jake: 51 },
+		{ trait: "Edge", jake: 62 },
+		{ trait: "Brave", jake: 76 },
+		{ trait: "Opera", jake: 68 },
+		{ trait: "Firefox", jake: 72 },
 	],
 	"90d": [
-		{ trait: "Aggression", jake: 71 },
-		{ trait: "Bluffing", jake: 55 },
-		{ trait: "Risk taker", jake: 66 },
-		{ trait: "Tilt", jake: 64 },
-		{ trait: "Patience", jake: 73 },
-		{ trait: "Loss rate", jake: 68 },
+		{ trait: "Chrome", jake: 71 },
+		{ trait: "Safari", jake: 55 },
+		{ trait: "Edge", jake: 66 },
+		{ trait: "Brave", jake: 64 },
+		{ trait: "Opera", jake: 73 },
+		{ trait: "Firefox", jake: 68 },
 	],
 }
 
@@ -105,16 +104,9 @@ export default function RadarChartDot() {
 	const data = rangeData[range]
 
 	return (
-		<Card className="border-soft bg-bg flex w-full max-w-md shrink-0 flex-col items-center gap-5 rounded-xl border p-5 shadow-none">
-			<CardHeader className="flex w-full flex-row items-center justify-between gap-4 p-0">
-				<div className="flex items-center gap-2.5">
-					<div className="bg-fill1 border-soft-alpha flex size-8 items-center justify-center rounded-lg border">
-						<Spade className="text-fg-secondary size-4" />
-					</div>
-					<span className="text-fg text-base font-semibold">
-						Poker playstyle
-					</span>
-				</div>
+		<Card className="border-soft bg-fill1 flex w-full max-w-md shrink-0 flex-col items-center gap-5 rounded-xl border shadow-none">
+			<CardHeader className="flex w-full flex-row items-center justify-between gap-4">
+				<span className="text-fg text-base font-semibold">Visitors</span>
 
 				<Select
 					value={range}
@@ -132,7 +124,7 @@ export default function RadarChartDot() {
 
 			<Divider />
 
-			<CardContent className="flex w-full items-center justify-center p-0">
+			<CardContent className="flex w-full items-center justify-center">
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 410, height: 260 }}

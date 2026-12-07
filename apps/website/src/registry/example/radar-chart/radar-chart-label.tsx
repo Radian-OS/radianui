@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { Gamepad2 } from "lucide-react"
 import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts"
 import { Card, CardContent, CardFooter, CardHeader } from "@/registry/ui/card"
 import {
@@ -109,14 +108,9 @@ export default function RadarChartLabel() {
 	const data = levelData[level]
 
 	return (
-		<Card className="border-soft bg-bg flex w-full max-w-md shrink-0 flex-col items-center gap-5 rounded-xl border p-5 shadow-none">
-			<CardHeader className="flex w-full flex-row items-center justify-between gap-4 p-0">
-				<div className="flex items-center gap-2.5">
-					<div className="bg-fill1 border-soft-alpha flex size-8 items-center justify-center rounded-lg border">
-						<Gamepad2 className="text-fg-secondary size-4" />
-					</div>
-					<span className="text-fg text-base font-semibold">Ranger build</span>
-				</div>
+		<Card className="border-soft bg-fill1 flex w-full max-w-md shrink-0 flex-col items-center gap-5 rounded-xl border shadow-none">
+			<CardHeader className="flex w-full flex-row items-center justify-between gap-4">
+				<span className="text-fg text-base font-semibold">Ranger build</span>
 
 				<Select
 					value={level}
@@ -134,7 +128,7 @@ export default function RadarChartLabel() {
 
 			<Divider />
 
-			<CardContent className="flex w-full items-center justify-center p-0">
+			<CardContent className="flex w-full items-center justify-center">
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 410, height: 270 }}

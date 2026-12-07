@@ -129,8 +129,8 @@ export default function RadarChartLine() {
 	const data = rangeData[range]
 
 	return (
-		<Card className="border-soft bg-bg flex w-full max-w-md shrink-0 flex-col items-center gap-5 rounded-xl border p-5 shadow-none">
-			<CardHeader className="flex w-full flex-row items-center justify-between gap-4 p-0">
+		<Card className="border-soft bg-fill1 flex w-full max-w-md shrink-0 flex-col items-center gap-5 rounded-xl border shadow-none">
+			<CardHeader className="flex w-full flex-row items-center justify-between gap-4">
 				<div className="flex items-center gap-2.5">
 					<div className="bg-fill1 border-soft-alpha flex size-8 items-center justify-center rounded-lg border">
 						<Moon className="text-fg-secondary size-4" />
@@ -154,7 +154,7 @@ export default function RadarChartLine() {
 
 			<Divider />
 
-			<CardContent className="flex w-full items-center justify-center p-0">
+			<CardContent className="flex w-full items-center justify-center">
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 410, height: 260 }}
