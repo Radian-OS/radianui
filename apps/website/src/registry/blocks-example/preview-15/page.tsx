@@ -636,50 +636,10 @@ export default function Preview15Page() {
 														className="rounded-lg p-2">
 														<div className="flex items-center gap-2">
 															<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
-																<svg
-																	width="18"
-																	height="18"
-																	viewBox="0 0 16 16"
-																	fill="none"
-																	aria-hidden="true"
-																	className="size-[18px]">
-																	<rect
-																		x="2"
-																		y="2"
-																		width="5"
-																		height="5"
-																		rx="1.2"
-																		stroke="currentColor"
-																		strokeWidth="1.4"
-																	/>
-																	<rect
-																		x="9"
-																		y="2"
-																		width="5"
-																		height="5"
-																		rx="1.2"
-																		stroke="currentColor"
-																		strokeWidth="1.4"
-																	/>
-																	<rect
-																		x="2"
-																		y="9"
-																		width="5"
-																		height="5"
-																		rx="1.2"
-																		stroke="currentColor"
-																		strokeWidth="1.4"
-																	/>
-																	<rect
-																		x="9"
-																		y="9"
-																		width="5"
-																		height="5"
-																		rx="1.2"
-																		stroke="currentColor"
-																		strokeWidth="1.4"
-																	/>
-																</svg>
+																<IconSlot
+																	slot="dashboard"
+																	className="size-[18px]"
+																/>
 															</span>
 															<div className="flex flex-col gap-1">
 																<div className="text-fg text-sm font-medium">
@@ -695,12 +655,12 @@ export default function Preview15Page() {
 											</div>
 										</div>
 										<Card className="border-soft bg-fill1 flex h-full w-[231px] flex-col justify-between gap-2 overflow-hidden rounded-lg border p-2 shadow-none">
-											<div className="bg-elevation-level1 flex-1 rounded-lg" />
+											<div className="bg-elevation-level2 border-soft flex-1 rounded-lg border" />
 											<div>
 												<div className="text-fg text-sm font-semibold">
 													Get Template
 												</div>
-												<p className="text-fg-secondary mt-0.5 text-xs">
+												<p className="text-fg-secondary mt-1 text-xs">
 													You&apos;ll be redirected to secure checkout provided
 													by Polar.
 												</p>
@@ -825,12 +785,12 @@ export default function Preview15Page() {
 										</div>
 
 										<Card className="border-soft bg-fill1 flex h-full min-h-[260px] w-[220px] flex-col justify-between gap-2 rounded-lg border p-2 shadow-none">
-											<div className="bg-elevation-level1 flex-1 rounded-lg" />
+											<div className="bg-elevation-level2 border-soft flex-1 rounded-lg border" />
 											<div>
 												<div className="text-fg text-sm font-semibold">
 													Download Radian
 												</div>
-												<p className="text-fg-secondary mt-0.5 text-xs">
+												<p className="text-fg-secondary mt-1 text-xs">
 													Install the desktop app on your Mac or Windows system.
 												</p>
 											</div>
@@ -954,12 +914,12 @@ export default function Preview15Page() {
 										</div>
 
 										<Card className="border-soft bg-fill1 flex h-full min-h-[260px] w-[260px] flex-col justify-between gap-2 rounded-lg border p-2 shadow-none">
-											<div className="bg-elevation-level1 flex-1 rounded-lg" />
+											<div className="bg-elevation-level2 border-soft flex-1 rounded-lg border" />
 											<div>
 												<div className="text-fg text-sm font-semibold">
 													Help Center
 												</div>
-												<p className="text-fg-secondary mt-0.5 text-xs">
+												<p className="text-fg-secondary mt-1 text-xs">
 													Access help channels, explore FAQs, or reach the right
 													team.
 												</p>
@@ -967,12 +927,12 @@ export default function Preview15Page() {
 										</Card>
 
 										<Card className="border-soft bg-fill1 flex h-full min-h-[260px] w-[260px] flex-col justify-between gap-2 rounded-lg border p-2 shadow-none">
-											<div className="bg-elevation-level1 flex-1 rounded-lg" />
+											<div className="bg-elevation-level2 border-soft flex-1 rounded-lg border" />
 											<div>
 												<div className="text-fg text-sm font-semibold">
 													Documentation
 												</div>
-												<p className="text-fg-secondary mt-0.5 text-xs">
+												<p className="text-fg-secondary mt-1 text-xs">
 													Technical guides for APIs, integrations, and
 													workflows.
 												</p>
@@ -1098,12 +1058,12 @@ export default function Preview15Page() {
 										</div>
 
 										<Card className="border-soft bg-fill1 flex h-full min-h-[260px] w-[220px] flex-col justify-between gap-2 rounded-lg border p-2 shadow-none">
-											<div className="bg-elevation-level1 flex-1 rounded-lg" />
+											<div className="bg-elevation-level2 border-soft flex-1 rounded-lg border" />
 											<div>
 												<div className="text-fg text-sm font-semibold">
 													Latest Stories
 												</div>
-												<p className="text-fg-secondary mt-0.5 text-xs">
+												<p className="text-fg-secondary mt-1 text-xs">
 													Read from our Blog for updates, insights and company
 													news.
 												</p>
@@ -1131,7 +1091,11 @@ export default function Preview15Page() {
 							className="hidden lg:inline-flex">
 							Sign in
 						</Button>
-						<Button color="primary" size="lg" className="hidden lg:inline-flex">
+						<Button
+							color="neutral"
+							variant="strong"
+							size="lg"
+							className="hover:bg-primary! hover:text-primary-fg! hidden transition-colors duration-200 lg:inline-flex">
 							Start for free
 						</Button>
 						<IconButton
@@ -1200,50 +1164,10 @@ export default function Preview15Page() {
 													onClick={() => setMobileMenuOpen(false)}
 													className="hover:bg-fill1 flex items-center gap-3 rounded-lg p-2 transition-colors">
 													<span className="border-soft bg-fill1 text-fg-secondary inline-flex shrink-0 items-center justify-center rounded-lg border p-2">
-														<svg
-															width="18"
-															height="18"
-															viewBox="0 0 16 16"
-															fill="none"
-															aria-hidden="true"
-															className="size-[18px]">
-															<rect
-																x="2"
-																y="2"
-																width="5"
-																height="5"
-																rx="1.2"
-																stroke="currentColor"
-																strokeWidth="1.4"
-															/>
-															<rect
-																x="9"
-																y="2"
-																width="5"
-																height="5"
-																rx="1.2"
-																stroke="currentColor"
-																strokeWidth="1.4"
-															/>
-															<rect
-																x="2"
-																y="9"
-																width="5"
-																height="5"
-																rx="1.2"
-																stroke="currentColor"
-																strokeWidth="1.4"
-															/>
-															<rect
-																x="9"
-																y="9"
-																width="5"
-																height="5"
-																rx="1.2"
-																stroke="currentColor"
-																strokeWidth="1.4"
-															/>
-														</svg>
+														<IconSlot
+															slot="dashboard"
+															className="size-[18px]"
+														/>
 													</span>
 													<div className="flex flex-col gap-0.5">
 														<span className="text-fg text-sm font-medium">
@@ -1585,9 +1509,10 @@ export default function Preview15Page() {
 								Sign in
 							</Button>
 							<Button
-								color="primary"
+								color="neutral"
+								variant="strong"
 								size="lg"
-								className="w-full"
+								className="hover:bg-primary! hover:text-primary-fg! w-full transition-colors duration-200"
 								onClick={() => setMobileMenuOpen(false)}>
 								Start for free
 							</Button>
@@ -1663,8 +1588,10 @@ export default function Preview15Page() {
 								</motion.span>
 							</MotionButton>
 							<MotionButton
-								color="primary"
+								color="neutral"
+								variant="strong"
 								size="lg"
+								className="hover:bg-primary! hover:text-primary-fg! transition-colors duration-200"
 								whileTap="tap"
 								variants={{
 									tap: {
@@ -1687,7 +1614,7 @@ export default function Preview15Page() {
 					</div>
 
 					{/* Hero Showcase */}
-					<div className="mt-10">
+					<div className="mt-16">
 						<Card className="border-soft relative isolate flex h-[540px] w-full flex-col justify-end overflow-hidden rounded-2xl border px-4 pt-6 pb-0 shadow-none sm:px-8 sm:pt-10 lg:h-[700px]">
 							<img
 								src="/preview-15-sky.jpg"
@@ -1998,7 +1925,7 @@ export default function Preview15Page() {
 							<div className="relative isolate flex h-[480px] w-full items-center justify-center overflow-hidden rounded-2xl p-4 sm:h-auto sm:min-h-[440px] sm:p-10 lg:ml-auto lg:h-[640px] lg:w-[604px] lg:p-12">
 								<div
 									aria-hidden="true"
-									className="pointer-events-none absolute inset-0"
+									className="pointer-events-none absolute inset-0 dark:opacity-25"
 									style={{
 										background:
 											"radial-gradient(circle at 18% 22%, rgba(251, 182, 206, 0.72), transparent 52%), radial-gradient(circle at 82% 20%, rgba(196, 181, 253, 0.7), transparent 50%), radial-gradient(circle at 42% 58%, rgba(167, 243, 208, 0.65), transparent 52%), radial-gradient(circle at 78% 82%, rgba(147, 197, 253, 0.75), transparent 52%), radial-gradient(circle at 20% 85%, rgba(253, 230, 138, 0.55), transparent 50%), #f8fafc",
@@ -2112,20 +2039,7 @@ export default function Preview15Page() {
 				{/* Centered Pull Quote */}
 				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<section className="mx-auto flex max-w-[1248px] flex-col items-center gap-6 px-5 py-16 text-center sm:gap-8 lg:px-16 lg:py-28">
-						<svg
-							width="32"
-							height="32"
-							viewBox="0 0 32 32"
-							fill="none"
-							aria-hidden="true"
-							className="text-primary size-8 shrink-0">
-							<path
-								d="M6.5 8.5H13V16.5C13 20.09 10.09 23 6.5 23V20C8.43 20 10 18.43 10 16.5V15H6.5V8.5ZM18.5 8.5H25V16.5C25 20.09 22.09 23 18.5 23V20C20.43 20 22 18.43 22 16.5V15H18.5V8.5Z"
-								stroke="currentColor"
-								strokeWidth="1.75"
-								strokeLinejoin="round"
-							/>
-						</svg>
+						<IconSlot slot="quote" className="text-primary size-8 shrink-0" />
 						<h2 className="heading-3 text-fg max-w-4xl font-medium">
 							We used to spend Monday agreeing on what was true. Now the roadmap
 							is true, and Monday is for building.
@@ -2173,15 +2087,15 @@ export default function Preview15Page() {
 									}
 									transition={{ type: "spring", bounce: 0, duration: 0.35 }}
 									className="relative rounded-xl">
-									<Card className="border-soft bg-elevation-level1 flex h-full flex-col gap-10 border p-6 shadow-none">
+									<Card className="border-soft bg-elevation-level1 flex h-full flex-col gap-5 border p-6 shadow-none">
 										<div className="flex flex-col gap-5">
-											<div className="flex flex-col gap-2">
+											<div className="flex flex-col gap-5">
 												<div className="flex items-center justify-between gap-2">
 													<CardTitle className="heading-6 text-fg font-medium">
 														{tier.name}
 													</CardTitle>
 													{tier.popular && (
-														<Badge color="primary" size="sm">
+														<Badge variant="strong" color="primary" size="sm">
 															Popular
 														</Badge>
 													)}
@@ -2214,7 +2128,8 @@ export default function Preview15Page() {
 											</div>
 
 											<MotionButton
-												color="primary"
+												color="neutral"
+												variant="strong"
 												whileTap="tap"
 												variants={{
 													tap: {
@@ -2227,7 +2142,7 @@ export default function Preview15Page() {
 													bounce: 0,
 													duration: 0.25,
 												}}
-												className="w-full">
+												className="hover:bg-primary! hover:text-primary-fg! w-full transition-colors duration-200">
 												<motion.span
 													className="inline-block"
 													variants={{ tap: { scale: 0.97 } }}
@@ -2368,43 +2283,46 @@ export default function Preview15Page() {
 
 						<div className="divide-soft border-soft divide-y border-y">
 							{CHANGELOG_RELEASES.map((release) => (
-								<div
-									key={release.badge}
-									className="grid items-start gap-6 py-8 lg:grid-cols-12 lg:gap-12">
-									<div className="flex flex-row items-center gap-3 lg:col-span-2 lg:flex-col lg:items-start lg:gap-2.5">
-										<span className="text-fg-secondary text-xs">
-											{release.date}
-										</span>
-										<Badge color="neutral" variant="soft" size="sm">
-											{release.badge}
-										</Badge>
-									</div>
-									<div className="flex flex-col gap-2.5 lg:col-span-6">
-										<span className="text-primary inline-flex items-center gap-1.5 text-xs font-medium">
-											<span className="bg-primary inline-block size-1.5 rounded-full" />
-											{release.status}
-										</span>
-										<h3 className="heading-6 text-fg font-medium">
-											{release.title}
-										</h3>
-										<p className="text-fg-secondary text-sm">
-											{release.description}
-										</p>
-									</div>
-									<div className="lg:col-span-4">
-										<motion.div
-											initial={{ opacity: 1, scale: 0.96, y: 40 }}
-											whileInView={{ opacity: 1, scale: 1, y: 0 }}
-											viewport={{ once: true, amount: 0.15 }}
-											transition={{
-												type: "spring",
-												stiffness: 500,
-												damping: 60,
-												mass: 1,
-											}}
-											className="bg-fill2 aspect-video w-full rounded-xl lg:ml-auto lg:aspect-auto lg:h-[150px] lg:w-[240px]"
-										/>
-									</div>
+								<div key={release.badge}>
+									<motion.div
+										whileHover={isDesktop ? { scale: 1.04 } : undefined}
+										transition={{ type: "spring", bounce: 0, duration: 0.35 }}
+										className="grid cursor-pointer items-start gap-6 py-8 lg:grid-cols-12 lg:gap-12">
+										<div className="flex flex-row items-center gap-3 lg:col-span-2 lg:flex-col lg:items-start lg:gap-2.5">
+											<span className="text-fg-secondary text-xs">
+												{release.date}
+											</span>
+											<Badge color="neutral" variant="soft" size="sm">
+												{release.badge}
+											</Badge>
+										</div>
+										<div className="flex flex-col gap-2.5 lg:col-span-6">
+											<span className="text-primary inline-flex items-center gap-1.5 text-xs font-medium">
+												<span className="bg-primary inline-block size-1.5 rounded-full" />
+												{release.status}
+											</span>
+											<h3 className="heading-6 text-fg font-medium">
+												{release.title}
+											</h3>
+											<p className="text-fg-secondary text-sm">
+												{release.description}
+											</p>
+										</div>
+										<div className="lg:col-span-4">
+											<motion.div
+												initial={{ opacity: 1, scale: 0.96, y: 40 }}
+												whileInView={{ opacity: 1, scale: 1, y: 0 }}
+												viewport={{ once: true, amount: 0.15 }}
+												transition={{
+													type: "spring",
+													stiffness: 500,
+													damping: 60,
+													mass: 1,
+												}}
+												className="bg-fill2 aspect-video w-full rounded-xl lg:ml-auto lg:aspect-auto lg:h-[150px] lg:w-[240px]"
+											/>
+										</div>
+									</motion.div>
 								</div>
 							))}
 						</div>
@@ -2416,79 +2334,102 @@ export default function Preview15Page() {
 				{/* Bottom CTA Banner */}
 				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<section className="p-4 sm:p-6">
-						<Card className="border-soft relative isolate flex h-[395px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border px-6 py-16 text-center shadow-none sm:h-auto sm:min-h-[400px] sm:px-12 lg:h-[466px]">
-							<div
-								aria-hidden="true"
-								className="pointer-events-none absolute inset-0"
-								style={{
-									background:
-										"linear-gradient(180deg, rgba(147, 197, 253, 0.72) 0%, rgba(196, 181, 253, 0.58) 55%, rgba(244, 182, 210, 0.72) 100%)",
-								}}
-							/>
-							<img
-								src="/preview-15-sky.jpg"
-								alt=""
-								className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55 mix-blend-soft-light"
-							/>
-							<div
-								aria-hidden="true"
-								className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
-							/>
-							<div className="relative z-10 flex flex-col items-center gap-6">
-								<h2 className="heading-1 text-fg font-medium">
-									Plan less. Ship more.
-								</h2>
-								<p className="text-fg mx-auto max-w-md text-base">
-									Set up your first roadmap in ten minutes. Free for teams up to
-									10.
-								</p>
-								<div className="flex flex-wrap items-center justify-center gap-3">
-									<MotionButton
-										variant="outline"
-										color="neutral"
-										size="lg"
-										whileTap="tap"
-										variants={{
-											tap: {
-												boxShadow: "inset 0px 2px 4px 0px rgba(0, 0, 0, 0.08)",
-											},
-										}}
-										transition={{ type: "spring", bounce: 0, duration: 0.25 }}>
-										<motion.span
-											className="inline-block"
-											variants={{ tap: { scale: 0.97 } }}
+						<motion.div
+							initial={{ opacity: 1, scale: 0.94, y: 40 }}
+							whileInView={{ opacity: 1, scale: 1, y: 0 }}
+							viewport={{ once: true, amount: 0.15 }}
+							transition={{
+								type: "spring",
+								stiffness: 500,
+								damping: 60,
+								mass: 1,
+							}}>
+							<Card className="border-soft relative isolate flex h-[395px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border px-6 py-16 text-center shadow-none sm:h-auto sm:min-h-[400px] sm:px-12 lg:h-[466px]">
+								<div
+									aria-hidden="true"
+									className="pointer-events-none absolute inset-0 dark:opacity-25"
+									style={{
+										background:
+											"linear-gradient(180deg, rgba(147, 197, 253, 0.72) 0%, rgba(196, 181, 253, 0.58) 55%, rgba(244, 182, 210, 0.72) 100%)",
+									}}
+								/>
+								<img
+									src="/preview-15-sky.jpg"
+									alt=""
+									className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55 mix-blend-soft-light"
+								/>
+								<div
+									aria-hidden="true"
+									className="bg-primary pointer-events-none absolute inset-0 opacity-80 mix-blend-color"
+								/>
+								<div className="relative z-10 flex flex-col items-center gap-6">
+									<h2 className="heading-1 text-fg font-medium">
+										Plan less. Ship more.
+									</h2>
+									<p className="text-fg mx-auto max-w-md text-base">
+										Set up your first roadmap in ten minutes. Free for teams up
+										to 10.
+									</p>
+									<div className="flex flex-wrap items-center justify-center gap-3">
+										<MotionButton
+											variant="outline"
+											color="neutral"
+											size="lg"
+											whileTap="tap"
+											variants={{
+												tap: {
+													boxShadow:
+														"inset 0px 2px 4px 0px rgba(0, 0, 0, 0.08)",
+												},
+											}}
 											transition={{
 												type: "spring",
 												bounce: 0,
 												duration: 0.25,
 											}}>
-											Book a demo
-										</motion.span>
-									</MotionButton>
-									<MotionButton
-										color="primary"
-										size="lg"
-										whileTap="tap"
-										variants={{
-											tap: {
-												boxShadow: "inset 0px 2px 4px 0px rgba(0, 0, 0, 0.25)",
-											},
-										}}
-										transition={{ type: "spring", bounce: 0, duration: 0.25 }}>
-										<motion.span
-											className="inline-block"
-											variants={{ tap: { scale: 0.97 } }}
+											<motion.span
+												className="inline-block"
+												variants={{ tap: { scale: 0.97 } }}
+												transition={{
+													type: "spring",
+													bounce: 0,
+													duration: 0.25,
+												}}>
+												Book a demo
+											</motion.span>
+										</MotionButton>
+										<MotionButton
+											color="neutral"
+											variant="strong"
+											size="lg"
+											className="hover:bg-primary! hover:text-primary-fg! transition-colors duration-200"
+											whileTap="tap"
+											variants={{
+												tap: {
+													boxShadow:
+														"inset 0px 2px 4px 0px rgba(0, 0, 0, 0.25)",
+												},
+											}}
 											transition={{
 												type: "spring",
 												bounce: 0,
 												duration: 0.25,
 											}}>
-											Start for free
-										</motion.span>
-									</MotionButton>
+											<motion.span
+												className="inline-block"
+												variants={{ tap: { scale: 0.97 } }}
+												transition={{
+													type: "spring",
+													bounce: 0,
+													duration: 0.25,
+												}}>
+												Start for free
+											</motion.span>
+										</MotionButton>
+									</div>
 								</div>
-							</div>
-						</Card>
+							</Card>
+						</motion.div>
 					</section>
 				</div>
 			</main>
