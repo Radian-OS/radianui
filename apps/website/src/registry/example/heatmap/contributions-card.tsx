@@ -9,6 +9,7 @@ import {
 	CardAction,
 	CardContent,
 	CardDescription,
+	CardFooter,
 	CardHeader,
 	CardTitle,
 } from "@/registry/ui/card"
@@ -331,7 +332,7 @@ export default function ContributionsCardPreview() {
 					</ScatterChart>
 				</ChartContainer>
 			</CardContent>
-			<div className="text-fg-secondary flex w-full items-center justify-start gap-2 text-xs">
+			<CardFooter className="flex w-full items-center justify-start gap-2">
 				<span>Less</span>
 				<div className="flex items-center gap-1.5">
 					{LEVEL_COLORS.map((color, level) => (
@@ -343,7 +344,7 @@ export default function ContributionsCardPreview() {
 					))}
 				</div>
 				<span>More</span>
-			</div>
+			</CardFooter>
 		</Card>
 	)
 }
