@@ -1990,7 +1990,7 @@ export default function Preview15Page() {
 										: undefined
 								}
 								transition={{ type: "spring", bounce: 0, duration: 0.35 }}
-								className="relative rounded-xl will-change-transform">
+								className="relative h-full rounded-xl pb-px">
 								<Card className="border-soft bg-elevation-level1 flex h-full cursor-pointer flex-col justify-between gap-[18px] border px-3 pt-3 pb-6 shadow-none">
 									<div className="bg-fill2 h-48 w-full rounded-lg" />
 									<div className="flex flex-1 flex-col justify-between gap-3.5 px-2">
@@ -2074,7 +2074,7 @@ export default function Preview15Page() {
 											: undefined
 									}
 									transition={{ type: "spring", bounce: 0, duration: 0.35 }}
-									className="relative rounded-xl will-change-transform">
+									className="relative h-full rounded-xl pb-px">
 									<Card className="border-soft bg-elevation-level1 flex h-full flex-col gap-5 border p-6 shadow-none">
 										<div className="flex flex-col gap-5">
 											<div className="flex flex-col gap-5">
@@ -2320,7 +2320,7 @@ export default function Preview15Page() {
 				<div className="border-soft mx-4 max-w-7xl border-x min-[1312px]:mx-auto">
 					<section className="p-4 sm:p-6">
 						<motion.div
-							className="will-change-transform"
+							className="pb-px"
 							initial={{ opacity: 1, scale: 0.94, y: 40 }}
 							whileInView={{ opacity: 1, scale: 1, y: 0 }}
 							viewport={{ once: false, amount: 0.15 }}
