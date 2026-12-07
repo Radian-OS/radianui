@@ -67,7 +67,7 @@ const rangeData: Record<
 		],
 	},
 	"6M": {
-		total: "$8.4M",
+		total: "$6.9M",
 		delta: "+19.6%",
 		data: [
 			{ label: "Jul", cashFlow: 2.8 },
@@ -96,7 +96,7 @@ function formatYAxisTick(value: number) {
 function formatBarLabel(value: string | number | boolean | null | undefined) {
 	const numeric = Number(value)
 	if (Number.isNaN(numeric)) return String(value ?? "")
-	return `$${Math.abs(numeric).toFixed(1)}M`
+	return `${numeric < 0 ? "-" : ""}$${Math.abs(numeric).toFixed(1)}M`
 }
 
 function CashFlowTooltip({
@@ -139,8 +139,8 @@ function CashFlowTooltip({
 				</div>
 				<span className="text-fg text-xs font-medium tabular-nums">
 					{isNegative
-						? `-${Math.abs(point.cashFlow).toFixed(1)}M`
-						: `${point.cashFlow.toFixed(1)}M`}
+						? `-$${Math.abs(point.cashFlow).toFixed(1)}M`
+						: `$${point.cashFlow.toFixed(1)}M`}
 				</span>
 			</div>
 		</div>
@@ -152,7 +152,7 @@ export default function BarChartNegative() {
 	const { total, delta, data } = rangeData[range]
 
 	return (
-		<Card className="border-soft bg-bg flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+		<Card className="border-soft bg-fill1 flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
 				<div className="flex flex-col gap-1">
 					<div className="flex items-center gap-1.5 text-sm">

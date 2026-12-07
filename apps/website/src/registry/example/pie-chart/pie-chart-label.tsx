@@ -34,14 +34,14 @@ const chartData: ReasonSlice[] = [
 	{
 		key: "competitor",
 		reason: "Went with Competitor",
-		deals: 183,
-		share: 35,
+		deals: 180,
+		share: 34,
 		fill: "var(--color-competitor)",
 	},
 	{
 		key: "decision",
 		reason: "No Decision",
-		deals: 72,
+		deals: 75,
 		share: 14,
 		fill: "var(--color-decision)",
 	},
@@ -49,7 +49,7 @@ const chartData: ReasonSlice[] = [
 
 const chartConfig = {
 	deals: {
-		label: "Deals",
+		label: "Lost opportunities",
 	},
 	timing: {
 		label: "Bad Timing",
@@ -103,13 +103,13 @@ function ReasonTooltip({
 
 export default function PieChartLabel() {
 	return (
-		<Card className="border-soft bg-bg flex w-full max-w-100 shrink-0 flex-col items-center gap-6 rounded-xl border p-5 shadow-none">
+		<Card className="border-soft bg-fill1 flex w-full max-w-100 shrink-0 flex-col items-center gap-6 rounded-xl border p-5 shadow-none">
 			<CardHeader className="flex w-full flex-col items-start gap-1 p-0">
 				<CardTitle className="text-fg text-base font-semibold">
-					Lost Deals Analysis
+					Closed-lost opportunities by reason
 				</CardTitle>
 				<CardDescription className="text-fg-secondary text-sm">
-					Learn why deals are lost and spot recurring patterns
+					530 sales opportunities marked closed-lost, grouped by primary reason.
 				</CardDescription>
 			</CardHeader>
 

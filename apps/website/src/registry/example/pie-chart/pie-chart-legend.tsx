@@ -49,7 +49,7 @@ const chartData: ReasonSlice[] = [
 	},
 	{
 		key: "budget",
-		reason: "Budget Constrains",
+		reason: "Budget Constraints",
 		share: 12,
 		fill: "var(--color-budget)",
 	},
@@ -76,7 +76,7 @@ const chartConfig = {
 		color: "var(--color-primary-focus)",
 	},
 	budget: {
-		label: "Budget Constrains",
+		label: "Budget Constraints",
 		color: "var(--color-primary-accent)",
 	},
 } satisfies ChartConfig
@@ -119,13 +119,13 @@ function ReasonTooltip({
 
 export default function PieChartLegend() {
 	return (
-		<Card className="border-soft bg-bg flex w-full max-w-100 shrink-0 flex-col items-center gap-6 rounded-xl border p-5 shadow-none">
+		<Card className="border-soft bg-fill1 flex w-full max-w-100 shrink-0 flex-col items-center gap-6 rounded-xl border p-5 shadow-none">
 			<CardHeader className="flex w-full flex-col items-start gap-1 p-0">
 				<CardTitle className="text-fg text-base font-semibold">
-					Lost Deals Analysis
+					Closed-lost opportunity share
 				</CardTitle>
 				<CardDescription className="text-fg-secondary text-sm">
-					Learn why deals are lost and spot recurring patterns
+					Share of closed-lost sales opportunities by primary reason.
 				</CardDescription>
 			</CardHeader>
 

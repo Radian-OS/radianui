@@ -28,27 +28,27 @@ type SleepPoint = {
 
 const rangeData: Record<RangeKey, SleepPoint[]> = {
 	"1w": [
-		{ metric: "Duration", jake: 64, anna: 78 },
-		{ metric: "Deep Sleep", jake: 51, anna: 72 },
-		{ metric: "Consistent", jake: 62, anna: 60 },
-		{ metric: "REM Sleep", jake: 76, anna: 49 },
-		{ metric: "Latency", jake: 68, anna: 44 },
+		{ metric: "Sleep duration", jake: 64, anna: 78 },
+		{ metric: "Deep sleep", jake: 51, anna: 72 },
+		{ metric: "Schedule consistency", jake: 62, anna: 60 },
+		{ metric: "REM sleep", jake: 76, anna: 49 },
+		{ metric: "Sleep onset", jake: 68, anna: 44 },
 		{ metric: "Recovery", jake: 72, anna: 63 },
 	],
 	"30d": [
-		{ metric: "Duration", jake: 68, anna: 74 },
-		{ metric: "Deep Sleep", jake: 58, anna: 64 },
-		{ metric: "Consistent", jake: 65, anna: 57 },
-		{ metric: "REM Sleep", jake: 71, anna: 53 },
-		{ metric: "Latency", jake: 64, anna: 50 },
+		{ metric: "Sleep duration", jake: 68, anna: 74 },
+		{ metric: "Deep sleep", jake: 58, anna: 64 },
+		{ metric: "Schedule consistency", jake: 65, anna: 57 },
+		{ metric: "REM sleep", jake: 71, anna: 53 },
+		{ metric: "Sleep onset", jake: 64, anna: 50 },
 		{ metric: "Recovery", jake: 69, anna: 61 },
 	],
 	"90d": [
-		{ metric: "Duration", jake: 72, anna: 76 },
-		{ metric: "Deep Sleep", jake: 55, anna: 69 },
-		{ metric: "Consistent", jake: 67, anna: 59 },
-		{ metric: "REM Sleep", jake: 69, anna: 55 },
-		{ metric: "Latency", jake: 71, anna: 48 },
+		{ metric: "Sleep duration", jake: 72, anna: 76 },
+		{ metric: "Deep sleep", jake: 55, anna: 69 },
+		{ metric: "Schedule consistency", jake: 67, anna: 59 },
+		{ metric: "REM sleep", jake: 69, anna: 55 },
+		{ metric: "Sleep onset", jake: 71, anna: 48 },
 		{ metric: "Recovery", jake: 70, anna: 62 },
 	],
 }
@@ -115,7 +115,7 @@ function SleepTooltip({
 							</span>
 						</div>
 						<span className="text-fg text-xs font-medium tabular-nums">
-							{row.value}
+							{row.value}/100
 						</span>
 					</div>
 				))}
@@ -135,7 +135,9 @@ export default function RadarChartLine() {
 					<div className="bg-fill1 border-soft-alpha flex size-8 items-center justify-center rounded-lg border">
 						<Moon className="text-fg-secondary size-4" />
 					</div>
-					<span className="text-fg text-base font-semibold">Sleep quality</span>
+					<span className="text-fg text-base font-semibold">
+						Sleep quality scores
+					</span>
 				</div>
 
 				<Select

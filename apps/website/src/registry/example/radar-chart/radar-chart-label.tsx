@@ -26,39 +26,35 @@ type StatPoint = {
 
 const levelData: Record<LevelKey, StatPoint[]> = {
 	"24": [
-		{ stat: "Strength", value: 36 },
-		{ stat: "Agility", value: 64 },
-		{ stat: "Intellect", value: 48 },
-		{ stat: "Mana", value: 58 },
-		{ stat: "Charisma", value: 41 },
-		{ stat: "Endurance", value: 52 },
+		{ stat: "Communication", value: 36 },
+		{ stat: "Problem solving", value: 64 },
+		{ stat: "Technical skills", value: 48 },
+		{ stat: "Execution", value: 58 },
+		{ stat: "Collaboration", value: 41 },
+		{ stat: "Reliability", value: 52 },
 	],
 	"42": [
-		{ stat: "Strength", value: 48 },
-		{ stat: "Agility", value: 92 },
-		{ stat: "Intellect", value: 66 },
-		{ stat: "Mana", value: 85 },
-		{ stat: "Charisma", value: 54 },
-		{ stat: "Endurance", value: 71 },
+		{ stat: "Communication", value: 48 },
+		{ stat: "Problem solving", value: 92 },
+		{ stat: "Technical skills", value: 66 },
+		{ stat: "Execution", value: 85 },
+		{ stat: "Collaboration", value: 54 },
+		{ stat: "Reliability", value: 71 },
 	],
 	"60": [
-		{ stat: "Strength", value: 62 },
-		{ stat: "Agility", value: 98 },
-		{ stat: "Intellect", value: 79 },
-		{ stat: "Mana", value: 94 },
-		{ stat: "Charisma", value: 68 },
-		{ stat: "Endurance", value: 84 },
+		{ stat: "Communication", value: 62 },
+		{ stat: "Problem solving", value: 98 },
+		{ stat: "Technical skills", value: 79 },
+		{ stat: "Execution", value: 94 },
+		{ stat: "Collaboration", value: 68 },
+		{ stat: "Reliability", value: 84 },
 	],
 }
 
 const chartConfig = {
 	value: {
-		label: "Jake R.",
+		label: "Jordan R.",
 		color: "var(--color-primary)",
-	},
-	anna: {
-		label: "Anna M.",
-		color: "var(--color-primary-border)",
 	},
 } satisfies ChartConfig
 
@@ -96,7 +92,7 @@ function BuildTooltip({
 					</span>
 				</div>
 				<span className="text-fg text-xs font-medium tabular-nums">
-					{point.value}
+					{point.value}/100
 				</span>
 			</div>
 		</div>
@@ -110,7 +106,9 @@ export default function RadarChartLabel() {
 	return (
 		<Card className="border-soft bg-fill1 flex w-full max-w-md shrink-0 flex-col items-center gap-5 rounded-xl border shadow-none">
 			<CardHeader className="flex w-full flex-row items-center justify-between gap-4">
-				<span className="text-fg text-base font-semibold">Ranger build</span>
+				<span className="text-fg text-base font-semibold">
+					Employee competency profile
+				</span>
 
 				<Select
 					value={level}
@@ -119,9 +117,9 @@ export default function RadarChartLabel() {
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
-						<SelectItem value="24">Lv. 24</SelectItem>
-						<SelectItem value="42">Lv. 42</SelectItem>
-						<SelectItem value="60">Lv. 60</SelectItem>
+						<SelectItem value="24">Associate</SelectItem>
+						<SelectItem value="42">Mid-level</SelectItem>
+						<SelectItem value="60">Senior</SelectItem>
 					</SelectContent>
 				</Select>
 			</CardHeader>

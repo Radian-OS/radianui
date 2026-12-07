@@ -42,7 +42,7 @@ const shipments2026 = [
 	},
 	{
 		brand: "others",
-		label: "Others Brands",
+		label: "Other brands",
 		shipments: 320.8,
 		fill: "var(--color-primary-accent)",
 	},
@@ -75,7 +75,7 @@ const shipments2027 = [
 	},
 	{
 		brand: "others",
-		label: "Others Brands",
+		label: "Other brands",
 		shipments: 182.3,
 		fill: "var(--color-primary-accent)",
 	},
@@ -105,7 +105,7 @@ const chartConfig = {
 		color: "var(--color-primary-focus)",
 	},
 	others: {
-		label: "Others Brands",
+		label: "Other brands",
 		color: "var(--color-primary-accent)",
 	},
 } satisfies ChartConfig
@@ -115,18 +115,18 @@ const legendItems = [
 	{ key: "samsung", label: "Samsung", color: chartConfig.samsung.color },
 	{ key: "xiaomi", label: "Xiaomi", color: chartConfig.xiaomi.color },
 	{ key: "vivo", label: "Vivo", color: chartConfig.vivo.color },
-	{ key: "others", label: "Others Brands", color: chartConfig.others.color },
+	{ key: "others", label: "Other brands", color: chartConfig.others.color },
 ]
 
 export default function PieChartStacked() {
 	return (
-		<Card className="border-soft bg-bg flex w-full max-w-100 shrink-0 flex-col items-center gap-6 rounded-xl border p-5 shadow-none">
+		<Card className="border-soft bg-fill1 flex w-full max-w-100 shrink-0 flex-col items-center gap-6 rounded-xl border p-5 shadow-none">
 			<CardHeader className="flex w-full flex-col items-start gap-1 p-0">
 				<CardTitle className="text-fg text-base font-semibold">
-					Smartphone Market Share
+					Smartphone shipment share
 				</CardTitle>
 				<CardDescription className="text-fg-secondary text-sm">
-					Global shipments by brand, 2026 vs. 2027
+					Global shipments by brand: 2026 actual vs. 2027 forecast, in millions.
 				</CardDescription>
 			</CardHeader>
 
@@ -145,15 +145,12 @@ export default function PieChartStacked() {
 									label: string
 									shipments: number
 									fill: string
+									year: string
 								}
-								const year =
-									item.name === "y2026" || item.dataKey === "shipments"
-										? payload[0]?.payload?.year || "2027"
-										: "2027"
 								return (
 									<div className="border-soft bg-bg flex min-w-36 flex-col gap-1.5 rounded-lg border px-3 py-2 shadow-md">
 										<span className="text-fg-secondary text-xs font-medium">
-											{year}
+											{data.year === "2027" ? "2027 forecast" : "2026 actual"}
 										</span>
 										<div className="flex items-center justify-between gap-4">
 											<div className="flex items-center gap-2">

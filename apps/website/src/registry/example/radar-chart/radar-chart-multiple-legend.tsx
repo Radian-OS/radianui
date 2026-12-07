@@ -28,7 +28,7 @@ type CityPoint = {
 
 const seasonData: Record<SeasonKey, CityPoint[]> = {
 	spring: [
-		{ metric: "Cost", lisbon: 108, berlin: 122 },
+		{ metric: "Affordability", lisbon: 108, berlin: 122 },
 		{ metric: "Weather", lisbon: 98, berlin: 96 },
 		{ metric: "Nightlife", lisbon: 94, berlin: 110 },
 		{ metric: "Walkability", lisbon: 118, berlin: 88 },
@@ -36,7 +36,7 @@ const seasonData: Record<SeasonKey, CityPoint[]> = {
 		{ metric: "Safety", lisbon: 114, berlin: 102 },
 	],
 	summer: [
-		{ metric: "Cost", lisbon: 104, berlin: 128 },
+		{ metric: "Affordability", lisbon: 104, berlin: 128 },
 		{ metric: "Weather", lisbon: 92, berlin: 124 },
 		{ metric: "Nightlife", lisbon: 102, berlin: 100 },
 		{ metric: "Walkability", lisbon: 124, berlin: 82 },
@@ -44,7 +44,7 @@ const seasonData: Record<SeasonKey, CityPoint[]> = {
 		{ metric: "Safety", lisbon: 116, berlin: 104 },
 	],
 	winter: [
-		{ metric: "Cost", lisbon: 116, berlin: 126 },
+		{ metric: "Affordability", lisbon: 116, berlin: 126 },
 		{ metric: "Weather", lisbon: 104, berlin: 68 },
 		{ metric: "Nightlife", lisbon: 90, berlin: 114 },
 		{ metric: "Walkability", lisbon: 115, berlin: 84 },
@@ -115,7 +115,7 @@ function CityTooltip({
 							</span>
 						</div>
 						<span className="text-fg text-xs font-medium tabular-nums">
-							{row.value}
+							{row.value} index
 						</span>
 					</div>
 				))}
@@ -136,7 +136,7 @@ export default function RadarChartLegend() {
 						<MapPin className="text-fg-secondary size-4" />
 					</div>
 					<span className="text-fg text-base font-semibold">
-						City comparison
+						Travel index (100 = average)
 					</span>
 				</div>
 

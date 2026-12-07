@@ -28,26 +28,26 @@ const rangeData: Record<RangeKey, TraitPoint[]> = {
 	"7d": [
 		{ trait: "Aggression", jake: 68 },
 		{ trait: "Bluffing", jake: 58 },
-		{ trait: "Risk taker", jake: 61 },
-		{ trait: "Tilt", jake: 70 },
+		{ trait: "Risk control", jake: 61 },
+		{ trait: "Tilt control", jake: 70 },
 		{ trait: "Patience", jake: 64 },
-		{ trait: "Loss rate", jake: 66 },
+		{ trait: "Hand reading", jake: 66 },
 	],
 	"30d": [
 		{ trait: "Aggression", jake: 64 },
 		{ trait: "Bluffing", jake: 51 },
-		{ trait: "Risk taker", jake: 62 },
-		{ trait: "Tilt", jake: 76 },
+		{ trait: "Risk control", jake: 62 },
+		{ trait: "Tilt control", jake: 76 },
 		{ trait: "Patience", jake: 68 },
-		{ trait: "Loss rate", jake: 72 },
+		{ trait: "Hand reading", jake: 72 },
 	],
 	"90d": [
 		{ trait: "Aggression", jake: 71 },
 		{ trait: "Bluffing", jake: 55 },
-		{ trait: "Risk taker", jake: 66 },
-		{ trait: "Tilt", jake: 64 },
+		{ trait: "Risk control", jake: 66 },
+		{ trait: "Tilt control", jake: 64 },
 		{ trait: "Patience", jake: 73 },
-		{ trait: "Loss rate", jake: 68 },
+		{ trait: "Hand reading", jake: 68 },
 	],
 }
 
@@ -92,7 +92,7 @@ function PlaystyleTooltip({
 					</span>
 				</div>
 				<span className="text-fg text-xs font-medium tabular-nums">
-					{point.jake}
+					{point.jake}/100
 				</span>
 			</div>
 		</div>
@@ -106,7 +106,9 @@ export default function RadarChartGridCircle() {
 	return (
 		<Card className="border-soft bg-fill1 flex w-full max-w-md shrink-0 flex-col items-center gap-5 rounded-xl border shadow-none">
 			<CardHeader className="flex w-full flex-row items-center justify-between gap-4">
-				<span className="text-fg text-base font-semibold">Poker playstyle</span>
+				<span className="text-fg text-base font-semibold">
+					Poker player profile
+				</span>
 
 				<Select
 					value={range}

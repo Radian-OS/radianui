@@ -36,7 +36,7 @@ const axisOptions: Array<{ value: AxisMode; label: string }> = [
 
 const chartConfig = {
 	cashFlow: {
-		label: "Net Cash flow",
+		label: "Monthly revenue",
 		color: "var(--color-primary)",
 	},
 } satisfies ChartConfig
@@ -62,7 +62,7 @@ function CashFlowTooltip({
 	return (
 		<div className="border-soft bg-bg flex min-w-44 flex-col gap-1.5 rounded-xl border px-3 py-2.5 shadow-[0_4px_12px_0_rgba(25,24,27,0.08)]">
 			<span className="text-fg-secondary text-xs font-medium">
-				{point.month}, 2027
+				{point.month}, 2027 · year-over-year
 			</span>
 			<div className="flex items-center justify-between gap-4">
 				<div className="flex items-center gap-2">
@@ -86,15 +86,15 @@ export default function ChartAreaAxes() {
 	const [axisMode, setAxisMode] = React.useState<AxisMode>("both")
 
 	return (
-		<Card className="border-soft bg-bg flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+		<Card className="border-soft bg-fill1 flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
 				<div className="flex flex-col gap-1">
 					<div className="flex items-center gap-1.5 text-sm">
-						<span className="text-fg-secondary font-medium">Net Cash flow</span>
+						<span className="text-fg-secondary font-medium">Revenue</span>
 						<span className="text-fg-tertiary">2027</span>
 					</div>
 					<div className="flex items-baseline gap-2">
-						<span className="heading-5 text-fg tabular-nums">$26.9M</span>
+						<span className="heading-5 text-fg tabular-nums">$27.0M</span>
 						<span className="text-success-text inline-flex items-center gap-0.5 text-xs font-medium tabular-nums">
 							<ArrowUp className="size-3.5" />
 							+12%

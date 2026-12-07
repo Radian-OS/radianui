@@ -27,14 +27,14 @@ type DealSlice = {
 
 const chartConfig = {
 	amount: {
-		label: "Deals",
+		label: "Closed deal value",
 	},
 	acme: {
 		label: "Acme Capital",
 		color: "var(--color-primary)",
 	},
 	market: {
-		label: "Market Share",
+		label: "Northstar Markets",
 		color: "var(--color-primary-hover)",
 	},
 	radian: {
@@ -42,7 +42,7 @@ const chartConfig = {
 		color: "var(--color-primary-border)",
 	},
 	mark: {
-		label: "Mark Inc.",
+		label: "Meridian Group",
 		color: "var(--color-primary-accent)",
 	},
 } satisfies ChartConfig
@@ -58,7 +58,7 @@ const rangeData: Record<RangeKey, DealSlice[]> = {
 		},
 		{
 			key: "market",
-			company: "Market Share",
+			company: "Northstar Markets",
 			amount: 3.4,
 			share: 29,
 			fill: "var(--color-market)",
@@ -72,8 +72,8 @@ const rangeData: Record<RangeKey, DealSlice[]> = {
 		},
 		{
 			key: "mark",
-			company: "Mark Inc.",
-			amount: 2.1,
+			company: "Meridian Group",
+			amount: 2.0,
 			share: 17,
 			fill: "var(--color-mark)",
 		},
@@ -88,7 +88,7 @@ const rangeData: Record<RangeKey, DealSlice[]> = {
 		},
 		{
 			key: "market",
-			company: "Market Share",
+			company: "Northstar Markets",
 			amount: 12.1,
 			share: 28,
 			fill: "var(--color-market)",
@@ -102,7 +102,7 @@ const rangeData: Record<RangeKey, DealSlice[]> = {
 		},
 		{
 			key: "mark",
-			company: "Mark Inc.",
+			company: "Meridian Group",
 			amount: 6,
 			share: 14,
 			fill: "var(--color-mark)",
@@ -118,7 +118,7 @@ const rangeData: Record<RangeKey, DealSlice[]> = {
 		},
 		{
 			key: "market",
-			company: "Market Share",
+			company: "Northstar Markets",
 			amount: 49.8,
 			share: 30,
 			fill: "var(--color-market)",
@@ -132,7 +132,7 @@ const rangeData: Record<RangeKey, DealSlice[]> = {
 		},
 		{
 			key: "mark",
-			company: "Mark Inc.",
+			company: "Meridian Group",
 			amount: 23.3,
 			share: 14,
 			fill: "var(--color-mark)",
@@ -170,7 +170,7 @@ function DealTooltip({
 				</span>
 			</div>
 			<span className="text-fg text-xs font-medium whitespace-nowrap tabular-nums">
-				${slice.amount.toFixed(1)} M
+				${slice.amount.toFixed(1)}M
 			</span>
 		</div>
 	)
@@ -179,16 +179,16 @@ function DealTooltip({
 export default function DonutChartPreview() {
 	const [range, setRange] = React.useState<RangeKey>("Day")
 	const data = rangeData[range]
-	const totalInflow = React.useMemo(
+	const totalDealValue = React.useMemo(
 		() => data.reduce((acc, item) => acc + item.amount, 0),
 		[data]
 	)
 
 	return (
-		<Card className="border-soft bg-bg flex w-full max-w-[480px] shrink-0 flex-col items-start gap-5 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
-			<CardHeader className="flex w-full flex-row items-center justify-between gap-4 p-0">
+		<Card className="border-soft bg-fill1 flex w-full max-w-120 shrink-0 flex-col items-start gap-5 rounded-xl border shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+			<CardHeader className="flex w-full flex-row items-center justify-between gap-4">
 				<span className="text-fg text-base font-semibold">
-					Deals by Company
+					Closed deal value by company
 				</span>
 
 				<Tabs
@@ -209,7 +209,7 @@ export default function DonutChartPreview() {
 
 			<Divider className="border-soft h-0 border-t border-dashed bg-transparent" />
 
-			<CardContent className="flex w-full flex-col items-center gap-6 p-0 sm:flex-row">
+			<CardContent className="flex w-full flex-col items-center gap-6 sm:flex-row">
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 160, height: 160 }}
@@ -244,13 +244,13 @@ export default function DonutChartPreview() {
 													x={viewBox.cx}
 													y={(viewBox.cy || 0) - 4}
 													className="fill-fg text-lg font-semibold tabular-nums">
-													${totalInflow.toFixed(1)}M
+													${totalDealValue.toFixed(1)}M
 												</tspan>
 												<tspan
 													x={viewBox.cx}
 													y={(viewBox.cy || 0) + 14}
 													className="fill-fg-tertiary text-[11px]">
-													Total Inflow
+													Closed deal value
 												</tspan>
 											</text>
 										)
@@ -280,7 +280,7 @@ export default function DonutChartPreview() {
 								</div>
 								<div className="flex shrink-0 items-center gap-3">
 									<span className="text-fg text-sm font-medium tabular-nums">
-										${item.amount.toFixed(1)} M
+										${item.amount.toFixed(1)}M
 									</span>
 									<span className="text-fg-tertiary w-8 text-right text-sm tabular-nums">
 										{item.share}%
@@ -294,7 +294,7 @@ export default function DonutChartPreview() {
 
 			<Divider className="border-soft h-0 border-t border-dashed bg-transparent" />
 
-			<CardFooter className="w-full p-0">
+			<CardFooter className="w-full">
 				<Button variant="soft" color="primary" className="w-full">
 					View Full Report
 					<ArrowRight />

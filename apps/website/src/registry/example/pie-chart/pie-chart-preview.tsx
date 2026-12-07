@@ -34,7 +34,7 @@ const chartData: ReasonSlice[] = [
 	},
 	{
 		key: "budget",
-		reason: "Budget",
+		reason: "Budget constraints",
 		share: 28,
 		fill: "var(--color-budget)",
 	},
@@ -67,7 +67,7 @@ const chartConfig = {
 		color: "var(--color-primary)",
 	},
 	budget: {
-		label: "Budget",
+		label: "Budget constraints",
 		color: "var(--color-primary-hover)",
 	},
 	competitor: {
@@ -122,17 +122,17 @@ function ReasonTooltip({
 
 export default function PieChartPreview() {
 	return (
-		<Card className="border-soft bg-bg flex w-full max-w-100 shrink-0 flex-col items-center gap-6 rounded-xl border p-5 shadow-none">
-			<CardHeader className="flex w-full flex-col items-start gap-1 p-0">
+		<Card className="border-soft bg-fill1 flex w-full max-w-100 shrink-0 flex-col items-center gap-6 rounded-xl border shadow-none">
+			<CardHeader className="flex w-full flex-col items-start gap-1">
 				<CardTitle className="text-fg text-base font-semibold">
-					Lost Deals Analysis
+					Closed-lost opportunity share
 				</CardTitle>
 				<CardDescription className="text-fg-secondary text-sm">
-					Learn why deals are lost and spot recurring patterns
+					Share of closed-lost sales opportunities by primary reason.
 				</CardDescription>
 			</CardHeader>
 
-			<CardContent className="flex w-full items-center justify-center p-0">
+			<CardContent className="flex w-full items-center justify-center">
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 176, height: 176 }}
@@ -157,7 +157,7 @@ export default function PieChartPreview() {
 
 			<Divider className="border-soft h-0 border-t border-dashed bg-transparent" />
 
-			<CardFooter className="w-full p-0">
+			<CardFooter className="w-full">
 				<Button variant="soft" color="primary" className="w-full">
 					View Full Report
 					<ArrowRight />

@@ -33,13 +33,13 @@ const rangeMeta: Record<
 	{ total: string; delta: string; start: number; end: number }
 > = {
 	"3M": { total: "$7.4M", delta: "+16%", start: 9, end: 12 },
-	"6M": { total: "$26.9M", delta: "+12%", start: 3, end: 9 },
-	"12M": { total: "$48.4M", delta: "+14%", start: 0, end: 12 },
+	"6M": { total: "$10.6M", delta: "+12%", start: 3, end: 9 },
+	"12M": { total: "$24.9M", delta: "+14%", start: 0, end: 12 },
 }
 
 const chartConfig = {
 	cashFlow: {
-		label: "Net Cash flow",
+		label: "Monthly revenue",
 		color: "var(--color-primary)",
 	},
 } satisfies ChartConfig
@@ -66,7 +66,7 @@ function CashFlowTooltip({
 	return (
 		<div className="border-soft bg-bg flex min-w-44 flex-col gap-1.5 rounded-xl border px-3 py-2.5 shadow-[0_4px_12px_0_rgba(25,24,27,0.08)]">
 			<span className="text-fg-secondary text-xs font-medium">
-				{point.month}, 2027
+				{point.month}, 2027 · year-over-year
 			</span>
 			<div className="flex items-center justify-between gap-4">
 				<div className="flex items-center gap-2">
@@ -92,11 +92,11 @@ export default function LineChartStep() {
 	const data = React.useMemo(() => fullYearData.slice(start, end), [start, end])
 
 	return (
-		<Card className="border-soft bg-bg flex h-[320px] w-full max-w-[540px] shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+		<Card className="border-soft bg-fill1 flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
 				<div className="flex flex-col gap-1">
 					<div className="flex items-center gap-1.5 text-sm">
-						<span className="text-fg-secondary font-medium">Net Cash flow</span>
+						<span className="text-fg-secondary font-medium">Revenue</span>
 						<span className="text-fg-tertiary">2027</span>
 					</div>
 					<div className="flex items-baseline gap-2">

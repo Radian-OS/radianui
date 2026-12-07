@@ -30,7 +30,7 @@ const rangeData: Record<
 	}
 > = {
 	"1W": {
-		total: "9,010",
+		total: "7,426",
 		delta: "+4.1%",
 		domain: [0, 2000],
 		ticks: [0, 500, 1000, 1500, 2000],
@@ -74,7 +74,7 @@ const rangeData: Record<
 
 const chartConfig = {
 	signups: {
-		label: "New signups",
+		label: "New account signups",
 		color: "var(--color-primary-border)",
 	},
 } satisfies ChartConfig
@@ -113,7 +113,7 @@ function SignupsTooltip({
 	return (
 		<div className="border-soft bg-bg flex min-w-44 flex-col gap-1.5 rounded-xl border px-3 py-2.5 shadow-[0_4px_12px_0_rgba(25,24,27,0.08)]">
 			<span className="text-fg-secondary text-xs font-medium">
-				{point.label} 2026
+				{point.label} 2027
 			</span>
 			<div className="flex items-center justify-between gap-4">
 				<div className="flex items-center gap-2">
@@ -138,11 +138,13 @@ export default function BarChartLabel() {
 	const { total, delta, domain, ticks, data } = rangeData[range]
 
 	return (
-		<Card className="border-soft bg-bg flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+		<Card className="border-soft bg-fill1 flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
 				<div className="flex flex-col gap-1">
 					<div className="flex items-center gap-1.5 text-sm">
-						<span className="text-fg-secondary font-medium">New signups</span>
+						<span className="text-fg-secondary font-medium">
+							New account signups
+						</span>
 						<span className="text-fg-tertiary">2027</span>
 					</div>
 					<div className="flex items-baseline gap-2">

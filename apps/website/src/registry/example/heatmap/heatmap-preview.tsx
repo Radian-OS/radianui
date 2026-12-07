@@ -15,6 +15,7 @@ import {
 	ChartTooltip,
 } from "@/registry/ui/chart"
 import { cn } from "@/lib/utils"
+import { Divider } from "@/registry/ui/divider"
 
 type HeatmapLevel = 0 | 1 | 2 | 3 | 4
 
@@ -23,12 +24,12 @@ type HeatmapPoint = {
 	dayIndex: number
 	hour: string
 	hourIndex: number
-	calls: number
+	requests: number
 	level: HeatmapLevel
 }
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-const HOURS = ["12 AM", "2 AM", "4 AM", "6 AM", "8 AM", "10 AM", "12 PM"]
+const HOURS = ["12 AM", "4 AM", "8 AM", "12 PM", "4 PM", "8 PM", "11 PM"]
 
 const LEVEL_COLORS: Record<HeatmapLevel, string> = {
 	0: "var(--color-primary-accent)",
@@ -38,7 +39,7 @@ const LEVEL_COLORS: Record<HeatmapLevel, string> = {
 	4: "var(--color-primary)",
 }
 
-// Rows correspond to HOURS (top to bottom: 12 AM .. 12 PM), columns to DAYS (Sun .. Sat)
+// Rows correspond to HOURS (top to bottom: midnight through late evening), columns to DAYS (Sun .. Sat)
 const PATTERN: HeatmapLevel[][] = [
 	[4, 0, 2, 4, 0, 2, 0],
 	[0, 0, 2, 1, 0, 0, 2],
@@ -52,33 +53,31 @@ const PATTERN: HeatmapLevel[][] = [
 const heatmapData: HeatmapPoint[] = HOURS.flatMap((hour, hIndex) =>
 	DAYS.map((day, dIndex) => {
 		const level = PATTERN[hIndex][dIndex]
-		const calls =
-			day === "Mon" && hour === "6 AM"
-				? 132
-				: level === 4
-					? 340 + ((dIndex * 19 + hIndex * 11) % 60)
-					: level === 3
-						? 240 + ((dIndex * 17 + hIndex * 13) % 50)
-						: level === 2
-							? 160 + ((dIndex * 13 + hIndex * 7) % 45)
-							: level === 1
-								? 110 + ((dIndex * 11 + hIndex * 5) % 35)
-								: 18 + ((dIndex * 7 + hIndex * 3) % 25)
+		const requests =
+			level === 4
+				? 340 + ((dIndex * 19 + hIndex * 11) % 60)
+				: level === 3
+					? 240 + ((dIndex * 17 + hIndex * 13) % 50)
+					: level === 2
+						? 160 + ((dIndex * 13 + hIndex * 7) % 45)
+						: level === 1
+							? 110 + ((dIndex * 11 + hIndex * 5) % 35)
+							: 18 + ((dIndex * 7 + hIndex * 3) % 25)
 
 		return {
 			day,
 			dayIndex: dIndex,
 			hour,
 			hourIndex: HOURS.length - 1 - hIndex,
-			calls,
+			requests,
 			level,
 		}
 	})
 )
 
 const chartConfig = {
-	calls: {
-		label: "Calls",
+	requests: {
+		label: "API requests",
 		color: "var(--color-primary)",
 	},
 } satisfies ChartConfig
@@ -111,17 +110,17 @@ function renderHeatmapCell(props: {
 
 export default function HeatmapPreview() {
 	return (
-		<Card className="border-soft bg-bg flex w-full max-w-133 shrink-0 flex-col gap-5 rounded-xl border p-5 shadow-none">
-			<CardHeader className="border-soft flex w-full flex-col items-start gap-1 border-b p-0 pb-4">
-				<CardTitle className="text-fg text-base font-semibold">
-					Customer Activity
+		<Card className="border-soft bg-fill1 flex w-full max-w-135 shrink-0 flex-col gap-5 rounded-xl border shadow-none">
+			<CardHeader className="flex w-full flex-col items-start gap-1 pb-4">
+				<CardTitle className="text-base font-semibold">
+					API request volume
 				</CardTitle>
 				<CardDescription className="text-fg-secondary text-sm">
-					See when customers are most active throughout the week.
+					Requests by day and time throughout the day.
 				</CardDescription>
 			</CardHeader>
-
-			<CardContent className="w-full p-0">
+			<Divider />
+			<CardContent className="w-full">
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 492, height: 224 }}
@@ -178,7 +177,7 @@ export default function HeatmapPreview() {
 												style={{ backgroundColor: LEVEL_COLORS[data.level] }}
 											/>
 											<span className="text-fg text-xs font-medium tabular-nums">
-												{data.calls} Calls
+												{data.requests.toLocaleString()} requests
 											</span>
 										</div>
 									</div>
@@ -193,8 +192,8 @@ export default function HeatmapPreview() {
 					</ScatterChart>
 				</ChartContainer>
 			</CardContent>
-
-			<CardFooter className="border-soft flex w-full items-center justify-start gap-2 border-t p-0 pt-4">
+			<Divider />
+			<CardFooter className="flex w-full items-center justify-start gap-2">
 				<span className="text-fg-secondary text-xs">Less Activity</span>
 				<div className="flex items-center gap-1.5">
 					{([0, 1, 2, 3, 4] as HeatmapLevel[]).map((level) => (

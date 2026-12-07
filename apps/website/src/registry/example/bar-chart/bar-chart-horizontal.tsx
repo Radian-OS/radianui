@@ -30,7 +30,7 @@ const rangeData: Record<
 	}
 > = {
 	"1W": {
-		total: "129.9k",
+		total: "230k",
 		delta: "+15.8%",
 		domain: [0, 100000],
 		ticks: [0, 20000, 40000, 60000, 80000, 100000],
@@ -43,7 +43,7 @@ const rangeData: Record<
 		],
 	},
 	"1M": {
-		total: "542.6k",
+		total: "708k",
 		delta: "+18.4%",
 		domain: [0, 250000],
 		ticks: [0, 50000, 100000, 150000, 200000, 250000],
@@ -56,7 +56,7 @@ const rangeData: Record<
 		],
 	},
 	"6M": {
-		total: "3.18M",
+		total: "3.42M",
 		delta: "+24.1%",
 		domain: [0, 1000000],
 		ticks: [0, 200000, 400000, 600000, 800000, 1000000],
@@ -72,7 +72,7 @@ const rangeData: Record<
 
 const chartConfig = {
 	traffic: {
-		label: "Traffic",
+		label: "Website sessions",
 		color: "var(--color-primary-border)",
 	},
 } satisfies ChartConfig
@@ -104,7 +104,7 @@ function ChannelTooltip({
 	return (
 		<div className="border-soft bg-bg flex min-w-44 flex-col gap-1.5 rounded-xl border px-3 py-2.5 shadow-[0_4px_12px_0_rgba(25,24,27,0.08)]">
 			<span className="text-fg-secondary text-xs font-medium">
-				{point.channel} 2027
+				{point.channel} sessions · 2027
 			</span>
 			<div className="flex items-center justify-between gap-4">
 				<div className="flex items-center gap-2">
@@ -129,12 +129,12 @@ export default function BarChartHorizontal() {
 	const { total, delta, domain, ticks, data } = rangeData[range]
 
 	return (
-		<Card className="border-soft bg-bg flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+		<Card className="border-soft bg-fill1 flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
 				<div className="flex flex-col gap-1">
 					<div className="flex items-center gap-1.5 text-sm">
 						<span className="text-fg-secondary font-medium">
-							Traffic by channel
+							Website sessions by channel
 						</span>
 						<span className="text-fg-tertiary">2027</span>
 					</div>

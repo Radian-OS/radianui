@@ -118,11 +118,11 @@ const chartData = rawData.map((item) => ({
 
 const chartConfig = {
 	recurring: {
-		label: "Recurring",
+		label: "Subscriptions",
 		color: "var(--color-primary)",
 	},
 	oneTime: {
-		label: "One-time",
+		label: "Services",
 		color: "var(--color-primary-border)",
 	},
 } satisfies ChartConfig
@@ -161,7 +161,7 @@ function RevenueTooltip({
 	return (
 		<div className="border-soft bg-bg flex min-w-44 flex-col gap-1.5 rounded-xl border px-3 py-2.5 shadow-[0_4px_12px_0_rgba(25,24,27,0.08)]">
 			<span className="text-fg-secondary text-xs font-medium">
-				{point.month} 2026
+				{point.month} 2027
 			</span>
 			<div className="flex flex-col gap-1">
 				{rows.map((row, index) => (
@@ -187,14 +187,14 @@ function RevenueTooltip({
 
 export default function AreaChartStackedLegend() {
 	return (
-		<Card className="border-soft bg-bg flex h-[360px] w-full max-w-[540px] shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+		<Card className="border-soft bg-fill1 flex h-90 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
 				<div className="flex flex-col gap-1">
 					<span className="text-fg-secondary text-sm font-medium">
-						Recurring vs one time
+						Subscription vs services revenue
 					</span>
 					<div className="flex items-baseline gap-2">
-						<span className="heading-5 text-fg tabular-nums">$99.4M</span>
+						<span className="heading-5 text-fg tabular-nums">$154.0M</span>
 						<span className="text-success-text inline-flex items-center gap-0.5 text-xs font-medium tabular-nums">
 							<ArrowUp className="size-3.5" />
 							+12.8%

@@ -29,26 +29,26 @@ const rangeData: Record<RangeKey, TraitPoint[]> = {
 	"7d": [
 		{ trait: "Aggression", jake: 68, anna: 74 },
 		{ trait: "Bluffing", jake: 58, anna: 64 },
-		{ trait: "Risk taker", jake: 61, anna: 55 },
-		{ trait: "Tilt", jake: 70, anna: 48 },
+		{ trait: "Risk control", jake: 61, anna: 55 },
+		{ trait: "Tilt control", jake: 70, anna: 48 },
 		{ trait: "Patience", jake: 64, anna: 52 },
-		{ trait: "Loss rate", jake: 66, anna: 59 },
+		{ trait: "Hand reading", jake: 66, anna: 59 },
 	],
 	"30d": [
 		{ trait: "Aggression", jake: 64, anna: 78 },
 		{ trait: "Bluffing", jake: 51, anna: 72 },
-		{ trait: "Risk taker", jake: 62, anna: 60 },
-		{ trait: "Tilt", jake: 76, anna: 49 },
+		{ trait: "Risk control", jake: 62, anna: 60 },
+		{ trait: "Tilt control", jake: 76, anna: 49 },
 		{ trait: "Patience", jake: 68, anna: 44 },
-		{ trait: "Loss rate", jake: 72, anna: 63 },
+		{ trait: "Hand reading", jake: 72, anna: 63 },
 	],
 	"90d": [
 		{ trait: "Aggression", jake: 71, anna: 75 },
 		{ trait: "Bluffing", jake: 55, anna: 69 },
-		{ trait: "Risk taker", jake: 66, anna: 58 },
-		{ trait: "Tilt", jake: 64, anna: 53 },
+		{ trait: "Risk control", jake: 66, anna: 58 },
+		{ trait: "Tilt control", jake: 64, anna: 53 },
 		{ trait: "Patience", jake: 73, anna: 47 },
-		{ trait: "Loss rate", jake: 68, anna: 61 },
+		{ trait: "Hand reading", jake: 68, anna: 61 },
 	],
 }
 
@@ -114,7 +114,7 @@ function PlaystyleTooltip({
 							</span>
 						</div>
 						<span className="text-fg text-xs font-medium tabular-nums">
-							{row.value}
+							{row.value}/100
 						</span>
 					</div>
 				))}
@@ -130,7 +130,9 @@ export default function RadarChartPreview() {
 	return (
 		<Card className="border-soft bg-fill1 flex w-full max-w-md shrink-0 flex-col items-center gap-5 rounded-xl border shadow-none">
 			<CardHeader className="flex w-full flex-row items-center justify-between gap-4">
-				<span className="text-fg text-base font-semibold">Poker playstyle</span>
+				<span className="text-fg text-base font-semibold">
+					Poker player profile
+				</span>
 
 				<Select
 					value={range}

@@ -1,12 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { Box } from "lucide-react"
 import { Scatter, ScatterChart, XAxis, YAxis } from "recharts"
-import { Button } from "@/registry/ui/button"
 import {
 	Card,
-	CardAction,
 	CardContent,
 	CardDescription,
 	CardHeader,
@@ -28,7 +25,7 @@ type ContributionPoint = {
 }
 
 const MONTH_TICKS = [0, 5, 9, 13, 18, 22, 26, 31, 35, 39, 44, 48]
-const WEEKS_TO_SHOW = 30
+const WEEKS_TO_SHOW = 52
 const MONTH_NAMES: Record<number, string> = {
 	0: "Jan",
 	5: "Feb",
@@ -54,7 +51,6 @@ const LEVEL_COLORS = [
 
 function generateContributions(): ContributionPoint[] {
 	const values: ContributionPoint[] = []
-	const baseDate = new Date("2026-01-01")
 
 	const highSpots = new Set([
 		"3-1",
@@ -167,8 +163,7 @@ function generateContributions(): ContributionPoint[] {
 	for (let w = 0; w < WEEKS_TO_SHOW; w++) {
 		for (let d = 0; d < 7; d++) {
 			const dayOffset = w * 7 + d
-			const currentDate = new Date(baseDate)
-			currentDate.setDate(baseDate.getDate() + dayOffset)
+			const currentDate = new Date(Date.UTC(2026, 0, 4 + dayOffset))
 			const dateStr = currentDate.toISOString().split("T")[0]
 
 			const key = `${w}-${d}`
@@ -232,21 +227,26 @@ const renderContributionCell = (props: any) => {
 
 export default function ContributionsCardPreview() {
 	const data = React.useMemo(() => generateContributions(), [])
+	const totalContributions = React.useMemo(
+		() => data.reduce((total, point) => total + point.count, 0),
+		[data]
+	)
 
 	return (
-		<Card className="border-soft bg-bg w-full max-w-[640px] flex-col items-start gap-2 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+		<Card className="border-soft bg-fill1 w-full max-w-160 flex-col items-start gap-2 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="grid w-full grid-cols-[1fr_auto] items-center gap-2 p-0">
 				<div className="flex flex-col gap-1">
-					<CardTitle>Activity</CardTitle>
+					<CardTitle>Code contributions</CardTitle>
 					<CardDescription>
-						246 Contributions to project in the last year
+						{totalContributions.toLocaleString()} code contributions in the last
+						year
 					</CardDescription>
 				</div>
-				<CardAction className="row-span-1">
+				{/* <CardAction className="row-span-1">
 					<Button variant="outline" color="neutral" size="sm" className="gap-2">
 						Button Label <Box className="size-4" />
 					</Button>
-				</CardAction>
+				</CardAction> */}
 			</CardHeader>
 			<CardContent className="w-full p-0">
 				<ChartContainer

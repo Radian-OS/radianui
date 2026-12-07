@@ -53,7 +53,7 @@ const rangeData: Record<RangeKey, TraitPoint[]> = {
 
 const chartConfig = {
 	jake: {
-		label: "Jake R.",
+		label: "Performance score",
 		color: "var(--color-primary)",
 	},
 } satisfies ChartConfig
@@ -92,7 +92,7 @@ function PlaystyleTooltip({
 					</span>
 				</div>
 				<span className="text-fg text-xs font-medium tabular-nums">
-					{point.jake}
+					{point.jake}/100
 				</span>
 			</div>
 		</div>
@@ -106,7 +106,9 @@ export default function RadarChartDot() {
 	return (
 		<Card className="border-soft bg-fill1 flex w-full max-w-md shrink-0 flex-col items-center gap-5 rounded-xl border shadow-none">
 			<CardHeader className="flex w-full flex-row items-center justify-between gap-4">
-				<span className="text-fg text-base font-semibold">Visitors</span>
+				<span className="text-fg text-base font-semibold">
+					Browser performance scores
+				</span>
 
 				<Select
 					value={range}
