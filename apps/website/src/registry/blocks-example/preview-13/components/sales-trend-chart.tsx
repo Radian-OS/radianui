@@ -325,7 +325,7 @@ export function SalesTrendChart() {
 
 			{/* Inner White Box Container */}
 			<CardContent className="flex min-w-0 flex-1 flex-col p-0">
-				<Card className="bg-elevation-level1 dark:bg-elevation-level2 border-border/60 flex min-w-0 flex-1 flex-col gap-7 border p-4 shadow-none">
+				<Card className="bg-elevation-level2 border-border/60 flex min-w-0 flex-1 flex-col gap-7 border p-4 shadow-none">
 					{/* Subheader: Revenue, Legend & Capsule Tabs */}
 					<CardHeader className="flex flex-wrap items-center justify-between gap-3 p-0">
 						{/* Left: Total Revenue */}

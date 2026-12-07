@@ -202,7 +202,7 @@ export function RecentTransactionsTable() {
 			</div>
 
 			{/* Inner White Box Table Container */}
-			<Card className="bg-elevation-level1 dark:bg-elevation-level2 border-border/60 min-w-0 [scrollbar-width:none] overflow-x-auto border p-1 shadow-none [-ms-overflow-style:none] sm:p-1.5 [&::-webkit-scrollbar]:hidden">
+			<Card className="bg-elevation-level2 border-border/60 min-w-0 [scrollbar-width:none] overflow-x-auto border p-1 shadow-none [-ms-overflow-style:none] sm:p-1.5 [&::-webkit-scrollbar]:hidden">
 				<Table>
 					<TableHeader>
 						<TableRow className="border-border/60 border-b hover:bg-transparent">

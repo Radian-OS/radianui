@@ -2191,7 +2191,7 @@ export default function Preview14Page() {
 											exit={{ opacity: 0, y: -4 }}
 											transition={{ duration: 0.18 }}
 											className="flex justify-end">
-											<Card className="border-border-soft bg-elevation-level1 dark:bg-elevation-level2 ms-auto me-0 w-fit max-w-[85%] border px-3 py-[11px] text-sm leading-relaxed shadow-xs sm:max-w-[70%] lg:max-w-[50%]">
+											<Card className="border-border-soft bg-elevation-level2 ms-auto me-0 w-fit max-w-[85%] border px-3 py-[11px] text-sm leading-relaxed shadow-xs sm:max-w-[70%] lg:max-w-[50%]">
 												<span className="text-fg">{activeThread.prompt}</span>
 											</Card>
 										</motion.div>
@@ -2220,7 +2220,7 @@ export default function Preview14Page() {
 													{activeThread.reply}
 												</p>
 
-												<Card className="border-border-soft bg-elevation-level1 dark:bg-elevation-level2 w-full min-w-0 gap-0 overflow-hidden border p-0 shadow-xs">
+												<Card className="border-border-soft bg-elevation-level2 w-full min-w-0 gap-0 overflow-hidden border p-0 shadow-xs">
 													{/* File Card Header */}
 													<div className="border-border flex h-9 items-center justify-between gap-3 border-b px-2.5">
 														<div className="flex min-w-0 items-center gap-2">
@@ -2401,7 +2401,7 @@ export default function Preview14Page() {
 												msg.role === "user" ? "justify-end" : "justify-start"
 											)}>
 											{msg.role === "user" ? (
-												<Card className="border-border-soft bg-elevation-level1 dark:bg-elevation-level2 max-w-lg border px-4 py-3 text-sm shadow-xs">
+												<Card className="border-border-soft bg-elevation-level2 max-w-lg border px-4 py-3 text-sm shadow-xs">
 													<span className="text-fg">{msg.text}</span>
 												</Card>
 											) : (
@@ -2428,7 +2428,7 @@ export default function Preview14Page() {
 
 						{/* Bottom Composer & Repo Status Strip */}
 						<div className="w-full shrink-0 px-3 pt-1 pb-3">
-							<Card className="border-border-soft bg-elevation-level1 dark:bg-elevation-level2 relative gap-2 overflow-hidden border p-1.5 shadow-none">
+							<Card className="border-border-soft bg-elevation-level2 relative gap-2 overflow-hidden border p-1.5 shadow-none">
 								<AnimatePresence>
 									{isThinking && (
 										<motion.svg
