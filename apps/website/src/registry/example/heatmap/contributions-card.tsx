@@ -1,9 +1,12 @@
 "use client"
 
 import * as React from "react"
+import { Box } from "lucide-react"
 import { Scatter, ScatterChart, XAxis, YAxis } from "recharts"
+import { Button } from "@/registry/ui/button"
 import {
 	Card,
+	CardAction,
 	CardContent,
 	CardDescription,
 	CardHeader,
@@ -25,7 +28,7 @@ type ContributionPoint = {
 }
 
 const MONTH_TICKS = [0, 5, 9, 13, 18, 22, 26, 31, 35, 39, 44, 48]
-const WEEKS_TO_SHOW = 52
+const WEEKS_TO_SHOW = 30
 const MONTH_NAMES: Record<number, string> = {
 	0: "Jan",
 	5: "Feb",
@@ -51,6 +54,7 @@ const LEVEL_COLORS = [
 
 function generateContributions(): ContributionPoint[] {
 	const values: ContributionPoint[] = []
+	const baseDate = new Date("2026-01-01")
 
 	const highSpots = new Set([
 		"3-1",
@@ -163,7 +167,8 @@ function generateContributions(): ContributionPoint[] {
 	for (let w = 0; w < WEEKS_TO_SHOW; w++) {
 		for (let d = 0; d < 7; d++) {
 			const dayOffset = w * 7 + d
-			const currentDate = new Date(Date.UTC(2026, 0, 4 + dayOffset))
+			const currentDate = new Date(baseDate)
+			currentDate.setDate(baseDate.getDate() + dayOffset)
 			const dateStr = currentDate.toISOString().split("T")[0]
 
 			const key = `${w}-${d}`
@@ -231,10 +236,9 @@ export default function ContributionsCardPreview() {
 		() => data.reduce((total, point) => total + point.count, 0),
 		[data]
 	)
-
 	return (
-		<Card className="border-soft bg-fill1 w-full max-w-160 flex-col items-start gap-2 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
-			<CardHeader className="grid w-full grid-cols-[1fr_auto] items-center gap-2 p-0">
+		<Card className="border-soft bg-fill1 w-full max-w-160 flex-col items-start gap-2 rounded-xl border shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+			<CardHeader className="grid w-full grid-cols-[1fr_auto] items-center gap-2">
 				<div className="flex flex-col gap-1">
 					<CardTitle>Code contributions</CardTitle>
 					<CardDescription>
@@ -248,7 +252,7 @@ export default function ContributionsCardPreview() {
 					</Button>
 				</CardAction> */}
 			</CardHeader>
-			<CardContent className="w-full p-0">
+			<CardContent className="w-full">
 				<ChartContainer
 					config={chartConfig}
 					className="aspect-auto h-48 w-full">
