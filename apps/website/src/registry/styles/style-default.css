@@ -1124,7 +1124,7 @@
 	}
 
 	.cn-input-sm {
-		@apply rounded-control-md px-2 text-sm;
+		@apply rounded-control-md px-1.5 text-sm;
 	}
 
 	.cn-input-md {
@@ -1154,7 +1154,7 @@
 	}
 
 	.cn-input-addon-sm {
-		@apply rounded-md px-2 text-sm;
+		@apply rounded-md px-1.5 text-sm;
 	}
 
 	.cn-input-addon-md {
@@ -1183,15 +1183,15 @@
 	}
 
 	.cn-input-wrapper-sm {
-		@apply gap-2;
+		@apply gap-1.5;
 	}
 
 	.cn-input-wrapper-md {
-		@apply gap-2;
+		@apply gap-1.5;
 	}
 
 	.cn-input-wrapper-lg {
-		@apply gap-2;
+		@apply gap-1.5;
 	}
 
 	.cn-input-wrapper-xl {
@@ -1293,7 +1293,7 @@
 	}
 
 	.cn-select-trigger-sm {
-		@apply rounded-control-md h-8 px-2 py-1.5 text-sm;
+		@apply rounded-control-md h-8 px-1.5 py-1.5 text-sm;
 	}
 
 	.cn-select-trigger-md {

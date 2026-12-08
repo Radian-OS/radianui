@@ -20,9 +20,9 @@ const inputVariants = cva(
 		variants: {
 			size: {
 				xs: "h-7 rounded-none px-3 text-[13px] file:me-1.5 file:pe-1.5",
-				sm: "h-8 rounded-none px-3 text-sm file:me-3 file:pe-3",
-				md: "h-9 rounded-none px-3.5 text-sm file:me-2.5 file:pe-2.5",
-				lg: "h-10 rounded-none px-4 text-sm file:me-3 file:pe-3",
+				sm: "h-8 rounded-none px-3 text-sm file:me-1.5 file:pe-1.5",
+				md: "h-9 rounded-none px-3.5 text-sm file:me-1.5 file:pe-1.5",
+				lg: "h-10 rounded-none px-4 text-sm file:me-1.5 file:pe-1.5",
 				xl: "h-11 rounded-none px-4 text-base file:me-3.5 file:pe-3.5",
 				"2xl": "h-12 rounded-none px-4.5 text-base file:me-3.5 file:pe-3.5",
 			},
@@ -38,10 +38,10 @@ const inputAddonVariants = cva(
 	{
 		variants: {
 			size: {
-				xs: "h-7 min-w-7 rounded-none px-3 text-[13px] [&_svg:not([class*=size-])]:size-4",
-				sm: "h-8 min-w-8 rounded-none px-3 text-sm [&_svg:not([class*=size-])]:size-4.5",
-				md: "h-9 min-w-9 rounded-none px-3.5 text-sm [&_svg:not([class*=size-])]:size-5",
-				lg: "h-10 min-w-10 rounded-none px-4 text-sm [&_svg:not([class*=size-])]:size-5",
+				xs: "h-7 min-w-7 rounded-none px-3 text-[13px] [&_svg:not([class*=size-])]:size-3",
+				sm: "h-8 min-w-8 rounded-none px-3 text-sm [&_svg:not([class*=size-])]:size-4",
+				md: "h-9 min-w-9 rounded-none px-3.5 text-sm [&_svg:not([class*=size-])]:size-4",
+				lg: "h-10 min-w-10 rounded-none px-4 text-sm [&_svg:not([class*=size-])]:size-4",
 				xl: "h-11 min-w-11 rounded-none px-4 text-base [&_svg:not([class*=size-])]:size-5",
 				"2xl":
 					"h-12 min-w-12 rounded-none px-4.5 text-base [&_svg:not([class*=size-])]:size-5",
@@ -71,10 +71,10 @@ const inputWrapperVariants = cva(
 	{
 		variants: {
 			size: {
-				xs: "gap-2 [&_svg:not([class*=size-])]:size-4",
-				sm: "gap-2.5 [&_svg:not([class*=size-])]:size-4.5",
-				md: "gap-2.5 [&_svg:not([class*=size-])]:size-5",
-				lg: "gap-2.5 [&_svg:not([class*=size-])]:size-5",
+				xs: "gap-1.5 [&_svg:not([class*=size-])]:size-3",
+				sm: "gap-1.5 [&_svg:not([class*=size-])]:size-4",
+				md: "gap-1.5 [&_svg:not([class*=size-])]:size-4",
+				lg: "gap-1.5 [&_svg:not([class*=size-])]:size-4",
 				xl: "gap-2.5 [&_svg:not([class*=size-])]:size-5",
 				"2xl": "gap-3 [&_svg:not([class*=size-])]:size-5",
 			},

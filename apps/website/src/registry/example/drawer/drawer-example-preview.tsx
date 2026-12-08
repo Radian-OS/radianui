@@ -7,7 +7,6 @@ import {
 	Folder,
 	ImageIcon,
 	Mail,
-	MessageSquareText,
 	PhoneCall,
 	Search,
 	Trash2,
@@ -36,8 +35,8 @@ const contents = [
 	{
 		id: 1,
 		trigger: (
-			<span className="flex items-center gap-3">
-				<CircleUserRound className="text-fg-secondary" size={20} />
+			<span className="flex items-center gap-2.5">
+				<CircleUserRound className="text-fg-secondary" size={16} />
 				<span className="text-sm font-medium">Contact Info</span>
 			</span>
 		),
@@ -57,13 +56,13 @@ const contents = [
 	{
 		id: 2,
 		trigger: (
-			<span className="flex items-center gap-3">
-				<File className="text-fg-secondary" size={20} />
+			<span className="flex items-center gap-2.5">
+				<File className="text-fg-secondary" size={16} />
 				<span>Files</span>
 			</span>
 		),
 		content: (
-			<div className="flex flex-col gap-3 text-sm leading-5">
+			<div className="flex flex-col gap-2.5 text-sm leading-5">
 				<div className="flex items-center justify-between">
 					<span className="text-fg">Product strategy.pdf</span>
 					<span className="text-fg-secondary">2.4 MB</span>
@@ -82,13 +81,13 @@ const contents = [
 	{
 		id: 3,
 		trigger: (
-			<span className="flex items-center gap-3">
-				<Folder className="text-fg-secondary" size={20} />
+			<span className="flex items-center gap-2.5">
+				<Folder className="text-fg-secondary" size={16} />
 				<span>Projects</span>
 			</span>
 		),
 		content: (
-			<div className="flex flex-col gap-3 text-sm leading-5">
+			<div className="flex flex-col gap-2.5 text-sm leading-5">
 				<div className="flex items-center justify-between">
 					<span className="text-fg">Mobile onboarding</span>
 					<span className="text-fg-secondary">Active</span>
@@ -107,13 +106,13 @@ const contents = [
 	{
 		id: 4,
 		trigger: (
-			<span className="flex items-center gap-3">
-				<Bell className="text-fg-secondary" size={20} />
+			<span className="flex items-center gap-2.5">
+				<Bell className="text-fg-secondary" size={16} />
 				<span>Notifications</span>
 			</span>
 		),
 		content: (
-			<div className="flex flex-col gap-3 text-sm leading-5">
+			<div className="flex flex-col gap-2.5 text-sm leading-5">
 				<div className="flex items-center justify-between">
 					<span className="text-fg">Mentions</span>
 					<span className="text-fg-secondary">On</span>
@@ -132,13 +131,13 @@ const contents = [
 	{
 		id: 5,
 		trigger: (
-			<span className="flex items-center gap-3">
-				<ImageIcon className="text-fg-secondary" size={20} />
+			<span className="flex items-center gap-2.5">
+				<ImageIcon className="text-fg-secondary" size={16} />
 				<span>Media</span>
 			</span>
 		),
 		content: (
-			<div className="flex flex-col gap-3 text-sm leading-5">
+			<div className="flex flex-col gap-2.5 text-sm leading-5">
 				<div className="flex items-center justify-between">
 					<span className="text-fg">Shared images</span>
 					<span className="text-fg-secondary">18 files</span>
@@ -202,20 +201,6 @@ function DrawerExamplePreview() {
 								color="neutral"
 								variant="outline"
 								size="lg">
-								<MessageSquareText />
-							</Button>
-							<Button
-								className="w-full"
-								color="neutral"
-								variant="outline"
-								size="lg">
-								<MessageSquareText />
-							</Button>
-							<Button
-								className="w-full"
-								color="neutral"
-								variant="outline"
-								size="lg">
 								<Mail />
 							</Button>
 							<Button
@@ -237,21 +222,21 @@ function DrawerExamplePreview() {
 										className="px-5"
 										value={item.id.toString()}
 										key={item.id}>
-										<AccordionTrigger className="py-4">
+										<AccordionTrigger className="py-2.5">
 											{item.trigger}
 										</AccordionTrigger>
-										<AccordionContent className="py-4">
+										<AccordionContent className="py-2.5">
 											{item.content}
 										</AccordionContent>
 									</AccordionItem>
 								))}
 							</Accordion>
 							<span className="hover:bg-fill1-alpha flex cursor-pointer items-center gap-4 border border-x-0 border-t border-b-0 px-5 py-4">
-								<X className="text-error" />
+								<X className="text-error size-4" />
 								<p className="text-sm font-medium">Block Alexia</p>
 							</span>
 							<span className="hover:bg-fill1-alpha flex cursor-pointer items-center gap-4 border border-x-0 border-t border-b px-5 py-4">
-								<Trash2 className="text-error" />
+								<Trash2 className="text-error size-4" />
 								<p className="text-sm font-medium">Delete Conversation</p>
 							</span>
 						</div>

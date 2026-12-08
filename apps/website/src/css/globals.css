@@ -410,3 +410,9 @@
     /* Chrome, Safari and Opera */
   }
 }
+
+[data-sonner-toast] [data-icon],
+[data-sonner-toast] [data-icon] svg {
+  width: 16px;
+  height: 16px;
+}

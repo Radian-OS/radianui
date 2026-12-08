@@ -149,7 +149,7 @@ function Banner({
 					className={cn(
 						"group flex size-5 shrink-0 cursor-pointer items-center justify-center"
 					)}>
-					<IconSlot className="size-5 group-hover:opacity-60" slot="cross" />
+					<IconSlot className="size-4 group-hover:opacity-60" slot="cross" />
 				</button>
 			)}
 		</div>
@@ -197,7 +197,10 @@ function BannerIcon({ className, ...props }: BannerIconProps) {
 	return (
 		<div
 			data-slot="banner-icon"
-			className={cn("flex shrink-0 items-center justify-center", className)}
+			className={cn(
+				"flex shrink-0 items-center justify-center [&>svg]:size-4",
+				className
+			)}
 			{...props}
 		/>
 	)

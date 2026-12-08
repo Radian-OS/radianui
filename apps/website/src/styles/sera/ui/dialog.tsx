@@ -141,7 +141,10 @@ function DialogFooter({ className, ...props }: DialogFooterProps) {
 	return (
 		<div
 			data-slot="dialog-footer"
-			className={cn("flex justify-end gap-3", className)}
+			className={cn(
+				"flex justify-end gap-3 [&_svg.size-5]:size-4 [&_svg:not([class*=size-])]:size-4",
+				className
+			)}
 			{...props}
 		/>
 	)

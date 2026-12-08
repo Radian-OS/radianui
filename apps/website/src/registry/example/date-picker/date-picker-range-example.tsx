@@ -44,7 +44,7 @@ export default function DatePickerPresetsExample() {
 				<Button
 					type="button"
 					variant="outline"
-					className="text-fg w-[320px] justify-start gap-2"
+					className="text-fg w-[320px] justify-start gap-1.5"
 					color="neutral">
 					{date?.from ? (
 						date.to ? (

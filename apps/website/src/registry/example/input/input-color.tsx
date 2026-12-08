@@ -12,7 +12,7 @@ const ColorInput = () => {
 			<div className="flex flex-col gap-2">
 				<Label>Color Input</Label>
 				<InputWrapper size="lg">
-					<Label className="relative size-5 shrink-0 cursor-pointer overflow-hidden rounded-md">
+					<Label className="relative size-4 shrink-0 cursor-pointer overflow-hidden rounded-md">
 						<span
 							className="block size-full"
 							style={{ backgroundColor: color }}

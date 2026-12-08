@@ -24,7 +24,10 @@ function PaginationContent({ className, ...props }: PaginationContentProps) {
 	return (
 		<ul
 			data-slot="pagination-content"
-			className={cn("flex flex-row items-center gap-1", className)}
+			className={cn(
+				"flex flex-row items-center gap-1 [&_:is(button,a)>svg]:size-4",
+				className
+			)}
 			{...props}
 		/>
 	)
@@ -43,7 +46,7 @@ function PaginationEllipsis({ className, ...props }: PaginationEllipsisProps) {
 			aria-hidden
 			className={cn("flex h-9 w-9 items-center justify-center", className)}
 			{...props}>
-			<IconSlot slot="ellipsis" className="text-fg-secondarys h-4 w-4" />
+			<IconSlot slot="ellipsis" className="text-fg-secondary size-4" />
 			<span className="sr-only">More pages</span>
 		</span>
 	)

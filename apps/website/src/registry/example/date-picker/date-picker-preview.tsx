@@ -20,7 +20,7 @@ export default function DatePickerDemo() {
 							type="button"
 							variant="outline"
 							color="neutral"
-							className="text-fg hover:bg-elevation-level1 flex w-full gap-2">
+							className="text-fg hover:bg-elevation-level1 flex w-full gap-1.5">
 							<CalendarIcon className="text-fg-tertiary size-4" />
 							{format(date, "PPP")}
 						</Button>

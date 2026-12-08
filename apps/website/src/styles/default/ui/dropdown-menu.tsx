@@ -143,6 +143,9 @@ function DropdownMenuPortal({ ...props }: DropdownMenuPortalProps) {
 	return <DropdownMenuPrimitive.Portal {...props} />
 }
 
+const dropdownItemAdornments =
+	"[&_svg]:text-fg-secondary [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4 [&_svg.size-5]:size-4 [&_svg[data-flag]]:size-4 [&_[data-slot=avatar]]:size-4 [&_[data-slot=checkbox]]:size-4 [&_[data-slot=radio-group-item]]:size-4 [&_[data-slot=switch]]:h-4 [&_[data-slot=switch]]:w-7 [&_[data-slot=switch]>span]:size-3 [&_[data-slot=switch]>span[data-state=unchecked]]:translate-x-0.5 rtl:[&_[data-slot=switch]>span[data-state=unchecked]]:-translate-x-0.5 [&_[data-slot=switch]>span[data-state=checked]]:translate-x-3.5 rtl:[&_[data-slot=switch]>span[data-state=checked]]:-translate-x-3.5"
+
 function DropdownMenuItem({
 	className,
 	inset,
@@ -153,7 +156,8 @@ function DropdownMenuItem({
 			data-slot="dropdown-menu-item"
 			className={cn(
 				"text-fg hover:bg-fill1-alpha focus:bg-fill1-alpha data-disabled:text-fg-disabled data-disabled:[&_*]:text-fg-disabled relative flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-disabled:pointer-events-none",
-				"[&_svg]:text-fg-secondary transition-colors [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+				"transition-colors",
+				dropdownItemAdornments,
 				inset && "pl-9",
 				className
 			)}
@@ -173,7 +177,8 @@ function DropdownMenuCheckboxItem({
 		<DropdownMenuPrimitive.CheckboxItem
 			data-slot="dropdown-menu-checkbox-item"
 			className={cn(
-				"hover:bg-fill1-alpha focus:bg-fill1-alpha [&_svg]:text-fg-secondary flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+				"hover:bg-fill1-alpha focus:bg-fill1-alpha flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+				dropdownItemAdornments,
 				indicatorPosition === "left" ? "ps-9 pe-2" : "ps-2 pe-9",
 				className
 			)}
@@ -185,11 +190,11 @@ function DropdownMenuCheckboxItem({
 			) : (
 				<span
 					className={cn(
-						"absolute flex size-5 items-center justify-center",
+						"absolute flex size-4 items-center justify-center",
 						indicatorPosition === "left" ? "start-3.5" : "end-3.5"
 					)}>
 					<DropdownMenuPrimitive.ItemIndicator>
-						<IconSlot slot="check" size={20} />
+						<IconSlot slot="check" size={16} />
 					</DropdownMenuPrimitive.ItemIndicator>
 				</span>
 			)}
@@ -217,7 +222,8 @@ function DropdownMenuRadioItem({
 		<DropdownMenuPrimitive.RadioItem
 			data-slot="dropdown-menu-radio-item"
 			className={cn(
-				"hover:bg-fill1-alpha focus:bg-fill1-alpha [&_svg]:text-fg-secondary flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+				"hover:bg-fill1-alpha focus:bg-fill1-alpha flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+				dropdownItemAdornments,
 				indicatorPosition === "left" ? "ps-8 pe-2" : "ps-2 pe-8",
 				className
 			)}
@@ -229,11 +235,11 @@ function DropdownMenuRadioItem({
 			) : (
 				<span
 					className={cn(
-						"absolute flex size-5 items-center justify-center",
+						"absolute flex size-4 items-center justify-center",
 						indicatorPosition === "left" ? "start-2" : "end-2"
 					)}>
 					<DropdownMenuPrimitive.ItemIndicator>
-						<IconSlot slot="check" size={20} />
+						<IconSlot slot="check" size={16} />
 					</DropdownMenuPrimitive.ItemIndicator>
 				</span>
 			)}
@@ -280,7 +286,8 @@ function DropdownMenuSubTrigger({
 		<DropdownMenuPrimitive.SubTrigger
 			data-slot="dropdown-menu-sub-trigger"
 			className={cn(
-				"hover:bg-fill1-alpha focus:bg-fill1-alpha data-[state=open]:bg-fill1-alpha [&_svg]:text-fg-secondary flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden transition-colors select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+				"hover:bg-fill1-alpha focus:bg-fill1-alpha data-[state=open]:bg-fill1-alpha flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden transition-colors select-none data-disabled:pointer-events-none data-disabled:opacity-50",
+				dropdownItemAdornments,
 				{ "pl-8": inset },
 				className
 			)}

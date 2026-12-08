@@ -67,11 +67,11 @@ export const buttonVariants = cva(
 			},
 			size: {
 				xs: "cn-btn-size-xs h-7 gap-1 px-2 py-1.5 text-[13px] leading-4.5 [&>svg]:size-4",
-				sm: "cn-btn-size-sm h-8 gap-1.5 px-2 py-1.5 text-sm [&>svg]:size-4.5",
-				md: "cn-btn-size-md h-9 gap-2 px-3 py-2 text-sm [&>svg]:size-5",
-				lg: "cn-btn-size-lg h-10 gap-2 px-3 py-2.5 text-sm [&>svg]:size-5",
-				xl: "cn-btn-size-xl h-11 gap-2 px-3 py-2.5 text-base [&>svg]:size-5",
-				"2xl": "cn-btn-size-2xl h-12 gap-2 px-4 py-3 text-base [&>svg]:size-6",
+				sm: "cn-btn-size-sm h-8 gap-1 px-2 py-1.5 text-sm [&>svg]:size-4 [&>svg]:shrink-0",
+				md: "cn-btn-size-md h-9 gap-1 px-3 py-2 text-sm [&>svg]:size-4 [&>svg]:shrink-0",
+				lg: "cn-btn-size-lg h-10 gap-1 px-3 py-2.5 text-sm [&>svg]:size-4 [&>svg]:shrink-0",
+				xl: "cn-btn-size-xl h-11 gap-1 px-3 py-2.5 text-base [&>svg]:size-5",
+				"2xl": "cn-btn-size-2xl h-12 gap-1 px-4 py-3 text-base [&>svg]:size-6",
 			},
 			loading: {
 				true: "",
@@ -963,9 +963,9 @@ export const iconButtonSizeVariants = cva("", {
 	variants: {
 		size: {
 			xs: "cn-icon-btn-size-xs size-7 p-1.5 [&>svg]:size-4",
-			sm: "cn-icon-btn-size-sm size-8 p-1.75 [&>svg]:size-4.5",
-			md: "cn-icon-btn-size-md size-9 p-2 [&>svg]:size-5",
-			lg: "cn-icon-btn-size-lg size-10 p-2.5 [&>svg]:size-5",
+			sm: "cn-icon-btn-size-sm size-8 p-2 [&>svg]:size-4 [&>svg]:shrink-0",
+			md: "cn-icon-btn-size-md size-9 p-2.5 [&>svg]:size-4 [&>svg]:shrink-0",
+			lg: "cn-icon-btn-size-lg size-10 p-3 [&>svg]:size-4 [&>svg]:shrink-0",
 			xl: "cn-icon-btn-size-xl size-11 p-3 [&>svg]:size-5",
 			"2xl": "cn-icon-btn-size-2xl size-12 p-3 [&>svg]:size-6",
 		},

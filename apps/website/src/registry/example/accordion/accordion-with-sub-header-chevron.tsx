@@ -55,7 +55,7 @@ export default function AccordionWithSubHeader() {
 			{items.map(({ value, icon: Icon, title, subtitle, content }) => (
 				<AccordionItem key={value} value={value}>
 					<AccordionTrigger>
-						<span className="flex gap-3">
+						<span className="flex gap-2.5">
 							<span className="border-soft text-fg-secondary flex size-9 shrink-0 items-center justify-center rounded-full border">
 								<Icon className="size-4" />
 							</span>
@@ -65,7 +65,7 @@ export default function AccordionWithSubHeader() {
 							</span>
 						</span>
 					</AccordionTrigger>
-					<AccordionContent className="text-fg-secondary ps-12 pb-4 text-sm">
+					<AccordionContent className="text-fg-secondary ps-11.5 pb-4 text-sm">
 						{content}
 					</AccordionContent>
 				</AccordionItem>

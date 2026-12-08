@@ -30,7 +30,7 @@ const tabsListStyles = cva(
 				full: "data-[orientation=horizontal]:w-full data-[orientation=horizontal]:items-stretch data-[orientation=horizontal]:*:flex-1",
 			}, // default medium
 			variant: {
-				default: "bg-fill1",
+				default: "bg-fill1-alpha",
 				open: "border-border data-[orientation=horizontal]:border-b data-[orientation=vertical]:border-r",
 				ghost: "",
 			},
@@ -54,7 +54,7 @@ const tabsListStyles = cva(
 )
 
 const tabsTriggerStyles = cva(
-	"text-fg-secondary data-[state=active]:text-fg [&>svg]:text-fg-tertiary disabled:text-fg-disabled disabled:[&>svg]:text-fg-disabled box-border inline-flex w-max cursor-pointer items-center justify-center gap-1.5 text-sm font-medium whitespace-nowrap outline-none focus-visible:ring focus-visible:ring-offset-1 disabled:cursor-not-allowed data-[orientation=vertical]:w-full [&>svg]:size-5 [&>svg]:shrink-0",
+	"text-fg-secondary data-[state=active]:text-fg [&>svg]:text-fg-tertiary disabled:text-fg-disabled disabled:[&>svg]:text-fg-disabled box-border inline-flex w-max cursor-pointer items-center justify-center gap-1.5 text-sm font-medium whitespace-nowrap outline-none focus-visible:ring focus-visible:ring-offset-1 disabled:cursor-not-allowed data-[orientation=vertical]:w-full [&>svg]:size-4 [&>svg]:shrink-0",
 	{
 		variants: {
 			variant: {

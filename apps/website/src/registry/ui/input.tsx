@@ -20,9 +20,9 @@ const inputVariants = cva(
 		variants: {
 			size: {
 				xs: "cn-input-xs h-7 file:me-1.5 file:pe-1.5",
-				sm: "cn-input-sm h-8 file:me-3 file:pe-3",
-				md: "cn-input-md h-9 file:me-2.5 file:pe-2.5",
-				lg: "cn-input-lg h-10 file:me-3 file:pe-3",
+				sm: "cn-input-sm h-8 file:me-1.5 file:pe-1.5",
+				md: "cn-input-md h-9 file:me-1.5 file:pe-1.5",
+				lg: "cn-input-lg h-10 file:me-1.5 file:pe-1.5",
 				xl: "cn-input-xl h-11 file:me-3.5 file:pe-3.5",
 				"2xl": "cn-input-2xl h-12 file:me-3.5 file:pe-3.5",
 			},
@@ -38,10 +38,10 @@ const inputAddonVariants = cva(
 	{
 		variants: {
 			size: {
-				xs: "cn-input-addon-xs h-7 min-w-7 [&_svg:not([class*=size-])]:size-4",
-				sm: "cn-input-addon-sm h-8 min-w-8 [&_svg:not([class*=size-])]:size-4.5",
-				md: "cn-input-addon-md h-9 min-w-9 [&_svg:not([class*=size-])]:size-5",
-				lg: "cn-input-addon-lg h-10 min-w-10 [&_svg:not([class*=size-])]:size-5",
+				xs: "cn-input-addon-xs h-7 min-w-7 [&_svg:not([class*=size-])]:size-3",
+				sm: "cn-input-addon-sm h-8 min-w-8 [&_svg:not([class*=size-])]:size-4",
+				md: "cn-input-addon-md h-9 min-w-9 [&_svg:not([class*=size-])]:size-4",
+				lg: "cn-input-addon-lg h-10 min-w-10 [&_svg:not([class*=size-])]:size-4",
 				xl: "cn-input-addon-xl h-11 min-w-11 [&_svg:not([class*=size-])]:size-5",
 				"2xl":
 					"cn-input-addon-2xl h-12 min-w-12 [&_svg:not([class*=size-])]:size-5",
@@ -71,10 +71,10 @@ const inputWrapperVariants = cva(
 	{
 		variants: {
 			size: {
-				xs: "cn-input-wrapper-xs [&_svg:not([class*=size-])]:size-4",
-				sm: "cn-input-wrapper-sm [&_svg:not([class*=size-])]:size-4.5",
-				md: "cn-input-wrapper-md [&_svg:not([class*=size-])]:size-5",
-				lg: "cn-input-wrapper-lg [&_svg:not([class*=size-])]:size-5",
+				xs: "cn-input-wrapper-xs [&_svg:not([class*=size-])]:size-3",
+				sm: "cn-input-wrapper-sm [&_svg:not([class*=size-])]:size-4",
+				md: "cn-input-wrapper-md [&_svg:not([class*=size-])]:size-4",
+				lg: "cn-input-wrapper-lg [&_svg:not([class*=size-])]:size-4",
 				xl: "cn-input-wrapper-xl [&_svg:not([class*=size-])]:size-5",
 				"2xl": "cn-input-wrapper-2xl [&_svg:not([class*=size-])]:size-5",
 			},

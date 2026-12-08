@@ -1168,19 +1168,19 @@
 
 	/* InputWrapper sizes */
 	.cn-input-wrapper-xs {
-		@apply gap-2;
+		@apply gap-1.5;
 	}
 
 	.cn-input-wrapper-sm {
-		@apply gap-2.5;
+		@apply gap-1.5;
 	}
 
 	.cn-input-wrapper-md {
-		@apply gap-2.5;
+		@apply gap-1.5;
 	}
 
 	.cn-input-wrapper-lg {
-		@apply gap-2.5;
+		@apply gap-1.5;
 	}
 
 	.cn-input-wrapper-xl {

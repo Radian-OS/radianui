@@ -62,8 +62,8 @@ const selectTriggerVariants = cva(
 	{
 		variants: {
 			size: {
-				xs: "rounded-control-md h-7 gap-0.5 px-2 py-1.5 text-[13px]",
-				sm: "rounded-control-md h-8 gap-0.5 px-2 py-1.5 text-sm",
+				xs: "rounded-control-md h-7 gap-1 px-2 py-1.5 text-[13px]",
+				sm: "rounded-control-md h-8 gap-1 px-1.5 py-1.5 text-sm",
 				md: "rounded-control-lg h-9 gap-1 px-2.5 py-2 text-sm",
 				lg: "rounded-control-lg h-10 gap-1 px-3 py-2.5 text-sm",
 				xl: "rounded-control-lg h-11 gap-1 px-3 py-2.5 text-base",
@@ -119,7 +119,17 @@ function SelectTrigger({
 			{...props}>
 			{children}
 			<SelectPrimitive.Icon asChild>
-				<IconSlot slot="down" className="-me-0.5 ml-auto size-5 opacity-60" />
+				<IconSlot
+					slot="down"
+					className={cn(
+						"-me-0.5 ml-auto shrink-0 opacity-60",
+						size === "xs"
+							? "size-3"
+							: size === "xl" || size === "2xl"
+								? "size-5"
+								: "size-4"
+					)}
+				/>
 			</SelectPrimitive.Icon>
 		</SelectPrimitive.Trigger>
 	)
@@ -227,7 +237,7 @@ function SelectItem({ className, children, ...props }: SelectItemProps) {
 							indicatorPosition === "left" ? "start-2" : "end-2"
 						)}>
 						<SelectPrimitive.ItemIndicator>
-							<IconSlot slot="check" className="text-fg-secondary size-5" />
+							<IconSlot slot="check" className="text-fg-secondary size-4" />
 						</SelectPrimitive.ItemIndicator>
 					</span>
 				))}
