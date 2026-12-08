@@ -19,7 +19,7 @@ type RangeKey = "Day" | "Week" | "Month"
 type CompanyKey = "acme" | "market" | "radian" | "mark"
 
 type DealSlice = {
-	key: CompanyKey
+	id: CompanyKey
 	company: string
 	amount: number
 	share: number
@@ -51,28 +51,28 @@ const chartConfig = {
 const rangeData: Record<RangeKey, DealSlice[]> = {
 	Day: [
 		{
-			key: "acme",
+			id: "acme",
 			company: "Acme Capital",
 			amount: 4.2,
 			share: 36,
 			fill: "var(--color-acme)",
 		},
 		{
-			key: "market",
+			id: "market",
 			company: "Northstar Markets",
 			amount: 3.4,
 			share: 29,
 			fill: "var(--color-market)",
 		},
 		{
-			key: "radian",
+			id: "radian",
 			company: "Radian Corp",
 			amount: 2.1,
 			share: 18,
 			fill: "var(--color-radian)",
 		},
 		{
-			key: "mark",
+			id: "mark",
 			company: "Meridian Group",
 			amount: 2.0,
 			share: 17,
@@ -81,28 +81,28 @@ const rangeData: Record<RangeKey, DealSlice[]> = {
 	],
 	Week: [
 		{
-			key: "acme",
+			id: "acme",
 			company: "Acme Capital",
 			amount: 16.4,
 			share: 38,
 			fill: "var(--color-acme)",
 		},
 		{
-			key: "market",
+			id: "market",
 			company: "Northstar Markets",
 			amount: 12.1,
 			share: 28,
 			fill: "var(--color-market)",
 		},
 		{
-			key: "radian",
+			id: "radian",
 			company: "Radian Corp",
 			amount: 8.6,
 			share: 20,
 			fill: "var(--color-radian)",
 		},
 		{
-			key: "mark",
+			id: "mark",
 			company: "Meridian Group",
 			amount: 6,
 			share: 14,
@@ -111,28 +111,28 @@ const rangeData: Record<RangeKey, DealSlice[]> = {
 	],
 	Month: [
 		{
-			key: "acme",
+			id: "acme",
 			company: "Acme Capital",
 			amount: 58.2,
 			share: 35,
 			fill: "var(--color-acme)",
 		},
 		{
-			key: "market",
+			id: "market",
 			company: "Northstar Markets",
 			amount: 49.8,
 			share: 30,
 			fill: "var(--color-market)",
 		},
 		{
-			key: "radian",
+			id: "radian",
 			company: "Radian Corp",
 			amount: 34.9,
 			share: 21,
 			fill: "var(--color-radian)",
 		},
 		{
-			key: "mark",
+			id: "mark",
 			company: "Meridian Group",
 			amount: 23.3,
 			share: 14,
@@ -229,11 +229,13 @@ export default function DonutChartActive() {
 							cornerRadius={6}
 							stroke="none"
 							shape={({
+								key: sectorKey,
 								isActive,
 								outerRadius = 0,
 								...props
 							}: PieSectorShapeProps) => (
 								<Sector
+									key={sectorKey}
 									{...props}
 									outerRadius={isActive ? outerRadius + 8 : outerRadius}
 								/>
@@ -244,7 +246,7 @@ export default function DonutChartActive() {
 
 				<div className="flex w-full min-w-0 flex-1 flex-col">
 					{data.map((item, index) => (
-						<React.Fragment key={item.key}>
+						<React.Fragment key={item.id}>
 							{index > 0 && (
 								<Divider className="border-soft h-0 border-t border-dashed bg-transparent" />
 							)}

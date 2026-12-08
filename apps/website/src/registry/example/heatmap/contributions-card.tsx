@@ -1,12 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { Box } from "lucide-react"
 import { Scatter, ScatterChart, XAxis, YAxis } from "recharts"
-import { Button } from "@/registry/ui/button"
 import {
 	Card,
-	CardAction,
 	CardContent,
 	CardDescription,
 	CardFooter,

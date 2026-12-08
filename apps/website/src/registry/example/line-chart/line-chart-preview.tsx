@@ -153,7 +153,7 @@ export default function LineChartDefault() {
 							axisLine={false}
 							tickMargin={8}
 							interval={0}
-							tick={{ fill: "var(--color-fg)" }}
+							// tick={{ fill: "var(--color-fg)" }}
 						/>
 						<YAxis
 							domain={[0, 4]}
@@ -163,7 +163,7 @@ export default function LineChartDefault() {
 							tickMargin={8}
 							width="auto"
 							tickFormatter={(value) => `$${value}M`}
-							tick={{ fill: "var(--color-fg)" }}
+							// tick={{ fill: "var(--color-fg)" }}
 						/>
 						<ChartTooltip
 							defaultIndex={range === "12M" ? 3 : undefined}
