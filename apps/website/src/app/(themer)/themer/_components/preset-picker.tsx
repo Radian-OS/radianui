@@ -34,6 +34,19 @@ function BrandFavicon({ domain }: { domain: string }) {
 	)
 }
 
+export function PrebuiltThemeIcon() {
+	return (
+		<span
+			aria-hidden="true"
+			className="border-soft bg-fill1-alpha grid size-5 shrink-0 grid-cols-2 grid-rows-2 gap-[2.5px] rounded-[4px] border p-[2.5px]">
+			<span className="bg-error rounded-[1.5px]" />
+			<span className="bg-error-text rounded-[1.5px]" />
+			<span className="bg-error-border rounded-[1.5px]" />
+			<span className="bg-fg-secondary rounded-full" />
+		</span>
+	)
+}
+
 export const THEMER_PRESET_GROUPS = [
 	{
 		group: "Popular Brands",
@@ -84,16 +97,16 @@ export const THEMER_PRESET_GROUPS = [
 	{
 		group: "Pre Built Themes",
 		presets: [
-			{ icon: <Info />, title: "Mivona", value: "mivona" },
-			{ icon: <Info />, title: "Debcon", value: "debcon" },
-			{ icon: <Info />, title: "Solara", value: "solara" },
-			{ icon: <Info />, title: "Rivo", value: "rivo" },
-			{ icon: <Info />, title: "Avexis", value: "avexis" },
-			{ icon: <Info />, title: "Nexoria", value: "nexoria" },
-			{ icon: <Info />, title: "Nomi", value: "nomi" },
-			{ icon: <Info />, title: "Avenzo", value: "avenzo" },
-			{ icon: <Info />, title: "Xavion", value: "xavion" },
-			{ icon: <Info />, title: "Qubio", value: "qubio" },
+			{ icon: <PrebuiltThemeIcon />, title: "Mivona", value: "mivona" },
+			{ icon: <PrebuiltThemeIcon />, title: "Debcon", value: "debcon" },
+			{ icon: <PrebuiltThemeIcon />, title: "Solara", value: "solara" },
+			{ icon: <PrebuiltThemeIcon />, title: "Rivo", value: "rivo" },
+			{ icon: <PrebuiltThemeIcon />, title: "Avexis", value: "avexis" },
+			{ icon: <PrebuiltThemeIcon />, title: "Nexoria", value: "nexoria" },
+			{ icon: <PrebuiltThemeIcon />, title: "Nomi", value: "nomi" },
+			{ icon: <PrebuiltThemeIcon />, title: "Avenzo", value: "avenzo" },
+			{ icon: <PrebuiltThemeIcon />, title: "Xavion", value: "xavion" },
+			{ icon: <PrebuiltThemeIcon />, title: "Qubio", value: "qubio" },
 		],
 	},
 ] as const

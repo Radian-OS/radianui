@@ -1,14 +1,7 @@
 import { ThemerMobileLock } from "./themer-mobile-lock"
 import { type CSSProperties, useState } from "react"
 import { useTheme } from "next-themes"
-import {
-	Check,
-	ChevronLeft,
-	RotateCcw,
-	Search,
-	Shuffle,
-	Type,
-} from "lucide-react"
+import { Check, ChevronLeft, RotateCcw, Search, Shuffle } from "lucide-react"
 import { Button, IconButton } from "@/styles/default/ui/button"
 import { Input } from "@/styles/default/ui/input"
 import { Tabs, TabsList, TabsTrigger } from "@/styles/default/ui/tabs"
@@ -25,7 +18,7 @@ import {
 } from "@/lib/themer-brand-presets"
 import { cn } from "@/lib/utils"
 import { PRIMARY_COLORS } from "@/registry/primary-colors"
-import { THEMER_PRESET_GROUPS } from "./preset-picker"
+import { PrebuiltThemeIcon, THEMER_PRESET_GROUPS } from "./preset-picker"
 
 type PresetAppearance =
 	| { domain: string; logo?: string }
@@ -98,8 +91,7 @@ function PresetIcon({ preset }: { preset: Preset }) {
 		)
 	}
 
-	if (!("colors" in preset) || !preset.colors)
-		return <Type className="size-5" aria-hidden="true" />
+	if (!("colors" in preset) || !preset.colors) return <PrebuiltThemeIcon />
 
 	return (
 		<span
