@@ -128,7 +128,7 @@ export default function RadarChartPreview() {
 	const data = rangeData[range]
 
 	return (
-		<Card className="border-soft bg-fill1 flex w-full max-w-md shrink-0 flex-col items-center gap-5 rounded-xl border shadow-none">
+		<Card className="border-soft flex w-full max-w-md shrink-0 flex-col items-center gap-5 rounded-xl border shadow-none">
 			<CardHeader className="flex w-full flex-row items-center justify-between gap-4">
 				<span className="text-fg text-base font-semibold">
 					Poker player profile

@@ -1,12 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { Box } from "lucide-react"
 import { Scatter, ScatterChart, XAxis, YAxis } from "recharts"
-import { Button } from "@/registry/ui/button"
 import {
 	Card,
-	CardAction,
 	CardContent,
 	CardDescription,
 	CardFooter,
@@ -238,7 +235,7 @@ export default function ContributionsCardPreview() {
 		[data]
 	)
 	return (
-		<Card className="border-soft bg-fill1 w-full max-w-160 flex-col items-start gap-2 rounded-xl border shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+		<Card className="border-soft w-full max-w-160 flex-col items-start gap-2 rounded-xl border shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="grid w-full grid-cols-[1fr_auto] items-center gap-2">
 				<div className="flex flex-col gap-1">
 					<CardTitle>Code contributions</CardTitle>

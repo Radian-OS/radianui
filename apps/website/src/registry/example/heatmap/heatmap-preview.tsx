@@ -110,7 +110,7 @@ function renderHeatmapCell(props: {
 
 export default function HeatmapPreview() {
 	return (
-		<Card className="border-soft bg-fill1 flex w-full max-w-135 shrink-0 flex-col gap-5 rounded-xl border shadow-none">
+		<Card className="border-soft flex w-full max-w-135 shrink-0 flex-col gap-5 rounded-xl border shadow-none">
 			<CardHeader className="flex w-full flex-col items-start gap-1 pb-4">
 				<CardTitle className="text-base font-semibold">
 					API request volume

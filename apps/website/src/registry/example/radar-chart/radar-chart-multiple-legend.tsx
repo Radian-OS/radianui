@@ -129,7 +129,7 @@ export default function RadarChartLegend() {
 	const data = seasonData[season]
 
 	return (
-		<Card className="border-soft bg-fill1 flex w-full max-w-md shrink-0 flex-col items-center gap-5 rounded-xl border shadow-none">
+		<Card className="border-soft flex w-full max-w-md shrink-0 flex-col items-center gap-5 rounded-xl border shadow-none">
 			<CardHeader className="flex w-full flex-row items-center justify-between gap-4">
 				<div className="flex items-center gap-2.5">
 					<div className="bg-fill1 border-soft-alpha flex size-8 items-center justify-center rounded-lg border">
