@@ -181,7 +181,7 @@ export default function DonutChartPreview() {
 	const data = rangeData[range]
 
 	return (
-		<Card className="border-soft bg-fill1 flex w-full max-w-120 shrink-0 flex-col items-start gap-5 rounded-xl border shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+		<Card className="border-soft flex w-full max-w-120 shrink-0 flex-col items-start gap-5 rounded-xl border shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-center justify-between gap-4">
 				<span className="text-fg text-base font-semibold">
 					Closed deal value by company
