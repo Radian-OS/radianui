@@ -23,6 +23,9 @@ const registry: Record<
 	"bar-chart-stacked": React.lazy(
 		() => import("@/registry/example/bar-chart/bar-chart-stacked")
 	),
+	"bar-chart-tabs": React.lazy(
+		() => import("@/registry/example/bar-chart/bar-chart-tabs")
+	),
 }
 
 export default registry

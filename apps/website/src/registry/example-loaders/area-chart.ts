@@ -8,6 +8,9 @@ const registry: Record<
 	"area-chart-axes": React.lazy(
 		() => import("@/registry/example/area-chart/area-chart-axes")
 	),
+	"area-chart-date-range": React.lazy(
+		() => import("@/registry/example/area-chart/area-chart-date-range")
+	),
 	"area-chart-expand": React.lazy(
 		() => import("@/registry/example/area-chart/area-chart-expand")
 	),

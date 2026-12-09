@@ -2,7 +2,7 @@
 
 import { TrendingDown, TrendingUp } from "lucide-react"
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
-import { Card, CardContent, CardHeader } from "@/registry/ui/card"
+import { Card, CardContent, CardFooter, CardHeader } from "@/registry/ui/card"
 import {
 	type ChartConfig,
 	ChartContainer,
@@ -71,24 +71,34 @@ function TrafficIconsTooltip({
 	]
 
 	return (
-		<div className="border-soft bg-bg flex min-w-44 flex-col gap-1.5 rounded-xl border px-3 py-2.5 shadow-[0_4px_12px_0_rgba(25,24,27,0.08)]">
-			<span className="text-fg-secondary text-xs font-medium">
-				{point.month}, 2027
-			</span>
-			<div className="flex flex-col gap-1">
-				{rows.map(({ label, color, Icon, value }) => (
-					<div key={label} className="flex items-center justify-between gap-4">
-						<div className="flex items-center gap-1.5">
-							<Icon className="size-3.5 shrink-0" style={{ color }} />
-							<span className="text-fg-secondary text-xs font-medium">
-								{label}
+		<div className="border-soft bg-bg flex min-w-44 flex-col rounded-xl border shadow-[0_4px_12px_0_rgba(25,24,27,0.08)]">
+			<div className="flex flex-col gap-1.5 px-3 py-2.5">
+				<span className="text-fg-secondary text-xs font-medium">
+					{point.month}, 2027
+				</span>
+				<div className="flex flex-col gap-1">
+					{rows.map(({ label, color, Icon, value }) => (
+						<div
+							key={label}
+							className="flex items-center justify-between gap-4">
+							<div className="flex items-center gap-1.5">
+								<Icon className="size-3.5 shrink-0" style={{ color }} />
+								<span className="text-fg-secondary text-xs font-medium">
+									{label}
+								</span>
+							</div>
+							<span className="text-fg text-xs font-medium tabular-nums">
+								{value}
 							</span>
 						</div>
-						<span className="text-fg text-xs font-medium tabular-nums">
-							{value}
-						</span>
-					</div>
-				))}
+					))}
+				</div>
+			</div>
+			<div className="border-soft flex items-center justify-between gap-4 border-t px-3 py-2">
+				<span className="text-fg-secondary text-xs font-medium">Total</span>
+				<span className="text-fg text-xs font-semibold tabular-nums">
+					{Number((point.organic + point.paid).toFixed(2))}k
+				</span>
 			</div>
 		</div>
 	)
@@ -104,30 +114,13 @@ export default function AreaChartIcon() {
 					</span>
 					<span className="heading-5 tabular-nums">279.7k</span>
 				</div>
-
-				<div className="flex items-center gap-3.5">
-					{Object.entries(chartConfig).map(([key, item]) => {
-						const Icon = item.icon
-						return (
-							<div key={key} className="flex items-center gap-1.5">
-								<Icon
-									className="size-3.5 shrink-0"
-									style={{ color: item.color }}
-								/>
-								<span className="text-fg-secondary text-xs font-medium">
-									{item.label}
-								</span>
-							</div>
-						)
-					})}
-				</div>
 			</CardHeader>
 
 			<CardContent className="min-h-0 w-full flex-1 p-0">
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 500, height: 250 }}
-					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-tertiary aspect-auto h-full w-full">
+					className="aspect-auto h-full w-full">
 					<AreaChart
 						accessibilityLayer
 						data={chartData}
@@ -174,6 +167,7 @@ export default function AreaChartIcon() {
 							axisLine={false}
 							tickMargin={8}
 							interval={0}
+							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<YAxis
 							domain={[0, 20]}
@@ -183,6 +177,7 @@ export default function AreaChartIcon() {
 							tickMargin={8}
 							width="auto"
 							tickFormatter={(value) => (value === 0 ? "0" : `${value}k`)}
+							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<ChartTooltip
 							cursor={{
@@ -221,6 +216,23 @@ export default function AreaChartIcon() {
 					</AreaChart>
 				</ChartContainer>
 			</CardContent>
+
+			<CardFooter className="flex w-full items-center justify-center gap-5 p-0">
+				{Object.entries(chartConfig).map(([key, item]) => {
+					const Icon = item.icon
+					return (
+						<div key={key} className="flex items-center gap-1.5">
+							<Icon
+								className="size-3.5 shrink-0"
+								style={{ color: item.color }}
+							/>
+							<span className="text-fg-secondary text-xs font-medium">
+								{item.label}
+							</span>
+						</div>
+					)
+				})}
+			</CardFooter>
 		</Card>
 	)
 }

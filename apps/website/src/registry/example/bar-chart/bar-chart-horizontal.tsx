@@ -159,7 +159,7 @@ export default function BarChartHorizontal() {
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 500, height: 210 }}
-					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-tertiary aspect-auto h-full w-full">
+					className="aspect-auto h-full w-full">
 					<BarChart
 						accessibilityLayer
 						data={data}
@@ -183,6 +183,7 @@ export default function BarChartHorizontal() {
 							axisLine={false}
 							tickMargin={8}
 							tickFormatter={formatXAxisTick}
+							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<YAxis
 							dataKey="channel"
@@ -191,6 +192,7 @@ export default function BarChartHorizontal() {
 							axisLine={{ stroke: "var(--color-soft)" }}
 							tickMargin={10}
 							width="auto"
+							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<ChartTooltip cursor={false} content={<ChannelTooltip />} />
 						<Bar

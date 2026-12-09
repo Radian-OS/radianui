@@ -1,7 +1,7 @@
 "use client"
 
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
-import { Card, CardContent, CardHeader } from "@/registry/ui/card"
+import { Card, CardContent, CardFooter, CardHeader } from "@/registry/ui/card"
 import {
 	type ChartConfig,
 	ChartContainer,
@@ -104,27 +104,13 @@ export default function AreaChartExpand() {
 					</span>
 					<span className="heading-5 tabular-nums">362.8k</span>
 				</div>
-
-				<div className="flex items-center gap-3.5">
-					{Object.entries(chartConfig).map(([key, item]) => (
-						<div key={key} className="flex items-center gap-1.5">
-							<span
-								className="size-2.5 shrink-0 rounded-[3px]"
-								style={{ backgroundColor: item.color }}
-							/>
-							<span className="text-fg-secondary text-xs font-medium">
-								{item.label}
-							</span>
-						</div>
-					))}
-				</div>
 			</CardHeader>
 
 			<CardContent className="min-h-0 w-full flex-1 p-0">
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 500, height: 250 }}
-					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-tertiary aspect-auto h-full w-full">
+					className="aspect-auto h-full w-full">
 					<AreaChart
 						accessibilityLayer
 						data={chartData}
@@ -172,6 +158,7 @@ export default function AreaChartExpand() {
 							axisLine={false}
 							tickMargin={8}
 							interval={0}
+							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<YAxis
 							domain={[0, 1]}
@@ -181,6 +168,7 @@ export default function AreaChartExpand() {
 							tickMargin={8}
 							width="auto"
 							tickFormatter={(value) => `${Math.round(value * 100)}%`}
+							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<ChartTooltip
 							cursor={{
@@ -221,6 +209,20 @@ export default function AreaChartExpand() {
 					</AreaChart>
 				</ChartContainer>
 			</CardContent>
+
+			<CardFooter className="flex w-full items-center justify-center gap-5 p-0">
+				{Object.entries(chartConfig).map(([key, item]) => (
+					<div key={key} className="flex items-center gap-1.5">
+						<span
+							className="size-2.5 shrink-0 rounded-[3px]"
+							style={{ backgroundColor: item.color }}
+						/>
+						<span className="text-fg-secondary text-xs font-medium">
+							{item.label}
+						</span>
+					</div>
+				))}
+			</CardFooter>
 		</Card>
 	)
 }

@@ -124,7 +124,7 @@ export default function LineChartDotsCustom() {
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 500, height: 210 }}
-					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-tertiary aspect-auto h-full w-full">
+					className="aspect-auto h-full w-full">
 					<LineChart
 						accessibilityLayer
 						data={data}
@@ -145,6 +145,7 @@ export default function LineChartDotsCustom() {
 							axisLine={false}
 							tickMargin={8}
 							interval={0}
+							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<YAxis
 							domain={[0, 4]}
@@ -154,6 +155,7 @@ export default function LineChartDotsCustom() {
 							tickMargin={8}
 							width="auto"
 							tickFormatter={(value) => `$${value}M`}
+							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<ChartTooltip
 							cursor={{

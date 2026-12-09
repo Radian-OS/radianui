@@ -180,7 +180,7 @@ export default function BarChartNegative() {
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 500, height: 210 }}
-					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-tertiary aspect-auto h-full w-full">
+					className="aspect-auto h-full w-full">
 					<BarChart
 						accessibilityLayer
 						data={data}
@@ -202,6 +202,7 @@ export default function BarChartNegative() {
 							axisLine={false}
 							tickMargin={8}
 							interval={0}
+							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<YAxis
 							domain={[-4, 4]}
@@ -211,6 +212,7 @@ export default function BarChartNegative() {
 							tickMargin={8}
 							width="auto"
 							tickFormatter={formatYAxisTick}
+							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<ChartTooltip cursor={false} content={<CashFlowTooltip />} />
 						<Bar dataKey="cashFlow" radius={4} barSize={20}>

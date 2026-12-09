@@ -161,7 +161,7 @@ export default function BarChartPreview() {
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 500, height: 210 }}
-					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-tertiary aspect-auto h-full w-full">
+					className="aspect-auto h-full w-full">
 					<BarChart
 						accessibilityLayer
 						data={data}
@@ -177,6 +177,7 @@ export default function BarChartPreview() {
 							tickLine={false}
 							axisLine={false}
 							tickMargin={8}
+							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<YAxis
 							domain={domain}
@@ -186,6 +187,7 @@ export default function BarChartPreview() {
 							tickMargin={8}
 							width="auto"
 							tickFormatter={formatYAxisTick}
+							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<ChartTooltip cursor={false} content={<SignupsTooltip />} />
 						<Bar

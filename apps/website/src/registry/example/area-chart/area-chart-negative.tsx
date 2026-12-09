@@ -1,7 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
+import {
+	Area,
+	AreaChart,
+	CartesianGrid,
+	ReferenceLine,
+	XAxis,
+	YAxis,
+} from "recharts"
 import { Card, CardContent, CardHeader } from "@/registry/ui/card"
 import {
 	type ChartConfig,
@@ -13,35 +20,38 @@ import { Tabs, TabsList, TabsTrigger } from "@/registry/ui/tabs"
 type RangeKey = "3M" | "6M" | "12M"
 
 const fullYearData = [
-	{ month: "Jan", cashFlow: 1.24, change: "+6.2%" },
-	{ month: "Feb", cashFlow: 2.42, change: "+14.8%" },
-	{ month: "Mar", cashFlow: 3.05, change: "+21.4%" },
-	{ month: "Apr", cashFlow: 3.11, change: "+22.7%" },
-	{ month: "May", cashFlow: 2.25, change: "+13.1%" },
-	{ month: "Jun", cashFlow: 1.68, change: "+7.5%" },
-	{ month: "Jul", cashFlow: 1.3, change: "-4.2%" },
-	{ month: "Aug", cashFlow: 1.2, change: "-6.8%" },
-	{ month: "Sep", cashFlow: 1.45, change: "-2.1%" },
-	{ month: "Oct", cashFlow: 2.45, change: "+15.4%" },
-	{ month: "Nov", cashFlow: 3.2, change: "+23.9%" },
-	{ month: "Dec", cashFlow: 3.55, change: "+26.4%" },
+	{ month: "Jan", cashFlow: 1.4 },
+	{ month: "Feb", cashFlow: 2.6 },
+	{ month: "Mar", cashFlow: 3.1 },
+	{ month: "Apr", cashFlow: 1.8 },
+	{ month: "May", cashFlow: -1.2 },
+	{ month: "Jun", cashFlow: -2.4 },
+	{ month: "Jul", cashFlow: -1.9 },
+	{ month: "Aug", cashFlow: -0.8 },
+	{ month: "Sep", cashFlow: 1.1 },
+	{ month: "Oct", cashFlow: -1.5 },
+	{ month: "Nov", cashFlow: 2.4 },
+	{ month: "Dec", cashFlow: 3.2 },
 ]
 
-const rangeMeta: Record<
-	RangeKey,
-	{ total: string; delta: string; sliceCount: number }
-> = {
-	"3M": { total: "$9.2M", delta: "+18%", sliceCount: 3 },
-	"6M": { total: "$13.2M", delta: "+10%", sliceCount: 6 },
-	"12M": { total: "$26.9M", delta: "+12%", sliceCount: 12 },
+const rangeMeta: Record<RangeKey, { total: string; sliceCount: number }> = {
+	"3M": { total: "$4.1M", sliceCount: 3 },
+	"6M": { total: "$2.5M", sliceCount: 6 },
+	"12M": { total: "$7.8M", sliceCount: 12 },
 }
 
 const chartConfig = {
 	cashFlow: {
-		label: "Monthly revenue",
+		label: "Net cash flow",
 		color: "var(--color-primary)",
 	},
 } satisfies ChartConfig
+
+function formatYAxisTick(value: number) {
+	if (value === 0) return "$0"
+	if (value < 0) return `-$${Math.abs(value)}M`
+	return `$${value}M`
+}
 
 function CashFlowTooltip({
 	active,
@@ -49,9 +59,7 @@ function CashFlowTooltip({
 }: {
 	active?: boolean
 	payload?: Array<{
-		payload?: (typeof fullYearData)[number] & {
-			cashFlowBand: [number, number]
-		}
+		payload?: (typeof fullYearData)[number]
 	}>
 }) {
 	if (!active || !payload?.length) {
@@ -63,6 +71,11 @@ function CashFlowTooltip({
 		return null
 	}
 
+	const isNegative = point.cashFlow < 0
+	const dotColor = isNegative
+		? "var(--color-primary-border)"
+		: "var(--color-primary)"
+
 	return (
 		<div className="border-soft bg-bg flex min-w-44 flex-col gap-1.5 rounded-xl border px-3 py-2.5 shadow-[0_4px_12px_0_rgba(25,24,27,0.08)]">
 			<span className="text-fg-secondary text-xs font-medium">
@@ -73,14 +86,16 @@ function CashFlowTooltip({
 					<div className="flex items-center gap-2">
 						<span
 							className="size-2.5 shrink-0 rounded-[3px]"
-							style={{ backgroundColor: "var(--color-cashFlow)" }}
+							style={{ backgroundColor: dotColor }}
 						/>
 						<span className="text-fg-secondary text-xs font-medium">
 							{chartConfig.cashFlow.label}
 						</span>
 					</div>
 					<span className="text-fg text-xs font-medium tabular-nums">
-						${point.cashFlow.toFixed(2)}M
+						{isNegative
+							? `-$${Math.abs(point.cashFlow).toFixed(2)}M`
+							: `$${point.cashFlow.toFixed(2)}M`}
 					</span>
 				</div>
 			</div>
@@ -91,26 +106,26 @@ function CashFlowTooltip({
 export default function ChartAreaNegative() {
 	const [range, setRange] = React.useState<RangeKey>("12M")
 	const { total, sliceCount } = rangeMeta[range]
-	const data = React.useMemo(() => {
-		const slice = fullYearData.slice(-sliceCount)
-		const startVal = slice[0]?.cashFlow ?? 0
-		const endVal = slice[slice.length - 1]?.cashFlow ?? startVal
-		const steps = Math.max(slice.length - 1, 1)
+	const data = React.useMemo(
+		() => fullYearData.slice(-sliceCount),
+		[sliceCount]
+	)
 
-		return slice.map((item, index) => {
-			const baseline = startVal + ((endVal - startVal) * index) / steps
-			return {
-				...item,
-				cashFlowBand: [baseline, item.cashFlow] as [number, number],
-			}
-		})
-	}, [sliceCount])
+	const gradientOffset = React.useMemo(() => {
+		const dataMax = Math.max(...data.map((item) => item.cashFlow))
+		const dataMin = Math.min(...data.map((item) => item.cashFlow))
+		if (dataMax <= 0) return 0
+		if (dataMin >= 0) return 1
+		return dataMax / (dataMax - dataMin)
+	}, [data])
 
 	return (
 		<Card className="border-soft flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
 				<div className="flex flex-col gap-1">
-					<span className="text-fg-secondary text-sm font-medium">Revenue</span>
+					<span className="text-fg-secondary text-sm font-medium">
+						Net cash flow
+					</span>
 					<span className="heading-5 tabular-nums">{total}</span>
 				</div>
 
@@ -134,7 +149,7 @@ export default function ChartAreaNegative() {
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 500, height: 210 }}
-					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-tertiary aspect-auto h-full w-full">
+					className="aspect-auto h-full w-full">
 					<AreaChart
 						accessibilityLayer
 						data={data}
@@ -153,14 +168,41 @@ export default function ChartAreaNegative() {
 								y2="1">
 								<stop
 									offset="0%"
-									stopColor="var(--color-cashFlow)"
-									stopOpacity={0.22}
+									stopColor="var(--color-primary)"
+									stopOpacity={0.24}
+								/>
+								<stop
+									offset={gradientOffset}
+									stopColor="var(--color-primary)"
+									stopOpacity={0.04}
+								/>
+								<stop
+									offset={gradientOffset}
+									stopColor="var(--color-primary-border)"
+									stopOpacity={0.08}
 								/>
 								<stop
 									offset="100%"
-									stopColor="var(--color-cashFlow)"
-									stopOpacity={0.08}
+									stopColor="var(--color-primary-border)"
+									stopOpacity={0.32}
 								/>
+							</linearGradient>
+							<linearGradient
+								id="strokeCashFlowNegative"
+								x1="0"
+								y1="0"
+								x2="0"
+								y2="1">
+								<stop offset="0%" stopColor="var(--color-primary)" />
+								<stop
+									offset={gradientOffset}
+									stopColor="var(--color-primary)"
+								/>
+								<stop
+									offset={gradientOffset}
+									stopColor="var(--color-primary-border)"
+								/>
+								<stop offset="100%" stopColor="var(--color-primary-border)" />
 							</linearGradient>
 						</defs>
 						<CartesianGrid
@@ -168,21 +210,24 @@ export default function ChartAreaNegative() {
 							stroke="var(--color-soft)"
 							strokeDasharray="4 4"
 						/>
+						<ReferenceLine y={0} stroke="var(--color-soft)" />
 						<XAxis
 							dataKey="month"
 							tickLine={false}
 							axisLine={false}
 							tickMargin={8}
 							interval={0}
+							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<YAxis
-							domain={[0, 4]}
-							ticks={[0, 1, 2, 3, 4]}
+							domain={[-4, 4]}
+							ticks={[-4, -2, 0, 2, 4]}
 							tickLine={false}
 							axisLine={false}
 							tickMargin={8}
 							width="auto"
-							tickFormatter={(value) => `$${value}M`}
+							tickFormatter={formatYAxisTick}
+							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<ChartTooltip
 							cursor={{
@@ -193,17 +238,11 @@ export default function ChartAreaNegative() {
 							content={<CashFlowTooltip />}
 						/>
 						<Area
-							dataKey="cashFlowBand"
-							type="natural"
-							fill="url(#fillCashFlowNegative)"
-							stroke="none"
-							activeDot={false}
-						/>
-						<Area
 							dataKey="cashFlow"
-							type="natural"
-							fill="none"
-							stroke="var(--color-cashFlow)"
+							type="monotone"
+							baseValue={0}
+							fill="url(#fillCashFlowNegative)"
+							stroke="url(#strokeCashFlowNegative)"
 							strokeWidth={1.5}
 							activeDot={{
 								r: 4,

@@ -114,7 +114,7 @@ export default function ChartAreaAxes() {
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 500, height: 210 }}
-					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-tertiary aspect-auto h-full w-full">
+					className="aspect-auto h-full w-full">
 					<AreaChart
 						accessibilityLayer
 						data={chartData}
@@ -150,6 +150,7 @@ export default function ChartAreaAxes() {
 							axisLine={false}
 							tickMargin={8}
 							interval={0}
+							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<YAxis
 							hide={axisMode === "x"}
@@ -160,6 +161,7 @@ export default function ChartAreaAxes() {
 							tickMargin={8}
 							width="auto"
 							tickFormatter={(value) => `$${value}M`}
+							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<ChartTooltip
 							cursor={{
