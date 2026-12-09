@@ -23895,4 +23895,30 @@ export const FONTS: readonly FontItem[] = [
 				"https://fonts.googleapis.com/css2?family=Zilla+Slab+Highlight&display=swap",
 		},
 	},
+	{
+		value: "georgia",
+		name: "Georgia",
+		type: "registry:font",
+		category: "serif",
+		font: {
+			family: "'Georgia', 'Times New Roman', serif",
+			provider: "system",
+			subsets: [],
+			import: "",
+			googleFontsUrl: "",
+		},
+	},
+	{
+		value: "charter",
+		name: "Charter",
+		type: "registry:font",
+		category: "serif",
+		font: {
+			family: "'Charter', 'Bitstream Charter', 'Georgia', serif",
+			provider: "system",
+			subsets: [],
+			import: "",
+			googleFontsUrl: "",
+		},
+	},
 ] as const

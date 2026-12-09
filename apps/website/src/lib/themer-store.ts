@@ -10,8 +10,36 @@ import { THEMES } from "@/registry/themes"
 
 const PRIMARY_COLOR_VALUES = PRIMARY_COLORS.map((c) => c.value)
 const BASE_COLOR_VALUES = BASE_COLORS.map((c) => c.value)
-// Use only first 10 fonts because other fonts are ugly
-const FONT_VALUES = FONTS.slice(0, 10).map((f) => f.value)
+const ORIGINAL_SHUFFLE_FONTS = FONTS.slice(0, 10).map(({ value }) => value)
+export const HEADING_ONLY_SHUFFLE_FONTS = [
+	"playfair-display",
+	"fraunces",
+	"instrument-serif",
+	"georgia",
+	"charter",
+]
+export const BODY_SHUFFLE_FONTS = [
+	...ORIGINAL_SHUFFLE_FONTS,
+	"source-serif-4",
+	"lora",
+	"merriweather",
+	"newsreader",
+	"literata",
+	"spectral",
+	"ibm-plex-serif",
+	"pt-serif",
+	"crimson-pro",
+	"libre-baskerville",
+	"noto-serif",
+	"bitter",
+	"domine",
+	"vollkorn",
+	"alegreya",
+]
+export const HEADING_SHUFFLE_FONTS = [
+	...BODY_SHUFFLE_FONTS,
+	...HEADING_ONLY_SHUFFLE_FONTS,
+]
 const RADIUS_VALUES = RADIUS.map((r) => r.value)
 const DENSITY_VALUES = DENSITIES.map((d) => d.value)
 
@@ -173,10 +201,10 @@ export const useThemerStore = create<ThemerStoreState>()((set) => ({
 					),
 					headingFont: pick(
 						"headingFont",
-						FONT_VALUES,
+						HEADING_SHUFFLE_FONTS,
 						state.params.headingFont
 					),
-					bodyFont: pick("bodyFont", FONT_VALUES, state.params.bodyFont),
+					bodyFont: pick("bodyFont", BODY_SHUFFLE_FONTS, state.params.bodyFont),
 					radius,
 					controlRadius: state.locked.radius
 						? state.params.controlRadius

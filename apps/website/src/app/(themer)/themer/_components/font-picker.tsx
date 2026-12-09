@@ -30,7 +30,12 @@ import {
 	Shuffle,
 	X,
 } from "lucide-react"
-import { FONTS } from "@/registry/fonts"
+import {
+	BODY_SHUFFLE_FONTS,
+	HEADING_SHUFFLE_FONTS,
+	HEADING_ONLY_SHUFFLE_FONTS,
+} from "@/lib/themer-store"
+import { FONTS, type Font } from "@/registry/fonts"
 import { useVirtualizer } from "@tanstack/react-virtual"
 import { Button, IconButton } from "@/styles/default/ui/button"
 import {
@@ -45,7 +50,9 @@ import { cn } from "@/lib/utils"
 
 const loaded = new Set<string>()
 
-async function loadPreview(family: string) {
+async function loadPreview(font: Font) {
+	if (!font.font.googleFontsUrl) return
+	const family = font.name
 	if (!family || loaded.has(family)) return
 	loaded.add(family)
 	try {
@@ -116,10 +123,7 @@ function FontCard({
 	)
 
 	React.useEffect(() => {
-		const nameToLoad = selectedFont?.name || fontName
-		if (nameToLoad) {
-			loadPreview(nameToLoad)
-		}
+		if (selectedFont) loadPreview(selectedFont)
 	}, [selectedFont, fontName])
 
 	return (
@@ -240,7 +244,7 @@ function FontList({
 	React.useEffect(() => {
 		rows.forEach((row) => {
 			const font = fontRows[row.index]
-			if (font) loadPreview(font.name)
+			if (font) loadPreview(font)
 		})
 	}, [rows, fontRows])
 
@@ -370,12 +374,24 @@ function FontList({
 									className="text-fg-secondary"
 									aria-label="Shuffle font"
 									onClick={() => {
-										const choices = filteredFonts.filter(
-											(font) => font.value !== value
-										)
+										const pool =
+											label === "Heading"
+												? HEADING_SHUFFLE_FONTS
+												: BODY_SHUFFLE_FONTS
+										const choices = (
+											category === "all" && !search.trim()
+												? pool
+												: filteredFonts
+														.map((font) => font.value)
+														.filter(
+															(font) =>
+																label === "Heading" ||
+																!HEADING_ONLY_SHUFFLE_FONTS.includes(font)
+														)
+										).filter((font) => font !== value)
 										const next =
 											choices[Math.floor(Math.random() * choices.length)]
-										if (next) onValueChange(next.value)
+										if (next) onValueChange(next)
 									}}>
 									<Shuffle />
 								</IconButton>
@@ -450,7 +466,7 @@ function FontList({
 										width: "calc(100% - 12px)",
 										height: row.size,
 										transform: `translateY(${row.start}px)`,
-										fontFamily: `"preview-${font.name}", sans-serif`,
+										fontFamily: `"preview-${font.name}", ${font.font.family}`,
 									}}
 									onSelect={() => {
 										onValueChange(font.value)
@@ -486,7 +502,7 @@ export default function FontPicker(
 	// Sequentially warm preview fonts in the background to prevent fallback font flicker (FOUT) while scrolling.
 	React.useEffect(() => {
 		FONTS.reduce(
-			(p, font) => p.then(() => loadPreview(font.name)),
+			(p, font) => p.then(() => loadPreview(font)),
 			Promise.resolve()
 		)
 	}, [])

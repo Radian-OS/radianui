@@ -66,11 +66,11 @@ export const buttonVariants = cva(
 				"smooth-inverted": "",
 			},
 			size: {
-				xs: "rounded-control-md h-7 gap-1 px-2 py-1.5 text-[13px] leading-4.5 [&>svg]:size-4",
-				sm: "rounded-control-md h-8 gap-1 px-2 py-1.5 text-sm [&>svg]:size-4 [&>svg]:shrink-0",
-				md: "rounded-control-lg h-9 gap-1 px-3 py-2 text-sm [&>svg]:size-4 [&>svg]:shrink-0",
-				lg: "rounded-control-lg h-10 gap-1 px-3 py-2.5 text-sm [&>svg]:size-4 [&>svg]:shrink-0",
-				xl: "rounded-control-lg h-11 gap-1 px-3 py-2.5 text-base [&>svg]:size-5",
+				xs: "rounded-control-md h-7 gap-1.5 px-2 py-1.5 text-[13px] leading-4.5 [&>svg]:size-4",
+				sm: "rounded-control-md h-8 gap-1.5 px-2 py-1.5 text-sm [&>svg]:size-4 [&>svg]:shrink-0",
+				md: "rounded-control-lg h-9 gap-2 px-3 py-2 text-sm [&>svg]:size-4 [&>svg]:shrink-0",
+				lg: "rounded-control-lg h-10 gap-2 px-3 py-2.5 text-sm [&>svg]:size-4 [&>svg]:shrink-0",
+				xl: "rounded-control-lg h-11 gap-2 px-3 py-2.5 text-base [&>svg]:size-5",
 				"2xl":
 					"rounded-control-lg h-12 gap-2 px-4 py-3 text-base [&>svg]:size-6",
 			},

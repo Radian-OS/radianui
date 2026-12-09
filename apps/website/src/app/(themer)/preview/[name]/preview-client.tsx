@@ -43,16 +43,13 @@ const useFontLoader = (font: Font | undefined, cssVar: string) => {
 	useEffect(() => {
 		if (!font) return
 
-		const link = document.createElement("link")
-		link.rel = "stylesheet"
-		link.href = font.font.googleFontsUrl
-		document.head.appendChild(link)
-
-		const fontFamily = font.font.family
-		document.documentElement.style.setProperty(cssVar, fontFamily)
-
-		return () => {
-			document.head.removeChild(link)
+		document.documentElement.style.setProperty(cssVar, font.font.family)
+		if (font.font.googleFontsUrl) {
+			const link = document.createElement("link")
+			link.rel = "stylesheet"
+			link.href = font.font.googleFontsUrl
+			document.head.appendChild(link)
+			return () => link.remove()
 		}
 	}, [font, cssVar])
 }

@@ -124,9 +124,17 @@ export function ThemerFundamentals({
 									? "font-mono"
 									: "font-sans"
 						}
-						provider="Google"
+						provider={
+							selectedHeadingFont?.font.provider === "system"
+								? "System"
+								: "Google"
+						}
 						type={formatCategory(selectedHeadingFont?.category)}
-						icon={<GoogleIcon size={14} />}
+						icon={
+							selectedHeadingFont?.font.provider !== "system" && (
+								<GoogleIcon size={14} />
+							)
+						}
 						value={params.headingFont}
 						onValueChange={(value) =>
 							setParams({ headingFont: value as FontValue })
@@ -142,9 +150,15 @@ export function ThemerFundamentals({
 									? "font-sans"
 									: "font-mono"
 						}
-						provider="Google"
+						provider={
+							selectedBodyFont?.font.provider === "system" ? "System" : "Google"
+						}
 						type={formatCategory(selectedBodyFont?.category || "monospace")}
-						icon={<GoogleIcon size={14} />}
+						icon={
+							selectedBodyFont?.font.provider !== "system" && (
+								<GoogleIcon size={14} />
+							)
+						}
 						value={params.bodyFont}
 						onValueChange={(value) =>
 							setParams({ bodyFont: value as FontValue })
