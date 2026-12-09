@@ -1,6 +1,5 @@
 "use client"
 
-import { ArrowUp } from "lucide-react"
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { Card, CardContent, CardHeader } from "@/registry/ui/card"
 import {
@@ -147,14 +146,14 @@ function RevenueTooltip({
 
 	const rows = [
 		{
+			label: chartConfig.recurring.label,
 			color: "var(--color-recurring)",
 			value: `$${point.recurring}M`,
-			change: point.recurringChange,
 		},
 		{
+			label: chartConfig.oneTime.label,
 			color: "var(--color-oneTime)",
 			value: `$${point.oneTime}M`,
-			change: point.oneTimeChange,
 		},
 	]
 
@@ -164,19 +163,21 @@ function RevenueTooltip({
 				{point.month} 2027
 			</span>
 			<div className="flex flex-col gap-1">
-				{rows.map((row, index) => (
-					<div key={index} className="flex items-center justify-between gap-4">
+				{rows.map((row) => (
+					<div
+						key={row.label}
+						className="flex items-center justify-between gap-4">
 						<div className="flex items-center gap-2">
 							<span
 								className="size-2.5 shrink-0 rounded-[3px]"
 								style={{ backgroundColor: row.color }}
 							/>
-							<span className="text-fg text-sm font-medium tabular-nums">
-								{row.value}
+							<span className="text-fg-secondary text-xs font-medium">
+								{row.label}
 							</span>
 						</div>
-						<span className="text-success-text text-xs font-medium tabular-nums">
-							{row.change}
+						<span className="text-fg text-xs font-medium tabular-nums">
+							{row.value}
 						</span>
 					</div>
 				))}
@@ -193,14 +194,7 @@ export default function AreaChartStackedLegend() {
 					<span className="text-fg-secondary text-sm font-medium">
 						Subscription vs services revenue
 					</span>
-					<div className="flex items-baseline gap-2">
-						<span className="heading-5 text-fg tabular-nums">$154.0M</span>
-						<span className="text-success-text inline-flex items-center gap-0.5 text-xs font-medium tabular-nums">
-							<ArrowUp className="size-3.5" />
-							+12.8%
-						</span>
-						<span className="text-fg-tertiary text-xs">vs. 2026</span>
-					</div>
+					<span className="heading-5 tabular-nums">$154.0M</span>
 				</div>
 
 				<div className="flex items-center gap-3.5">
@@ -222,7 +216,7 @@ export default function AreaChartStackedLegend() {
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 500, height: 250 }}
-					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-secondary aspect-auto h-full w-full">
+					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-tertiary aspect-auto h-full w-full">
 					<AreaChart
 						accessibilityLayer
 						data={chartData}
@@ -283,7 +277,6 @@ export default function AreaChartStackedLegend() {
 							}}
 						/>
 						<ChartTooltip
-							defaultIndex={3}
 							cursor={{
 								stroke: "var(--color-fg-tertiary)",
 								strokeWidth: 1,

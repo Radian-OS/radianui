@@ -139,11 +139,7 @@ export default function RadarChartLabel() {
 							bottom: 20,
 							left: 24,
 						}}>
-						<ChartTooltip
-							defaultIndex={level === "42" ? 1 : undefined}
-							cursor={false}
-							content={<BuildTooltip />}
-						/>
+						<ChartTooltip cursor={false} content={<BuildTooltip />} />
 						<PolarGrid stroke="var(--color-soft)" />
 						<PolarAngleAxis
 							dataKey="stat"

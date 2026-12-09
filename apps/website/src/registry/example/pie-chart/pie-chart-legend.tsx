@@ -135,11 +135,7 @@ export default function PieChartLegend() {
 					initialDimension={{ width: 176, height: 176 }}
 					className="aspect-square size-44 shrink-0">
 					<PieChart>
-						<ChartTooltip
-							defaultIndex={0}
-							cursor={false}
-							content={<ReasonTooltip />}
-						/>
+						<ChartTooltip cursor={false} content={<ReasonTooltip />} />
 						<Pie
 							data={chartData}
 							dataKey="share"

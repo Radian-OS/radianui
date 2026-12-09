@@ -119,11 +119,7 @@ export default function PieChartLabel() {
 					initialDimension={{ width: 360, height: 210 }}
 					className="aspect-auto h-52 w-full">
 					<PieChart>
-						<ChartTooltip
-							defaultIndex={0}
-							cursor={false}
-							content={<ReasonTooltip />}
-						/>
+						<ChartTooltip cursor={false} content={<ReasonTooltip />} />
 						<Pie
 							data={chartData}
 							dataKey="deals"

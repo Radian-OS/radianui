@@ -162,11 +162,7 @@ export default function RadarChartLegend() {
 					initialDimension={{ width: 410, height: 260 }}
 					className="aspect-auto h-65 w-full">
 					<RadarChart data={data}>
-						<ChartTooltip
-							defaultIndex={season === "summer" ? 1 : undefined}
-							cursor={false}
-							content={<CityTooltip />}
-						/>
+						<ChartTooltip cursor={false} content={<CityTooltip />} />
 						<PolarGrid stroke="var(--color-soft)" />
 						<PolarAngleAxis
 							dataKey="metric"

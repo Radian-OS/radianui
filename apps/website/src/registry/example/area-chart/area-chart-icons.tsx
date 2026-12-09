@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowUp, TrendingDown, TrendingUp } from "lucide-react"
+import { TrendingDown, TrendingUp } from "lucide-react"
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { Card, CardContent, CardHeader } from "@/registry/ui/card"
 import {
@@ -102,14 +102,7 @@ export default function AreaChartIcon() {
 					<span className="text-fg-secondary text-sm font-medium">
 						Website sessions by source
 					</span>
-					<div className="flex items-baseline gap-2">
-						<span className="heading-5 text-fg tabular-nums">279.7k</span>
-						<span className="text-success-text inline-flex items-center gap-0.5 text-xs font-medium tabular-nums">
-							<ArrowUp className="size-3.5" />
-							+12.8%
-						</span>
-						<span className="text-fg-tertiary text-xs">vs. 2026</span>
-					</div>
+					<span className="heading-5 tabular-nums">279.7k</span>
 				</div>
 
 				<div className="flex items-center gap-3.5">
@@ -134,7 +127,7 @@ export default function AreaChartIcon() {
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 500, height: 250 }}
-					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-secondary aspect-auto h-full w-full">
+					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-tertiary aspect-auto h-full w-full">
 					<AreaChart
 						accessibilityLayer
 						data={chartData}
@@ -192,7 +185,6 @@ export default function AreaChartIcon() {
 							tickFormatter={(value) => (value === 0 ? "0" : `${value}k`)}
 						/>
 						<ChartTooltip
-							defaultIndex={3}
 							cursor={{
 								stroke: "var(--color-fg-tertiary)",
 								strokeWidth: 1,

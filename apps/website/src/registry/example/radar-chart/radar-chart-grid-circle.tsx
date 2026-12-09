@@ -132,11 +132,7 @@ export default function RadarChartGridCircle() {
 					initialDimension={{ width: 410, height: 260 }}
 					className="aspect-auto h-65 w-full">
 					<RadarChart data={data}>
-						<ChartTooltip
-							defaultIndex={range === "30d" ? 1 : undefined}
-							cursor={false}
-							content={<PlaystyleTooltip />}
-						/>
+						<ChartTooltip cursor={false} content={<PlaystyleTooltip />} />
 						<PolarGrid gridType="circle" stroke="var(--color-soft)" />
 						<PolarAngleAxis
 							dataKey="trait"

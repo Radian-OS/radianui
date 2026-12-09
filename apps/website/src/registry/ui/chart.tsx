@@ -44,6 +44,7 @@ function ChartContainer({
 	children,
 	config,
 	initialDimension = INITIAL_DIMENSION,
+	ref,
 	...props
 }: React.ComponentProps<"div"> & {
 	config: ChartConfig
@@ -57,10 +58,49 @@ function ChartContainer({
 }) {
 	const uniqueId = React.useId()
 	const chartId = `chart-${id ?? uniqueId.replace(/:/g, "")}`
+	const containerRef = React.useRef<HTMLDivElement>(null)
+	const [isInView, setIsInView] = React.useState(false)
+
+	React.useEffect(() => {
+		const node = containerRef.current
+		if (!node) return
+
+		if (typeof IntersectionObserver === "undefined") {
+			setIsInView(true)
+			return
+		}
+
+		// Defer mounting ResponsiveContainer until visible so Recharts animates on scroll
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((entry) => entry.isIntersecting)) {
+					setIsInView(true)
+					observer.disconnect()
+				}
+			},
+			{ threshold: 0.2 }
+		)
+
+		observer.observe(node)
+		return () => observer.disconnect()
+	}, [])
+
+	const setRefs = React.useCallback(
+		(node: HTMLDivElement | null) => {
+			containerRef.current = node
+			if (typeof ref === "function") {
+				ref(node)
+			} else if (ref) {
+				ref.current = node
+			}
+		},
+		[ref]
+	)
 
 	return (
 		<ChartContext.Provider value={{ config }}>
 			<div
+				ref={setRefs}
 				data-slot="chart"
 				data-chart={chartId}
 				className={cn(
@@ -69,10 +109,12 @@ function ChartContainer({
 				)}
 				{...props}>
 				<ChartStyle id={chartId} config={config} />
-				<RechartsPrimitive.ResponsiveContainer
-					initialDimension={initialDimension}>
-					{children}
-				</RechartsPrimitive.ResponsiveContainer>
+				{isInView && (
+					<RechartsPrimitive.ResponsiveContainer
+						initialDimension={initialDimension}>
+						{children}
+					</RechartsPrimitive.ResponsiveContainer>
+				)}
 			</div>
 		</ChartContext.Provider>
 	)

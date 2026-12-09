@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { ArrowUp } from "lucide-react"
 import {
 	Bar,
 	BarChart,
@@ -149,24 +148,16 @@ function CashFlowTooltip({
 
 export default function BarChartNegative() {
 	const [range, setRange] = React.useState<RangeKey>("1M")
-	const { total, delta, data } = rangeData[range]
+	const { total, data } = rangeData[range]
 
 	return (
 		<Card className="border-soft flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
 				<div className="flex flex-col gap-1">
-					<div className="flex items-center gap-1.5 text-sm">
-						<span className="text-fg-secondary font-medium">Net cash flow</span>
-						<span className="text-fg-tertiary">2027</span>
-					</div>
-					<div className="flex items-baseline gap-2">
-						<span className="heading-5 text-fg tabular-nums">{total}</span>
-						<span className="text-success-text inline-flex items-center gap-0.5 text-xs font-medium tabular-nums">
-							<ArrowUp className="size-3.5" />
-							{delta}
-						</span>
-						<span className="text-fg-tertiary text-xs">vs. 2026</span>
-					</div>
+					<span className="text-fg-secondary text-sm font-medium">
+						Net cash flow
+					</span>
+					<span className="heading-5 tabular-nums">{total}</span>
 				</div>
 
 				<Tabs
@@ -189,7 +180,7 @@ export default function BarChartNegative() {
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 500, height: 210 }}
-					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-secondary aspect-auto h-full w-full">
+					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-tertiary aspect-auto h-full w-full">
 					<BarChart
 						accessibilityLayer
 						data={data}
@@ -221,11 +212,7 @@ export default function BarChartNegative() {
 							width="auto"
 							tickFormatter={formatYAxisTick}
 						/>
-						<ChartTooltip
-							defaultIndex={range === "1M" ? 3 : undefined}
-							cursor={false}
-							content={<CashFlowTooltip />}
-						/>
+						<ChartTooltip cursor={false} content={<CashFlowTooltip />} />
 						<Bar dataKey="cashFlow" radius={4} barSize={20}>
 							<LabelList
 								position="top"

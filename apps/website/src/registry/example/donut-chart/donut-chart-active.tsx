@@ -212,11 +212,7 @@ export default function DonutChartActive() {
 					initialDimension={{ width: 160, height: 160 }}
 					className="aspect-square size-40 shrink-0">
 					<PieChart>
-						<ChartTooltip
-							defaultIndex={0}
-							cursor={false}
-							content={<DealTooltip />}
-						/>
+						<ChartTooltip cursor={false} content={<DealTooltip />} />
 						<Pie
 							data={data}
 							dataKey="amount"

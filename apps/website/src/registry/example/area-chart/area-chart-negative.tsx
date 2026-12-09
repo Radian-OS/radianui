@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { ArrowUp } from "lucide-react"
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { Card, CardContent, CardHeader } from "@/registry/ui/card"
 import {
@@ -64,31 +63,26 @@ function CashFlowTooltip({
 		return null
 	}
 
-	const isNegative = point.change.startsWith("-")
-
 	return (
 		<div className="border-soft bg-bg flex min-w-44 flex-col gap-1.5 rounded-xl border px-3 py-2.5 shadow-[0_4px_12px_0_rgba(25,24,27,0.08)]">
 			<span className="text-fg-secondary text-xs font-medium">
-				{point.month}, 2027 · year-over-year
+				{point.month} 2027
 			</span>
-			<div className="flex items-center justify-between gap-4">
-				<div className="flex items-center gap-2">
-					<span
-						className="size-2.5 shrink-0 rounded-[3px]"
-						style={{ backgroundColor: "var(--color-cashFlow)" }}
-					/>
-					<span className="text-fg text-sm font-medium tabular-nums">
+			<div className="flex flex-col gap-1">
+				<div className="flex items-center justify-between gap-4">
+					<div className="flex items-center gap-2">
+						<span
+							className="size-2.5 shrink-0 rounded-[3px]"
+							style={{ backgroundColor: "var(--color-cashFlow)" }}
+						/>
+						<span className="text-fg-secondary text-xs font-medium">
+							{chartConfig.cashFlow.label}
+						</span>
+					</div>
+					<span className="text-fg text-xs font-medium tabular-nums">
 						${point.cashFlow.toFixed(2)}M
 					</span>
 				</div>
-				<span
-					className={
-						isNegative
-							? "text-error-text text-xs font-medium tabular-nums"
-							: "text-success-text text-xs font-medium tabular-nums"
-					}>
-					{point.change}
-				</span>
 			</div>
 		</div>
 	)
@@ -96,7 +90,7 @@ function CashFlowTooltip({
 
 export default function ChartAreaNegative() {
 	const [range, setRange] = React.useState<RangeKey>("12M")
-	const { total, delta, sliceCount } = rangeMeta[range]
+	const { total, sliceCount } = rangeMeta[range]
 	const data = React.useMemo(() => {
 		const slice = fullYearData.slice(-sliceCount)
 		const startVal = slice[0]?.cashFlow ?? 0
@@ -116,18 +110,8 @@ export default function ChartAreaNegative() {
 		<Card className="border-soft flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
 				<div className="flex flex-col gap-1">
-					<div className="flex items-center gap-1.5 text-sm">
-						<span className="text-fg-secondary font-medium">Revenue</span>
-						<span className="text-fg-tertiary">2027</span>
-					</div>
-					<div className="flex items-baseline gap-2">
-						<span className="heading-5 text-fg tabular-nums">{total}</span>
-						<span className="text-success-text inline-flex items-center gap-0.5 text-xs font-medium tabular-nums">
-							<ArrowUp className="size-3.5" />
-							{delta}
-						</span>
-						<span className="text-fg-tertiary text-xs">vs. 2026</span>
-					</div>
+					<span className="text-fg-secondary text-sm font-medium">Revenue</span>
+					<span className="heading-5 tabular-nums">{total}</span>
 				</div>
 
 				<Tabs
@@ -150,7 +134,7 @@ export default function ChartAreaNegative() {
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 500, height: 210 }}
-					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-secondary aspect-auto h-full w-full">
+					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-tertiary aspect-auto h-full w-full">
 					<AreaChart
 						accessibilityLayer
 						data={data}
@@ -201,7 +185,6 @@ export default function ChartAreaNegative() {
 							tickFormatter={(value) => `$${value}M`}
 						/>
 						<ChartTooltip
-							defaultIndex={range === "12M" ? 3 : undefined}
 							cursor={{
 								stroke: "var(--color-fg-tertiary)",
 								strokeWidth: 1,

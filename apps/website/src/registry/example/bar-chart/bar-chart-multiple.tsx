@@ -1,6 +1,5 @@
 "use client"
 
-import { ArrowUp } from "lucide-react"
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { Card, CardContent, CardHeader } from "@/registry/ui/card"
 import {
@@ -95,20 +94,10 @@ export default function BarChartMultiple() {
 		<Card className="border-soft flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
 				<div className="flex flex-col gap-1">
-					<div className="flex items-center gap-1.5 text-sm">
-						<span className="text-fg-secondary font-medium">
-							Website sessions by device
-						</span>
-						<span className="text-fg-tertiary">2027</span>
-					</div>
-					<div className="flex items-baseline gap-2">
-						<span className="heading-5 text-fg tabular-nums">490.5k</span>
-						<span className="text-success-text inline-flex items-center gap-0.5 text-xs font-medium tabular-nums">
-							<ArrowUp className="size-3.5" />
-							+11.1%
-						</span>
-						<span className="text-fg-tertiary text-xs">vs. 2026</span>
-					</div>
+					<span className="text-fg-secondary text-sm font-medium">
+						Website sessions by device
+					</span>
+					<span className="heading-5 tabular-nums">490.5k</span>
 				</div>
 
 				<div className="flex items-center gap-3.5">
@@ -130,7 +119,7 @@ export default function BarChartMultiple() {
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 500, height: 210 }}
-					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-secondary aspect-auto h-full w-full">
+					className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-tertiary aspect-auto h-full w-full">
 					<BarChart
 						accessibilityLayer
 						data={chartData}
@@ -157,11 +146,7 @@ export default function BarChartMultiple() {
 							width="auto"
 							tickFormatter={(value) => `${value / 1000}k`}
 						/>
-						<ChartTooltip
-							defaultIndex={1}
-							cursor={false}
-							content={<SessionsTooltip />}
-						/>
+						<ChartTooltip cursor={false} content={<SessionsTooltip />} />
 						<Bar
 							dataKey="desktop"
 							fill="var(--color-desktop)"

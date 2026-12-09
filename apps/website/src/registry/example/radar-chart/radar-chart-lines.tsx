@@ -162,11 +162,7 @@ export default function RadarChartLine() {
 					initialDimension={{ width: 410, height: 260 }}
 					className="aspect-auto h-65 w-full">
 					<RadarChart data={data}>
-						<ChartTooltip
-							defaultIndex={range === "1w" ? 1 : undefined}
-							cursor={false}
-							content={<SleepTooltip />}
-						/>
+						<ChartTooltip cursor={false} content={<SleepTooltip />} />
 						<PolarGrid stroke="var(--color-soft)" />
 						<PolarAngleAxis
 							dataKey="metric"
