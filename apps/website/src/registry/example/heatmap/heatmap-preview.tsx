@@ -34,7 +34,7 @@ const HOURS = ["12 AM", "4 AM", "8 AM", "12 PM", "4 PM", "8 PM", "11 PM"]
 const LEVEL_COLORS: Record<HeatmapLevel, string> = {
 	0: "var(--color-primary-accent)",
 	1: "var(--color-primary-focus)",
-	2: "var(--color-primary-hover)",
+	2: "var(--color-primary-border)",
 	3: "var(--color-primary-text)",
 	4: "var(--color-primary)",
 }
@@ -110,8 +110,8 @@ function renderHeatmapCell(props: {
 
 export default function HeatmapPreview() {
 	return (
-		<Card className="border-soft flex w-full max-w-135 shrink-0 flex-col gap-5 rounded-xl border shadow-none">
-			<CardHeader className="flex w-full flex-col items-start gap-1 pb-4">
+		<Card className="border-soft flex w-full max-w-135 shrink-0 flex-col gap-0 rounded-xl border p-0 shadow-none">
+			<CardHeader className="flex w-full flex-col items-start gap-0.5 p-5">
 				<CardTitle className="text-base font-semibold">
 					API request volume
 				</CardTitle>
@@ -120,7 +120,7 @@ export default function HeatmapPreview() {
 				</CardDescription>
 			</CardHeader>
 			<Divider />
-			<CardContent className="w-full">
+			<CardContent className="w-full p-5">
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 492, height: 224 }}
@@ -193,7 +193,7 @@ export default function HeatmapPreview() {
 				</ChartContainer>
 			</CardContent>
 			<Divider />
-			<CardFooter className="flex w-full items-center justify-start gap-2">
+			<CardFooter className="flex w-full items-center justify-start gap-2 p-5">
 				<span className="text-fg-secondary text-xs">Less Activity</span>
 				<div className="flex items-center gap-1.5">
 					{([0, 1, 2, 3, 4] as HeatmapLevel[]).map((level) => (

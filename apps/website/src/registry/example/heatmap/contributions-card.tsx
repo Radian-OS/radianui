@@ -16,6 +16,7 @@ import {
 	ChartTooltip,
 } from "@/registry/ui/chart"
 import { cn } from "@/lib/utils"
+import { Divider } from "@/registry/ui/divider"
 
 type ContributionPoint = {
 	date: string
@@ -45,7 +46,7 @@ const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 const LEVEL_COLORS = [
 	"var(--color-primary-accent)",
 	"var(--color-primary-focus)",
-	"var(--color-primary-hover)",
+	"var(--color-primary-border)",
 	"var(--color-primary-text)",
 	"var(--color-primary)",
 ]
@@ -235,22 +236,22 @@ export default function ContributionsCardPreview() {
 		[data]
 	)
 	return (
-		<Card className="border-soft w-full max-w-160 flex-col items-start gap-2 rounded-xl border shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
-			<CardHeader className="grid w-full grid-cols-[1fr_auto] items-center gap-2">
-				<div className="flex flex-col gap-1">
-					<CardTitle>Code contributions</CardTitle>
-					<CardDescription>
-						{totalContributions.toLocaleString()} code contributions in the last
-						year
-					</CardDescription>
-				</div>
+		<Card className="border-soft w-full max-w-160 flex-col items-start gap-0 rounded-xl border p-0 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+			<CardHeader className="flex w-full flex-col items-start gap-0.5 p-5">
+				<CardTitle>Code contributions</CardTitle>
+				<CardDescription>
+					{totalContributions.toLocaleString()} code contributions in the last
+					year
+				</CardDescription>
 				{/* <CardAction className="row-span-1">
 					<Button variant="outline" color="neutral" size="sm" className="gap-2">
 						Button Label <Box className="size-4" />
 					</Button>
 				</CardAction> */}
 			</CardHeader>
-			<CardContent className="w-full">
+			<Divider />
+
+			<CardContent className="w-full p-5">
 				<ChartContainer
 					config={chartConfig}
 					className="aspect-auto h-48 w-full">
@@ -295,26 +296,30 @@ export default function ContributionsCardPreview() {
 								return (
 									<div
 										className={cn(
-											"border-border bg-bg pointer-events-none min-w-36 -translate-y-[calc(100%+8px)] rounded-lg border px-2.5 py-1.5 text-xs shadow-xl",
+											"border-soft bg-bg pointer-events-none flex min-w-36 -translate-y-[calc(100%+8px)] flex-col gap-1.5 rounded-lg border px-3 py-2 shadow-md",
 											item.week < 4
 												? "translate-x-2"
 												: item.week >= WEEKS_TO_SHOW - 4
 													? "-translate-x-[calc(100%+8px)]"
 													: "-translate-x-1/2"
 										)}>
-										<div className="flex flex-col gap-0.5">
-											<span className="text-fg font-semibold">
+										<span className="text-fg-secondary text-xs font-medium">
+											{new Date(item.date).toLocaleDateString("en-US", {
+												weekday: "short",
+												month: "short",
+												day: "numeric",
+												year: "numeric",
+											})}
+										</span>
+										<div className="flex items-center gap-2">
+											<span
+												className="size-2.5 shrink-0 rounded-[3px]"
+												style={{ backgroundColor: LEVEL_COLORS[item.level] }}
+											/>
+											<span className="text-fg text-xs font-medium tabular-nums">
 												{item.count > 0
 													? `${item.count} contributions`
 													: "No contributions"}
-											</span>
-											<span className="text-fg-tertiary text-[11px]">
-												{new Date(item.date).toLocaleDateString("en-US", {
-													weekday: "short",
-													month: "short",
-													day: "numeric",
-													year: "numeric",
-												})}
 											</span>
 										</div>
 									</div>
@@ -329,7 +334,9 @@ export default function ContributionsCardPreview() {
 					</ScatterChart>
 				</ChartContainer>
 			</CardContent>
-			<CardFooter className="flex w-full items-center justify-start gap-2">
+			<Divider />
+
+			<CardFooter className="flex w-full items-center justify-start gap-2 p-5">
 				<span>Less</span>
 				<div className="flex items-center gap-1.5">
 					{LEVEL_COLORS.map((color, level) => (

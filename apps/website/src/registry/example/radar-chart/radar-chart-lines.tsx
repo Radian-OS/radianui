@@ -129,21 +129,19 @@ export default function RadarChartLine() {
 	const data = rangeData[range]
 
 	return (
-		<Card className="border-soft flex w-full max-w-md shrink-0 flex-col items-center gap-5 rounded-xl border shadow-none">
-			<CardHeader className="flex w-full flex-row items-center justify-between gap-4">
+		<Card className="border-soft flex w-full max-w-md shrink-0 flex-col items-center gap-0 rounded-xl border p-0 shadow-none">
+			<CardHeader className="flex w-full flex-row items-center justify-between gap-4 p-5">
 				<div className="flex items-center gap-2.5">
 					<div className="bg-fill1 border-soft-alpha flex size-8 items-center justify-center rounded-lg border">
 						<Moon className="text-fg-secondary size-4" />
 					</div>
-					<span className="text-fg text-base font-semibold">
-						Sleep quality scores
-					</span>
+					<span className="text-base font-semibold">Sleep quality scores</span>
 				</div>
 
 				<Select
 					value={range}
 					onValueChange={(value) => setRange(value as RangeKey)}>
-					<SelectTrigger size="sm" className="w-fit gap-1.5 text-xs">
+					<SelectTrigger size="sm" className="w-fit">
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
@@ -156,7 +154,7 @@ export default function RadarChartLine() {
 
 			<Divider />
 
-			<CardContent className="flex w-full items-center justify-center">
+			<CardContent className="flex w-full items-center justify-center p-5">
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 410, height: 260 }}
@@ -200,7 +198,7 @@ export default function RadarChartLine() {
 
 			<Divider />
 
-			<CardFooter className="flex w-full items-center justify-center gap-5 p-0">
+			<CardFooter className="flex w-full items-center justify-center gap-5 p-5">
 				{Object.entries(chartConfig).map(([key, item]) => (
 					<div key={key} className="flex items-center gap-1.5">
 						<span

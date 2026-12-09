@@ -181,9 +181,9 @@ export default function DonutChartPreview() {
 	const data = rangeData[range]
 
 	return (
-		<Card className="border-soft flex w-full max-w-120 shrink-0 flex-col items-start gap-5 rounded-xl border shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
-			<CardHeader className="flex w-full flex-row items-center justify-between gap-4">
-				<span className="text-fg text-base font-semibold">
+		<Card className="border-soft flex w-full max-w-120 shrink-0 flex-col items-start gap-0 rounded-xl border p-0 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
+			<CardHeader className="flex w-full flex-row items-center justify-between gap-4 p-5">
+				<span className="text-base font-semibold">
 					Closed deal value by company
 				</span>
 
@@ -203,9 +203,9 @@ export default function DonutChartPreview() {
 				</Tabs>
 			</CardHeader>
 
-			<Divider className="border-soft h-0 border-t border-dashed bg-transparent" />
+			<Divider />
 
-			<CardContent className="flex w-full flex-col items-center gap-6 sm:flex-row">
+			<CardContent className="flex w-full flex-col items-center gap-6 p-5 sm:flex-row">
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 160, height: 160 }}
@@ -257,9 +257,9 @@ export default function DonutChartPreview() {
 				</div>
 			</CardContent>
 
-			<Divider className="border-soft h-0 border-t border-dashed bg-transparent" />
+			<Divider />
 
-			<CardFooter className="w-full">
+			<CardFooter className="w-full p-5">
 				<Button variant="soft" color="primary" className="w-full">
 					View Full Report
 					<ArrowRight />

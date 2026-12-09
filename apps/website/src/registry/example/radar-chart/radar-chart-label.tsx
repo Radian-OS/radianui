@@ -104,16 +104,16 @@ export default function RadarChartLabel() {
 	const data = levelData[level]
 
 	return (
-		<Card className="border-soft flex w-full max-w-md shrink-0 flex-col items-center gap-5 rounded-xl border shadow-none">
-			<CardHeader className="flex w-full flex-row items-center justify-between gap-4">
-				<span className="text-fg text-base font-semibold">
+		<Card className="border-soft flex w-full max-w-md shrink-0 flex-col items-center gap-0 rounded-xl border p-0 shadow-none">
+			<CardHeader className="flex w-full flex-row items-center justify-between gap-4 p-5">
+				<span className="text-base font-semibold">
 					Employee competency profile
 				</span>
 
 				<Select
 					value={level}
 					onValueChange={(value) => setLevel(value as LevelKey)}>
-					<SelectTrigger size="sm" className="w-fit gap-1.5 text-xs">
+					<SelectTrigger size="sm" className="w-fit">
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
@@ -126,7 +126,7 @@ export default function RadarChartLabel() {
 
 			<Divider />
 
-			<CardContent className="flex w-full items-center justify-center">
+			<CardContent className="flex w-full items-center justify-center p-5">
 				<ChartContainer
 					config={chartConfig}
 					initialDimension={{ width: 410, height: 270 }}
@@ -185,7 +185,7 @@ export default function RadarChartLabel() {
 
 			<Divider />
 
-			<CardFooter className="flex w-full items-center justify-center gap-5 p-0">
+			<CardFooter className="flex w-full items-center justify-center gap-5 p-5">
 				{Object.entries(chartConfig).map(([key, item]) => (
 					<div key={key} className="flex items-center gap-1.5">
 						<span
