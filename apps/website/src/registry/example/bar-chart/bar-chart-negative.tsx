@@ -6,7 +6,6 @@ import {
 	BarChart,
 	CartesianGrid,
 	Cell,
-	LabelList,
 	ReferenceLine,
 	XAxis,
 	YAxis,
@@ -216,20 +215,13 @@ export default function BarChartNegative() {
 						/>
 						<ChartTooltip cursor={false} content={<CashFlowTooltip />} />
 						<Bar dataKey="cashFlow" radius={4} barSize={20}>
-							<LabelList
-								position="top"
-								offset={6}
-								className="fill-fg-secondary"
-								fontSize={10}
-								formatter={formatBarLabel}
-							/>
 							{data.map((item) => (
 								<Cell
 									key={item.label}
 									fill={
 										item.cashFlow >= 0
 											? "var(--color-primary)"
-											: "var(--color-primary-border)"
+											: "var(--color-fill3)"
 									}
 								/>
 							))}
