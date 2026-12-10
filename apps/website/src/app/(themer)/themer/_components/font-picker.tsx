@@ -30,11 +30,7 @@ import {
 	Shuffle,
 	X,
 } from "lucide-react"
-import {
-	BODY_SHUFFLE_FONTS,
-	HEADING_SHUFFLE_FONTS,
-	HEADING_ONLY_SHUFFLE_FONTS,
-} from "@/lib/themer-store"
+import { BODY_SHUFFLE_FONTS, HEADING_SHUFFLE_FONTS } from "@/lib/themer-store"
 import { FONTS, type Font } from "@/registry/fonts"
 import { useVirtualizer } from "@tanstack/react-virtual"
 import { Button, IconButton } from "@/styles/default/ui/button"
@@ -378,17 +374,11 @@ function FontList({
 											label === "Heading"
 												? HEADING_SHUFFLE_FONTS
 												: BODY_SHUFFLE_FONTS
-										const choices = (
-											category === "all" && !search.trim()
-												? pool
-												: filteredFonts
-														.map((font) => font.value)
-														.filter(
-															(font) =>
-																label === "Heading" ||
-																!HEADING_ONLY_SHUFFLE_FONTS.includes(font)
-														)
-										).filter((font) => font !== value)
+										const choices = pool.filter(
+											(font) =>
+												font !== value &&
+												filteredFonts.some((entry) => entry.value === font)
+										)
 										const next =
 											choices[Math.floor(Math.random() * choices.length)]
 										if (next) onValueChange(next)

@@ -2,7 +2,6 @@ import { create } from "zustand"
 import { BASE_COLORS } from "@/registry/base-colors"
 import { DEFAULT_CONFIG, type ThemerConfig } from "@/registry/config"
 import { DENSITIES } from "@/registry/density"
-import { FONTS } from "@/registry/fonts"
 import { ICON_LIBRARIES } from "@/registry/icon/icon-libraries"
 import { PRIMARY_COLORS } from "@/registry/primary-colors"
 import { RADIUS } from "@/registry/radius"
@@ -10,8 +9,7 @@ import { THEMES } from "@/registry/themes"
 
 const PRIMARY_COLOR_VALUES = PRIMARY_COLORS.map((c) => c.value)
 const BASE_COLOR_VALUES = BASE_COLORS.map((c) => c.value)
-const ORIGINAL_SHUFFLE_FONTS = FONTS.slice(0, 10).map(({ value }) => value)
-export const HEADING_ONLY_SHUFFLE_FONTS = [
+const HEADING_ONLY_SHUFFLE_FONTS = [
 	"playfair-display",
 	"fraunces",
 	"instrument-serif",
@@ -19,7 +17,6 @@ export const HEADING_ONLY_SHUFFLE_FONTS = [
 	"charter",
 ]
 export const BODY_SHUFFLE_FONTS = [
-	...ORIGINAL_SHUFFLE_FONTS,
 	"source-serif-4",
 	"lora",
 	"merriweather",
