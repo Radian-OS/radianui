@@ -117,28 +117,25 @@ function RevenueTooltip({
 export default function AreaChartDateRange() {
 	const [menuOpen, setMenuOpen] = React.useState(false)
 	const [preset, setPreset] = React.useState<PresetKey>("30d")
-	const [appliedRange, setAppliedRange] = React.useState<DateRange>({
+	const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
 		from: subDays(END_DATE, 29),
 		to: END_DATE,
 	})
-	const [draftRange, setDraftRange] = React.useState<DateRange | undefined>(
-		appliedRange
-	)
 
 	const data = React.useMemo(() => {
 		if (preset !== "custom") {
 			const match = PRESETS.find((item) => item.value === preset)
 			return dailyData.slice(-(match?.days ?? 30))
 		}
-		if (!appliedRange.from) return dailyData.slice(-30)
+		if (!dateRange?.from) return dailyData.slice(-30)
 
-		const fromDay = startOfDay(appliedRange.from)
-		const toDay = startOfDay(appliedRange.to ?? appliedRange.from)
+		const fromDay = startOfDay(dateRange.from)
+		const toDay = startOfDay(dateRange.to ?? dateRange.from)
 		const filtered = dailyData.filter(
 			(item) => !isBefore(item.date, fromDay) && !isAfter(item.date, toDay)
 		)
 		return filtered.length ? filtered : dailyData.slice(-7)
-	}, [preset, appliedRange])
+	}, [preset, dateRange])
 
 	const total = React.useMemo(
 		() => formatTotal(data.reduce((sum, item) => sum + item.revenue, 0)),
@@ -146,38 +143,40 @@ export default function AreaChartDateRange() {
 	)
 
 	const triggerLabel = React.useMemo(() => {
-		if (preset === "custom" && appliedRange.from) {
-			return appliedRange.to
-				? `${format(appliedRange.from, "MMM d")} – ${format(appliedRange.to, "MMM d")}`
-				: format(appliedRange.from, "MMM d, yyyy")
+		if (preset === "custom" && dateRange?.from) {
+			return dateRange.to
+				? `${format(dateRange.from, "MMM d")} – ${format(dateRange.to, "MMM d")}`
+				: format(dateRange.from, "MMM d, yyyy")
 		}
 		return (
 			PRESETS.find((item) => item.value === preset)?.label ?? "Last 30 days"
 		)
-	}, [preset, appliedRange])
+	}, [preset, dateRange])
 
 	const handlePresetChange = (value: string) => {
 		const nextPreset = value as Exclude<PresetKey, "custom">
 		const match = PRESETS.find((item) => item.value === nextPreset)
 		setPreset(nextPreset)
 		if (match) {
-			const range = {
+			setDateRange({
 				from: subDays(END_DATE, match.days - 1),
 				to: END_DATE,
-			}
-			setAppliedRange(range)
-			setDraftRange(range)
+			})
 		}
 	}
 
-	const handleApplyCustom = () => {
-		if (!draftRange?.from) return
-		setAppliedRange({
-			from: draftRange.from,
-			to: draftRange.to ?? draftRange.from,
-		})
-		setPreset("custom")
-		setMenuOpen(false)
+	const handleCustomSelect = (range: DateRange | undefined) => {
+		setDateRange(range)
+		if (range?.from) {
+			setPreset("custom")
+		}
+		if (
+			range?.from &&
+			range?.to &&
+			range.from.getTime() !== range.to.getTime()
+		) {
+			setMenuOpen(false)
+		}
 	}
 
 	return (
@@ -195,10 +194,10 @@ export default function AreaChartDateRange() {
 							variant="outline"
 							color="neutral"
 							size="sm"
-							className="gap-1.5 text-xs font-medium">
-							<CalendarIcon className="text-fg-secondary size-3.5" />
+							className="text-fg hover:bg-elevation-level1 gap-1.5 text-xs font-medium">
+							<CalendarIcon className="text-fg-tertiary size-3.5" />
 							<span>{triggerLabel}</span>
-							<ChevronDown className="text-fg-secondary size-3.5" />
+							<ChevronDown className="text-fg-tertiary size-3.5" />
 						</Button>
 					</DropdownMenuTrigger>
 					<DropdownMenuContent align="end" className="w-44">
@@ -218,36 +217,17 @@ export default function AreaChartDateRange() {
 								Custom
 							</DropdownMenuSubTrigger>
 							<DropdownMenuSubContent
-								className="w-auto p-0"
+								className="w-auto overflow-hidden rounded-xl p-0"
 								onKeyDown={(e) => e.stopPropagation()}>
 								<Calendar
-									className="border-0"
 									mode="range"
-									defaultMonth={draftRange?.from ?? END_DATE}
-									selected={draftRange}
-									onSelect={setDraftRange}
+									className="rounded-none border-0 bg-transparent"
+									defaultMonth={dateRange?.from ?? END_DATE}
+									selected={dateRange}
+									onSelect={handleCustomSelect}
 									disabled={{ before: START_DATE, after: END_DATE }}
+									autoFocus
 								/>
-								<div className="border-border flex items-center justify-end gap-1.5 border-t p-2.5">
-									<Button
-										type="button"
-										size="xs"
-										color="neutral"
-										variant="outline"
-										onClick={() => {
-											setDraftRange(appliedRange)
-											setMenuOpen(false)
-										}}>
-										Cancel
-									</Button>
-									<Button
-										type="button"
-										size="xs"
-										disabled={!draftRange?.from}
-										onClick={handleApplyCustom}>
-										Apply
-									</Button>
-								</div>
 							</DropdownMenuSubContent>
 						</DropdownMenuSub>
 					</DropdownMenuContent>

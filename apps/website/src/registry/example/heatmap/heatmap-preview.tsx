@@ -1,6 +1,6 @@
 "use client"
 
-import { Scatter, ScatterChart, XAxis, YAxis } from "recharts"
+import { Scatter, ScatterChart, XAxis, YAxis, usePlotArea } from "recharts"
 import {
 	Card,
 	CardContent,
@@ -82,16 +82,23 @@ const chartConfig = {
 	},
 } satisfies ChartConfig
 
-function renderHeatmapCell(props: {
+const CELL_GAP = 5
+
+function HeatmapCell(props: {
 	cx?: number
 	cy?: number
 	payload?: HeatmapPoint
 }) {
 	const { cx, cy, payload } = props
+	const plotArea = usePlotArea()
 	if (cx == null || cy == null || !payload) return null
 
-	const width = 54
-	const height = 22
+	const width = plotArea
+		? Math.max(plotArea.width / DAYS.length - CELL_GAP, 4)
+		: 54
+	const height = plotArea
+		? Math.max(plotArea.height / HOURS.length - CELL_GAP, 4)
+		: 22
 	const fill = LEVEL_COLORS[payload.level]
 
 	return (
@@ -186,7 +193,7 @@ export default function HeatmapPreview() {
 						/>
 						<Scatter
 							data={heatmapData}
-							shape={renderHeatmapCell}
+							shape={<HeatmapCell />}
 							isAnimationActive={false}
 						/>
 					</ScatterChart>

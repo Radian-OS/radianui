@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Scatter, ScatterChart, XAxis, YAxis } from "recharts"
+import { Scatter, ScatterChart, XAxis, YAxis, usePlotArea } from "recharts"
 import {
 	Card,
 	CardContent,
@@ -205,20 +205,32 @@ const chartConfig = {
 	},
 } satisfies ChartConfig
 
-const renderContributionCell = (props: any) => {
+const CELL_GAP = 4
+
+function ContributionCell(props: {
+	cx?: number
+	cy?: number
+	payload?: ContributionPoint
+}) {
 	const { cx, cy, payload } = props
+	const plotArea = usePlotArea()
 	if (cx == null || cy == null) return null
 
-	const size = 14
+	const width = plotArea
+		? Math.max(plotArea.width / WEEKS_TO_SHOW - CELL_GAP, 4)
+		: 14
+	const height = plotArea
+		? Math.max(plotArea.height / DAY_NAMES.length - CELL_GAP, 4)
+		: 14
 	const rx = 2.5
 	const level = payload?.level ?? 0
 
 	return (
 		<rect
-			x={cx - size / 2}
-			y={cy - size / 2}
-			width={size}
-			height={size}
+			x={cx - width / 2}
+			y={cy - height / 2}
+			width={width}
+			height={height}
 			rx={rx}
 			ry={rx}
 			fill={LEVEL_COLORS[level]}
@@ -254,7 +266,7 @@ export default function ContributionsCardPreview() {
 			<CardContent className="w-full p-5">
 				<ChartContainer
 					config={chartConfig}
-					className="aspect-auto h-48 w-full">
+					className="aspect-auto h-40 w-full">
 					<ScatterChart margin={{ top: 4, right: 10, bottom: 0, left: 0 }}>
 						<XAxis
 							type="number"
@@ -328,7 +340,7 @@ export default function ContributionsCardPreview() {
 						/>
 						<Scatter
 							data={data}
-							shape={renderContributionCell}
+							shape={<ContributionCell />}
 							isAnimationActive={false}
 						/>
 					</ScatterChart>

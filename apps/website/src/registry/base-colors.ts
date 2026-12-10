@@ -16,75 +16,75 @@ const STANDARD_BASE_COLORS = [
 		cssVars: {
 			light: {
 				"--color-bg": "oklch(1 0 0)",
-				"--color-fill1": "oklch(0.976 0.001 17.18)",
-				"--color-fill2": "oklch(0.952 0.003 17.204)",
-				"--color-fill3": "oklch(0.936 0.004 17.22)",
-				"--color-fill4": "oklch(0.904 0.005 17.256)",
+				"--color-fill1": "oklch(0.976438 0.0016881 31.0471)",
+				"--color-fill2": "oklch(0.952741 0.00340176 31.0499)",
+				"--color-fill3": "oklch(0.936866 0.00455921 31.0521)",
+				"--color-fill4": "oklch(0.904924 0.00691253 31.0574)",
 
-				"--color-fg": "oklch(0.274 0.01 17.766)",
-				"--color-fg-secondary": "oklch(0.462 0.019 17.877)",
-				"--color-fg-tertiary": "oklch(0.636 0.022 17.74)",
-				"--color-fg-disabled": "oklch(0.705 0.017 17.57)",
+				"--color-fg": "oklch(0.275334 0.0127129 31.2025)",
+				"--color-fg-secondary": "oklch(0.569268 0.0319671 31.2587)",
+				"--color-fg-tertiary": "oklch(0.67312 0.0252973 31.1597)",
+				"--color-fg-disabled": "oklch(0.70722 0.0224106 31.1335)",
 				"--color-fg-inverse": "oklch(1 0 0)",
 
-				"--color-soft": "oklch(0.936 0.004 17.22)",
+				"--color-soft": "oklch(0.936866 0.00455921 31.0521)",
 				"--color-alpha":
-					" color-mix(in srgb,oklch(0.302 0.038 263.737),transparent 88%)",
+					"color-mix(in srgb, oklch(0.315 0.0154 31.2), transparent 88%)",
 				"--color-soft-alpha":
-					"color-mix(in srgb,oklch(0.302 0.038 263.737),transparent 92%)",
-				"--color-border": "oklch(0.904 0.005 17.256)",
+					"color-mix(in srgb, oklch(0.315 0.0154 31.2), transparent 92%)",
+				"--color-border": "oklch(0.904924 0.00691253 31.0574)",
 
-				"--color-elevation-negative": "oklch(0.976 0.001 17.18)",
+				"--color-elevation-negative": "oklch(0.976438 0.0016881 31.0471)",
 				"--color-elevation-level1": "oklch(1 0 0)",
 				"--color-elevation-level2": "oklch(1 0 0)",
 
 				"--color-white-inverse": "oklch(1 0 0)",
-				"--color-black-inverse": "oklch(0.144 0.003 17.491)",
+				"--color-black-inverse": "oklch(0.144198 0.00372005 31.7235)",
 
 				"--color-fill1-alpha":
-					"color-mix(in srgb,oklch(0.3 0.045 20.08),transparent 96%)",
+					"color-mix(in srgb, oklch(0.41 0.0216 31.2), transparent 96%)",
 				"--color-fill2-alpha":
-					"color-mix(in srgb,oklch(0.3 0.045 20.08),transparent 92%)",
+					"color-mix(in srgb, oklch(0.41 0.0216 31.2), transparent 92%)",
 				"--color-fill3-alpha":
-					"color-mix(in srgb,oklch(0.3 0.045 20.08),transparent 88%)",
+					"color-mix(in srgb, oklch(0.41 0.0216 31.2), transparent 88%)",
 				"--color-fill4-alpha":
-					"color-mix(in srgb,oklch(0.3 0.045 20.08),transparent 84%)",
+					"color-mix(in srgb, oklch(0.41 0.0216 31.2), transparent 84%)",
 			},
 			dark: {
-				"--color-bg": "oklch(0.144 0.003 17.491)",
-				"--color-fill1": "oklch(0.19 0.005 17.633)",
-				"--color-fill2": "oklch(0.233 0.008 17.714)",
-				"--color-fill3": "oklch(0.274 0.01 17.766)",
-				"--color-fill4": "oklch(0.314 0.012 17.802)",
+				"--color-bg": "oklch(0.144198 0.00372005 31.7235)",
+				"--color-fill1": "oklch(0.190341 0.00693355 31.1543)",
+				"--color-fill2": "oklch(0.233804 0.00991229 31.183)",
+				"--color-fill3": "oklch(0.275334 0.0127129 31.2025)",
+				"--color-fill4": "oklch(0.315354 0.015382 31.2165)",
 
-				"--color-fg": "oklch(0.976 0.001 17.18)",
-				"--color-fg-secondary": "oklch(0.839 0.009 17.338)",
-				"--color-fg-tertiary": "oklch(0.705 0.017 17.57)",
-				"--color-fg-disabled": "oklch(0.497 0.021 17.888)",
-				"--color-fg-inverse": "oklch(0.233 0.008 17.714)",
+				"--color-fg": "oklch(0.976438 0.0016881 31.0471)",
+				"--color-fg-secondary": "oklch(0.67312 0.0252973 31.1597)",
+				"--color-fg-tertiary": "oklch(0.569268 0.0319671 31.2587)",
+				"--color-fg-disabled": "oklch(0.500252 0.0274981 31.2517)",
+				"--color-fg-inverse": "oklch(0.233804 0.00991229 31.183)",
 
-				"--color-soft": "oklch(0.233 0.008 17.714)",
+				"--color-soft": "oklch(0.233804 0.00991229 31.183)",
 				"--color-alpha":
-					"color-mix(in srgb, oklch(0.856 0.033 17.82), transparent 88%)",
+					"color-mix(in srgb, oklch(0.315 0.0154 31.2), transparent 84%)",
 				"--color-soft-alpha":
-					"color-mix(in srgb, oklch(0.856 0.033 17.82), transparent 92%)",
-				"--color-border": "oklch(0.274 0.01 17.766)",
+					"color-mix(in srgb, oklch(0.315 0.0154 31.2), transparent 88%)",
+				"--color-border": "oklch(0.275334 0.0127129 31.2025)",
 
 				"--color-elevation-negative": "oklch(0 0 0)",
-				"--color-elevation-level1": "oklch(0.19 0.005 17.633)",
-				"--color-elevation-level2": "oklch(0.233 0.008 17.714)",
+				"--color-elevation-level1": "oklch(0.190341 0.00693355 31.1543)",
+				"--color-elevation-level2": "oklch(0.275334 0.0127129 31.2025)",
 
-				"--color-white-inverse": "oklch(0.144 0.003 17.491)",
+				"--color-white-inverse": "oklch(0.144198 0.00372005 31.7235)",
 				"--color-black-inverse": "oklch(1 0 0)",
 
 				"--color-fill1-alpha":
-					"color-mix(in srgb,oklch(0.856 0.033 17.82 ),transparent 90%)",
+					"color-mix(in srgb, oklch(0.818 0.0932 31.7), transparent 90%)",
 				"--color-fill2-alpha":
-					"color-mix(in srgb,oklch(0.856 0.033 17.82 ),transparent 88%)",
+					"color-mix(in srgb, oklch(0.818 0.0932 31.7), transparent 88%)",
 				"--color-fill3-alpha":
-					"color-mix(in srgb,oklch(0.856 0.033 17.82 ),transparent 84%)",
+					"color-mix(in srgb, oklch(0.818 0.0932 31.7), transparent 84%)",
 				"--color-fill4-alpha":
-					"color-mix(in srgb,oklch(0.856 0.033 17.82 ),transparent 80%)",
+					"color-mix(in srgb, oklch(0.818 0.0932 31.7), transparent 80%)",
 			},
 		},
 	},
@@ -95,73 +95,75 @@ const STANDARD_BASE_COLORS = [
 		cssVars: {
 			light: {
 				"--color-bg": "oklch(1 0 0)",
-				"--color-fill1": "oklch(0.9761 0 0)",
-				"--color-fill2": "oklch(0.9551 0 0)",
-				"--color-fill3": "oklch(0.9401 0 0)",
-				"--color-fill4": "oklch(0.9067 0 0)",
+				"--color-fill1": "oklch(0.977186 0 0)",
+				"--color-fill2": "oklch(0.954238 0 0)",
+				"--color-fill3": "oklch(0.938862 0 0)",
+				"--color-fill4": "oklch(0.907919 0 0)",
 
-				"--color-fg": "oklch(0.2809 0 0)",
-				"--color-fg-secondary": "oklch(0.5103 0 0)",
-				"--color-fg-tertiary": "oklch(0.683 0 0)",
-				"--color-fg-disabled": "oklch(0.7155 0 0)",
+				"--color-fg": "oklch(0.280123 0 0)",
+				"--color-fg-secondary": "oklch(0.580873 0 0)",
+				"--color-fg-tertiary": "oklch(0.682953 0 0)",
+				"--color-fg-disabled": "oklch(0.71612 0 0)",
 				"--color-fg-inverse": "oklch(1 0 0)",
 
-				"--color-border": "oklch(0.9067 0 0)",
-				"--color-soft": "oklch(0.9401 0 0)",
-				"--color-alpha": "color-mix(in srgb, oklch(0 0 0), transparent 88%)",
+				"--color-border": "oklch(0.907919 0 0)",
+				"--color-soft": "oklch(0.938862 0 0)",
+				"--color-alpha":
+					"color-mix(in srgb, oklch(0.321 0 0), transparent 88%)",
 				"--color-soft-alpha":
-					"color-mix(in srgb, oklch(0 0 0), transparent 92%)",
+					"color-mix(in srgb, oklch(0.321 0 0), transparent 92%)",
 
-				"--color-elevation-negative": "oklch(0.9761 0 0)",
+				"--color-elevation-negative": "oklch(0.977 0 0)",
 				"--color-elevation-level1": "oklch(1 0 0)",
 				"--color-elevation-level2": "oklch(1 0 0)",
 
 				"--color-white-inverse": "oklch(1 0 0)",
-				"--color-black-inverse": "oklch(0.1448 0 0)",
+				"--color-black-inverse": "oklch(0.145747 0 0)",
 
 				"--color-fill1-alpha":
-					"color-mix(in srgb, oklch(0 0 0), transparent 96%)",
+					"color-mix(in srgb, oklch(0.418 0 0), transparent 96%)",
 				"--color-fill2-alpha":
-					"color-mix(in srgb, oklch(0 0 0), transparent 92%)",
+					"color-mix(in srgb, oklch(0.418 0 0), transparent 92%)",
 				"--color-fill3-alpha":
-					"color-mix(in srgb, oklch(0 0 0), transparent 88%)",
+					"color-mix(in srgb, oklch(0.418 0 0), transparent 88%)",
 				"--color-fill4-alpha":
-					"color-mix(in srgb, oklch(0 0 0), transparent 84%)",
+					"color-mix(in srgb, oklch(0.418 0 0), transparent 84%)",
 			},
 			dark: {
-				"--color-bg": "oklch(0.1448 0 0)",
-				"--color-fill1": "oklch(0.1913 0 0)",
-				"--color-fill2": "oklch(0.2393 0 0)",
-				"--color-fill3": "oklch(0.2809 0 0)",
-				"--color-fill4": "oklch(0.3211 0 0)",
+				"--color-bg": "oklch(0.145747 0 0)",
+				"--color-fill1": "oklch(0.193048 0 0)",
+				"--color-fill2": "oklch(0.23759 0 0)",
+				"--color-fill3": "oklch(0.280123 0 0)",
+				"--color-fill4": "oklch(0.321093 0 0)",
 
-				"--color-fg": "oklch(0.9761 0 0)",
-				"--color-fg-secondary": "oklch(0.7155 0 0)",
-				"--color-fg-tertiary": "oklch(0.5795 0 0)",
-				"--color-fg-disabled": "oklch(0.5103 0 0)",
-				"--color-fg-inverse": "oklch(0.2393 0 0)",
+				"--color-fg": "oklch(0.977186 0 0)",
+				"--color-fg-secondary": "oklch(0.682953 0 0)",
+				"--color-fg-tertiary": "oklch(0.580873 0 0)",
+				"--color-fg-disabled": "oklch(0.510278 0 0)",
+				"--color-fg-inverse": "oklch(0.23759 0 0)",
 
-				"--color-border": "oklch(0.2809 0 0)",
-				"--color-soft": "oklch(0.2393 0 0)",
-				"--color-alpha": "color-mix(in srgb, oklch(1 0 0), transparent 84%)",
+				"--color-border": "oklch(0.280123 0 0)",
+				"--color-soft": "oklch(0.23759 0 0)",
+				"--color-alpha":
+					"color-mix(in srgb, oklch(0.321 0 0), transparent 84%)",
 				"--color-soft-alpha":
-					"color-mix(in srgb, oklch(1 0 0), transparent 88%)",
+					"color-mix(in srgb, oklch(0.321 0 0), transparent 88%)",
 
 				"--color-elevation-negative": "oklch(0 0 0)",
-				"--color-elevation-level1": "oklch(0.1913 0 0)",
-				"--color-elevation-level2": "oklch(0.2809 0 0)",
+				"--color-elevation-level1": "oklch(0.193 0 0)",
+				"--color-elevation-level2": "oklch(0.28 0 0)",
 
-				"--color-white-inverse": "oklch(0.1448 0 0)",
+				"--color-white-inverse": "oklch(0.144 0.003 264.025)",
 				"--color-black-inverse": "oklch(1 0 0)",
 
 				"--color-fill1-alpha":
-					"color-mix(in srgb, oklch(1 0 0), transparent 90%)",
+					"color-mix(in srgb, oklch(0.845 0 0), transparent 90%)",
 				"--color-fill2-alpha":
-					"color-mix(in srgb, oklch(1 0 0), transparent 88%)",
+					"color-mix(in srgb, oklch(0.845 0 0), transparent 88%)",
 				"--color-fill3-alpha":
-					"color-mix(in srgb, oklch(1 0 0), transparent 84%)",
+					"color-mix(in srgb, oklch(0.845 0 0), transparent 84%)",
 				"--color-fill4-alpha":
-					"color-mix(in srgb, oklch(1 0 0), transparent 80%)",
+					"color-mix(in srgb, oklch(0.845 0 0), transparent 80%)",
 			},
 		},
 	},
