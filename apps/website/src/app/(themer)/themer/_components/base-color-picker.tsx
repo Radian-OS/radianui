@@ -32,7 +32,7 @@ const toOklch = converter("oklch")
 
 export function getAutoBaseColor(
 	primaryColorValue?: string
-): "warm-gray" | "neutral-gray" | "default" {
+): "warm-gray" | "neutral-gray" | "default" | "zinc" | "mauve" {
 	if (!primaryColorValue) return "default"
 
 	let oklchColor: { h?: number; c?: number } | undefined
@@ -68,11 +68,19 @@ export function getAutoBaseColor(
 	if (h > 60 && h <= 150) {
 		return "neutral-gray"
 	}
-	// hue (151-320) -> cool gray
-	if (h > 150 && h <= 320) {
+	// hue (151-285) -> cool gray
+	if (h > 150 && h <= 285) {
 		return "default"
 	}
-	// hue (321-360) -> warm gray
+	// hue (286-315) -> zinc (violet/purple)
+	if (h > 285 && h <= 315) {
+		return "zinc"
+	}
+	// hue (316-350) -> mauve (magenta/pink)
+	if (h > 315 && h <= 350) {
+		return "mauve"
+	}
+	// hue (351-360) -> warm gray
 	return "warm-gray"
 }
 
@@ -92,6 +100,8 @@ const SWATCH_MAP = {
 	"google-neutral": ["#d4d4d8", "#a1a1aa", "#71717a", "#3f3f46", "#1E1F20"],
 	"warm-gray": ["#d6d3d1", "#a8a29e", "#78716c", "#44403c", "#1c1917"],
 	"neutral-gray": ["#d4d4d8", "#a1a1aa", "#71717a", "#3f3f46", "#18181b"],
+	mauve: ["#e3d9e3", "#a994aa", "#7c677d", "#453746", "#1f1820"],
+	zinc: ["#dfdde5", "#9f99ab", "#726c80", "#3f3b49", "#1c1a22"],
 	default: ["#cbd5e1", "#94a3b8", "#64748b", "#334155", "#0f172a"],
 } as const
 
@@ -101,12 +111,14 @@ interface BaseColorPickerProps {
 	onBaseColorChange: (value: BaseColorValue) => void
 }
 
-type BaseMode = "auto" | "cool" | "neutral" | "warm"
+type BaseMode = "auto" | "cool" | "neutral" | "warm" | "zinc" | "mauve"
 
 const MODE_TO_BASE: Record<Exclude<BaseMode, "auto">, BaseColorValue> = {
 	cool: "default",
 	neutral: "neutral-gray",
 	warm: "warm-gray",
+	zinc: "zinc",
+	mauve: "mauve",
 }
 
 const BASE_TO_MODE: Record<BaseColorValue, Exclude<BaseMode, "auto">> = {
@@ -114,6 +126,8 @@ const BASE_TO_MODE: Record<BaseColorValue, Exclude<BaseMode, "auto">> = {
 	"neutral-gray": "neutral",
 	"google-neutral": "neutral",
 	"warm-gray": "warm",
+	mauve: "mauve",
+	zinc: "zinc",
 }
 
 export default function BaseColorPicker({
@@ -161,7 +175,14 @@ export default function BaseColorPicker({
 	}
 
 	const handleShuffle = () => {
-		const modes: BaseMode[] = ["auto", "cool", "neutral", "warm"]
+		const modes: BaseMode[] = [
+			"auto",
+			"cool",
+			"neutral",
+			"warm",
+			"zinc",
+			"mauve",
+		]
 		const currentIdx = modes.indexOf(mode)
 		const nextMode = modes[(currentIdx + 1) % modes.length]
 		handleSelect(nextMode)
@@ -174,7 +195,11 @@ export default function BaseColorPicker({
 				? "Warm Grey"
 				: baseColor === "neutral-gray"
 					? "Neutral Grey"
-					: "Cool Grey"
+					: baseColor === "zinc"
+						? "Zinc"
+						: baseColor === "mauve"
+							? "Mauve"
+							: "Cool Grey"
 
 	const currentSwatches = SWATCH_MAP[baseColor] || SWATCH_MAP.default
 
@@ -216,6 +241,20 @@ export default function BaseColorPicker({
 			dots: ["#292524", "#57534e", "#a8a29e"] as [string, string, string],
 			isSelected: mode === "warm",
 			onSelect: () => handleSelect("warm"),
+		},
+		{
+			id: "zinc" as const,
+			label: "Zinc",
+			dots: ["#3f3b49", "#726c80", "#9f99ab"] as [string, string, string],
+			isSelected: mode === "zinc",
+			onSelect: () => handleSelect("zinc"),
+		},
+		{
+			id: "mauve" as const,
+			label: "Mauve",
+			dots: ["#453746", "#7c677d", "#a994aa"] as [string, string, string],
+			isSelected: mode === "mauve",
+			onSelect: () => handleSelect("mauve"),
 		},
 	]
 
