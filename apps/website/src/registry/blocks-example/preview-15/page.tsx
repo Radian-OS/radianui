@@ -486,6 +486,1072 @@ const WORKFLOW_STEPS = [
 	{ id: "workflow-ship", label: "Debug issues" },
 ] as const
 
+function CopyIcon({ className }: { className?: string }) {
+	return (
+		<svg
+			viewBox="0 0 16 16"
+			fill="none"
+			xmlns="http://www.w3.org/2000/svg"
+			className={cn("size-3.5 shrink-0", className)}
+			aria-hidden="true">
+			<rect
+				x="5.5"
+				y="5.5"
+				width="8"
+				height="8"
+				rx="1.5"
+				stroke="currentColor"
+				strokeWidth="1.25"
+			/>
+			<path
+				d="M10.5 5.5V4C10.5 3.17157 9.82843 2.5 9 2.5H4C3.17157 2.5 2.5 3.17157 2.5 4V9C2.5 9.82843 3.17157 10.5 4 10.5H5.5"
+				stroke="currentColor"
+				strokeWidth="1.25"
+				strokeLinecap="round"
+			/>
+		</svg>
+	)
+}
+
+function SubtleGridBackdrop() {
+	const patternId = React.useId()
+	return (
+		<svg
+			aria-hidden="true"
+			className="pointer-events-none absolute inset-0 h-full w-full">
+			<defs>
+				<pattern
+					id={patternId}
+					width="18"
+					height="18"
+					patternUnits="userSpaceOnUse">
+					<path
+						d="M 18 0 L 0 0 0 18"
+						fill="none"
+						stroke="var(--color-border)"
+						strokeOpacity="0.45"
+						strokeWidth="0.75"
+					/>
+				</pattern>
+			</defs>
+			<rect width="100%" height="100%" fill={`url(#${patternId})`} />
+		</svg>
+	)
+}
+
+function Keycap({
+	children,
+	className,
+}: {
+	children: React.ReactNode
+	className?: string
+}) {
+	return (
+		<span
+			className={cn(
+				"border-soft bg-fill1 text-fg-secondary inline-flex items-center justify-center rounded-sm border px-1.5 py-0.5 font-mono text-[10px] leading-none font-medium whitespace-nowrap",
+				className
+			)}>
+			{children}
+		</span>
+	)
+}
+
+function NavPromoVisual({
+	kind,
+}: {
+	kind: "radian" | "download" | "help" | "docs" | "stories"
+}) {
+	return (
+		<div className="bg-elevation-level2 border-soft relative flex min-h-[120px] flex-1 items-center justify-center overflow-hidden rounded-lg border p-3">
+			<SubtleGridBackdrop />
+			{kind === "radian" && (
+				<div className="bg-elevation-level1 border-soft relative z-10 flex w-full max-w-[164px] flex-col gap-2 rounded-lg border p-2.5">
+					<div className="flex items-center justify-between">
+						<span className="text-fg font-mono text-[10px] font-medium">
+							v3.0
+						</span>
+						<Badge variant="soft" color="primary" size="sm">
+							40+ tools
+						</Badge>
+					</div>
+					<div className="flex items-center gap-1.5 font-mono text-[10px]">
+						<span className="bg-primary/10 text-primary-text rounded-xs px-1.5 py-0.5">
+							JSON
+						</span>
+						<span className="bg-fill1 text-fg-secondary rounded-xs px-1.5 py-0.5">
+							API
+						</span>
+						<span className="bg-fill1 text-fg-secondary rounded-xs px-1.5 py-0.5">
+							Regex
+						</span>
+					</div>
+				</div>
+			)}
+			{kind === "download" && (
+				<div className="bg-elevation-level1 border-soft relative z-10 flex items-center gap-2.5 rounded-lg border px-3 py-2.5">
+					<span className="bg-primary/10 text-primary inline-flex size-7 items-center justify-center rounded-md">
+						<IconSlot slot="laptop" className="size-3.5" />
+					</span>
+					<div className="flex flex-col">
+						<span className="text-fg text-[11px] font-medium">Desktop App</span>
+						<span className="text-fg-tertiary font-mono text-[10px]">
+							macOS · Win
+						</span>
+					</div>
+				</div>
+			)}
+			{kind === "help" && (
+				<div className="bg-elevation-level1 border-soft relative z-10 flex w-full max-w-[180px] flex-col gap-1.5 rounded-lg border p-2.5">
+					<div className="border-soft bg-fill1 text-fg-tertiary flex items-center gap-1.5 rounded-sm border px-2 py-1 text-[10px]">
+						<IconSlot slot="search" className="size-3 shrink-0" />
+						<span>Search guides...</span>
+					</div>
+					<div className="text-fg-secondary flex items-center justify-between px-0.5 text-[10px]">
+						<span>Avg. response</span>
+						<span className="text-primary font-mono font-medium">&lt; 2h</span>
+					</div>
+				</div>
+			)}
+			{kind === "docs" && (
+				<div className="bg-elevation-level1 border-soft relative z-10 flex w-full max-w-[180px] flex-col gap-1.5 rounded-lg border p-2.5 font-mono text-[10px]">
+					<div className="flex items-center gap-1.5">
+						<span className="bg-primary size-1.5 rounded-full" />
+						<span className="text-fg font-medium">quickstart.md</span>
+					</div>
+					<span className="text-fg-secondary truncate">
+						npx radian@latest init
+					</span>
+				</div>
+			)}
+			{kind === "stories" && (
+				<div className="bg-elevation-level1 border-soft relative z-10 flex w-full max-w-[164px] flex-col gap-1.5 rounded-lg border p-2.5">
+					<div className="flex items-center justify-between">
+						<span className="text-fg-tertiary text-[10px]">Changelog</span>
+						<span className="bg-primary/15 text-primary-text rounded-xs px-1.5 py-0.5 font-mono text-[9px] font-medium">
+							NEW
+						</span>
+					</div>
+					<span className="text-fg text-[11px] font-medium">
+						Faster JSON engine
+					</span>
+				</div>
+			)}
+		</div>
+	)
+}
+
+const HERO_SIDEBAR_TOOLS = [
+	{ label: "JSON Formatter", icon: "code" as const, active: true },
+	{ label: "API Client", icon: "globe" as const, active: false },
+	{ label: "Regex Tester", icon: "search" as const, active: false },
+	{ label: "Snippets", icon: "file-code" as const, active: false },
+	{ label: "JWT Decoder", icon: "lock" as const, active: false },
+] as const
+
+const HERO_RAW_JSON_LINES = [
+	'{"status":"ok","workspace":"preview-15",',
+	'"requestId":"req_9f2a8c","latencyMs":12,',
+	'"endpoint":"/v1/tools/format",',
+	'"user":{"id":"usr_41","role":"maintainer",',
+	'"scopes":["read","write","deploy"]},',
+	'"features":{"formatter":true,',
+	'"apiClient":true,"regexTester":true,',
+	'"snippets":48,"jwtDecoder":true},',
+	'"meta":{"indent":2,"encoding":"utf-8",',
+	'"validated":true}}',
+] as const
+
+function HeroWorkbenchVisual() {
+	return (
+		<div className="border-soft bg-elevation-level1 flex h-[470px] w-full flex-col overflow-hidden rounded-t-2xl border border-b-0 lg:h-[622px]">
+			{/* Top Bar */}
+			<div className="border-soft bg-fill1/60 flex h-12 shrink-0 items-center justify-between gap-3 border-b px-4">
+				<div className="flex min-w-0 items-center gap-3">
+					<div
+						className="flex shrink-0 items-center gap-1.5"
+						aria-hidden="true">
+						<span className="border-border bg-fill3 size-2.5 rounded-full border" />
+						<span className="border-border bg-fill3 size-2.5 rounded-full border" />
+						<span className="border-border bg-fill3 size-2.5 rounded-full border" />
+					</div>
+					<span className="bg-soft hidden h-4 w-px sm:inline-block" />
+					<div className="flex min-w-0 items-center gap-1.5 text-xs">
+						<span className="text-fg-tertiary hidden truncate sm:inline">
+							Workspace
+						</span>
+						<span className="text-fg-tertiary hidden sm:inline">/</span>
+						<span className="text-fg truncate font-mono font-medium">
+							api-response.json
+						</span>
+					</div>
+				</div>
+
+				<div className="flex shrink-0 items-center gap-2">
+					<div className="border-soft bg-elevation-level1 text-fg-tertiary rounded-control-md hidden h-7 items-center gap-4 border px-2.5 text-xs sm:inline-flex">
+						<span className="inline-flex items-center gap-1.5">
+							<IconSlot slot="search" className="size-3.5" />
+							<span>Search tools...</span>
+						</span>
+						<Keycap>⌘K</Keycap>
+					</div>
+					<Button
+						size="xs"
+						variant="strong"
+						color="primary"
+						className="pointer-events-none">
+						<IconSlot slot="sparkles" />
+						Format
+					</Button>
+				</div>
+			</div>
+
+			{/* Body */}
+			<div className="flex min-h-0 flex-1">
+				{/* Left Sidebar */}
+				<div className="border-soft bg-fill1/40 hidden w-[204px] shrink-0 flex-col justify-between border-r p-3 md:flex">
+					<div className="flex flex-col gap-1">
+						<span className="text-fg-tertiary px-2.5 pt-1 pb-1.5 text-[11px] font-medium">
+							Workbench
+						</span>
+						{HERO_SIDEBAR_TOOLS.map((tool) => (
+							<div
+								key={tool.label}
+								className={cn(
+									"flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs transition-colors",
+									tool.active
+										? "border-primary/20 bg-primary/10 text-fg border font-medium"
+										: "text-fg-secondary border border-transparent"
+								)}>
+								<IconSlot
+									slot={tool.icon}
+									className={cn(
+										"size-3.5 shrink-0",
+										tool.active ? "text-primary" : "text-fg-tertiary"
+									)}
+								/>
+								<span className="truncate">{tool.label}</span>
+							</div>
+						))}
+					</div>
+
+					<div className="border-soft bg-elevation-level1 flex flex-col gap-1 rounded-lg border p-2.5">
+						<div className="flex items-center justify-between text-[11px]">
+							<span className="text-fg font-medium">Workspace Sync</span>
+							<span className="bg-primary size-1.5 rounded-full" />
+						</div>
+						<span className="text-fg-tertiary text-[10px]">
+							Local · Auto-format on paste
+						</span>
+					</div>
+				</div>
+
+				{/* Main Split Workspace */}
+				<div className="divide-soft bg-bg grid min-w-0 flex-1 grid-cols-1 divide-y sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+					{/* Left Pane: Input · Raw */}
+					<div className="flex min-h-0 min-w-0 flex-col">
+						<div className="border-soft bg-fill1/30 flex h-10 shrink-0 items-center justify-between border-b px-4">
+							<span className="text-fg-secondary text-xs font-medium">
+								Input · Raw
+							</span>
+							<span className="text-fg-tertiary font-mono text-[11px]">
+								412 B
+							</span>
+						</div>
+						<div className="flex-1 overflow-hidden p-4 font-mono text-[11px] leading-6 lg:text-xs lg:leading-7">
+							<div className="flex flex-col">
+								{HERO_RAW_JSON_LINES.map((line, i) => (
+									<div key={i} className="flex min-w-0 items-baseline gap-3">
+										<span className="text-fg-tertiary/70 w-5 shrink-0 text-right tabular-nums select-none">
+											{i + 1}
+										</span>
+										<span className="text-fg-secondary truncate">{line}</span>
+									</div>
+								))}
+							</div>
+						</div>
+					</div>
+
+					{/* Right Pane: Output · Validated */}
+					<div className="flex min-h-0 min-w-0 flex-col">
+						<div className="border-soft bg-fill1/30 flex h-10 shrink-0 items-center justify-between gap-2 border-b px-4">
+							<span className="text-fg-secondary truncate text-xs font-medium">
+								Output · Validated
+							</span>
+							<div className="flex shrink-0 items-center gap-1.5">
+								<Badge variant="soft" color="success" size="sm">
+									<BadgeDot className="bg-success" />
+									Valid · 12ms
+								</Badge>
+								<span
+									className="border-soft bg-elevation-level1 text-fg-secondary inline-flex size-6 items-center justify-center rounded-md border"
+									aria-label="Copy formatted JSON">
+									<CopyIcon className="size-3" />
+								</span>
+							</div>
+						</div>
+
+						<div className="flex-1 overflow-hidden p-4 font-mono text-[11px] leading-6 lg:text-xs lg:leading-7">
+							<div className="flex flex-col">
+								<div className="flex items-center gap-1.5">
+									<IconSlot
+										slot="down"
+										className="text-fg-tertiary size-3 shrink-0"
+									/>
+									<span className="text-fg-tertiary">{"{"}</span>
+								</div>
+
+								<div className="border-soft ml-1.5 flex flex-col border-l pl-4">
+									<div className="truncate">
+										<span className="text-fg">&quot;status&quot;</span>
+										<span className="text-fg-tertiary">: </span>
+										<span className="text-primary-text">&quot;ok&quot;</span>
+										<span className="text-fg-tertiary">,</span>
+									</div>
+									<div className="truncate">
+										<span className="text-fg">&quot;workspace&quot;</span>
+										<span className="text-fg-tertiary">: </span>
+										<span className="text-primary-text">
+											&quot;preview-15&quot;
+										</span>
+										<span className="text-fg-tertiary">,</span>
+									</div>
+									<div className="truncate">
+										<span className="text-fg">&quot;requestId&quot;</span>
+										<span className="text-fg-tertiary">: </span>
+										<span className="text-primary-text">
+											&quot;req_9f2a8c&quot;
+										</span>
+										<span className="text-fg-tertiary">,</span>
+									</div>
+									<div className="truncate">
+										<span className="text-fg">&quot;latencyMs&quot;</span>
+										<span className="text-fg-tertiary">: </span>
+										<span className="text-fg-secondary tabular-nums">12</span>
+										<span className="text-fg-tertiary">,</span>
+									</div>
+
+									{/* Collapsible user object */}
+									<div className="-ml-3.5 flex items-center gap-1">
+										<IconSlot
+											slot="down"
+											className="text-fg-tertiary size-3 shrink-0"
+										/>
+										<span className="text-fg">&quot;user&quot;</span>
+										<span className="text-fg-tertiary">: {"{"}</span>
+									</div>
+									<div className="border-soft ml-1.5 flex flex-col border-l pl-4">
+										<div className="truncate">
+											<span className="text-fg">&quot;id&quot;</span>
+											<span className="text-fg-tertiary">: </span>
+											<span className="text-primary-text">
+												&quot;usr_41&quot;
+											</span>
+											<span className="text-fg-tertiary">,</span>
+										</div>
+										<div className="truncate">
+											<span className="text-fg">&quot;role&quot;</span>
+											<span className="text-fg-tertiary">: </span>
+											<span className="text-primary-text">
+												&quot;maintainer&quot;
+											</span>
+											<span className="text-fg-tertiary">,</span>
+										</div>
+										<div className="truncate">
+											<span className="text-fg">&quot;scopes&quot;</span>
+											<span className="text-fg-tertiary">: [</span>
+											<span className="text-primary-text">
+												&quot;read&quot;
+											</span>
+											<span className="text-fg-tertiary">, </span>
+											<span className="text-primary-text">
+												&quot;write&quot;
+											</span>
+											<span className="text-fg-tertiary">]</span>
+										</div>
+									</div>
+									<div className="text-fg-tertiary">{"},"}</div>
+
+									{/* Collapsible features object */}
+									<div className="-ml-3.5 flex items-center gap-1">
+										<IconSlot
+											slot="down"
+											className="text-fg-tertiary size-3 shrink-0"
+										/>
+										<span className="text-fg">&quot;features&quot;</span>
+										<span className="text-fg-tertiary">: {"{"}</span>
+									</div>
+									<div className="border-soft ml-1.5 flex flex-col border-l pl-4">
+										<div className="truncate">
+											<span className="text-fg">&quot;formatter&quot;</span>
+											<span className="text-fg-tertiary">: </span>
+											<span className="text-primary">true</span>
+											<span className="text-fg-tertiary">,</span>
+										</div>
+										<div className="truncate">
+											<span className="text-fg">&quot;apiClient&quot;</span>
+											<span className="text-fg-tertiary">: </span>
+											<span className="text-primary">true</span>
+											<span className="text-fg-tertiary">,</span>
+										</div>
+										<div className="truncate">
+											<span className="text-fg">&quot;snippets&quot;</span>
+											<span className="text-fg-tertiary">: </span>
+											<span className="text-fg-secondary tabular-nums">48</span>
+										</div>
+									</div>
+									<div className="text-fg-tertiary">{"}"}</div>
+								</div>
+
+								<div className="text-fg-tertiary pl-4">{"}"}</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			{/* Bottom Status Bar */}
+			<div className="border-soft bg-fill1/60 text-fg-secondary flex h-9 shrink-0 items-center justify-between border-t px-4 text-[11px]">
+				<span className="font-mono">UTF-8 · 2 Spaces</span>
+				<span className="inline-flex items-center gap-1.5 font-medium">
+					<span className="bg-primary size-1.5 rounded-full" />
+					<span className="text-fg">Ready</span>
+				</span>
+			</div>
+		</div>
+	)
+}
+
+function FeatureFormatValidateVisual() {
+	return (
+		<div className="bg-elevation-level1 border-soft relative z-10 grid h-full w-full grid-cols-1 gap-3 rounded-2xl border p-4 sm:grid-cols-2 sm:p-5">
+			{/* Left mini panel: Raw */}
+			<div className="border-soft bg-bg flex min-w-0 flex-col overflow-hidden rounded-xl border">
+				<div className="border-soft bg-fill1/50 flex items-center justify-between gap-2 border-b px-3 py-2">
+					<span className="text-fg text-xs font-medium">Raw</span>
+					<Badge variant="soft" color="error" size="sm">
+						Missing comma · Ln 3
+					</Badge>
+				</div>
+				<div className="flex flex-1 flex-col justify-center gap-1 p-3 font-mono text-[11px] leading-6">
+					<div className="flex items-center gap-2.5 px-1.5">
+						<span className="text-fg-tertiary w-3 text-right tabular-nums">
+							1
+						</span>
+						<span className="text-fg-secondary truncate">
+							{`{"service":"preview15",`}
+						</span>
+					</div>
+					<div className="flex items-center gap-2.5 px-1.5">
+						<span className="text-fg-tertiary w-3 text-right tabular-nums">
+							2
+						</span>
+						<span className="text-fg-secondary truncate">
+							{` "env":"production",`}
+						</span>
+					</div>
+					<div className="border-error bg-error-accent/90 flex items-center gap-2.5 rounded-r-sm border-l-2 px-1.5">
+						<span className="text-error-text w-3 text-right font-medium tabular-nums">
+							3
+						</span>
+						<span className="text-error-text truncate font-medium">
+							{` "timeout":3000`}
+						</span>
+					</div>
+					<div className="flex items-center gap-2.5 px-1.5">
+						<span className="text-fg-tertiary w-3 text-right tabular-nums">
+							4
+						</span>
+						<span className="text-fg-secondary truncate">
+							{` "retries":3,`}
+						</span>
+					</div>
+					<div className="flex items-center gap-2.5 px-1.5">
+						<span className="text-fg-tertiary w-3 text-right tabular-nums">
+							5
+						</span>
+						<span className="text-fg-secondary truncate">
+							{` "cache":true}`}
+						</span>
+					</div>
+				</div>
+			</div>
+
+			{/* Right mini panel: Formatted */}
+			<div className="border-soft bg-bg flex min-w-0 flex-col overflow-hidden rounded-xl border">
+				<div className="border-soft bg-fill1/50 flex items-center justify-between gap-2 border-b px-3 py-2">
+					<span className="text-fg text-xs font-medium">Formatted</span>
+					<Badge variant="soft" color="success" size="sm">
+						<IconSlot slot="check" />
+						Valid JSON
+					</Badge>
+				</div>
+				<div className="flex flex-1 flex-col justify-center p-3 font-mono text-[11px] leading-6">
+					<div className="flex items-center gap-1">
+						<IconSlot
+							slot="down"
+							className="text-fg-tertiary size-3 shrink-0"
+						/>
+						<span className="text-fg-tertiary">{"{"}</span>
+					</div>
+					<div className="border-soft ml-1.5 flex flex-col border-l pl-3">
+						<div className="truncate">
+							<span className="text-fg">&quot;service&quot;</span>
+							<span className="text-fg-tertiary">: </span>
+							<span className="text-primary-text">&quot;preview15&quot;</span>
+							<span className="text-fg-tertiary">,</span>
+						</div>
+						<div className="truncate">
+							<span className="text-fg">&quot;env&quot;</span>
+							<span className="text-fg-tertiary">: </span>
+							<span className="text-primary-text">&quot;production&quot;</span>
+							<span className="text-fg-tertiary">,</span>
+						</div>
+						<div className="truncate">
+							<span className="text-fg">&quot;timeout&quot;</span>
+							<span className="text-fg-tertiary">: </span>
+							<span className="text-fg-secondary tabular-nums">3000</span>
+							<span className="text-primary font-semibold">,</span>
+						</div>
+						<div className="truncate">
+							<span className="text-fg">&quot;retries&quot;</span>
+							<span className="text-fg-tertiary">: </span>
+							<span className="text-fg-secondary tabular-nums">3</span>
+							<span className="text-fg-tertiary">,</span>
+						</div>
+						<div className="truncate">
+							<span className="text-fg">&quot;cache&quot;</span>
+							<span className="text-fg-tertiary">: </span>
+							<span className="text-primary">true</span>
+						</div>
+					</div>
+					<div className="text-fg-tertiary pl-4">{"}"}</div>
+				</div>
+			</div>
+		</div>
+	)
+}
+
+function FeatureTestEndpointsVisual() {
+	return (
+		<div className="bg-elevation-level1 border-soft relative z-10 flex h-full w-full flex-col justify-between gap-3 rounded-2xl border p-4 sm:p-5">
+			{/* Request Bar */}
+			<div className="border-soft bg-bg flex items-center gap-2 rounded-xl border p-2">
+				<Badge
+					variant="strong"
+					color="primary"
+					size="sm"
+					className="shrink-0 font-mono">
+					POST
+				</Badge>
+				<span className="text-fg min-w-0 flex-1 truncate font-mono text-xs">
+					https://api.preview15.dev/v1/tokens
+				</span>
+				<Button
+					size="xs"
+					variant="strong"
+					color="primary"
+					className="pointer-events-none shrink-0">
+					Send
+				</Button>
+			</div>
+
+			{/* Response Card */}
+			<div className="border-soft bg-bg flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border">
+				<div className="border-soft bg-fill1/50 flex flex-wrap items-center justify-between gap-2 border-b px-3.5 py-2.5">
+					<div className="flex items-center gap-3 text-xs">
+						<Badge variant="soft" color="success" size="sm">
+							<BadgeDot className="bg-success" />
+							200 OK
+						</Badge>
+						<span className="text-fg-secondary font-mono tabular-nums">
+							24 ms
+						</span>
+						<span className="text-fg-tertiary font-mono tabular-nums">
+							1.4 KB
+						</span>
+					</div>
+
+					{/* Subtle Latency Sparkline */}
+					<svg
+						viewBox="0 0 88 22"
+						className="h-5 w-20 shrink-0"
+						fill="none"
+						aria-hidden="true">
+						<path
+							d="M2 16 L14 14 L26 17 L38 11 L50 13 L62 8 L74 10 L86 6 L86 21 L2 21 Z"
+							fill="var(--color-primary)"
+							fillOpacity="0.12"
+						/>
+						<path
+							d="M2 16 L14 14 L26 17 L38 11 L50 13 L62 8 L74 10 L86 6"
+							stroke="var(--color-primary)"
+							strokeWidth="1.5"
+							strokeLinecap="round"
+							strokeLinejoin="round"
+						/>
+						<circle cx="86" cy="6" r="2" fill="var(--color-primary)" />
+					</svg>
+				</div>
+
+				<div className="flex flex-1 flex-col justify-center p-3.5 font-mono text-[11px] leading-6 sm:text-xs">
+					<span className="text-fg-tertiary">{"{"}</span>
+					<div className="border-soft ml-1.5 flex flex-col border-l pl-3.5">
+						<div className="truncate">
+							<span className="text-fg">&quot;token&quot;</span>
+							<span className="text-fg-tertiary">: </span>
+							<span className="text-primary-text">
+								&quot;p15_live_9a4f8c2e&quot;
+							</span>
+							<span className="text-fg-tertiary">,</span>
+						</div>
+						<div className="truncate">
+							<span className="text-fg">&quot;tokenType&quot;</span>
+							<span className="text-fg-tertiary">: </span>
+							<span className="text-primary-text">&quot;Bearer&quot;</span>
+							<span className="text-fg-tertiary">,</span>
+						</div>
+						<div className="truncate">
+							<span className="text-fg">&quot;expiresIn&quot;</span>
+							<span className="text-fg-tertiary">: </span>
+							<span className="text-fg-secondary tabular-nums">3600</span>
+							<span className="text-fg-tertiary">,</span>
+						</div>
+						<div className="truncate">
+							<span className="text-fg">&quot;scope&quot;</span>
+							<span className="text-fg-tertiary">: </span>
+							<span className="text-primary-text">
+								&quot;endpoints:write&quot;
+							</span>
+						</div>
+					</div>
+					<span className="text-fg-tertiary">{"}"}</span>
+				</div>
+			</div>
+		</div>
+	)
+}
+
+const SNIPPET_CARDS = [
+	{
+		title: "Fetch with Retry",
+		lang: "TS",
+		selected: true,
+		line1: "const res = await fetch(url, init)",
+		line2: "if (!res.ok && n > 0) return retry(n - 1)",
+	},
+	{
+		title: "Zod Schema",
+		lang: "TS",
+		selected: false,
+		line1: "const User = z.object({",
+		line2: "  id: z.string().uuid(), role: z.string() })",
+	},
+	{
+		title: "JWT Parse",
+		lang: "TS",
+		selected: false,
+		line1: 'const [, body] = token.split(".")',
+		line2: "return JSON.parse(atob(body))",
+	},
+	{
+		title: "CORS Headers",
+		lang: "HTTP",
+		selected: false,
+		line1: '"Access-Control-Allow-Origin": "*",',
+		line2: '"Access-Control-Allow-Methods": "GET, POST"',
+	},
+] as const
+
+function FeatureSaveReuseVisual() {
+	return (
+		<div className="bg-elevation-level1 border-soft relative z-10 flex h-full w-full flex-col gap-3 rounded-2xl border p-4 sm:p-5">
+			{/* Top Filter Bar */}
+			<div className="flex flex-wrap items-center justify-between gap-2">
+				<div className="border-soft bg-bg text-fg-tertiary rounded-control-md flex min-w-[160px] flex-1 items-center gap-2 border px-2.5 py-1.5 text-xs">
+					<IconSlot slot="search" className="size-3.5 shrink-0" />
+					<span className="truncate">Filter snippets...</span>
+				</div>
+				<div className="flex items-center gap-1.5">
+					<Badge variant="strong" color="primary" size="sm">
+						All
+					</Badge>
+					<Badge variant="soft" color="neutral" size="sm">
+						TypeScript
+					</Badge>
+					<Badge variant="soft" color="neutral" size="sm">
+						cURL
+					</Badge>
+				</div>
+			</div>
+
+			{/* 2x2 Grid of Snippet Cards */}
+			<div className="grid flex-1 grid-cols-1 gap-2.5 sm:grid-cols-2">
+				{SNIPPET_CARDS.map((snippet) => (
+					<div
+						key={snippet.title}
+						className={cn(
+							"flex min-w-0 flex-col justify-between gap-2 rounded-xl border p-3 transition-colors",
+							snippet.selected
+								? "border-primary-border bg-primary/5"
+								: "border-soft bg-bg"
+						)}>
+						<div className="flex items-center justify-between gap-2">
+							<span className="text-fg truncate text-xs font-medium">
+								{snippet.title}
+							</span>
+							<span
+								className={cn(
+									"inline-flex size-6 shrink-0 items-center justify-center rounded-md border",
+									snippet.selected
+										? "border-primary/25 bg-elevation-level1 text-primary"
+										: "border-soft bg-fill1/60 text-fg-secondary"
+								)}>
+								<CopyIcon className="size-3" />
+							</span>
+						</div>
+						<div className="text-fg-secondary flex flex-col gap-0.5 font-mono text-[10px] leading-4.5">
+							<span className="truncate">{snippet.line1}</span>
+							<span className="text-fg-tertiary truncate">{snippet.line2}</span>
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
+	)
+}
+
+function FeatureInspectDebugVisual() {
+	return (
+		<div className="bg-elevation-level1 border-soft relative z-10 flex h-full w-full flex-col justify-between gap-3 rounded-2xl border p-4 sm:p-5">
+			{/* Regex Input Bar */}
+			<div className="border-soft bg-bg flex items-center justify-between gap-2 rounded-xl border px-3 py-2">
+				<div className="flex min-w-0 items-center gap-1 font-mono text-xs">
+					<span className="text-fg-tertiary">/</span>
+					<span className="text-fg truncate">
+						{`^([\\w.-]+)@([\\w.-]+\\.[a-z]{2,})$`}
+					</span>
+					<span className="text-fg-tertiary">/</span>
+				</div>
+				<Badge
+					variant="soft"
+					color="primary"
+					size="sm"
+					className="shrink-0 font-mono">
+					gm
+				</Badge>
+			</div>
+
+			{/* Test String Card */}
+			<div className="border-soft bg-bg flex flex-col gap-2 rounded-xl border p-3.5">
+				<div className="flex items-center justify-between text-[11px]">
+					<span className="text-fg-secondary font-medium">Test String</span>
+					<Badge variant="soft" color="success" size="sm">
+						1 match
+					</Badge>
+				</div>
+				<div className="bg-fill1/60 border-soft flex items-center rounded-lg border px-3 py-2.5 font-mono text-sm">
+					<span className="bg-primary/15 text-primary-text rounded-xs px-1 py-0.5 font-medium">
+						dev
+					</span>
+					<span className="text-fg-secondary px-0.5">@</span>
+					<span className="border-primary/25 bg-primary/10 text-primary-text rounded-xs border px-1 py-0.5 font-medium">
+						preview15.io
+					</span>
+				</div>
+			</div>
+
+			{/* 2-Row Match Breakdown */}
+			<div className="divide-soft border-soft bg-bg divide-y overflow-hidden rounded-xl border text-xs">
+				<div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
+					<div className="flex items-center gap-2.5">
+						<span className="bg-primary/15 text-primary-text rounded-xs px-1.5 py-0.5 font-mono text-[10px] font-medium">
+							Group 1
+						</span>
+						<span className="text-fg font-mono font-medium">dev</span>
+					</div>
+					<span className="text-fg-tertiary font-mono text-[11px] tabular-nums">
+						0–3
+					</span>
+				</div>
+				<div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
+					<div className="flex items-center gap-2.5">
+						<span className="bg-primary/10 text-primary-text rounded-xs px-1.5 py-0.5 font-mono text-[10px] font-medium">
+							Group 2
+						</span>
+						<span className="text-fg font-mono font-medium">preview15.io</span>
+					</div>
+					<span className="text-fg-tertiary font-mono text-[11px] tabular-nums">
+						4–16
+					</span>
+				</div>
+			</div>
+		</div>
+	)
+}
+
+const COMMAND_PALETTE_ACTIONS = [
+	{
+		label: "Format active JSON",
+		icon: "code" as const,
+		shortcut: "⌘⇧F",
+		active: true,
+	},
+	{
+		label: "Send API request",
+		icon: "send" as const,
+		shortcut: "⌘↵",
+		active: false,
+	},
+	{
+		label: "Copy as cURL",
+		icon: "terminal" as const,
+		shortcut: "⌘C",
+		active: false,
+	},
+	{
+		label: "Validate Regex",
+		icon: "check" as const,
+		shortcut: "⌘R",
+		active: false,
+	},
+] as const
+
+function CommandPaletteVisual() {
+	return (
+		<div className="border-soft bg-elevation-level1 w-full overflow-hidden rounded-2xl border">
+			{/* Top Search Row */}
+			<div className="border-soft flex items-center justify-between gap-2.5 border-b px-4 py-3.5">
+				<div className="flex min-w-0 items-center gap-2.5">
+					<IconSlot
+						slot="search"
+						className="text-fg-tertiary size-4 shrink-0"
+					/>
+					<span className="text-fg-tertiary truncate text-sm">
+						Type a command or search...
+					</span>
+				</div>
+				<Keycap>ESC</Keycap>
+			</div>
+
+			{/* Action List */}
+			<div className="flex flex-col gap-1 p-2">
+				{COMMAND_PALETTE_ACTIONS.map((action) => (
+					<div
+						key={action.label}
+						className={cn(
+							"flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-sm",
+							action.active
+								? "border-primary/20 bg-primary/10 text-fg font-medium"
+								: "text-fg-secondary border-transparent"
+						)}>
+						<div className="flex min-w-0 items-center gap-2.5">
+							<IconSlot
+								slot={action.icon}
+								className={cn(
+									"size-4 shrink-0",
+									action.active ? "text-primary" : "text-fg-tertiary"
+								)}
+							/>
+							<span className="truncate">{action.label}</span>
+						</div>
+						<Keycap
+							className={
+								action.active
+									? "border-primary/25 bg-elevation-level1 text-fg"
+									: undefined
+							}>
+							{action.shortcut}
+						</Keycap>
+					</div>
+				))}
+			</div>
+		</div>
+	)
+}
+
+const HEALTH_LATENCY_BARS = [42, 56, 38, 64, 48, 52, 74, 44, 58, 62, 46, 82]
+
+function StoryThumbnail({ industry }: { industry: string }) {
+	if (industry === "Snippets") {
+		return (
+			<div className="bg-fill1 border-soft relative flex h-48 w-full items-center justify-center overflow-hidden rounded-lg border p-4">
+				<SubtleGridBackdrop />
+				<div className="relative z-10 w-full max-w-[260px] pt-3">
+					{/* Back overlapping code card */}
+					<div className="border-soft bg-fill2/90 absolute -top-0.5 right-0 left-5 h-24 rounded-lg border px-3 py-2">
+						<span className="text-fg-tertiary font-mono text-[10px]">
+							formatHeaders.ts
+						</span>
+					</div>
+					{/* Front code card */}
+					<div className="border-soft bg-elevation-level1 relative mt-3 flex flex-col gap-2 rounded-lg border p-3">
+						<div className="flex items-center justify-between gap-2">
+							<span className="text-fg font-mono text-xs font-medium">
+								retryFetch.ts
+							</span>
+							<Badge variant="soft" color="success" size="sm">
+								<IconSlot slot="check" />
+								Copied
+							</Badge>
+						</div>
+						<div className="text-fg-secondary flex flex-col gap-0.5 font-mono text-[10px] leading-4.5">
+							<span className="truncate">
+								<span className="text-primary">export async</span> function
+								retry(fn) {"{"}
+							</span>
+							<span className="truncate pl-2">
+								return fn().catch(() =&gt; retry(fn))
+							</span>
+							<span className="text-fg-tertiary">{"}"}</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		)
+	}
+
+	if (industry === "Validation") {
+		return (
+			<div className="bg-fill1 border-soft relative flex h-48 w-full items-center justify-center overflow-hidden rounded-lg border p-4">
+				<SubtleGridBackdrop />
+				<div className="border-soft bg-elevation-level1 relative z-10 flex w-full max-w-[248px] flex-col overflow-hidden rounded-lg border">
+					<div className="border-soft bg-fill1/50 flex items-center justify-between border-b px-3 py-2 text-[11px]">
+						<span className="text-fg font-mono font-medium">schema.json</span>
+						<span className="text-primary font-mono font-medium">3 / 3</span>
+					</div>
+					<div className="divide-soft divide-y">
+						{["Syntax valid", "Types matched", "No duplicates"].map((item) => (
+							<div
+								key={item}
+								className="flex items-center justify-between px-3 py-2 text-xs">
+								<div className="flex items-center gap-2">
+									<span className="bg-primary/12 text-primary inline-flex size-4 items-center justify-center rounded-full">
+										<IconSlot slot="check" className="size-2.5" />
+									</span>
+									<span className="text-fg font-medium">{item}</span>
+								</div>
+								<span className="text-fg-tertiary font-mono text-[10px]">
+									OK
+								</span>
+							</div>
+						))}
+					</div>
+				</div>
+			</div>
+		)
+	}
+
+	return (
+		<div className="bg-fill1 border-soft relative flex h-48 w-full items-center justify-center overflow-hidden rounded-lg border p-4">
+			<SubtleGridBackdrop />
+			<div className="border-soft bg-elevation-level1 relative z-10 flex w-full max-w-[252px] flex-col gap-3 rounded-lg border p-3.5">
+				<div className="flex items-center justify-between gap-2">
+					<div className="flex items-center gap-1.5 font-mono text-[11px]">
+						<span className="bg-primary/12 text-primary-text rounded-xs px-1.5 py-0.5 font-semibold">
+							GET
+						</span>
+						<span className="text-fg font-medium">/v1/health</span>
+					</div>
+					<span className="bg-success size-2 rounded-full" />
+				</div>
+
+				<div className="flex items-baseline justify-between">
+					<span className="font-heading text-fg text-xl font-semibold tracking-tight tabular-nums">
+						99.98%
+					</span>
+					<span className="text-fg-tertiary text-[11px]">30d uptime</span>
+				</div>
+
+				<div
+					className="flex h-10 items-end gap-1"
+					aria-label="12-bar latency chart">
+					{HEALTH_LATENCY_BARS.map((height, idx) => (
+						<span
+							key={idx}
+							style={{ height: `${height}%` }}
+							className={cn(
+								"flex-1 rounded-t-xs",
+								idx >= 9 ? "bg-primary" : "bg-primary/30"
+							)}
+						/>
+					))}
+				</div>
+			</div>
+		</div>
+	)
+}
+
+function ChangelogThumbnail({ badge }: { badge: string }) {
+	return (
+		<div className="border-soft bg-fill1 relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl border lg:ml-auto lg:aspect-auto lg:h-[150px] lg:w-[240px]">
+			<SubtleGridBackdrop />
+
+			{badge === "v 3.0" && (
+				<div className="border-soft bg-elevation-level1 relative z-10 flex items-center justify-center rounded-xl border px-5 py-3">
+					<span className="text-fg font-mono text-2xl font-medium tracking-wider select-none">
+						{"{ }"}
+					</span>
+					<span className="bg-primary text-primary-fg border-elevation-level1 absolute -top-2 -right-2 inline-flex size-5 items-center justify-center rounded-full border-2">
+						<IconSlot slot="check" className="size-3" />
+					</span>
+				</div>
+			)}
+
+			{badge === "v 2.14" && (
+				<div className="border-soft bg-elevation-level1 relative z-10 flex items-center gap-3 rounded-xl border px-4 py-3">
+					<svg
+						viewBox="0 0 28 24"
+						className="h-6 w-7 shrink-0"
+						fill="none"
+						aria-hidden="true">
+						<path
+							d="M4 8H23M23 8L18.5 3.5M23 8L18.5 12.5"
+							stroke="var(--color-primary)"
+							strokeWidth="1.75"
+							strokeLinecap="round"
+							strokeLinejoin="round"
+						/>
+						<path
+							d="M24 16H5M5 16L9.5 11.5M5 16L9.5 20.5"
+							stroke="var(--color-fg-secondary)"
+							strokeWidth="1.75"
+							strokeLinecap="round"
+							strokeLinejoin="round"
+						/>
+					</svg>
+					<Badge variant="soft" color="success" size="sm" className="font-mono">
+						200
+					</Badge>
+				</div>
+			)}
+
+			{badge === "v 2.13" && (
+				<div className="relative z-10 h-[76px] w-[112px]">
+					<div className="border-soft bg-fill2 absolute top-0 right-0 h-14 w-24 rounded-lg border" />
+					<div className="border-soft bg-elevation-level1 absolute bottom-0 left-0 flex h-14 w-24 flex-col justify-between overflow-hidden rounded-lg border p-2.5">
+						<span className="bg-primary h-1 w-7 rounded-full" />
+						<div className="flex flex-col gap-1">
+							<span className="bg-fill3 h-1 w-14 rounded-full" />
+							<span className="bg-fill2 h-1 w-10 rounded-full" />
+						</div>
+					</div>
+				</div>
+			)}
+
+			{badge === "v 2.12" && (
+				<div className="border-soft bg-elevation-level1 relative z-10 flex items-center gap-1.5 rounded-xl border px-4 py-3 font-mono text-lg">
+					<span className="text-fg-tertiary">/</span>
+					<span className="border-primary/30 bg-primary/15 text-primary-text rounded-md border px-2 py-0.5 text-base font-medium">
+						.*
+					</span>
+					<span className="text-fg-tertiary">/</span>
+				</div>
+			)}
+		</div>
+	)
+}
+
 function BrandMarquee() {
 	const x = useMotionValue(0)
 	const isHovered = React.useRef(false)
@@ -655,7 +1721,7 @@ export default function Preview15Page() {
 											</div>
 										</div>
 										<Card className="border-soft bg-fill1 flex h-full w-[231px] flex-col justify-between gap-2 overflow-hidden rounded-lg border p-2 shadow-none">
-											<div className="bg-elevation-level2 border-soft flex-1 rounded-lg border" />
+											<NavPromoVisual kind="radian" />
 											<div>
 												<div className="text-fg text-sm font-semibold">
 													Radian 3.0
@@ -785,7 +1851,7 @@ export default function Preview15Page() {
 										</div>
 
 										<Card className="border-soft bg-fill1 flex h-full min-h-[260px] w-[220px] flex-col justify-between gap-2 rounded-lg border p-2 shadow-none">
-											<div className="bg-elevation-level2 border-soft flex-1 rounded-lg border" />
+											<NavPromoVisual kind="download" />
 											<div>
 												<div className="text-fg text-sm font-semibold">
 													Download Radian
@@ -914,7 +1980,7 @@ export default function Preview15Page() {
 										</div>
 
 										<Card className="border-soft bg-fill1 flex h-full min-h-[260px] w-[260px] flex-col justify-between gap-2 rounded-lg border p-2 shadow-none">
-											<div className="bg-elevation-level2 border-soft flex-1 rounded-lg border" />
+											<NavPromoVisual kind="help" />
 											<div>
 												<div className="text-fg text-sm font-semibold">
 													Help Center
@@ -927,7 +1993,7 @@ export default function Preview15Page() {
 										</Card>
 
 										<Card className="border-soft bg-fill1 flex h-full min-h-[260px] w-[260px] flex-col justify-between gap-2 rounded-lg border p-2 shadow-none">
-											<div className="bg-elevation-level2 border-soft flex-1 rounded-lg border" />
+											<NavPromoVisual kind="docs" />
 											<div>
 												<div className="text-fg text-sm font-semibold">
 													Documentation
@@ -1057,7 +2123,7 @@ export default function Preview15Page() {
 										</div>
 
 										<Card className="border-soft bg-fill1 flex h-full min-h-[260px] w-[220px] flex-col justify-between gap-2 rounded-lg border p-2 shadow-none">
-											<div className="bg-elevation-level2 border-soft flex-1 rounded-lg border" />
+											<NavPromoVisual kind="stories" />
 											<div>
 												<div className="text-fg text-sm font-semibold">
 													Latest Stories
@@ -1640,7 +2706,7 @@ export default function Preview15Page() {
 									damping: 60,
 									mass: 1,
 								}}>
-								<div className="border-soft bg-elevation-level1 h-[470px] w-full rounded-t-2xl border border-b-0 lg:h-[622px]" />
+								<HeroWorkbenchVisual />
 							</motion.div>
 						</Card>
 					</div>
@@ -1744,13 +2810,13 @@ export default function Preview15Page() {
 										damping: 60,
 										mass: 1,
 									}}>
-									<Card className="bg-primary/10 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border-0 p-4 shadow-none sm:p-10 lg:aspect-auto lg:h-[400px]">
-										<div className="bg-elevation-level1 relative z-10 h-full w-full rounded-2xl" />
+									<Card className="bg-primary/10 relative isolate flex min-h-[340px] w-full flex-col justify-center gap-0 overflow-hidden rounded-2xl border-0 p-4 shadow-none sm:p-8 lg:h-[400px] lg:p-10">
+										<FeatureFormatValidateVisual />
 									</Card>
 								</motion.div>
 							</div>
 
-							{/* Block 2: Sprint Cycles */}
+							{/* Block 2: Test APIs */}
 							<div
 								id="workflow-plan"
 								className="flex scroll-mt-24 flex-col gap-6">
@@ -1770,13 +2836,13 @@ export default function Preview15Page() {
 										damping: 60,
 										mass: 1,
 									}}>
-									<Card className="bg-primary/10 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border-0 p-4 shadow-none sm:p-10 lg:aspect-auto lg:h-[400px]">
-										<div className="bg-elevation-level1 relative z-10 h-full w-full rounded-2xl" />
+									<Card className="bg-primary/10 relative isolate flex min-h-[340px] w-full flex-col justify-center gap-0 overflow-hidden rounded-2xl border-0 p-4 shadow-none sm:p-8 lg:h-[400px] lg:p-10">
+										<FeatureTestEndpointsVisual />
 									</Card>
 								</motion.div>
 							</div>
 
-							{/* Block 3: Velocity Chart */}
+							{/* Block 3: Save snippets */}
 							<div
 								id="workflow-track"
 								className="flex scroll-mt-24 flex-col gap-6">
@@ -1796,13 +2862,13 @@ export default function Preview15Page() {
 										damping: 60,
 										mass: 1,
 									}}>
-									<Card className="bg-primary/10 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border-0 p-4 shadow-none sm:p-10 lg:aspect-auto lg:h-[400px]">
-										<div className="bg-elevation-level1 relative z-10 h-full w-full rounded-2xl" />
+									<Card className="bg-primary/10 relative isolate flex min-h-[340px] w-full flex-col justify-center gap-0 overflow-hidden rounded-2xl border-0 p-4 shadow-none sm:p-8 lg:h-[400px] lg:p-10">
+										<FeatureSaveReuseVisual />
 									</Card>
 								</motion.div>
 							</div>
 
-							{/* Block 4: Release Notes */}
+							{/* Block 4: Debug issues */}
 							<div
 								id="workflow-ship"
 								className="flex scroll-mt-24 flex-col gap-6">
@@ -1823,8 +2889,8 @@ export default function Preview15Page() {
 										damping: 60,
 										mass: 1,
 									}}>
-									<Card className="bg-primary/10 relative isolate flex aspect-video w-full flex-col justify-start gap-0 overflow-hidden rounded-2xl border-0 p-4 shadow-none sm:p-10 lg:aspect-auto lg:h-[400px]">
-										<div className="bg-elevation-level1 relative z-10 h-full w-full rounded-2xl" />
+									<Card className="bg-primary/10 relative isolate flex min-h-[340px] w-full flex-col justify-center gap-0 overflow-hidden rounded-2xl border-0 p-4 shadow-none sm:p-8 lg:h-[400px] lg:p-10">
+										<FeatureInspectDebugVisual />
 									</Card>
 								</motion.div>
 							</div>
@@ -1941,7 +3007,7 @@ export default function Preview15Page() {
 										damping: 60,
 										mass: 1,
 									}}>
-									<div className="border-soft bg-elevation-level1 h-[220px] w-full rounded-2xl border p-5 sm:h-[280px] lg:h-[301px]" />
+									<CommandPaletteVisual />
 								</motion.div>
 							</div>
 						</div>
@@ -1994,7 +3060,7 @@ export default function Preview15Page() {
 								transition={{ type: "spring", bounce: 0, duration: 0.35 }}
 								className="relative h-full rounded-xl pb-px">
 								<Card className="border-soft bg-elevation-level1 flex h-full cursor-pointer flex-col justify-between gap-[18px] border px-3 pt-3 pb-6 shadow-none">
-									<div className="bg-fill2 h-48 w-full rounded-lg" />
+									<StoryThumbnail industry={story.industry} />
 									<div className="flex flex-1 flex-col justify-between gap-3.5 px-2">
 										<div className="flex flex-col gap-3.5">
 											<div className="flex items-center justify-between gap-2 text-xs">
@@ -2307,9 +3373,9 @@ export default function Preview15Page() {
 													stiffness: 500,
 													damping: 60,
 													mass: 1,
-												}}
-												className="bg-fill2 aspect-video w-full rounded-xl lg:ml-auto lg:aspect-auto lg:h-[150px] lg:w-[240px]"
-											/>
+												}}>
+												<ChangelogThumbnail badge={release.badge} />
+											</motion.div>
 										</div>
 									</motion.div>
 								</div>
