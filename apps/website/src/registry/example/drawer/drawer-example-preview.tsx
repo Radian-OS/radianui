@@ -6,6 +6,7 @@ import {
 	File,
 	Folder,
 	ImageIcon,
+	Mail,
 	MessageSquare,
 	PhoneCall,
 	Search,
@@ -193,23 +194,31 @@ function DrawerExamplePreview() {
 						</div>
 					</DrawerHeader>
 					<DrawerBody className="flex w-full flex-col gap-6">
-						<div className="flex items-center gap-2 px-5">
-							<Button aria-label="Call" className="w-[72px]" size="lg">
+						<div className="grid grid-cols-4 gap-2 px-5">
+							<Button aria-label="Call" className="w-full" size="lg">
 								<PhoneCall />
 							</Button>
 							<Button
 								aria-label="Message"
-								className="w-[72px]"
+								className="w-full"
 								color="neutral"
-								variant="outline"
+								variant="soft"
 								size="lg">
 								<MessageSquare />
 							</Button>
 							<Button
-								aria-label="Search"
-								className="w-[72px]"
+								aria-label="Email"
+								className="w-full"
 								color="neutral"
-								variant="outline"
+								variant="soft"
+								size="lg">
+								<Mail />
+							</Button>
+							<Button
+								aria-label="Search"
+								className="w-full"
+								color="neutral"
+								variant="soft"
 								size="lg">
 								<Search />
 							</Button>
