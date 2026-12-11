@@ -1,10 +1,10 @@
 "use client"
 
+import { ChevronDown, ChevronUp, Check } from "lucide-react"
 import * as React from "react"
 import { type ReactNode, isValidElement } from "react"
 import * as SelectPrimitive from "@radix-ui/react-select"
 import { type VariantProps, cva } from "class-variance-authority"
-import { IconSlot } from "@/registry/icon/icon-library"
 import { cn } from "@/lib/utils"
 
 export type SelectContextType = {
@@ -119,8 +119,7 @@ function SelectTrigger({
 			{...props}>
 			{children}
 			<SelectPrimitive.Icon asChild>
-				<IconSlot
-					slot="down"
+				<ChevronDown
 					className={cn(
 						"-me-0.5 ml-auto shrink-0 opacity-60",
 						size === "xs"
@@ -147,7 +146,7 @@ function SelectScrollUpButton({
 				className
 			)}
 			{...props}>
-			<IconSlot slot="up" className="h-4 w-4" />
+			<ChevronUp className="h-4 w-4" />
 		</SelectPrimitive.ScrollUpButton>
 	)
 }
@@ -164,7 +163,7 @@ function SelectScrollDownButton({
 				className
 			)}
 			{...props}>
-			<IconSlot slot="down" className="h-4 w-4" />
+			<ChevronDown className="h-4 w-4" />
 		</SelectPrimitive.ScrollDownButton>
 	)
 }
@@ -237,7 +236,7 @@ function SelectItem({ className, children, ...props }: SelectItemProps) {
 							indicatorPosition === "left" ? "start-2" : "end-2"
 						)}>
 						<SelectPrimitive.ItemIndicator>
-							<IconSlot slot="check" className="text-fg-secondary size-4" />
+							<Check className="text-fg-secondary size-4" />
 						</SelectPrimitive.ItemIndicator>
 					</span>
 				))}

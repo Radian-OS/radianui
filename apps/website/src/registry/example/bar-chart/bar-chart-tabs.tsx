@@ -177,10 +177,10 @@ export default function BarChartTabs() {
 		<Card className="border-soft flex h-90 w-full max-w-135 shrink-0 flex-col items-start gap-0 overflow-hidden rounded-xl border p-0 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 px-5 pt-5 pb-0">
 				<div className="flex flex-col gap-1">
-					<span className="text-fg-secondary text-sm font-medium">
+					<h4 className="text-fg-secondary text-sm font-medium">
 						Website visitors
-					</span>
-					<span className="heading-5 tabular-nums">30.2k</span>
+					</h4>
+					<span className="heading-5">30.2k</span>
 				</div>
 			</CardHeader>
 

@@ -3,7 +3,13 @@
 import * as React from "react"
 import { Moon } from "lucide-react"
 import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts"
-import { Card, CardContent, CardFooter, CardHeader } from "@/registry/ui/card"
+import {
+	Card,
+	CardContent,
+	CardFooter,
+	CardHeader,
+	CardTitle,
+} from "@/registry/ui/card"
 import {
 	type ChartConfig,
 	ChartContainer,
@@ -130,13 +136,10 @@ export default function RadarChartLine() {
 
 	return (
 		<Card className="border-soft flex w-full max-w-md shrink-0 flex-col items-center gap-0 rounded-xl border p-0 shadow-none">
-			<CardHeader className="flex w-full flex-row items-center justify-between gap-4 p-5">
-				<div className="flex items-center gap-2.5">
-					<div className="bg-fill1 border-soft-alpha flex size-8 items-center justify-center rounded-lg border">
-						<Moon className="text-fg-secondary size-4" />
-					</div>
-					<span className="text-base font-semibold">Sleep quality scores</span>
-				</div>
+			<CardHeader className="flex w-full flex-row items-center justify-between gap-4 px-5 py-4">
+				<CardTitle className="text-base font-semibold">
+					Sleep quality scores
+				</CardTitle>
 
 				<Select
 					value={range}
@@ -198,7 +201,7 @@ export default function RadarChartLine() {
 
 			<Divider />
 
-			<CardFooter className="flex w-full items-center justify-center gap-5 p-5">
+			<CardFooter className="flex w-full items-center justify-center gap-5 px-5 py-4">
 				{Object.entries(chartConfig).map(([key, item]) => (
 					<div key={key} className="flex items-center gap-1.5">
 						<span

@@ -74,7 +74,7 @@ const rangeData: Record<
 const chartConfig = {
 	signups: {
 		label: "New account signups",
-		color: "var(--color-primary)",
+		color: "var(--color-primary-border)",
 	},
 } satisfies ChartConfig
 
@@ -135,10 +135,10 @@ export default function BarChartPreview() {
 		<Card className="border-soft flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
 				<div className="flex flex-col gap-1">
-					<span className="text-fg-secondary text-sm font-medium">
+					<h4 className="text-fg-secondary text-sm font-medium">
 						New account signups
-					</span>
-					<span className="heading-5 tabular-nums">{total}</span>
+					</h4>
+					<span className="heading-5">{total}</span>
 				</div>
 
 				<Tabs

@@ -1,5 +1,5 @@
+import { Ellipsis } from "lucide-react"
 import * as React from "react"
-import { IconSlot } from "@/registry/icon/icon-library"
 import { cn } from "@/lib/utils"
 
 export type PaginationProps = React.ComponentProps<"nav">
@@ -46,7 +46,7 @@ function PaginationEllipsis({ className, ...props }: PaginationEllipsisProps) {
 			aria-hidden
 			className={cn("flex h-9 w-9 items-center justify-center", className)}
 			{...props}>
-			<IconSlot slot="ellipsis" className="text-fg-secondary size-4" />
+			<Ellipsis className="text-fg-secondary size-4" />
 			<span className="sr-only">More pages</span>
 		</span>
 	)

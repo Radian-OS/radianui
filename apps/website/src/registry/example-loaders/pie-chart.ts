@@ -14,9 +14,6 @@ const registry: Record<
 	"pie-chart-preview": React.lazy(
 		() => import("@/registry/example/pie-chart/pie-chart-preview")
 	),
-	"pie-chart-stacked": React.lazy(
-		() => import("@/registry/example/pie-chart/pie-chart-stacked")
-	),
 }
 
 export default registry

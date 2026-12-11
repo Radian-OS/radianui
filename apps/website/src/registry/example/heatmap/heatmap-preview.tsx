@@ -118,8 +118,8 @@ function HeatmapCell(props: {
 export default function HeatmapPreview() {
 	return (
 		<Card className="border-soft flex w-full max-w-135 shrink-0 flex-col gap-0 rounded-xl border p-0 shadow-none">
-			<CardHeader className="flex w-full flex-col items-start gap-0.5 p-5">
-				<CardTitle className="text-base font-semibold">
+			<CardHeader className="flex w-full flex-col items-start gap-0.5 px-5 py-4">
+				<CardTitle className="text-fg text-base font-semibold">
 					API request volume
 				</CardTitle>
 				<CardDescription className="text-fg-secondary text-sm">
@@ -200,7 +200,7 @@ export default function HeatmapPreview() {
 				</ChartContainer>
 			</CardContent>
 			<Divider />
-			<CardFooter className="flex w-full items-center justify-start gap-2 p-5">
+			<CardFooter className="flex w-full items-center justify-start gap-2 px-5 py-4">
 				<span className="text-fg-secondary text-xs">Less Activity</span>
 				<div className="flex items-center gap-1.5">
 					{([0, 1, 2, 3, 4] as HeatmapLevel[]).map((level) => (

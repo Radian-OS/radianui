@@ -104,8 +104,8 @@ function ReasonTooltip({
 export default function PieChartLabel() {
 	return (
 		<Card className="border-soft flex w-full max-w-100 shrink-0 flex-col items-center gap-0 rounded-xl border p-0 shadow-none">
-			<CardHeader className="flex w-full flex-col items-start gap-1 p-5">
-				<CardTitle className="text-base font-semibold">
+			<CardHeader className="flex w-full flex-col items-start gap-1 px-5 py-4">
+				<CardTitle className="text-fg text-base font-semibold">
 					Closed-lost opportunities by reason
 				</CardTitle>
 				<CardDescription className="text-fg-secondary text-sm">
@@ -134,7 +134,7 @@ export default function PieChartLabel() {
 				</ChartContainer>
 			</CardContent>
 
-			<CardFooter className="flex w-full flex-wrap items-center justify-center gap-4 p-5">
+			<CardFooter className="flex w-full flex-wrap items-center justify-center gap-4 px-5 py-4">
 				{chartData.map((item) => (
 					<div key={item.key} className="flex items-center gap-1.5">
 						<span

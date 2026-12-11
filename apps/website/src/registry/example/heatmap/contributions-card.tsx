@@ -249,8 +249,10 @@ export default function ContributionsCardPreview() {
 	)
 	return (
 		<Card className="border-soft w-full max-w-160 flex-col items-start gap-0 rounded-xl border p-0 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
-			<CardHeader className="flex w-full flex-col items-start gap-0.5 p-5">
-				<CardTitle>Code contributions</CardTitle>
+			<CardHeader className="flex w-full flex-col items-start gap-0.5 px-5 py-4">
+				<CardTitle className="text-fg text-base font-semibold">
+					Code contributions
+				</CardTitle>
 				<CardDescription>
 					{totalContributions.toLocaleString()} code contributions in the last
 					year
@@ -348,7 +350,7 @@ export default function ContributionsCardPreview() {
 			</CardContent>
 			<Divider />
 
-			<CardFooter className="flex w-full items-center justify-start gap-2 p-5">
+			<CardFooter className="flex w-full items-center justify-start gap-2 px-5 py-4">
 				<span>Less</span>
 				<div className="flex items-center gap-1.5">
 					{LEVEL_COLORS.map((color, level) => (

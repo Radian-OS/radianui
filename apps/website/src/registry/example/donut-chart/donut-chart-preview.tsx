@@ -4,7 +4,13 @@ import * as React from "react"
 import { ArrowRight } from "lucide-react"
 import { Pie, PieChart } from "recharts"
 import { Button } from "@/registry/ui/button"
-import { Card, CardContent, CardFooter, CardHeader } from "@/registry/ui/card"
+import {
+	Card,
+	CardContent,
+	CardFooter,
+	CardHeader,
+	CardTitle,
+} from "@/registry/ui/card"
 import {
 	type ChartConfig,
 	ChartContainer,
@@ -182,10 +188,10 @@ export default function DonutChartPreview() {
 
 	return (
 		<Card className="border-soft flex w-full max-w-120 shrink-0 flex-col items-start gap-0 rounded-xl border p-0 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
-			<CardHeader className="flex w-full flex-row items-center justify-between gap-4 p-5">
-				<span className="text-base font-semibold">
+			<CardHeader className="flex w-full flex-row items-center justify-between gap-4 px-5 py-4">
+				<CardTitle className="text-fg text-base font-semibold">
 					Closed deal value by company
-				</span>
+				</CardTitle>
 
 				<Tabs
 					value={range}
@@ -259,7 +265,7 @@ export default function DonutChartPreview() {
 
 			<Divider />
 
-			<CardFooter className="w-full p-5">
+			<CardFooter className="w-full px-5 py-4">
 				<Button variant="soft" color="primary" className="w-full">
 					View Full Report
 					<ArrowRight />

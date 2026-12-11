@@ -99,10 +99,10 @@ export default function AreaChartExpand() {
 		<Card className="border-soft flex h-90 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
 				<div className="flex flex-col gap-1">
-					<span className="text-fg-secondary text-sm font-medium">
+					<h4 className="text-fg-secondary text-sm font-medium">
 						Website traffic share by source
-					</span>
-					<span className="heading-5 tabular-nums">362.8k</span>
+					</h4>
+					<span className="heading-5">362.8k</span>
 				</div>
 			</CardHeader>
 

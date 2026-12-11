@@ -123,7 +123,7 @@ function ReasonTooltip({
 export default function PieChartPreview() {
 	return (
 		<Card className="border-soft flex w-full max-w-100 shrink-0 flex-col items-center gap-0 rounded-xl border p-0 shadow-none">
-			<CardHeader className="flex w-full flex-col items-start gap-1 p-5">
+			<CardHeader className="flex w-full flex-col items-start gap-1 px-5 py-4">
 				<CardTitle className="text-fg text-base font-semibold">
 					Closed-lost opportunity share
 				</CardTitle>
@@ -153,7 +153,7 @@ export default function PieChartPreview() {
 
 			<Divider />
 
-			<CardFooter className="w-full p-5">
+			<CardFooter className="w-full px-5 py-4">
 				<Button variant="soft" color="primary" className="w-full">
 					View Full Report
 					<ArrowRight />

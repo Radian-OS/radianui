@@ -3,22 +3,22 @@
 	"label": "Teal",
 	"cssVariables": {
 		"light": {
-			"primary": "oklch(0.6432 0.1255 169.12)",
-			"primary-accent": "oklch(0.972 0.0389 178.68)",
-			"primary-focus": "oklch(0.9513 0.0697 177.06)",
-			"primary-border": "oklch(0.7472 0.1465 169.02)",
-			"primary-hover": "oklch(0.7472 0.1465 169.02)",
-			"primary-text": "oklch(0.5427 0.1008 170.56)",
-			"primary-fg": "oklch(0.9764 0.0013 286.38)"
+			"primary": "oklch(0.644 0.125 169.297)",
+			"primary-accent": "oklch(0.98 0.028 179.036)",
+			"primary-focus": "oklch(0.951 0.07 177.568)",
+			"primary-border": "oklch(0.818 0.168 166.855)",
+			"primary-hover": "oklch(0.747 0.146 169.063)",
+			"primary-text": "oklch(0.543 0.101 170.735)",
+			"primary-fg": "oklch(1 0 0)"
 		},
 		"dark": {
-			"primary": "oklch(0.6432 0.1255 169.12)",
-			"primary-accent": "oklch(0.275 0.0399 173.75)",
-			"primary-focus": "oklch(0.3951 0.0676 171.79)",
-			"primary-border": "oklch(0.5427 0.1008 170.56)",
-			"primary-hover": "oklch(0.7472 0.1465 169.02)",
-			"primary-text": "oklch(0.818 0.1679 166.86)",
-			"primary-fg": "oklch(0.9764 0.0013 286.38)"
+			"primary": "oklch(0.644 0.125 169.297)",
+			"primary-accent": "oklch(0.276 0.04 174.317)",
+			"primary-focus": "oklch(0.396 0.067 172.384)",
+			"primary-border": "oklch(0.543 0.101 170.735)",
+			"primary-hover": "oklch(0.747 0.146 169.063)",
+			"primary-text": "oklch(0.819 0.168 166.757)",
+			"primary-fg": "oklch(1 0 0)"
 		}
 	}
 }

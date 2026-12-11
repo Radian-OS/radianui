@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts"
-import { Card, CardContent, CardHeader } from "@/registry/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/registry/ui/card"
 import {
 	type ChartConfig,
 	ChartContainer,
@@ -106,9 +106,9 @@ export default function RadarChartDot() {
 	return (
 		<Card className="border-soft flex w-full max-w-md shrink-0 flex-col items-center gap-0 rounded-xl border p-0 shadow-none">
 			<CardHeader className="flex w-full flex-row items-center justify-between gap-4 p-5">
-				<span className="text-base font-semibold">
+				<CardTitle className="text-base font-semibold">
 					Browser performance scores
-				</span>
+				</CardTitle>
 
 				<Select
 					value={range}

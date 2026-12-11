@@ -3,22 +3,22 @@
 	"label": "Fuchsia",
 	"cssVariables": {
 		"light": {
-			"primary": "oklch(0.6901 0.2628 327.97)",
-			"primary-accent": "oklch(0.9505 0.0442 325.92)",
-			"primary-focus": "oklch(0.923 0.0701 326.13)",
-			"primary-border": "oklch(0.7768 0.2026 327.31)",
-			"primary-hover": "oklch(0.7228 0.2325 327.65)",
-			"primary-text": "oklch(0.5839 0.2494 328.2)",
-			"primary-fg": "oklch(0.9764 0.0013 286.38)"
+			"primary": "oklch(0.69 0.262 327.962)",
+			"primary-accent": "oklch(0.97 0.028 325.792)",
+			"primary-focus": "oklch(0.923 0.07 326.124)",
+			"primary-border": "oklch(0.777 0.201 327.294)",
+			"primary-hover": "oklch(0.722 0.232 327.65)",
+			"primary-text": "oklch(0.584 0.249 328.2)",
+			"primary-fg": "oklch(1 0 0)"
 		},
 		"dark": {
-			"primary": "oklch(0.6901 0.2628 327.97)",
-			"primary-accent": "oklch(0.2121 0.0522 327.22)",
-			"primary-focus": "oklch(0.3232 0.121 327.93)",
-			"primary-border": "oklch(0.5839 0.2494 328.2)",
-			"primary-hover": "oklch(0.7228 0.2325 327.65)",
-			"primary-text": "oklch(0.7228 0.2325 327.65)",
-			"primary-fg": "oklch(0.9764 0.0013 286.38)"
+			"primary": "oklch(0.69 0.262 327.962)",
+			"primary-accent": "oklch(0.233 0.07 327.538)",
+			"primary-focus": "oklch(0.323 0.121 327.938)",
+			"primary-border": "oklch(0.584 0.249 328.2)",
+			"primary-hover": "oklch(0.722 0.232 327.65)",
+			"primary-text": "oklch(0.777 0.203 327.306)",
+			"primary-fg": "oklch(1 0 0)"
 		}
 	}
 }

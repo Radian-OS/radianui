@@ -439,7 +439,7 @@ export const PRIMARY_COLORS = [
 				"--color-primary-fg": "oklch(0.9764 0.0013 286.38)",
 			},
 			dark: {
-				"--color-primary": "oklch(0.877 0 0)",
+				"--color-primary": "oklch(0.954 0 0)",
 				"--color-primary-accent": "oklch(0.275 0.00862 264)",
 				"--color-primary-focus": "oklch(0.315 0.0104 264)",
 				"--color-primary-border": "oklch(0.464 0.017 264)",

@@ -120,7 +120,7 @@ function ReasonTooltip({
 export default function PieChartLegend() {
 	return (
 		<Card className="border-soft flex w-full max-w-100 shrink-0 flex-col items-center gap-0 rounded-xl border p-0 shadow-none">
-			<CardHeader className="flex w-full flex-col items-start gap-1 p-5">
+			<CardHeader className="flex w-full flex-col items-start gap-1 px-5 py-4">
 				<CardTitle className="text-fg text-base font-semibold">
 					Closed-lost opportunity share
 				</CardTitle>
@@ -148,7 +148,7 @@ export default function PieChartLegend() {
 				</ChartContainer>
 			</CardContent>
 
-			<CardFooter className="flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 p-5">
+			<CardFooter className="flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-4">
 				{chartData.map((item) => (
 					<div key={item.key} className="flex items-center gap-1.5">
 						<span
