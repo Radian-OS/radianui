@@ -38,7 +38,7 @@ const inputAddonVariants = cva(
 	{
 		variants: {
 			size: {
-				xs: "cn-input-addon-xs h-7 min-w-7 [&_svg:not([class*=size-])]:size-3",
+				xs: "cn-input-addon-xs h-7 min-w-7 [&_svg:not([class*=size-])]:size-4",
 				sm: "cn-input-addon-sm h-8 min-w-8 [&_svg:not([class*=size-])]:size-4",
 				md: "cn-input-addon-md h-9 min-w-9 [&_svg:not([class*=size-])]:size-4",
 				lg: "cn-input-addon-lg h-10 min-w-10 [&_svg:not([class*=size-])]:size-4",
@@ -71,7 +71,7 @@ const inputWrapperVariants = cva(
 	{
 		variants: {
 			size: {
-				xs: "cn-input-wrapper-xs [&_svg:not([class*=size-])]:size-3",
+				xs: "cn-input-wrapper-xs [&_svg:not([class*=size-])]:size-4",
 				sm: "cn-input-wrapper-sm [&_svg:not([class*=size-])]:size-4",
 				md: "cn-input-wrapper-md [&_svg:not([class*=size-])]:size-4",
 				lg: "cn-input-wrapper-lg [&_svg:not([class*=size-])]:size-4",

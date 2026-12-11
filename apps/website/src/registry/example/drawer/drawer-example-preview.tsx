@@ -6,7 +6,7 @@ import {
 	File,
 	Folder,
 	ImageIcon,
-	Mail,
+	MessageSquare,
 	PhoneCall,
 	Search,
 	Trash2,
@@ -41,7 +41,7 @@ const contents = [
 			</span>
 		),
 		content: (
-			<div className="grid grid-cols-[190px_1fr] gap-y-4 text-sm leading-5">
+			<div className="grid grid-cols-[190px_1fr] gap-y-3 text-sm leading-5">
 				<span className="text-fg-secondary">Email</span>
 				<span className="text-fg">alex.rivas@radian.io</span>
 				<span className="text-fg-secondary">Phone</span>
@@ -62,7 +62,7 @@ const contents = [
 			</span>
 		),
 		content: (
-			<div className="flex flex-col gap-2.5 text-sm leading-5">
+			<div className="flex flex-col gap-3 text-sm leading-5">
 				<div className="flex items-center justify-between">
 					<span className="text-fg">Product strategy.pdf</span>
 					<span className="text-fg-secondary">2.4 MB</span>
@@ -87,7 +87,7 @@ const contents = [
 			</span>
 		),
 		content: (
-			<div className="flex flex-col gap-2.5 text-sm leading-5">
+			<div className="flex flex-col gap-3 text-sm leading-5">
 				<div className="flex items-center justify-between">
 					<span className="text-fg">Mobile onboarding</span>
 					<span className="text-fg-secondary">Active</span>
@@ -112,7 +112,7 @@ const contents = [
 			</span>
 		),
 		content: (
-			<div className="flex flex-col gap-2.5 text-sm leading-5">
+			<div className="flex flex-col gap-3 text-sm leading-5">
 				<div className="flex items-center justify-between">
 					<span className="text-fg">Mentions</span>
 					<span className="text-fg-secondary">On</span>
@@ -137,7 +137,7 @@ const contents = [
 			</span>
 		),
 		content: (
-			<div className="flex flex-col gap-2.5 text-sm leading-5">
+			<div className="flex flex-col gap-3 text-sm leading-5">
 				<div className="flex items-center justify-between">
 					<span className="text-fg">Shared images</span>
 					<span className="text-fg-secondary">18 files</span>
@@ -176,13 +176,14 @@ function DrawerExamplePreview() {
 					/>
 					<DrawerHeader className="relative flex flex-row items-center gap-5 pr-7.5 pl-5">
 						<Avatar
+							size="3xl"
 							rounded="circle"
-							className="ring-bg ring-offset-bg absolute bottom-0 size-25 rounded-full ring-2 ring-offset-10">
-							<AvatarImage src="/drawer-profile.png" />
+							className="bg-bg ring-bg absolute -top-8 size-20 overflow-hidden rounded-full ring-8">
+							<AvatarImage src="/drawer-profile.png" alt="Alexia Rivas" />
 							<AvatarFallback>AR</AvatarFallback>
 						</Avatar>
 						<div className="flex w-full items-center justify-end gap-1 sm:gap-5">
-							<div className="flex flex-1 flex-col gap-1 pl-30">
+							<div className="flex flex-1 flex-col gap-1 pl-25">
 								<DrawerTitle>Alexia Rivas</DrawerTitle>
 								<DrawerDescription>Lead Product Designer</DrawerDescription>
 							</div>
@@ -192,26 +193,28 @@ function DrawerExamplePreview() {
 						</div>
 					</DrawerHeader>
 					<DrawerBody className="flex w-full flex-col gap-6">
-						<div className="flex items-center gap-2 px-6">
-							<Button className="w-full" size="lg">
+						<div className="flex items-center gap-2 px-5">
+							<Button aria-label="Call" className="w-[72px]" size="lg">
 								<PhoneCall />
 							</Button>
 							<Button
-								className="w-full"
+								aria-label="Message"
+								className="w-[72px]"
 								color="neutral"
 								variant="outline"
 								size="lg">
-								<Mail />
+								<MessageSquare />
 							</Button>
 							<Button
-								className="w-full"
+								aria-label="Search"
+								className="w-[72px]"
 								color="neutral"
 								variant="outline"
 								size="lg">
 								<Search />
 							</Button>
 						</div>
-						<div className="py-4">
+						<div className="w-full">
 							<Accordion
 								type="single"
 								variant="open"
@@ -222,20 +225,20 @@ function DrawerExamplePreview() {
 										className="px-5"
 										value={item.id.toString()}
 										key={item.id}>
-										<AccordionTrigger className="py-2.5">
+										<AccordionTrigger className="py-3">
 											{item.trigger}
 										</AccordionTrigger>
-										<AccordionContent className="py-2.5">
+										<AccordionContent className="pt-0 pb-3">
 											{item.content}
 										</AccordionContent>
 									</AccordionItem>
 								))}
 							</Accordion>
-							<span className="hover:bg-fill1-alpha flex cursor-pointer items-center gap-4 border border-x-0 border-t border-b-0 px-5 py-4">
+							<span className="hover:bg-fill1-alpha flex cursor-pointer items-center gap-2.5 border border-x-0 border-t border-b-0 px-5 py-3">
 								<X className="text-error size-4" />
 								<p className="text-sm font-medium">Block Alexia</p>
 							</span>
-							<span className="hover:bg-fill1-alpha flex cursor-pointer items-center gap-4 border border-x-0 border-t border-b px-5 py-4">
+							<span className="hover:bg-fill1-alpha flex cursor-pointer items-center gap-2.5 border border-x-0 border-t border-b px-5 py-3">
 								<Trash2 className="text-error size-4" />
 								<p className="text-sm font-medium">Delete Conversation</p>
 							</span>
