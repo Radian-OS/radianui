@@ -187,30 +187,13 @@ export default function ChartAreaNegative() {
 									stopOpacity={0.32}
 								/>
 							</linearGradient>
-							<linearGradient
-								id="strokeCashFlowNegative"
-								x1="0"
-								y1="0"
-								x2="0"
-								y2="1">
-								<stop offset="0%" stopColor="var(--color-primary)" />
-								<stop
-									offset={gradientOffset}
-									stopColor="var(--color-primary)"
-								/>
-								<stop
-									offset={gradientOffset}
-									stopColor="var(--color-primary-border)"
-								/>
-								<stop offset="100%" stopColor="var(--color-primary-border)" />
-							</linearGradient>
 						</defs>
 						<CartesianGrid
 							vertical={false}
 							stroke="var(--color-soft)"
 							strokeDasharray="4 4"
 						/>
-						<ReferenceLine y={0} stroke="var(--color-soft)" />
+						<ReferenceLine y={0} stroke="var(--color-soft)" zIndex={0} />
 						<XAxis
 							dataKey="month"
 							tickLine={false}
@@ -242,7 +225,7 @@ export default function ChartAreaNegative() {
 							type="monotone"
 							baseValue={0}
 							fill="url(#fillCashFlowNegative)"
-							stroke="url(#strokeCashFlowNegative)"
+							stroke="var(--color-primary)"
 							strokeWidth={1.5}
 							activeDot={{
 								r: 4,

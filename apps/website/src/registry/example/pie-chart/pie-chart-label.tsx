@@ -5,7 +5,6 @@ import {
 	Card,
 	CardContent,
 	CardDescription,
-	CardFooter,
 	CardHeader,
 	CardTitle,
 } from "@/registry/ui/card"
@@ -133,20 +132,6 @@ export default function PieChartLabel() {
 					</PieChart>
 				</ChartContainer>
 			</CardContent>
-
-			<CardFooter className="flex w-full flex-wrap items-center justify-center gap-4 px-5 py-4">
-				{chartData.map((item) => (
-					<div key={item.key} className="flex items-center gap-1.5">
-						<span
-							className="size-2.5 shrink-0 rounded-[3px]"
-							style={{ backgroundColor: item.fill }}
-						/>
-						<span className="text-fg-secondary text-xs font-medium">
-							{item.reason}
-						</span>
-					</div>
-				))}
-			</CardFooter>
 		</Card>
 	)
 }

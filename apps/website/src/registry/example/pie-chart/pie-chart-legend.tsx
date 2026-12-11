@@ -16,7 +16,7 @@ import {
 } from "@/registry/ui/chart"
 
 type ReasonSlice = {
-	key: string
+	key: Exclude<keyof typeof chartConfig, "share">
 	reason: string
 	share: number
 	fill: string
@@ -153,7 +153,7 @@ export default function PieChartLegend() {
 					<div key={item.key} className="flex items-center gap-1.5">
 						<span
 							className="size-2.5 shrink-0 rounded-[3px]"
-							style={{ backgroundColor: item.fill }}
+							style={{ backgroundColor: chartConfig[item.key].color }}
 						/>
 						<span className="text-fg-secondary text-xs font-medium">
 							{item.reason}

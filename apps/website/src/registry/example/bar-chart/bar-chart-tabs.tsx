@@ -7,6 +7,7 @@ import {
 	Flame,
 	Globe,
 	Laptop,
+	LayoutGrid,
 	type LucideIcon,
 	Monitor,
 	Smartphone,
@@ -40,9 +41,10 @@ const TABS: Array<{ value: TabKey; label: string }> = [
 
 const tabData: Record<TabKey, VisitorRow[]> = {
 	devices: [
-		{ label: "Desktop", share: 61, visitors: 18420, icon: Monitor },
-		{ label: "Mobile", share: 31, visitors: 9360, icon: Smartphone },
+		{ label: "Desktop", share: 58, visitors: 17513, icon: Monitor },
+		{ label: "Mobile", share: 30, visitors: 9059, icon: Smartphone },
 		{ label: "Tablet", share: 8, visitors: 2415, icon: Tablet },
+		{ label: "Others", share: 4, visitors: 1208, icon: LayoutGrid },
 	],
 	browsers: [
 		{ label: "Chrome", share: 64, visitors: 19325, icon: Globe },
@@ -98,7 +100,7 @@ function VisitorBarShape(props: {
 				rx={8}
 				ry={8}
 				fill="var(--color-visitors)"
-				opacity={0.28}
+				opacity={0.16}
 			/>
 			<Icon
 				x={x + 12}
@@ -188,7 +190,7 @@ export default function BarChartTabs() {
 				value={tab}
 				onValueChange={(value) => setTab(value as TabKey)}
 				className="flex min-h-0 w-full flex-1 flex-col gap-0">
-				<div className="border-soft mt-2 flex w-full items-center justify-between gap-3 border-b px-5">
+				<div className="border-soft mt-2 flex w-full items-center border-b px-5">
 					<div className="relative -mb-px min-w-0 flex-1">
 						<TabsList
 							variant="open"
@@ -207,17 +209,19 @@ export default function BarChartTabs() {
 							className="from-elevation-level1 pointer-events-none absolute inset-y-0 right-0 bottom-px w-8 bg-gradient-to-l to-transparent"
 						/>
 					</div>
-
-					<span className="text-fg-tertiary shrink-0 text-xs font-medium tracking-wider uppercase">
-						Visitors
-					</span>
 				</div>
 
-				<CardContent className="min-h-0 w-full flex-1 px-5 py-4">
+				<CardContent className="flex min-h-0 w-full flex-1 flex-col gap-2 px-5 pt-3 pb-4">
+					<div className="flex w-full justify-end">
+						<span className="text-fg-tertiary text-xs font-medium tracking-wider uppercase">
+							Visitors
+						</span>
+					</div>
+
 					<ChartContainer
 						config={chartConfig}
-						initialDimension={{ width: 500, height: 210 }}
-						className="aspect-auto h-full w-full">
+						initialDimension={{ width: 500, height: 185 }}
+						className="aspect-auto min-h-0 w-full flex-1">
 						<BarChart
 							key={tab}
 							accessibilityLayer
