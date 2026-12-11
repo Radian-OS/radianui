@@ -1,40 +1,53 @@
 "use client"
 
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
-import { Card, CardContent, CardFooter, CardHeader } from "@/registry/ui/card"
+import * as React from "react"
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
+import { Card, CardContent, CardHeader } from "@/registry/ui/card"
 import {
 	type ChartConfig,
 	ChartContainer,
 	ChartTooltip,
 } from "@/registry/ui/chart"
+import { Tabs, TabsList, TabsTrigger } from "@/registry/ui/tabs"
 
-const chartData = [
-	{ month: "January", desktop: 186, mobile: 80 },
-	{ month: "February", desktop: 305, mobile: 200 },
-	{ month: "March", desktop: 237, mobile: 120 },
-	{ month: "April", desktop: 73, mobile: 190 },
-	{ month: "May", desktop: 209, mobile: 130 },
-	{ month: "June", desktop: 214, mobile: 140 },
+type RangeKey = "3M" | "6M" | "12M"
+
+const fullYearData = [
+	{ month: "Jan", cashFlow: 1.8 },
+	{ month: "Feb", cashFlow: 2.8 },
+	{ month: "Mar", cashFlow: 3.22 },
+	{ month: "Apr", cashFlow: 3.11 },
+	{ month: "May", cashFlow: 2.38 },
+	{ month: "Jun", cashFlow: 1.98 },
+	{ month: "Jul", cashFlow: 1.78 },
+	{ month: "Aug", cashFlow: 1.8 },
+	{ month: "Sep", cashFlow: 1.96 },
+	{ month: "Oct", cashFlow: 2.12 },
+	{ month: "Nov", cashFlow: 2.05 },
+	{ month: "Dec", cashFlow: 1.9 },
 ]
 
+const rangeMeta: Record<RangeKey, { total: string; sliceCount: number }> = {
+	"3M": { total: "$6.1M", sliceCount: 3 },
+	"6M": { total: "$11.6M", sliceCount: 6 },
+	"12M": { total: "$27.0M", sliceCount: 12 },
+}
+
 const chartConfig = {
-	desktop: {
-		label: "Desktop",
+	cashFlow: {
+		label: "Monthly revenue",
 		color: "var(--color-primary)",
-	},
-	mobile: {
-		label: "Mobile",
-		color: "var(--color-primary-border)",
 	},
 } satisfies ChartConfig
 
-function VisitorsTooltip({
+function CashFlowTooltip({
 	active,
 	payload,
 }: {
 	active?: boolean
 	payload?: Array<{
-		payload?: (typeof chartData)[number]
+		value?: number
+		payload?: (typeof fullYearData)[number]
 	}>
 }) {
 	if (!active || !payload?.length) {
@@ -46,66 +59,61 @@ function VisitorsTooltip({
 		return null
 	}
 
-	const rows = [
-		{
-			label: chartConfig.desktop.label,
-			color: "var(--color-desktop)",
-			value: point.desktop.toLocaleString(),
-		},
-		{
-			label: chartConfig.mobile.label,
-			color: "var(--color-mobile)",
-			value: point.mobile.toLocaleString(),
-		},
-	]
-
 	return (
-		<div className="border-soft bg-bg flex min-w-44 flex-col rounded-xl border shadow-[0_4px_12px_0_rgba(25,24,27,0.08)]">
-			<div className="flex flex-col gap-1.5 px-3 py-2.5">
-				<span className="text-fg-secondary text-xs font-medium">
-					{point.month} 2027
-				</span>
-				<div className="flex flex-col gap-1">
-					{rows.map((row) => (
-						<div
-							key={row.label}
-							className="flex items-center justify-between gap-4">
-							<div className="flex items-center gap-2">
-								<span
-									className="size-2.5 shrink-0 rounded-[3px]"
-									style={{ backgroundColor: row.color }}
-								/>
-								<span className="text-fg-secondary text-xs font-medium">
-									{row.label}
-								</span>
-							</div>
-							<span className="text-fg text-xs font-medium tabular-nums">
-								{row.value}
-							</span>
-						</div>
-					))}
+		<div className="border-soft bg-bg flex min-w-44 flex-col gap-1.5 rounded-xl border px-3 py-2.5 shadow-[0_4px_12px_0_rgba(25,24,27,0.08)]">
+			<span className="text-fg-secondary text-xs font-medium">
+				{point.month} 2027
+			</span>
+			<div className="flex flex-col gap-1">
+				<div className="flex items-center justify-between gap-4">
+					<div className="flex items-center gap-2">
+						<span
+							className="size-2.5 shrink-0 rounded-[3px]"
+							style={{ backgroundColor: "var(--color-cashFlow)" }}
+						/>
+						<span className="text-fg-secondary text-xs font-medium">
+							{chartConfig.cashFlow.label}
+						</span>
+					</div>
+					<span className="text-fg text-xs font-medium tabular-nums">
+						${point.cashFlow.toFixed(2)}M
+					</span>
 				</div>
-			</div>
-			<div className="border-soft flex items-center justify-between gap-4 border-t px-3 py-2">
-				<span className="text-fg-secondary text-xs font-medium">Total</span>
-				<span className="text-fg text-xs font-semibold tabular-nums">
-					{(point.desktop + point.mobile).toLocaleString()}
-				</span>
 			</div>
 		</div>
 	)
 }
 
-export default function ChartBarPreview() {
+export default function ChartPreview() {
+	const [range, setRange] = React.useState<RangeKey>("12M")
+	const { total, sliceCount } = rangeMeta[range]
+	const data = React.useMemo(
+		() => fullYearData.slice(-sliceCount),
+		[sliceCount]
+	)
+
 	return (
 		<Card className="border-soft flex h-80 w-full max-w-135 shrink-0 flex-col items-start gap-4 rounded-xl border p-5 shadow-[0_4px_8px_0_rgba(25,24,27,0.08)]">
 			<CardHeader className="flex w-full flex-row items-start justify-between gap-4 p-0">
 				<div className="flex flex-col gap-1">
-					<span className="text-fg-secondary text-sm font-medium">
-						Website sessions by device
-					</span>
-					<span className="heading-5 tabular-nums">2,084</span>
+					<span className="text-fg-secondary text-sm font-medium">Revenue</span>
+					<span className="heading-5 tabular-nums">{total}</span>
 				</div>
+
+				<Tabs
+					value={range}
+					onValueChange={(value) => setRange(value as RangeKey)}>
+					<TabsList className="data-[orientation=horizontal]:h-8">
+						{(["3M", "6M", "12M"] as const).map((item) => (
+							<TabsTrigger
+								key={item}
+								value={item}
+								className="px-2.5 py-1 text-xs">
+								{item}
+							</TabsTrigger>
+						))}
+					</TabsList>
+				</Tabs>
 			</CardHeader>
 
 			<CardContent className="min-h-0 w-full flex-1 p-0">
@@ -113,64 +121,76 @@ export default function ChartBarPreview() {
 					config={chartConfig}
 					initialDimension={{ width: 500, height: 210 }}
 					className="aspect-auto h-full w-full">
-					<BarChart
+					<AreaChart
 						accessibilityLayer
-						data={chartData}
-						barGap={2}
+						data={data}
 						margin={{
 							top: 8,
-							right: 8,
+							right: 14,
 							left: 4,
 							bottom: 0,
 						}}>
-						<CartesianGrid vertical={false} stroke="var(--color-soft)" />
+						<defs>
+							<linearGradient id="fillCashFlow" x1="0" y1="0" x2="0" y2="1">
+								<stop
+									offset="0%"
+									stopColor="var(--color-cashFlow)"
+									stopOpacity={0.22}
+								/>
+								<stop
+									offset="100%"
+									stopColor="var(--color-cashFlow)"
+									stopOpacity={0.08}
+								/>
+							</linearGradient>
+						</defs>
+						<CartesianGrid
+							vertical={false}
+							stroke="var(--color-soft)"
+							strokeDasharray="4 4"
+						/>
 						<XAxis
 							dataKey="month"
 							tickLine={false}
 							axisLine={false}
 							tickMargin={8}
-							tickFormatter={(value) => value.slice(0, 3)}
+							interval={0}
 							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
 						<YAxis
-							domain={[0, 350]}
-							ticks={[0, 100, 200, 300]}
+							domain={[0, 4]}
+							ticks={[0, 1, 2, 3, 4]}
 							tickLine={false}
 							axisLine={false}
 							tickMargin={8}
 							width="auto"
+							tickFormatter={(value) => `$${value}M`}
 							tick={{ fill: "var(--color-fg-tertiary)" }}
 						/>
-						<ChartTooltip cursor={false} content={<VisitorsTooltip />} />
-						<Bar
-							dataKey="desktop"
-							fill="var(--color-desktop)"
-							radius={[4, 4, 0, 0]}
-							barSize={16}
+						<ChartTooltip
+							cursor={{
+								stroke: "var(--color-fg-tertiary)",
+								strokeWidth: 1,
+								strokeDasharray: "4 4",
+							}}
+							content={<CashFlowTooltip />}
 						/>
-						<Bar
-							dataKey="mobile"
-							fill="var(--color-mobile)"
-							radius={[4, 4, 0, 0]}
-							barSize={16}
+						<Area
+							dataKey="cashFlow"
+							type="natural"
+							fill="url(#fillCashFlow)"
+							stroke="var(--color-cashFlow)"
+							strokeWidth={1.5}
+							activeDot={{
+								r: 4,
+								fill: "var(--color-bg)",
+								stroke: "var(--color-cashFlow)",
+								strokeWidth: 2,
+							}}
 						/>
-					</BarChart>
+					</AreaChart>
 				</ChartContainer>
 			</CardContent>
-
-			<CardFooter className="flex w-full items-center justify-center gap-5 p-0">
-				{Object.entries(chartConfig).map(([key, item]) => (
-					<div key={key} className="flex items-center gap-1.5">
-						<span
-							className="size-2.5 shrink-0 rounded-[3px]"
-							style={{ backgroundColor: item.color }}
-						/>
-						<span className="text-fg-secondary text-xs font-medium">
-							{item.label}
-						</span>
-					</div>
-				))}
-			</CardFooter>
 		</Card>
 	)
 }

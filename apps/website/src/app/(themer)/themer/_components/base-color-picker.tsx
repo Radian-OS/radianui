@@ -32,7 +32,7 @@ const toOklch = converter("oklch")
 
 export function getAutoBaseColor(
 	primaryColorValue?: string
-): "warm-gray" | "neutral-gray" | "default" | "zinc" | "mauve" {
+): "warm-gray" | "neutral-gray" | "default" | "zinc" | "mauve" | "olive" {
 	if (!primaryColorValue) return "default"
 
 	let oklchColor: { h?: number; c?: number } | undefined
@@ -64,9 +64,9 @@ export function getAutoBaseColor(
 	if (h >= 0 && h <= 60) {
 		return "warm-gray"
 	}
-	// hue (61-150) -> neutral gray
+	// hue (61-150) -> olive (yellow-green/green)
 	if (h > 60 && h <= 150) {
-		return "neutral-gray"
+		return "olive"
 	}
 	// hue (151-285) -> cool gray
 	if (h > 150 && h <= 285) {
@@ -102,6 +102,7 @@ const SWATCH_MAP = {
 	"neutral-gray": ["#d4d4d8", "#a1a1aa", "#71717a", "#3f3f46", "#18181b"],
 	mauve: ["#e3d9e3", "#a994aa", "#7c677d", "#453746", "#1f1820"],
 	zinc: ["#dfdde5", "#9f99ab", "#726c80", "#3f3b49", "#1c1a22"],
+	olive: ["#e7e7df", "#aeafa0", "#868773", "#4d4e42", "#22231c"],
 	default: ["#cbd5e1", "#94a3b8", "#64748b", "#334155", "#0f172a"],
 } as const
 
@@ -111,7 +112,14 @@ interface BaseColorPickerProps {
 	onBaseColorChange: (value: BaseColorValue) => void
 }
 
-type BaseMode = "auto" | "cool" | "neutral" | "warm" | "zinc" | "mauve"
+type BaseMode =
+	| "auto"
+	| "cool"
+	| "neutral"
+	| "warm"
+	| "zinc"
+	| "mauve"
+	| "olive"
 
 const MODE_TO_BASE: Record<Exclude<BaseMode, "auto">, BaseColorValue> = {
 	cool: "default",
@@ -119,6 +127,7 @@ const MODE_TO_BASE: Record<Exclude<BaseMode, "auto">, BaseColorValue> = {
 	warm: "warm-gray",
 	zinc: "zinc",
 	mauve: "mauve",
+	olive: "olive",
 }
 
 const BASE_TO_MODE: Record<BaseColorValue, Exclude<BaseMode, "auto">> = {
@@ -128,6 +137,7 @@ const BASE_TO_MODE: Record<BaseColorValue, Exclude<BaseMode, "auto">> = {
 	"warm-gray": "warm",
 	mauve: "mauve",
 	zinc: "zinc",
+	olive: "olive",
 }
 
 export default function BaseColorPicker({
@@ -182,6 +192,7 @@ export default function BaseColorPicker({
 			"warm",
 			"zinc",
 			"mauve",
+			"olive",
 		]
 		const currentIdx = modes.indexOf(mode)
 		const nextMode = modes[(currentIdx + 1) % modes.length]
@@ -199,7 +210,9 @@ export default function BaseColorPicker({
 						? "Zinc"
 						: baseColor === "mauve"
 							? "Mauve"
-							: "Cool Grey"
+							: baseColor === "olive"
+								? "Olive"
+								: "Cool Grey"
 
 	const currentSwatches = SWATCH_MAP[baseColor] || SWATCH_MAP.default
 
@@ -255,6 +268,13 @@ export default function BaseColorPicker({
 			dots: ["#453746", "#7c677d", "#a994aa"] as [string, string, string],
 			isSelected: mode === "mauve",
 			onSelect: () => handleSelect("mauve"),
+		},
+		{
+			id: "olive" as const,
+			label: "Olive",
+			dots: ["#4d4e42", "#868773", "#aeafa0"] as [string, string, string],
+			isSelected: mode === "olive",
+			onSelect: () => handleSelect("olive"),
 		},
 	]
 

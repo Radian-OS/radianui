@@ -325,6 +325,85 @@ const STANDARD_BASE_COLORS = [
 			},
 		},
 	},
+	{
+		value: "olive",
+		name: "Olive",
+		type: "registry:color",
+		cssVars: {
+			light: {
+				"--color-bg": "oklch(1 0 0)",
+				"--color-fill1": "oklch(0.979 0.00202 106)",
+				"--color-fill2": "oklch(0.958 0.00406 106)",
+				"--color-fill3": "oklch(0.944 0.00543 107)",
+				"--color-fill4": "oklch(0.916 0.0082 107)",
+
+				"--color-fg": "oklch(0.294 0.0143 107)",
+				"--color-fg-secondary": "oklch(0.615 0.0355 107)",
+				"--color-fg-tertiary": "oklch(0.71 0.0288 107)",
+				"--color-fg-disabled": "oklch(0.74 0.0257 107)",
+				"--color-fg-inverse": "oklch(1 0 0)",
+
+				"--color-soft": "oklch(0.944 0.00543 107)",
+				"--color-alpha":
+					"color-mix(in srgb, oklch(0.338 0.0172 107), transparent 88%)",
+				"--color-soft-alpha":
+					"color-mix(in srgb, oklch(0.338 0.0172 107), transparent 92%)",
+				"--color-border": "oklch(0.916 0.0082 107)",
+
+				"--color-elevation-negative": "oklch(0.979 0.00202 106)",
+				"--color-elevation-level1": "oklch(1 0 0)",
+				"--color-elevation-level2": "oklch(1 0 0)",
+
+				"--color-white-inverse": "oklch(1 0 0)",
+				"--color-black-inverse": "oklch(0.15 0.00431 107)",
+
+				"--color-fill1-alpha":
+					"color-mix(in srgb, oklch(0.564 0.11 109), transparent 96%)",
+				"--color-fill2-alpha":
+					"color-mix(in srgb, oklch(0.564 0.11 109), transparent 92%)",
+				"--color-fill3-alpha":
+					"color-mix(in srgb, oklch(0.564 0.11 109), transparent 88%)",
+				"--color-fill4-alpha":
+					"color-mix(in srgb, oklch(0.564 0.11 109), transparent 84%)",
+			},
+			dark: {
+				"--color-bg": "oklch(0.15 0.00431 107)",
+				"--color-fill1": "oklch(0.201 0.0079 107)",
+				"--color-fill2": "oklch(0.248 0.0112 107)",
+				"--color-fill3": "oklch(0.294 0.0143 107)",
+				"--color-fill4": "oklch(0.338 0.0172 107)",
+
+				"--color-fg": "oklch(0.979 0.00202 106)",
+				"--color-fg-secondary": "oklch(0.71 0.0288 107)",
+				"--color-fg-tertiary": "oklch(0.615 0.0355 107)",
+				"--color-fg-disabled": "oklch(0.54 0.0306 107)",
+				"--color-fg-inverse": "oklch(0.248 0.0112 107)",
+
+				"--color-soft": "oklch(0.248 0.0112 107)",
+				"--color-alpha":
+					"color-mix(in srgb, oklch(0.338 0.0172 107), transparent 84%)",
+				"--color-soft-alpha":
+					"color-mix(in srgb, oklch(0.338 0.0172 107), transparent 88%)",
+				"--color-border": "oklch(0.294 0.0143 107)",
+
+				"--color-elevation-negative": "oklch(0 0 0)",
+				"--color-elevation-level1": "oklch(0.201 0.0079 107)",
+				"--color-elevation-level2": "oklch(0.294 0.0143 107)",
+
+				"--color-white-inverse": "oklch(0.15 0.00431 107)",
+				"--color-black-inverse": "oklch(1 0 0)",
+
+				"--color-fill1-alpha":
+					"color-mix(in srgb, oklch(0.935 0.0674 108), transparent 90%)",
+				"--color-fill2-alpha":
+					"color-mix(in srgb, oklch(0.935 0.0674 108), transparent 88%)",
+				"--color-fill3-alpha":
+					"color-mix(in srgb, oklch(0.935 0.0674 108), transparent 84%)",
+				"--color-fill4-alpha":
+					"color-mix(in srgb, oklch(0.935 0.0674 108), transparent 80%)",
+			},
+		},
+	},
 ] as const
 
 const neutralGray = STANDARD_BASE_COLORS[2]
