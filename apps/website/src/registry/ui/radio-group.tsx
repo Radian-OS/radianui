@@ -33,7 +33,7 @@ const radioItemVariants = cva(
 			},
 		},
 		defaultVariants: {
-			size: "md",
+			size: "sm",
 		},
 	}
 )
@@ -51,7 +51,7 @@ function useRadioGroup() {
 
 function RadioGroup({
 	className,
-	size = "md",
+	size = "sm",
 	children,
 	...props
 }: RadioGroupProps) {

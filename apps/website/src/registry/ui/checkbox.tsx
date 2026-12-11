@@ -29,7 +29,7 @@ const checkboxVariants = cva(
 			},
 		},
 		defaultVariants: {
-			size: "md",
+			size: "sm",
 		},
 	}
 )
