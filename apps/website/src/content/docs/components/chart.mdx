@@ -48,7 +48,7 @@ links:
 ### Imports
 
 ```tsx showLineNumbers title=" "
-import { Bar, BarChart, CartesianGrid } from "recharts"
+import { Area, AreaChart, CartesianGrid } from "recharts"
 import {
 	type ChartConfig,
 	ChartContainer,
@@ -64,13 +64,13 @@ import {
 
 ```tsx showLineNumbers title=" "
 <ChartContainer config={chartConfig}>
-	<BarChart accessibilityLayer data={chartData}>
+	<AreaChart accessibilityLayer data={chartData}>
 		<CartesianGrid vertical={false} />
 		<ChartTooltip content={<ChartTooltipContent />} />
 		<ChartLegend content={<ChartLegendContent />} />
-		<Bar />
-		<Bar />
-	</BarChart>
+		<Area dataKey="desktop" />
+		<Area dataKey="mobile" />
+	</AreaChart>
 </ChartContainer>
 ```
 

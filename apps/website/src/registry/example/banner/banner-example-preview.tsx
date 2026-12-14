@@ -24,12 +24,7 @@ function BannerExamplePreview() {
 					Have questions or need help ?{" "}
 				</BannerDescription>
 				<div className="pl-1">
-					<Button
-						className="bg-bg text-fg hover:bg-bg/90"
-						color="neutral"
-						size="lg">
-						Talk to Sales
-					</Button>
+					<Button color="neutral">Talk to Sales</Button>
 				</div>
 			</Banner>
 		</div>

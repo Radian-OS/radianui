@@ -67,7 +67,7 @@ const accordionItemVariants = cva("overflow-hidden", {
 })
 
 const accordionTriggerVariants = cva(
-	"text-fg flex flex-1 cursor-pointer items-center justify-between gap-2.5 text-left leading-5 font-medium outline-hidden transition-all data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 [&_svg:not([class*=size-])]:size-4",
+	"text-fg flex flex-1 cursor-pointer items-center justify-between gap-2.5 text-left leading-5 font-medium outline-hidden transition-all data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg:not([class*=size-])]:size-4",
 	{
 		variants: {
 			variant: {
@@ -171,7 +171,7 @@ function AccordionItem({ children, className, ...props }: AccordionItemProps) {
 				accordionItemVariants({ variant }),
 				// Dim the entire item when disabled, letting the trigger
 				// handle the cursor and interaction blocking via data-[disabled]
-				"data-[disabled]:opacity-50",
+				"data-disabled:opacity-50",
 				className
 			)}
 			{...props}>
