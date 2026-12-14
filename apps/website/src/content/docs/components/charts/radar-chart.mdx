@@ -1,6 +1,6 @@
 ---
 title: Radar Chart
-description: A radar chart plots multiple variables on axes radiating from a center point.
+description: Build a React radar chart with Recharts. Compare profiles on a spider chart with circular grids, labels, and multiple series.
 links:
   github:
     href: https://github.com/Radian-os/radianui/blob/main/apps/website/src/registry/ui/chart.tsx
@@ -106,33 +106,32 @@ import {
 <ComponentDocContent
 	name={"Radar Chart"}
 	description={
-		"A radar chart displays multiple variables as axes arranged around a central point with each value plotted along its corresponding axis and connected to form a polygon. It is commonly used for comparing performance across multiple dimensions such as evaluating employee skills, comparing product features, analyzing sports performance or assessing different software products. The resulting shape provides a quick visual overview of strengths, weaknesses and differences across categories."
+		"A radar chart, also called a spider chart, puts several metrics on spokes around a central point. Compare profiles such as skills, performance scores, or product ratings. The shape makes it easy to spot where two profiles differ when the metrics use a common scale."
 	}
 	features={[
 		{
-			title: "Composable Architecture",
+			title: "Circular and filled grids",
 			description:
-				"Exports a suite of flexible wrappers: <ChartContainer>, <ChartTooltip>, <ChartLegend>, and more.",
+				"Choose a grid that makes each spoke and its scale easy to read.",
 		},
 		{
-			title: "Recharts Integration",
-			description:
-				"Built seamlessly on top of the powerful Recharts library, giving you full access to its native components and APIs.",
+			title: "Point markers",
+			description: "Show the score on each spoke as a dot.",
 		},
 		{
-			title: "Theme Ready",
+			title: "Multiple profiles",
 			description:
-				"Automatically adapts to light and dark modes by utilizing CSS variables for consistent theming across your application.",
+				"Plot two or more series on the same axes and identify each one in the legend.",
 		},
 		{
-			title: "Responsive",
+			title: "Lines-only radar chart",
 			description:
-				"Scales perfectly to fit any container size, ensuring your data visualizations look great on mobile and desktop.",
+				"Remove the fill when overlapping polygons obscure the grid or each other.",
 		},
 		{
-			title: "Customizable",
+			title: "Value labels",
 			description:
-				"Define your own color palettes, labels, and styles through a simple configuration object passed to the <ChartContainer>.",
+				"Show exact scores next to the points when there are only a few spokes.",
 		},
 	]}
 	related={[
@@ -151,24 +150,24 @@ import {
 	]}
 	faqs={[
 		{
-			question: "How do I change the chart colors?",
+			question: "Is a spider chart the same as a radar chart?",
 			answer:
-				"Pass a custom config object to the <ChartContainer> with your desired theme colors mapped to CSS variables.",
+				"Yes. Both names describe a chart with axes that radiate from the center and values connected into a polygon.",
 		},
 		{
-			question: "Is the chart accessible?",
+			question: "How do I compare two profiles in Recharts?",
 			answer:
-				"Yes, you can add the accessibilityLayer prop to your Recharts components to ensure screen readers can accurately interpret the data.",
+				"Put each metric in one row and give each profile its own numeric field. Render a Radar for each profile with a separate dataKey.",
 		},
 		{
-			question: "Can I use native Recharts components?",
+			question: "Can the spokes use metrics with different units?",
 			answer:
-				"Absolutely! You can import and use any native Recharts components (like <Line>, <Area>, or <Pie>) alongside our wrappers.",
+				"Normalize those metrics to a common scale and explain the conversion. Comparing raw values with different units makes the shape misleading.",
 		},
 		{
-			question: "How do I format the tooltip values?",
+			question: "When should I use grouped bars instead of a radar chart?",
 			answer:
-				"You can pass a custom formatter function or use the built-in formatting options within the <ChartTooltipContent> component.",
+				"Use grouped bars if readers mainly need to compare exact scores within each metric. A radar chart makes the overall profile easier to see.",
 		},
 	]}
 />

@@ -1,6 +1,6 @@
 ---
 title: Pie Chart
-description: A pie chart divides a circle into slices to show how each part contributes to the whole.
+description: Build a React pie chart with Recharts. See examples with slice labels, a chart legend, and tooltips for exact values.
 links:
   github:
     href: https://github.com/Radian-os/radianui/blob/main/apps/website/src/registry/ui/chart.tsx
@@ -88,33 +88,33 @@ import {
 <ComponentDocContent
 	name={"Pie Chart"}
 	description={
-		"A pie chart is a circular chart divided into slices where each slice represents a category's share of the total. It is commonly used to show simple distributions such as market share, survey responses, budget breakdowns, customer types or the percentage of users by category. Pie charts are most effective when there are only a few categories and the main goal is to understand the overall proportion of each category."
+		"A pie chart shows how a few categories make up one total, such as the reasons deals were closed. Each slice represents its share of the sum. Use the labels or legend examples when category names need to be visible without hovering."
 	}
 	features={[
 		{
-			title: "Composable Architecture",
+			title: "Parts of a whole",
 			description:
-				"Exports a suite of flexible wrappers: <ChartContainer>, <ChartTooltip>, <ChartLegend>, and more.",
+				"Use categories from one total so each slice has a clear denominator.",
 		},
 		{
-			title: "Recharts Integration",
+			title: "Slice labels",
 			description:
-				"Built seamlessly on top of the powerful Recharts library, giving you full access to its native components and APIs.",
+				"Put short labels next to the slices when there is enough room to read them.",
 		},
 		{
-			title: "Theme Ready",
+			title: "Chart legend",
 			description:
-				"Automatically adapts to light and dark modes by utilizing CSS variables for consistent theming across your application.",
+				"Give longer category names a separate place to sit without crowding the plot.",
 		},
 		{
-			title: "Responsive",
+			title: "Slice tooltips",
 			description:
-				"Scales perfectly to fit any container size, ensuring your data visualizations look great on mobile and desktop.",
+				"Show the raw count or the percentage when a reader hovers over a slice.",
 		},
 		{
-			title: "Customizable",
+			title: "Slice colors",
 			description:
-				"Define your own color palettes, labels, and styles through a simple configuration object passed to the <ChartContainer>.",
+				"Use distinct fills and readable names so readers can identify categories in more than one way.",
 		},
 	]}
 	related={[
@@ -133,24 +133,24 @@ import {
 	]}
 	faqs={[
 		{
-			question: "How do I change the chart colors?",
+			question: "Can I pass raw counts to a Recharts pie chart?",
 			answer:
-				"Pass a custom config object to the <ChartContainer> with your desired theme colors mapped to CSS variables.",
+				"Yes. Pie sizes each slice by its share of the sum. Pass nonnegative values and format the tooltip as a percentage if readers need the share.",
 		},
 		{
-			question: "Is the chart accessible?",
+			question: "What is the difference between a pie chart and a donut chart?",
 			answer:
-				"Yes, you can add the accessibilityLayer prop to your Recharts components to ensure screen readers can accurately interpret the data.",
+				"A donut chart leaves an opening for a total or label. In Recharts, setting a positive innerRadius on Pie creates that opening.",
 		},
 		{
-			question: "Can I use native Recharts components?",
+			question: "When is a bar chart a better choice?",
 			answer:
-				"Absolutely! You can import and use any native Recharts components (like <Line>, <Area>, or <Pie>) alongside our wrappers.",
+				"Use bars when readers need to compare several similar values, or when your categories do not add up to one total.",
 		},
 		{
-			question: "How do I format the tooltip values?",
+			question: "When should I use slice labels or a legend?",
 			answer:
-				"You can pass a custom formatter function or use the built-in formatting options within the <ChartTooltipContent> component.",
+				"Use slice labels when they fit without overlap. Use a legend when category names are long or the chart is narrow.",
 		},
 	]}
 />
