@@ -8,14 +8,7 @@ export function RadarChartThumbnail() {
 			xmlns="http://www.w3.org/2000/svg"
 			className="h-full w-full">
 			<rect x="0.5" y="0.5" width="331" height="207.948" rx="7.5" />
-			<rect
-				x="0.5"
-				y="0.5"
-				width="331"
-				height="207.948"
-				rx="7.5"
-				fill="url(#pattern0_635_1875)"
-			/>
+
 			<g opacity="0.4">
 				<path
 					d="M166 39L222.292 71.5V136.5L166 169L109.708 136.5V71.5L166 39Z"

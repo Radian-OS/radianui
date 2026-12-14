@@ -409,6 +409,9 @@
 	}
 
 	/* Size variants — rounded-none, bumped padding */
+	.cn-badge-size-xs {
+		@apply h-4 rounded-none p-0.5 text-[11px] [&_svg]:size-3;
+	}
 	.cn-badge-size-sm {
 		@apply h-5 rounded-none px-2 text-xs [&_svg]:size-3.5;
 	}

@@ -8,14 +8,7 @@ export function AreaChartThumbnail() {
 			xmlns="http://www.w3.org/2000/svg"
 			className="h-full w-full">
 			<rect x="0.5" y="0.5" width="331" height="207.948" rx="7.5" />
-			<rect
-				x="0.5"
-				y="0.5"
-				width="331"
-				height="207.948"
-				rx="7.5"
-				fill="url(#pattern0_635_1809)"
-			/>
+
 			<g clipPath="url(#clip0_635_1809)">
 				<path
 					d="M50 108.613C80.7743 67.5009 99.8499 61.6927 138.643 91.4113C167.717 113.684 192.773 110.274 214.946 103.047C240.906 94.5857 255.635 102.31 282 103.047"

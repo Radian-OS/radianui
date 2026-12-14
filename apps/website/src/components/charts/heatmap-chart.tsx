@@ -8,14 +8,7 @@ export function HeatmapChartThumbnail() {
 			xmlns="http://www.w3.org/2000/svg"
 			className="h-full w-full">
 			<rect x="0.5" y="0.5" width="331" height="207.948" rx="7.5" />
-			<rect
-				x="0.5"
-				y="0.5"
-				width="331"
-				height="207.948"
-				rx="7.5"
-				fill="url(#pattern0_697_1425)"
-			/>
+
 			<path
 				d="M107.2 79.6737C107.2 77.4646 108.991 75.6737 111.2 75.6737H138.4C140.609 75.6737 142.4 77.4646 142.4 79.6737V86.8737C142.4 89.0828 140.609 90.8737 138.4 90.8737H111.2C108.991 90.8737 107.2 89.0828 107.2 86.8737V79.6737Z"
 				fill="var(--color-primary-hover)"

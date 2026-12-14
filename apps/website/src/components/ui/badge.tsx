@@ -31,10 +31,14 @@ export function Badge({ size, variant, className, ...props }: BadgeProps) {
 	const paddingPreset = config?.padding
 
 	const radius = radiusPreset
-		? BADGE_RADIUS_PRESETS[radiusPreset][effectiveSize]
+		? BADGE_RADIUS_PRESETS[radiusPreset][
+				effectiveSize === "xs" ? "sm" : effectiveSize
+			]
 		: undefined
 	const padding = paddingPreset
-		? BADGE_PADDING_PRESETS[paddingPreset][effectiveSize]
+		? BADGE_PADDING_PRESETS[paddingPreset][
+				effectiveSize === "xs" ? "sm" : effectiveSize
+			]
 		: undefined
 
 	return (

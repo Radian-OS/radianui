@@ -139,14 +139,6 @@ export const COMPONENTS_DATA = [
 ]
 
 const NEW_COMPONENTS = new Set([
-	"Changelog",
-	"Context Menu",
-	"Menubar",
-	"Navigation Menu",
-	"Sidebar",
-	"Stepper",
-	"Toggle",
-	"Toggle Group",
 	"Area Chart",
 	"Bar Chart",
 	"Donut Chart",
