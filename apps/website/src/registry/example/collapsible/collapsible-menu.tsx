@@ -106,7 +106,7 @@ const menuTriggerBaseClasses =
 	"hover:bg-fill1 focus-visible:ring-alpha group flex w-full items-center rounded-md p-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2"
 
 const activeClasses = "data-[active=true]:bg-fill1"
-const iconClasses = "text-fg-secondary size-5"
+const iconClasses = "text-fg-secondary size-4"
 
 function MenuItemEntry({ item, activeId, onActivate }: MenuItemEntryProps) {
 	const hasChildren = Boolean(item.subMenuItems?.length)
@@ -143,7 +143,7 @@ function MenuItemEntry({ item, activeId, onActivate }: MenuItemEntryProps) {
 					<item.icon className={iconClasses} />
 					{item.label}
 				</span>
-				<ChevronDown className="text-fg-tertiary size-5 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+				<ChevronDown className="text-fg-tertiary size-4 transition-transform duration-200 group-data-[state=open]:rotate-180" />
 			</CollapsibleTrigger>
 			<CollapsibleContent>
 				<ul className="space-y-0.5">

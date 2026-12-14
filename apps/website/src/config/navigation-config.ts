@@ -190,19 +190,16 @@ const GETTING_STARTED_ITEMS: NavigationItem[] = [
 		title: "Resources",
 		url: "/docs/getting-started/resources",
 		icon: ResourcesIcon,
-		isNew: true,
 	},
 	{
 		title: "Skills",
 		url: "/docs/getting-started/skills",
 		icon: Zap,
-		isNew: true,
 	},
 	{
 		title: "llms.txt",
 		url: "/llms.txt",
 		icon: FileText,
-		isNew: true,
 	},
 ]
 

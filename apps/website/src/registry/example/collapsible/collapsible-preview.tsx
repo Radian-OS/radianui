@@ -79,10 +79,10 @@ function TaskItem({ task }: TaskItemProps) {
 		}
 		if (task.status === "in-progress" && task.progress !== undefined) {
 			return (
-				<Spinner variant="activity" className="text-primary size-5 shrink-0" />
+				<Spinner variant="activity" className="text-primary size-4 shrink-0" />
 			)
 		}
-		return <Check className="size-5 shrink-0" />
+		return <Check className="size-4 shrink-0" />
 	}
 
 	const renderStatusContent = () => {

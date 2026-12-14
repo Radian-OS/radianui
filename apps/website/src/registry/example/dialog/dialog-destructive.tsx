@@ -32,7 +32,7 @@ export default function DialogDestructive() {
 				<DialogHeader>
 					<div className="flex flex-col gap-3">
 						<DialogTitle>
-							<div className="bg-error-focus rounded-full p-2.5">
+							<div className="bg-error-focus w-fit rounded-full p-2.5">
 								<Trash2 className="text-error" />
 							</div>
 						</DialogTitle>
