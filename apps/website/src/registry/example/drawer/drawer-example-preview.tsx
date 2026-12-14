@@ -201,7 +201,7 @@ function DrawerExamplePreview() {
 							<Button
 								aria-label="Message"
 								className="w-full"
-								color="neutral"
+
 								variant="soft"
 								size="lg">
 								<MessageSquare />
@@ -209,7 +209,6 @@ function DrawerExamplePreview() {
 							<Button
 								aria-label="Email"
 								className="w-full"
-								color="neutral"
 								variant="soft"
 								size="lg">
 								<Mail />
@@ -217,7 +216,6 @@ function DrawerExamplePreview() {
 							<Button
 								aria-label="Search"
 								className="w-full"
-								color="neutral"
 								variant="soft"
 								size="lg">
 								<Search />

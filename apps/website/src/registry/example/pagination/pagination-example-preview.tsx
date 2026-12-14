@@ -75,6 +75,15 @@ function PaginationExamplePreview() {
 					</PaginationItem>
 					<PaginationItem>
 						<IconButton
+							aria-label="Page 8"
+							color="neutral"
+							variant="outline"
+							asChild>
+							<Link href="#">8</Link>
+						</IconButton>
+					</PaginationItem>
+					<PaginationItem>
+						<IconButton
 							aria-label="Next Page"
 							color="neutral"
 							variant="ghost"

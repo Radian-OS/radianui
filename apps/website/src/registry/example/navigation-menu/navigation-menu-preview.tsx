@@ -312,7 +312,7 @@ function MenuColumn({ section }: { section: MenuSection }) {
 							asChild
 							className="group flex min-h-18 flex-row items-start gap-3 rounded-lg p-3">
 							<Link href={href}>
-								<span className="bg-fill1 group-hover:bg-bg flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors">
+								<span className="bg-fill1 group-hover:bg-fill1-alpha flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors">
 									<Icon className="text-fg-secondary size-5" />
 								</span>
 								<span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -372,7 +372,7 @@ export default function NavigationMenuPreview() {
 						<NavigationMenuTrigger className="px-2 sm:px-4">
 							Product
 						</NavigationMenuTrigger>
-						<NavigationMenuContent className="w-full overflow-hidden p-0 shadow-lg md:w-[1200px] md:max-w-[calc(100vw-2rem)]">
+						<NavigationMenuContent className="w-full overflow-hidden p-0 shadow-lg md:w-300 md:max-w-[calc(100vw-2rem)]">
 							<div className="divide-border grid grid-cols-1 divide-y md:grid-cols-[repeat(3,minmax(0,1fr))_268px] md:divide-x md:divide-y-0">
 								{PRODUCT_SECTIONS.map((section) => (
 									<MenuColumn key={section.title} section={section} />
@@ -385,7 +385,7 @@ export default function NavigationMenuPreview() {
 						<NavigationMenuTrigger className="px-2 sm:px-4">
 							Use Cases
 						</NavigationMenuTrigger>
-						<NavigationMenuContent className="w-full overflow-hidden p-0 shadow-lg md:w-[900px] md:max-w-[calc(100vw-2rem)]">
+						<NavigationMenuContent className="w-full overflow-hidden p-0 shadow-lg md:w-225 md:max-w-[calc(100vw-2rem)]">
 							<div className="divide-border grid grid-cols-1 divide-y md:grid-cols-3 md:divide-x md:divide-y-0">
 								{USE_CASE_SECTIONS.map((section) => (
 									<MenuColumn key={section.title} section={section} />
@@ -404,7 +404,7 @@ export default function NavigationMenuPreview() {
 						<NavigationMenuTrigger className="px-2 sm:px-4">
 							Resources
 						</NavigationMenuTrigger>
-						<NavigationMenuContent className="w-full overflow-hidden p-0 shadow-lg md:w-[820px] md:max-w-[calc(100vw-2rem)]">
+						<NavigationMenuContent className="w-full overflow-hidden p-0 shadow-lg md:w-205 md:max-w-[calc(100vw-2rem)]">
 							<div className="divide-border grid grid-cols-1 divide-y md:grid-cols-[repeat(2,minmax(0,1fr))_244px] md:divide-x md:divide-y-0">
 								{RESOURCE_SECTIONS.map((section) => (
 									<MenuColumn key={section.title} section={section} />

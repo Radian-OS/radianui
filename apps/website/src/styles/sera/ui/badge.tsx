@@ -20,6 +20,7 @@ const badgeVariants = cva(
 				soft: "",
 			},
 			size: {
+				xs: "h-4 rounded-none p-0.5 text-[11px] [&_svg]:size-3",
 				sm: "h-5 rounded-none px-2 text-xs [&_svg]:size-3.5",
 				md: "h-6 rounded-none px-2.5 text-[13px] [&_svg]:size-3.5",
 				lg: "h-7 rounded-none px-3 text-sm [&_svg]:size-4",

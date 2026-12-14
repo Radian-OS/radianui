@@ -107,7 +107,7 @@ const DropdownWithCheckboxExample = () => {
 						setWorkspaceChecked("personal", checked === true)
 					}
 					onSelect={(event) => event.preventDefault()}>
-					<Avatar size="sm" rounded="square">
+					<Avatar rounded="square">
 						<AvatarImage src="/media/personal.png" alt="personal" />
 						<AvatarFallback>AB</AvatarFallback>
 					</Avatar>

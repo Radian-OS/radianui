@@ -139,14 +139,6 @@ export const COMPONENTS_DATA = [
 ]
 
 const NEW_COMPONENTS = new Set([
-	"Changelog",
-	"Context Menu",
-	"Menubar",
-	"Navigation Menu",
-	"Sidebar",
-	"Stepper",
-	"Toggle",
-	"Toggle Group",
 	"Area Chart",
 	"Bar Chart",
 	"Donut Chart",
@@ -198,19 +190,16 @@ const GETTING_STARTED_ITEMS: NavigationItem[] = [
 		title: "Resources",
 		url: "/docs/getting-started/resources",
 		icon: ResourcesIcon,
-		isNew: true,
 	},
 	{
 		title: "Skills",
 		url: "/docs/getting-started/skills",
 		icon: Zap,
-		isNew: true,
 	},
 	{
 		title: "llms.txt",
 		url: "/llms.txt",
 		icon: FileText,
-		isNew: true,
 	},
 ]
 

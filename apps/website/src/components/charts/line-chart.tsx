@@ -8,14 +8,7 @@ export function LineChartThumbnail() {
 			xmlns="http://www.w3.org/2000/svg"
 			className="h-full w-full">
 			<rect x="0.5" y="0.5" width="331" height="207.948" rx="7.5" />
-			<rect
-				x="0.5"
-				y="0.5"
-				width="331"
-				height="207.948"
-				rx="7.5"
-				fill="url(#pattern0_635_1849)"
-			/>
+
 			<path
 				d="M50 108.716C80.7743 67.6035 99.8499 61.7952 138.643 91.5139C167.717 113.787 192.773 110.377 214.946 103.15C240.906 94.6883 255.635 102.412 282 103.15"
 				strokeWidth="1.2"
