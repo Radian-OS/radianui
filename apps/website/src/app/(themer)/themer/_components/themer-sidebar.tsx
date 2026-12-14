@@ -137,6 +137,7 @@ export function ThemerSidebar() {
 					variant="outline"
 					className="flex-1"
 					color="neutral"
+					aria-keyshortcuts="s"
 					onClick={shuffleFundamentals}>
 					<Shuffle className="text-fg-secondary size-4" />
 					Shuffle all

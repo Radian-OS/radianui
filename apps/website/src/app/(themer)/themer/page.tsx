@@ -11,7 +11,8 @@ import {
 import { DeviceSize, ThemerTopbar } from "./_components/themer-topbar"
 import { cn } from "@/lib/utils"
 import { Suspense, useCallback, useEffect, useRef, useState } from "react"
-import { useThemerPreset } from "@/lib/themer-preset"
+import { isShuffleAllShortcut, useThemerPreset } from "@/lib/themer-preset"
+import { useThemerStore } from "@/lib/themer-store"
 
 const THEMER_PREVIEW_STORAGE_KEY = "radian-themer-preview"
 const DEFAULT_PREVIEW = "preview-07"
@@ -81,12 +82,22 @@ function ThemerPage() {
 		const handleMessage = (event: MessageEvent) => {
 			if (event.data?.type === "preview-ready") {
 				syncAllToIframe()
+			} else if (event.data?.type === "shortcut-shuffle-all") {
+				useThemerStore.getState().shuffleFundamentals()
 			}
 		}
 
+		const handleKeyDown = (event: KeyboardEvent) => {
+			if (!isShuffleAllShortcut(event)) return
+			event.preventDefault()
+			useThemerStore.getState().shuffleFundamentals()
+		}
+
 		window.addEventListener("message", handleMessage)
+		window.addEventListener("keydown", handleKeyDown)
 		return () => {
 			window.removeEventListener("message", handleMessage)
+			window.removeEventListener("keydown", handleKeyDown)
 		}
 	}, [syncAllToIframe])
 

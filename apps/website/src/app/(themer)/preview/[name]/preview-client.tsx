@@ -1,7 +1,11 @@
 "use client"
 
 import { useEffect, useLayoutEffect, useMemo, useState } from "react"
-import { getThemerStyleClasses, useThemerPreset } from "@/lib/themer-preset"
+import {
+	getThemerStyleClasses,
+	isShuffleAllShortcut,
+	useThemerPreset,
+} from "@/lib/themer-preset"
 import { buildRegistryConfig } from "@/registry/config"
 import { FONTS, type Font } from "@/registry/fonts"
 import { IconLibraryProvider } from "@/registry/icon/icon-library"
@@ -112,11 +116,19 @@ export function PreviewClient({ children }: { children: React.ReactNode }) {
 			}
 		}
 
+		const handleKeyDown = (event: KeyboardEvent) => {
+			if (window.parent === window || !isShuffleAllShortcut(event)) return
+			event.preventDefault()
+			window.parent.postMessage({ type: "shortcut-shuffle-all" }, "*")
+		}
+
 		window.addEventListener("message", handleMessage)
+		window.addEventListener("keydown", handleKeyDown)
 		window.parent?.postMessage({ type: "preview-ready" }, "*")
 
 		return () => {
 			window.removeEventListener("message", handleMessage)
+			window.removeEventListener("keydown", handleKeyDown)
 		}
 	}, [setParams])
 

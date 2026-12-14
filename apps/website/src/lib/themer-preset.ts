@@ -22,3 +22,20 @@ export function getThemerStyleClasses({
 		...(controlRadius === "default" ? [] : ["style-theme-control-radius"]),
 	]
 }
+
+export function isShuffleAllShortcut(event: KeyboardEvent) {
+	if (
+		event.repeat ||
+		event.metaKey ||
+		event.ctrlKey ||
+		event.altKey ||
+		event.key.toLowerCase() !== "s"
+	) {
+		return false
+	}
+	const target = event.target as HTMLElement | null
+	return !(
+		target?.isContentEditable ||
+		target?.closest("input, textarea, select, [contenteditable='true']")
+	)
+}
