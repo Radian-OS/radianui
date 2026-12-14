@@ -77,7 +77,7 @@ function PaginationExamplePreview() {
 						<IconButton
 							aria-label="Page 8"
 							color="neutral"
-							variant="outline"
+							variant="ghost"
 							asChild>
 							<Link href="#">8</Link>
 						</IconButton>
