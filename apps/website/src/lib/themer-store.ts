@@ -96,6 +96,7 @@ interface ThemerStoreState {
 	setParams: (updates: Partial<ThemerConfig>) => void
 	removeExtraColor: (index: number) => void
 	toggleLock: (key: ThemerLockKey) => void
+	toggleLocks: (keys: readonly ThemerLockKey[]) => void
 	toggleAllLocks: () => void
 	toggleExtraColorLock: (index: number) => void
 	resetParams: () => void
@@ -150,6 +151,17 @@ export const useThemerStore = create<ThemerStoreState>()((set) => ({
 				[key]: !state.locked[key],
 			},
 		})),
+	toggleLocks: (keys) =>
+		set((state) => {
+			const nextLocked = !keys.every((key) => state.locked[key])
+			const updates = Object.fromEntries(keys.map((key) => [key, nextLocked]))
+			return {
+				locked: {
+					...state.locked,
+					...updates,
+				},
+			}
+		}),
 	toggleAllLocks: () =>
 		set((state) => {
 			const locked = !areAllThemerSettingsLocked(state)

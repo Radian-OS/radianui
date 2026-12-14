@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { Lock, Unlock } from "lucide-react"
 import { SidebarGroup, SidebarGroupLabel } from "@/styles/default/ui/sidebar"
 import { ColorSchemesPicker } from "./color-schemes-picker"
 import BaseColorPicker from "./base-color-picker"
@@ -10,6 +11,8 @@ import DensityPicker from "./density-picker"
 import IconLibraryPicker from "./icons-library-picker"
 import AppearanceModePicker from "./appearance-mode-picker"
 import { useThemerPreset } from "@/lib/themer-preset"
+import { type ThemerLockKey, useThemerStore } from "@/lib/themer-store"
+import { cn } from "@/lib/utils"
 import { FONTS, FontValue } from "@/registry/fonts"
 import { BaseColorValue } from "@/registry/base-colors"
 
@@ -27,14 +30,21 @@ function FundamentalsGroup({
 	section,
 	selected,
 	label,
+	lockKeys,
 	children,
 }: {
 	section: FundamentalsSection
 	selected?: FundamentalsSection
 	label: string
+	lockKeys?: readonly ThemerLockKey[]
 	children: ReactNode
 }) {
+	const locked = useThemerStore((state) => state.locked)
+	const toggleLocks = useThemerStore((state) => state.toggleLocks)
+
 	if (selected && section !== selected) return null
+
+	const isLocked = lockKeys ? lockKeys.every((key) => locked[key]) : false
 
 	return (
 		<SidebarGroup
@@ -43,12 +53,34 @@ function FundamentalsGroup({
 			}>
 			{(!selected || selected === "fonts") && (
 				<SidebarGroupLabel
-					className={
-						selected === "fonts"
-							? "text-fg-tertiary h-auto px-0 font-medium"
-							: "text-fg-tertiary h-6 px-0 font-medium"
-					}>
-					{label}
+					className={cn(
+						"text-fg-tertiary justify-between px-1 font-medium",
+						selected === "fonts" ? "h-auto" : "h-6"
+					)}>
+					<span>{label}</span>
+					{lockKeys && (
+						<button
+							type="button"
+							aria-label={isLocked ? `Unlock ${label}` : `Lock ${label}`}
+							aria-pressed={isLocked}
+							title={isLocked ? `Unlock ${label}` : `Lock ${label}`}
+							onClick={() => toggleLocks(lockKeys)}
+							className={cn(
+								"focus-visible:ring-ring -mr-0.5 cursor-pointer rounded p-0.5 transition-colors outline-none focus-visible:ring-2",
+								isLocked
+									? "text-fg-secondary hover:text-fg"
+									: "text-fg-tertiary hover:text-fg-secondary"
+							)}>
+							{isLocked ? (
+								<Lock
+									className="size-3.5 [&_rect]:fill-current"
+									aria-hidden="true"
+								/>
+							) : (
+								<Unlock className="size-3.5" aria-hidden="true" />
+							)}
+						</button>
+					)}
 				</SidebarGroupLabel>
 			)}
 			{children}
@@ -99,7 +131,8 @@ export function ThemerFundamentals({
 			<FundamentalsGroup
 				section="neutral"
 				selected={section}
-				label="Neutral Base">
+				label="Neutral Base"
+				lockKeys={["baseColor"]}>
 				<BaseColorPicker
 					baseColor={params.baseColor}
 					primaryColor={params.primaryColor}
@@ -107,7 +140,11 @@ export function ThemerFundamentals({
 				/>
 			</FundamentalsGroup>
 
-			<FundamentalsGroup section="fonts" selected={section} label="Typography">
+			<FundamentalsGroup
+				section="fonts"
+				selected={section}
+				label="Typography"
+				lockKeys={["headingFont", "bodyFont"]}>
 				<div
 					className={
 						section === "fonts"
@@ -166,16 +203,28 @@ export function ThemerFundamentals({
 					/>
 				</div>
 			</FundamentalsGroup>
-			<FundamentalsGroup section="radius" selected={section} label="Corners">
+			<FundamentalsGroup
+				section="radius"
+				selected={section}
+				label="Corners"
+				lockKeys={["radius"]}>
 				<CornerPicker />
 			</FundamentalsGroup>
-			<FundamentalsGroup section="spacing" selected={section} label="Density">
+			<FundamentalsGroup
+				section="spacing"
+				selected={section}
+				label="Density"
+				lockKeys={["density"]}>
 				<DensityPicker
 					value={params.density}
 					onValueChange={(value) => setParams({ density: value })}
 				/>
 			</FundamentalsGroup>
-			<FundamentalsGroup section="icons" selected={section} label="Icons">
+			<FundamentalsGroup
+				section="icons"
+				selected={section}
+				label="Icons"
+				lockKeys={["iconLibrary"]}>
 				<IconLibraryPicker
 					value={params.iconLibrary}
 					onValueChange={(value) => setParams({ iconLibrary: value })}
@@ -185,7 +234,8 @@ export function ThemerFundamentals({
 			<FundamentalsGroup
 				section="appearance"
 				selected={section}
-				label="Default Appearance Mode">
+				label="Default Appearance Mode"
+				lockKeys={["defaultTheme"]}>
 				<AppearanceModePicker />
 			</FundamentalsGroup>
 		</>

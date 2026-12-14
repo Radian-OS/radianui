@@ -165,13 +165,15 @@ export default function BaseColorPicker({
 	const onBaseColorChangeRef = React.useRef(onBaseColorChange)
 	onBaseColorChangeRef.current = onBaseColorChange
 
-	// When primaryColor changes and in auto mode, update base color
+	// When primaryColor changes and in auto mode, update base color unless locked
 	React.useEffect(() => {
-		if (
-			mode === "auto" &&
-			autoColor !== baseColor &&
-			!getActiveThemerBrandPreset(useThemerStore.getState().params, true)
-		) {
+		if (mode !== "auto" || autoColor === baseColor) return
+		const state = useThemerStore.getState()
+		if (state.locked.baseColor) {
+			setMode(BASE_TO_MODE[baseColor] ?? "cool")
+			return
+		}
+		if (!getActiveThemerBrandPreset(state.params, true)) {
 			onBaseColorChangeRef.current(autoColor)
 		}
 	}, [autoColor, mode, baseColor])
