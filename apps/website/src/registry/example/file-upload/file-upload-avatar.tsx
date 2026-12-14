@@ -82,17 +82,12 @@ export default function FileUploadAvatar() {
 
 					{previewUrl ? (
 						<div className="flex items-center gap-2">
-							<Button
-								variant="outline"
-								color="error"
-								onClick={handleRemove}
-								size="lg">
+							<Button variant="outline" color="error" onClick={handleRemove}>
 								Remove
 							</Button>
 							<Button
 								variant="outline"
 								color="neutral"
-								size="lg"
 								onClick={openFileDialog}>
 								Change
 							</Button>
@@ -101,7 +96,6 @@ export default function FileUploadAvatar() {
 						<Button
 							variant="outline"
 							color="neutral"
-							size="lg"
 							onClick={openFileDialog}
 							className="w-fit">
 							<Upload />

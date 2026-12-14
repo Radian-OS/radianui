@@ -145,19 +145,11 @@ export default function DialogWithForm() {
 
 								{/* Action buttons */}
 								<div className="flex gap-2">
-									<Button
-										type="button"
-										size="lg"
-										variant="outline"
-										color="neutral">
+									<Button type="button" variant="outline" color="neutral">
 										<Link className="size-3.5" />
 										Copy link
 									</Button>
-									<Button
-										type="button"
-										size="lg"
-										variant="outline"
-										color="neutral">
+									<Button type="button" variant="outline" color="neutral">
 										View profile
 									</Button>
 								</div>
