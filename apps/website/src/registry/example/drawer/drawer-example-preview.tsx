@@ -180,7 +180,11 @@ function DrawerExamplePreview() {
 							size="3xl"
 							rounded="circle"
 							className="bg-bg ring-bg absolute -top-8 size-20 overflow-hidden rounded-full ring-8">
-							<AvatarImage src="/drawer-profile.png" alt="Alexia Rivas" />
+							<AvatarImage
+								src="/drawer-profile.png"
+								alt="Alexia Rivas"
+								className="scale-105 rounded-none"
+							/>
 							<AvatarFallback>AR</AvatarFallback>
 						</Avatar>
 						<div className="flex w-full items-center justify-end gap-1 sm:gap-5">
