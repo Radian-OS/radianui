@@ -55,6 +55,7 @@ import { CodeBlockCommandServer } from "./code-block-command-server"
 import { CodeCollapsibleFileWrapper } from "./code-collapsible-file-wrapper"
 import { CodeCollapsibleWrapper } from "./code-collapsible-wrapper"
 import ColorTableThemeToggle from "./color/color-table-theme-toggle"
+import ChartList from "./chart-list"
 import { CopyButton } from "./copy-button"
 import { RequestDesign } from "./request-design"
 import { ResourcesGrid } from "./resources-grid"
@@ -235,6 +236,7 @@ function ComponentDocContent({
 }
 
 export const components = {
+	ChartList,
 	ResourcesGrid,
 	RequestDesign,
 	ComponentDocContent,

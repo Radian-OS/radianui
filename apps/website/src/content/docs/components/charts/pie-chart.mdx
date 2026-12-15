@@ -1,0 +1,184 @@
+---
+title: Pie Chart
+description: Build a React pie chart with Recharts. See examples with slice labels, a chart legend, and tooltips for exact values.
+links:
+  github:
+    href: https://github.com/Radian-os/radianui/blob/main/apps/website/src/registry/ui/chart.tsx
+  externalReference:
+    - label: Recharts
+      href: https://recharts.github.io/
+      icon: npm.svg
+---
+
+<ComponentPreview path="pie-chart/pie-chart-preview" />
+
+---
+
+## Installation
+
+<InstallationTabs>
+    <InstallTabsList>
+        <InstallTabsTrigger value="cli">CLI</InstallTabsTrigger>
+        <InstallTabsTrigger value="manual">Manual</InstallTabsTrigger>
+    </InstallTabsList>
+    <InstallTabsContent value="cli">
+        ```bash
+        npx radianui@latest add chart
+        ```
+    </InstallTabsContent>
+    <InstallTabsContent value="manual" className="p-0">
+    <Steps>
+        <Step>Install the following dependencies:</Step>
+        ```bash
+        npm install recharts
+        ```
+        <Step>Copy and paste the following code into your project.</Step>
+        <ComponentSource src="styles/default/ui/chart.tsx" title="components/ui/chart.tsx" collapsible />
+
+        <Step>Update the import paths as per your project structure.</Step>
+    </Steps>
+    </InstallTabsContent>
+
+</InstallationTabs>
+
+---
+
+## Usage
+
+### Imports
+
+```tsx showLineNumbers title=" "
+import { Pie, PieChart } from "recharts"
+import {
+	type ChartConfig,
+	ChartContainer,
+	ChartLegend,
+	ChartLegendContent,
+	ChartTooltip,
+	ChartTooltipContent,
+} from "@/components/ui/chart"
+```
+
+### Code
+
+```tsx showLineNumbers title=" "
+<ChartContainer config={chartConfig}>
+	<PieChart>
+		<ChartTooltip content={<ChartTooltipContent />} />
+		<ChartLegend content={<ChartLegendContent />} />
+		<Pie data={chartData} dataKey="visitors" nameKey="browser" />
+	</PieChart>
+</ChartContainer>
+```
+
+---
+
+## Examples
+
+### Pie Chart with Labels
+
+<ComponentPreview path="pie-chart/pie-chart-label" />
+
+### Pie Chart with Legend
+
+<ComponentPreview path="pie-chart/pie-chart-legend" />
+
+---
+
+<ComponentDocContent
+	name={"Pie Chart"}
+	description={
+		"A pie chart shows how a few categories make up one total, such as the reasons deals were closed. Each slice represents its share of the sum. Use the labels or legend examples when category names need to be visible without hovering."
+	}
+	features={[
+		{
+			title: "Parts of a whole",
+			description:
+				"Use categories from one total so each slice has a clear denominator.",
+		},
+		{
+			title: "Slice labels",
+			description:
+				"Put short labels next to the slices when there is enough room to read them.",
+		},
+		{
+			title: "Chart legend",
+			description:
+				"Give longer category names a separate place to sit without crowding the plot.",
+		},
+		{
+			title: "Slice tooltips",
+			description:
+				"Show the raw count or the percentage when a reader hovers over a slice.",
+		},
+		{
+			title: "Slice colors",
+			description:
+				"Use distinct fills and readable names so readers can identify categories in more than one way.",
+		},
+	]}
+	related={[
+		{
+			title: "Card",
+			description:
+				"Often used as a container to wrap charts, providing a clean boundary and space for titles or descriptions.",
+			href: "/docs/components/card",
+		},
+		{
+			title: "Badge",
+			description:
+				"Can be utilized near chart legends or headers to highlight specific data points or status.",
+			href: "/docs/components/badge",
+		},
+	]}
+	faqs={[
+		{
+			question: "Can I pass raw counts to a Recharts pie chart?",
+			answer:
+				"Yes. Pie sizes each slice by its share of the sum. Pass nonnegative values and format the tooltip as a percentage if readers need the share.",
+		},
+		{
+			question: "What is the difference between a pie chart and a donut chart?",
+			answer:
+				"A donut chart leaves an opening for a total or label. In Recharts, setting a positive innerRadius on Pie creates that opening.",
+		},
+		{
+			question: "When is a bar chart a better choice?",
+			answer:
+				"Use bars when readers need to compare several similar values, or when your categories do not add up to one total.",
+		},
+		{
+			question: "When should I use slice labels or a legend?",
+			answer:
+				"Use slice labels when they fit without overlap. Use a legend when category names are long or the chart is narrow.",
+		},
+	]}
+/>
+
+## API Reference
+
+This is a custom component built on top of [Recharts](https://recharts.github.io/).
+
+### ChartContainer
+
+A structural wrapper that provides styling context and configuration for the chart via CSS variables.
+
+### ChartTooltip
+
+A wrapper for integrating custom, themed tooltips seamlessly into your chart.
+
+### ChartTooltipContent
+
+The internal content component for tooltips, responsible for displaying and formatting hovered data points.
+
+### ChartLegend
+
+A wrapper for embedding a custom, themed legend into your chart.
+
+### ChartLegendContent
+
+The internal content component for legends, mapping data keys to their respective colors and labels.
+
+### ChartStyle
+
+An optional component used to define or inject specific global styles and CSS variables required by the chart configuration.
