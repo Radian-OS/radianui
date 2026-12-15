@@ -81,7 +81,7 @@ const rangeData: Record<
 const chartConfig = {
 	cashFlow: {
 		label: "Net cash flow",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 } satisfies ChartConfig
 
@@ -117,8 +117,8 @@ function CashFlowTooltip({
 
 	const isNegative = point.cashFlow < 0
 	const dotColor = isNegative
-		? "var(--color-primary-border)"
-		: "var(--color-primary)"
+		? "var(--color-chart-primary-border)"
+		: "var(--color-chart-primary)"
 
 	return (
 		<div className="border-soft bg-bg flex min-w-44 flex-col gap-1.5 rounded-xl border px-3 py-2.5 shadow-[0_4px_12px_0_rgba(25,24,27,0.08)]">
@@ -220,7 +220,7 @@ export default function BarChartNegative() {
 									key={item.label}
 									fill={
 										item.cashFlow >= 0
-											? "var(--color-primary)"
+											? "var(--color-chart-primary)"
 											: "var(--color-fill3)"
 									}
 								/>

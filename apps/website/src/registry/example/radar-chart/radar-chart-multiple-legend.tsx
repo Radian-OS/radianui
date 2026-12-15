@@ -62,11 +62,11 @@ const seasonData: Record<SeasonKey, CityPoint[]> = {
 const chartConfig = {
 	lisbon: {
 		label: "Lisbon",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 	berlin: {
 		label: "Berlin",
-		color: "var(--color-primary-border)",
+		color: "var(--color-chart-primary-border)",
 	},
 } satisfies ChartConfig
 

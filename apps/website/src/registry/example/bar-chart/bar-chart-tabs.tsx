@@ -69,7 +69,7 @@ const tabData: Record<TabKey, VisitorRow[]> = {
 const chartConfig = {
 	visitors: {
 		label: "Visitors",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 } satisfies ChartConfig
 

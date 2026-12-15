@@ -74,7 +74,7 @@ const rangeData: Record<
 const chartConfig = {
 	signups: {
 		label: "New account signups",
-		color: "var(--color-primary-border)",
+		color: "var(--color-chart-primary-border)",
 	},
 } satisfies ChartConfig
 

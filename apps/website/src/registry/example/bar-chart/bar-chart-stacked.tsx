@@ -21,11 +21,11 @@ const chartData = [
 const chartConfig = {
 	pro: {
 		label: "Pro plan",
-		color: "var(--color-primary-border)",
+		color: "var(--color-chart-primary-border)",
 	},
 	team: {
 		label: "Team plan",
-		color: "var(--color-primary-focus)",
+		color: "var(--color-chart-primary-focus)",
 	},
 } satisfies ChartConfig
 

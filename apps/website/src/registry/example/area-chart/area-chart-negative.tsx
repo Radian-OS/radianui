@@ -43,7 +43,7 @@ const rangeMeta: Record<RangeKey, { total: string; sliceCount: number }> = {
 const chartConfig = {
 	cashFlow: {
 		label: "Net cash flow",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 } satisfies ChartConfig
 
@@ -73,8 +73,8 @@ function CashFlowTooltip({
 
 	const isNegative = point.cashFlow < 0
 	const dotColor = isNegative
-		? "var(--color-primary-border)"
-		: "var(--color-primary)"
+		? "var(--color-chart-primary-border)"
+		: "var(--color-chart-primary)"
 
 	return (
 		<div className="border-soft bg-bg flex min-w-44 flex-col gap-1.5 rounded-xl border px-3 py-2.5 shadow-[0_4px_12px_0_rgba(25,24,27,0.08)]">
@@ -168,22 +168,22 @@ export default function ChartAreaNegative() {
 								y2="1">
 								<stop
 									offset="0%"
-									stopColor="var(--color-primary)"
+									stopColor="var(--color-chart-primary)"
 									stopOpacity={0.24}
 								/>
 								<stop
 									offset={gradientOffset}
-									stopColor="var(--color-primary)"
+									stopColor="var(--color-chart-primary)"
 									stopOpacity={0.04}
 								/>
 								<stop
 									offset={gradientOffset}
-									stopColor="var(--color-primary-border)"
+									stopColor="var(--color-chart-primary-border)"
 									stopOpacity={0.08}
 								/>
 								<stop
 									offset="100%"
-									stopColor="var(--color-primary-border)"
+									stopColor="var(--color-chart-primary-border)"
 									stopOpacity={0.32}
 								/>
 							</linearGradient>
@@ -225,7 +225,7 @@ export default function ChartAreaNegative() {
 							type="monotone"
 							baseValue={0}
 							fill="url(#fillCashFlowNegative)"
-							stroke="var(--color-primary)"
+							stroke="var(--color-chart-primary)"
 							strokeWidth={1.5}
 							activeDot={{
 								r: 4,

@@ -72,7 +72,7 @@ const rangeData: Record<
 const chartConfig = {
 	traffic: {
 		label: "Website sessions",
-		color: "var(--color-primary-border)",
+		color: "var(--color-chart-primary-border)",
 	},
 } satisfies ChartConfig
 

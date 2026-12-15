@@ -147,14 +147,6 @@ const NEW_COMPONENTS = new Set([
 	"Pie Chart",
 	"Radar Chart",
 	"Heatmap Chart",
-	"Changelog",
-	"Context Menu",
-	"Menubar",
-	"Navigation Menu",
-	"Sidebar",
-	"Stepper",
-	"Toggle",
-	"Toggle Group",
 ])
 
 // Map Components array to NavigationItem
@@ -199,19 +191,16 @@ const GETTING_STARTED_ITEMS: NavigationItem[] = [
 		title: "Resources",
 		url: "/docs/getting-started/resources",
 		icon: ResourcesIcon,
-		isNew: true,
 	},
 	{
 		title: "Skills",
 		url: "/docs/getting-started/skills",
 		icon: Zap,
-		isNew: true,
 	},
 	{
 		title: "llms.txt",
 		url: "/llms.txt",
 		icon: FileText,
-		isNew: true,
 	},
 ]
 
@@ -239,7 +228,6 @@ const MISCELLANEOUS_ITEMS: NavigationItem[] = [
 		description: "Accessible country flags for React",
 		url: "/docs/miscellaneous/flags",
 		icon: FlagIcon,
-		isNew: true,
 	},
 ]
 
@@ -396,11 +384,11 @@ export const navigationItems: NavigationSection[] = [
 		searchIcon: "/search-icons/search-ui-blocks.svg",
 		items: BLOCKS_ITEMS,
 	},
-	{
-		title: "Animations",
-		searchIcon: "/search-icons/search-components.svg",
-		items: ANIMATIONS_ITEMS.sort((a, b) => a.title.localeCompare(b.title)),
-	},
+	// {
+	// 	title: "Animations",
+	// 	searchIcon: "/search-icons/search-components.svg",
+	// 	items: ANIMATIONS_ITEMS.sort((a, b) => a.title.localeCompare(b.title)),
+	// },
 	{
 		title: "Miscellaneous",
 		searchIcon: "/search-icons/search-components.svg",

@@ -44,11 +44,11 @@ const MONTH_NAMES: Record<number, string> = {
 }
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 const LEVEL_COLORS = [
-	"var(--color-primary-accent)",
-	"var(--color-primary-focus)",
-	"var(--color-primary-border)",
-	"var(--color-primary-text)",
-	"var(--color-primary)",
+	"var(--color-chart-primary-accent)",
+	"var(--color-chart-primary-focus)",
+	"var(--color-chart-primary-border)",
+	"var(--color-chart-primary-text)",
+	"var(--color-chart-primary)",
 ]
 
 function generateContributions(): ContributionPoint[] {
@@ -201,7 +201,7 @@ function generateContributions(): ContributionPoint[] {
 const chartConfig = {
 	contributions: {
 		label: "Contributions",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 } satisfies ChartConfig
 

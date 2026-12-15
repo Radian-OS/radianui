@@ -37,19 +37,19 @@ const chartConfig = {
 	},
 	acme: {
 		label: "Acme Capital",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 	market: {
 		label: "Northstar Markets",
-		color: "var(--color-primary-hover)",
+		color: "var(--color-chart-primary-hover)",
 	},
 	radian: {
 		label: "Radian Corp",
-		color: "var(--color-primary-border)",
+		color: "var(--color-chart-primary-border)",
 	},
 	mark: {
 		label: "Meridian Group",
-		color: "var(--color-primary-accent)",
+		color: "var(--color-chart-primary-accent)",
 	},
 } satisfies ChartConfig
 
