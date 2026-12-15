@@ -9,37 +9,27 @@ This update standardizes component sizing, refines icons, fixes a range of utili
 
 ### 1. Sizing Update
 
-Component sizing has been updated. Instead of numeric values like `16`, `24`, `32` and so on, every component now uses named sizes: `xs`, `sm`, `md`, `lg`, `xl` and `2xl`.
-
-Numeric sizes were hard to reason about. It wasn't obvious whether `24` was small or medium, and the numbers didn't always match between components. Named sizes fix this. `md` means the same relative scale on a Button, an Avatar or an Input, so the sizing is predictable and easy to remember. They also make it easier to change sizes responsively and keep the design consistent across a project.
-
-If you're upgrading, replace any numeric `size` values with the matching named size. The default size for each component is unchanged.
+Sizes now use names instead of numbers like `16`, `24` and `32`. Every component uses `xs`, `sm`, `md`, `lg`, `xl` and `2xl`, so sizing is the same everywhere and easier to remember.
 
 ### 2. New Components
 
-We've added a full set of chart components so you can visualize data without pulling in a separate charting library. They share the same design tokens, colors and sizing as the rest of Radian UI, so they match your theme in light and dark mode.
+We added charts, so you can show data without another library. They match your theme in light and dark mode.
 
-- **Area Chart**: Shows trends over time with a filled region under the line. Good for volume, traffic or cumulative totals, and supports stacked series.
-
-- **Bar Chart**: Compares values across categories, with vertical or horizontal bars and grouped or stacked layouts.
-
-- **Donut Chart**: A pie chart with a hollow center, which you can use for a total or a key metric. Good for showing proportions.
-
-- **Heatmap Chart**: Shows intensity across two dimensions using color, such as activity by day and hour or correlation grids.
-
-- **Line Chart**: Tracks changes over time and supports multiple series, for comparing several metrics in one view.
-
-- **Pie Chart**: Shows how parts make up a whole, for simple breakdowns with a small number of segments.
-
-- **Radar Chart**: Compares several variables on radial axes, useful for skill profiles, product comparisons or performance scores.
+- **Area Chart**
+- **Bar Chart**
+- **Donut Chart**
+- **Heatmap Chart**
+- **Line Chart**
+- **Pie Chart**
+- **Radar Chart**
 
 ### 3. Icons
 
-The default icon size has changed from `20px` to `16px`, and the stroke width is now `1.2px`. Smaller icons with a lighter stroke fit better next to text and inside compact controls like buttons, inputs and menu items. They also look more consistent with the rest of the type scale.
+Icons are now `16px` instead of `20px`, with a `1.2px` stroke. They fit better next to text and inside buttons and inputs.
 
 ### 4. Colors
 
-We fixed a lot of utility colors, mainly for charts. Chart series now use dedicated `chart-primary` tokens (`chart-primary`, `chart-primary-accent`, `chart-primary-focus`, `chart-primary-border`, `chart-primary-hover`, `chart-primary-text`). These tokens map to the primary color scale, so charts follow your theme in both light and dark mode. Other utility colors were also adjusted for better contrast and consistency across components.
+We fixed a lot of utility colors, mainly for charts. Charts now use new `chart-primary` colors that follow your theme.
 
 ## 3 August, 2026
 
