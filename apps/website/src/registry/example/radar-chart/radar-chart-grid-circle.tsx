@@ -54,7 +54,7 @@ const rangeData: Record<RangeKey, TraitPoint[]> = {
 const chartConfig = {
 	jake: {
 		label: "Jake R.",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 } satisfies ChartConfig
 

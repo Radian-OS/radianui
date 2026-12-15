@@ -21,11 +21,11 @@ const chartData = [
 const chartConfig = {
 	desktop: {
 		label: "Desktop",
-		color: "var(--color-primary-border)",
+		color: "var(--color-chart-primary-border)",
 	},
 	mobile: {
 		label: "Mobile",
-		color: "var(--color-primary-focus)",
+		color: "var(--color-chart-primary-focus)",
 	},
 } satisfies ChartConfig
 

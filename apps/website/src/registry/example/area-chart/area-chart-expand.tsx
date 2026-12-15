@@ -26,11 +26,11 @@ const chartData = [
 const chartConfig = {
 	organic: {
 		label: "Organic search",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 	paid: {
 		label: "Paid campaigns",
-		color: "var(--color-primary-border)",
+		color: "var(--color-chart-primary-border)",
 	},
 } satisfies ChartConfig
 

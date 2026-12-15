@@ -32,11 +32,11 @@ const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 const HOURS = ["12 AM", "4 AM", "8 AM", "12 PM", "4 PM", "8 PM", "11 PM"]
 
 const LEVEL_COLORS: Record<HeatmapLevel, string> = {
-	0: "var(--color-primary-accent)",
-	1: "var(--color-primary-focus)",
-	2: "var(--color-primary-border)",
-	3: "var(--color-primary-text)",
-	4: "var(--color-primary)",
+	0: "var(--color-chart-primary-accent)",
+	1: "var(--color-chart-primary-focus)",
+	2: "var(--color-chart-primary-border)",
+	3: "var(--color-chart-primary-text)",
+	4: "var(--color-chart-primary)",
 }
 
 // Rows correspond to HOURS (top to bottom: midnight through late evening), columns to DAYS (Sun .. Sat)
@@ -78,7 +78,7 @@ const heatmapData: HeatmapPoint[] = HOURS.flatMap((hour, hIndex) =>
 const chartConfig = {
 	requests: {
 		label: "API requests",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 } satisfies ChartConfig
 

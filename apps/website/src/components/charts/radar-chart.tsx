@@ -50,14 +50,24 @@ export function RadarChartThumbnail() {
 				d="M132 84L166 53L203 82.5L208.5 129L166 139.5L132 123.5V84Z"
 				fill="url(#paint0_radial_635_1875)"
 				fillOpacity="0.2"
-				stroke="var(--color-primary-border)"
+				stroke="var(--color-chart-primary-border)"
 			/>
-			<circle cx="166" cy="53.5773" r="2" fill="var(--color-primary)" />
-			<circle cx="132" cy="84.5773" r="2" fill="var(--color-primary)" />
-			<circle cx="132.289" cy="123.289" r="2" fill="var(--color-primary)" />
-			<circle cx="166" cy="139.5" r="2" fill="var(--color-primary)" />
-			<circle cx="208" cy="129" r="2" fill="var(--color-primary)" />
-			<circle cx="202.856" cy="82.4811" r="2" fill="var(--color-primary)" />
+			<circle cx="166" cy="53.5773" r="2" fill="var(--color-chart-primary)" />
+			<circle cx="132" cy="84.5773" r="2" fill="var(--color-chart-primary)" />
+			<circle
+				cx="132.289"
+				cy="123.289"
+				r="2"
+				fill="var(--color-chart-primary)"
+			/>
+			<circle cx="166" cy="139.5" r="2" fill="var(--color-chart-primary)" />
+			<circle cx="208" cy="129" r="2" fill="var(--color-chart-primary)" />
+			<circle
+				cx="202.856"
+				cy="82.4811"
+				r="2"
+				fill="var(--color-chart-primary)"
+			/>
 			<defs>
 				<radialGradient
 					id="paint0_radial_635_1875"
@@ -67,7 +77,7 @@ export function RadarChartThumbnail() {
 					gradientUnits="userSpaceOnUse"
 					gradientTransform="translate(170.25 96.25) rotate(90) scale(43.25 38.25)">
 					<stop stopColor="#F4F1FD" />
-					<stop offset="1" stopColor="var(--color-primary)" />
+					<stop offset="1" stopColor="var(--color-chart-primary)" />
 				</radialGradient>
 				<pattern
 					id="pattern0_635_1875"
