@@ -1,0 +1,202 @@
+---
+title: Line Chart
+description: Build a React line chart for time series data with Recharts. See examples with multiple lines, step changes, dots, and labels.
+links:
+  github:
+    href: https://github.com/Radian-os/radianui/blob/main/apps/website/src/registry/ui/chart.tsx
+  externalReference:
+    - label: Recharts
+      href: https://recharts.github.io/
+      icon: npm.svg
+---
+
+<ComponentPreview path="line-chart/line-chart-preview" />
+
+---
+
+## Installation
+
+<InstallationTabs>
+    <InstallTabsList>
+        <InstallTabsTrigger value="cli">CLI</InstallTabsTrigger>
+        <InstallTabsTrigger value="manual">Manual</InstallTabsTrigger>
+    </InstallTabsList>
+    <InstallTabsContent value="cli">
+        ```bash
+        npx radianui@latest add chart
+        ```
+    </InstallTabsContent>
+    <InstallTabsContent value="manual" className="p-0">
+    <Steps>
+        <Step>Install the following dependencies:</Step>
+        ```bash
+        npm install recharts
+        ```
+        <Step>Copy and paste the following code into your project.</Step>
+        <ComponentSource src="styles/default/ui/chart.tsx" title="components/ui/chart.tsx" collapsible />
+
+        <Step>Update the import paths as per your project structure.</Step>
+    </Steps>
+    </InstallTabsContent>
+
+</InstallationTabs>
+
+---
+
+## Usage
+
+### Imports
+
+```tsx showLineNumbers title=" "
+import { CartesianGrid, Line, LineChart, XAxis } from "recharts"
+import {
+	type ChartConfig,
+	ChartContainer,
+	ChartLegend,
+	ChartLegendContent,
+	ChartTooltip,
+	ChartTooltipContent,
+} from "@/components/ui/chart"
+```
+
+### Code
+
+```tsx showLineNumbers title=" "
+<ChartContainer config={chartConfig}>
+	<LineChart accessibilityLayer data={chartData}>
+		<CartesianGrid vertical={false} />
+		<XAxis dataKey="month" />
+		<ChartTooltip content={<ChartTooltipContent />} />
+		<ChartLegend content={<ChartLegendContent />} />
+		<Line dataKey="desktop" type="natural" />
+	</LineChart>
+</ChartContainer>
+```
+
+---
+
+## Examples
+
+### Linear Line Chart
+
+<ComponentPreview path="line-chart/line-chart-linear" />
+
+### Step Line Chart
+
+<ComponentPreview path="line-chart/line-chart-step" />
+
+### Multiple Line Chart
+
+<ComponentPreview path="line-chart/line-chart-multiple" />
+
+### Line Chart with Dots
+
+<ComponentPreview path="line-chart/line-chart-dots" />
+
+### Line Chart with Custom Dots
+
+<ComponentPreview path="line-chart/line-chart-custom-dot" />
+
+### Line Chart with Labels
+
+<ComponentPreview path="line-chart/line-chart-label" />
+
+---
+
+<ComponentDocContent
+	name={"Line Chart"}
+	description={
+		"A line chart connects observations in order so readers can follow a time series, such as monthly cash flow. Add multiple lines when you need to compare trends over the same period, and use a tooltip to read their values together."
+	}
+	features={[
+		{
+			title: "Time series data",
+			description:
+				"Sort the rows by date and use a shared time axis for each series.",
+		},
+		{
+			title: "Multiple lines",
+			description:
+				"Add a Line for each metric, with a distinct data key and color.",
+		},
+		{
+			title: "Linear and step lines",
+			description:
+				"Connect points directly with a linear curve, or use steps for values that hold until the next update.",
+		},
+		{
+			title: "Data point markers",
+			description:
+				"Use dots to show where observations were recorded. Hide them when a dense series is clearer as a line.",
+		},
+		{
+			title: "Value labels",
+			description:
+				"Place labels on individual points when the chart has room to keep them readable.",
+		},
+	]}
+	related={[
+		{
+			title: "Card",
+			description:
+				"Often used as a container to wrap charts, providing a clean boundary and space for titles or descriptions.",
+			href: "/docs/components/card",
+		},
+		{
+			title: "Badge",
+			description:
+				"Can be utilized near chart legends or headers to highlight specific data points or status.",
+			href: "/docs/components/badge",
+		},
+	]}
+	faqs={[
+		{
+			question: "How do I add multiple lines to a React line chart?",
+			answer:
+				"Pass one row per period to LineChart and give each Line a dataKey that points to a different numeric field.",
+		},
+		{
+			question: "How do I plot dates that are not evenly spaced?",
+			answer:
+				"Use numeric timestamps on a numeric X-axis and format the ticks as dates. A category axis gives each row the same spacing.",
+		},
+		{
+			question: "When should I choose a step line chart?",
+			answer:
+				"Use a step line for settings, prices, or rates that stay fixed between recorded changes.",
+		},
+		{
+			question: "How should I display a missing data point?",
+			answer:
+				"Leave a gap when you have no measurement. Connect the line across the gap only if the implied continuation makes sense for the metric.",
+		},
+	]}
+/>
+
+## API Reference
+
+This is a custom component built on top of [Recharts](https://recharts.github.io/).
+
+### ChartContainer
+
+A structural wrapper that provides styling context and configuration for the chart via CSS variables.
+
+### ChartTooltip
+
+A wrapper for integrating custom, themed tooltips seamlessly into your chart.
+
+### ChartTooltipContent
+
+The internal content component for tooltips, responsible for displaying and formatting hovered data points.
+
+### ChartLegend
+
+A wrapper for embedding a custom, themed legend into your chart.
+
+### ChartLegendContent
+
+The internal content component for legends, mapping data keys to their respective colors and labels.
+
+### ChartStyle
+
+An optional component used to define or inject specific global styles and CSS variables required by the chart configuration.

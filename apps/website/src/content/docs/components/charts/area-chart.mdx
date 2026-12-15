@@ -1,0 +1,214 @@
+---
+title: Area Chart
+description: Build a React area chart with Recharts. Explore gradient fills, stacked areas, negative values, and a date range picker.
+links:
+  github:
+    href: https://github.com/Radian-os/radianui/blob/main/apps/website/src/registry/ui/chart.tsx
+  externalReference:
+    - label: Recharts
+      href: https://recharts.github.io/
+      icon: npm.svg
+---
+
+<ComponentPreview path="area-chart/area-chart-preview" />
+
+---
+
+## Installation
+
+<InstallationTabs>
+    <InstallTabsList>
+        <InstallTabsTrigger value="cli">CLI</InstallTabsTrigger>
+        <InstallTabsTrigger value="manual">Manual</InstallTabsTrigger>
+    </InstallTabsList>
+    <InstallTabsContent value="cli">
+        ```bash
+        npx radianui@latest add chart
+        ```
+    </InstallTabsContent>
+    <InstallTabsContent value="manual" className="p-0">
+    <Steps>
+        <Step>Install the following dependencies:</Step>
+        ```bash
+        npm install recharts
+        ```
+        <Step>Copy and paste the following code into your project.</Step>
+        <ComponentSource src="styles/default/ui/chart.tsx" title="components/ui/chart.tsx" collapsible />
+
+        <Step>Update the import paths as per your project structure.</Step>
+    </Steps>
+    </InstallTabsContent>
+
+</InstallationTabs>
+
+---
+
+## Usage
+
+### Imports
+
+```tsx showLineNumbers title=" "
+import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
+import {
+	type ChartConfig,
+	ChartContainer,
+	ChartLegend,
+	ChartLegendContent,
+	ChartTooltip,
+	ChartTooltipContent,
+} from "@/components/ui/chart"
+```
+
+### Code
+
+```tsx showLineNumbers title=" "
+<ChartContainer config={chartConfig}>
+	<AreaChart accessibilityLayer data={chartData}>
+		<CartesianGrid vertical={false} />
+		<XAxis dataKey="month" />
+		<ChartTooltip content={<ChartTooltipContent />} />
+		<ChartLegend content={<ChartLegendContent />} />
+		<Area dataKey="desktop" />
+	</AreaChart>
+</ChartContainer>
+```
+
+---
+
+## Examples
+
+### Linear Area Chart
+
+<ComponentPreview path="area-chart/area-chart-linear" />
+
+### Step Area Chart
+
+<ComponentPreview path="area-chart/area-chart-step" />
+
+### Stacked Area Chart
+
+<ComponentPreview path="area-chart/area-chart-stacked" />
+
+### Stacked Expanded Area Chart
+
+<ComponentPreview path="area-chart/area-chart-expand" />
+
+### Area Chart with Gradient
+
+<ComponentPreview path="area-chart/area-chart-gradient" />
+
+### Area Chart with Axes
+
+<ComponentPreview path="area-chart/area-chart-axes" />
+
+### Area Chart with Icons
+
+<ComponentPreview path="area-chart/area-chart-icons" />
+
+### Negative Area Chart
+
+<ComponentPreview path="area-chart/area-chart-negative" />
+
+### Area Chart with Date Picker
+
+<ComponentPreview path="area-chart/area-chart-date-range" />
+
+---
+
+<ComponentDocContent
+	name={"Area Chart"}
+	description={
+		"An area chart fills the space below a line to show how the size of a metric changes over time. The examples use cash flow and revenue to illustrate when to fill a single series, compare colored areas, or normalize a stack to show each series' share."
+	}
+	features={[
+		{
+			title: "Linear and step area charts",
+			description:
+				"Use a linear curve to connect measurements with straight segments. Use a step curve when values stay constant between changes.",
+		},
+		{
+			title: "Gradient fill",
+			description:
+				"Keep the trend line visible while fading the fill toward the baseline.",
+		},
+		{
+			title: "100% stacked area chart",
+			description:
+				"Use an expanded stack to compare how much each series contributes across periods.",
+		},
+		{
+			title: "Positive and negative values",
+			description:
+				"Show the zero baseline so readers can see when a metric crosses it.",
+		},
+		{
+			title: "Date range picker",
+			description:
+				"Filter the source rows to the selected dates before passing them to the chart.",
+		},
+	]}
+	related={[
+		{
+			title: "Card",
+			description:
+				"Often used as a container to wrap charts, providing a clean boundary and space for titles or descriptions.",
+			href: "/docs/components/card",
+		},
+		{
+			title: "Badge",
+			description:
+				"Can be utilized near chart legends or headers to highlight specific data points or status.",
+			href: "/docs/components/badge",
+		},
+	]}
+	faqs={[
+		{
+			question: "When should I use an area chart instead of a line chart?",
+			answer:
+				"Use a filled area when the magnitude matters, such as daily traffic or monthly revenue. A line chart is easier to read when you need to distinguish multiple overlapping trends.",
+		},
+		{
+			question: "How do I make a stacked area chart in Recharts?",
+			answer:
+				"Assign the same stackId to each Area. The top edge shows the combined value, and each band shows an individual series.",
+		},
+		{
+			question: "When should I use a 100% stacked area chart?",
+			answer:
+				"Use it to compare the mix over time. Set stackOffset to expand to normalize each period. Use an absolute stack if the size of the total also matters.",
+		},
+		{
+			question: "How can I show a shorter time period?",
+			answer:
+				"Filter the data to the selected dates. Keep the same units and scale across ranges when readers need to compare them.",
+		},
+	]}
+/>
+
+## API Reference
+
+This is a custom component built on top of [Recharts](https://recharts.github.io/).
+
+### ChartContainer
+
+A structural wrapper that provides styling context and configuration for the chart via CSS variables.
+
+### ChartTooltip
+
+A wrapper for integrating custom, themed tooltips seamlessly into your chart.
+
+### ChartTooltipContent
+
+The internal content component for tooltips, responsible for displaying and formatting hovered data points.
+
+### ChartLegend
+
+A wrapper for embedding a custom, themed legend into your chart.
+
+### ChartLegendContent
+
+The internal content component for legends, mapping data keys to their respective colors and labels.
+
+### ChartStyle
+
+An optional component used to define or inject specific global styles and CSS variables required by the chart configuration.

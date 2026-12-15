@@ -93,6 +93,7 @@ export const COMPONENTS_DATA = [
 	"Calendar",
 	"Card",
 	"Carousel",
+	"Chart",
 	"Code Area",
 	"Collapsible",
 	"Combobox",
@@ -138,6 +139,14 @@ export const COMPONENTS_DATA = [
 ]
 
 const NEW_COMPONENTS = new Set([
+	"Chart",
+	"Area Chart",
+	"Bar Chart",
+	"Donut Chart",
+	"Line Chart",
+	"Pie Chart",
+	"Radar Chart",
+	"Heatmap Chart",
 	"Changelog",
 	"Context Menu",
 	"Menubar",
@@ -309,6 +318,21 @@ const BLOCKS_ITEMS: NavigationItem[] = BLOCKS_DATA.map(
 	})
 )
 
+// ===== Chart Section =====
+const CHART_ITEMS: NavigationItem[] = [
+	"Area Chart",
+	"Bar Chart",
+	"Donut Chart",
+	"Heatmap Chart",
+	"Line Chart",
+	"Pie Chart",
+	"Radar Chart",
+].map((title) => ({
+	title,
+	url: `/docs/components/charts/${getComponentSlug(title)}`,
+	isNew: NEW_COMPONENTS.has(title),
+}))
+
 // ===== Animations Section =====
 const ANIMATIONS_ITEMS: NavigationItem[] = [
 	"Fade",
@@ -361,6 +385,11 @@ export const navigationItems: NavigationSection[] = [
 		items: generateComponentsItems.sort((a, b) =>
 			a.title.localeCompare(b.title)
 		),
+	},
+	{
+		title: "Charts",
+		searchIcon: "/search-icons/search-components.svg",
+		items: CHART_ITEMS.sort((a, b) => a.title.localeCompare(b.title)),
 	},
 	{
 		title: "Blocks",

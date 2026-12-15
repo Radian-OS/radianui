@@ -1,0 +1,202 @@
+---
+title: Bar Chart
+description: Build a React bar chart with Recharts. Try horizontal, grouped, and stacked examples for comparing category values.
+links:
+  github:
+    href: https://github.com/Radian-os/radianui/blob/main/apps/website/src/registry/ui/chart.tsx
+  externalReference:
+    - label: Recharts
+      href: https://recharts.github.io/
+      icon: npm.svg
+---
+
+<ComponentPreview path="bar-chart/bar-chart-preview" />
+
+---
+
+## Installation
+
+<InstallationTabs>
+    <InstallTabsList>
+        <InstallTabsTrigger value="cli">CLI</InstallTabsTrigger>
+        <InstallTabsTrigger value="manual">Manual</InstallTabsTrigger>
+    </InstallTabsList>
+    <InstallTabsContent value="cli">
+        ```bash
+        npx radianui@latest add chart
+        ```
+    </InstallTabsContent>
+    <InstallTabsContent value="manual" className="p-0">
+    <Steps>
+        <Step>Install the following dependencies:</Step>
+        ```bash
+        npm install recharts
+        ```
+        <Step>Copy and paste the following code into your project.</Step>
+        <ComponentSource src="styles/default/ui/chart.tsx" title="components/ui/chart.tsx" collapsible />
+
+        <Step>Update the import paths as per your project structure.</Step>
+    </Steps>
+    </InstallTabsContent>
+
+</InstallationTabs>
+
+---
+
+## Usage
+
+### Imports
+
+```tsx showLineNumbers title=" "
+import { Bar, BarChart, CartesianGrid } from "recharts"
+import {
+	type ChartConfig,
+	ChartContainer,
+	ChartLegend,
+	ChartLegendContent,
+	ChartStyle,
+	ChartTooltip,
+	ChartTooltipContent,
+} from "@/components/ui/chart"
+```
+
+### Code
+
+```tsx showLineNumbers title=" "
+<ChartContainer config={chartConfig}>
+	<BarChart accessibilityLayer data={chartData}>
+		<CartesianGrid vertical={false} />
+		<ChartTooltip content={<ChartTooltipContent />} />
+		<ChartLegend content={<ChartLegendContent />} />
+		<Bar />
+		<Bar />
+	</BarChart>
+</ChartContainer>
+```
+
+---
+
+## Examples
+
+### Horizontal Bar Chart
+
+<ComponentPreview path="bar-chart/bar-chart-horizontal" />
+
+### Bar Chart with Labels
+
+<ComponentPreview path="bar-chart/bar-chart-label" />
+
+### Multiple Bar Chart
+
+<ComponentPreview path="bar-chart/bar-chart-multiple" />
+
+### Negative Bar Chart
+
+<ComponentPreview path="bar-chart/bar-chart-negative" />
+
+### Stacked Bar Chart
+
+<ComponentPreview path="bar-chart/bar-chart-stacked" />
+
+### Bar Chart with Tabs
+
+<ComponentPreview path="bar-chart/bar-chart-tabs" />
+
+---
+
+<ComponentDocContent
+	name={"Bar Chart"}
+	description={
+		"A bar chart makes category differences easy to see. Use it to compare signups by channel, revenue by plan, or counts by region. A grouped bar chart puts series side by side, while a stacked bar chart shows how the series add up."
+	}
+	features={[
+		{
+			title: "Horizontal bar chart",
+			description: "Turn the bars sideways when category names need more room.",
+		},
+		{
+			title: "Grouped bars",
+			description:
+				"Put series side by side to compare their values within the same category.",
+		},
+		{
+			title: "Stacked bars",
+			description:
+				"Show the category total and the contribution of each series in a single bar.",
+		},
+		{
+			title: "Value labels",
+			description:
+				"Show values directly on the bars when readers need exact numbers at a glance.",
+		},
+		{
+			title: "Negative bars",
+			description:
+				"Use a visible zero baseline when the data includes gains and losses.",
+		},
+	]}
+	related={[
+		{
+			title: "Card",
+			description:
+				"Often used as a container to wrap charts, providing a clean boundary and space for titles or descriptions.",
+			href: "/docs/components/card",
+		},
+		{
+			title: "Badge",
+			description:
+				"Can be utilized near chart legends or headers to highlight specific data points or status.",
+			href: "/docs/components/badge",
+		},
+	]}
+	faqs={[
+		{
+			question: "How do I make a horizontal bar chart in React?",
+			answer:
+				"Use BarChart with a vertical layout, a numeric X-axis, and a categorical Y-axis. Bind the category names to the Y-axis and the values to Bar.",
+		},
+		{
+			question: "How do I choose between grouped and stacked bars?",
+			answer:
+				"Group the bars to compare individual series. Stack the bars when the total matters and all segments use the same unit.",
+		},
+		{
+			question: "How do I stack bars in Recharts?",
+			answer:
+				"Give each Bar its own dataKey and assign the same stackId to the bars that belong in one stack.",
+		},
+		{
+			question: "Should a bar chart start at zero?",
+			answer:
+				"Use a zero baseline when bar length represents magnitude. If the data includes negative values, show both sides of zero and label the scale.",
+		},
+	]}
+/>
+
+## API Reference
+
+This is a custom component built on top of [Recharts](https://recharts.github.io/).
+
+### ChartContainer
+
+A structural wrapper that provides styling context and configuration for the chart via CSS variables.
+
+### ChartTooltip
+
+A wrapper for integrating custom, themed tooltips seamlessly into your chart.
+
+### ChartTooltipContent
+
+The internal content component for tooltips, responsible for displaying and formatting hovered data points.
+
+### ChartLegend
+
+A wrapper for embedding a custom, themed legend into your chart.
+
+### ChartLegendContent
+
+The internal content component for legends, mapping data keys to their respective colors and labels.
+
+### ChartStyle
+
+An optional component used to define or inject specific global styles and CSS variables required by the chart configuration.
