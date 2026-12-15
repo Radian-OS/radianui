@@ -32,12 +32,12 @@ export default function DialogDestructive() {
 				<DialogHeader>
 					<div className="flex flex-col gap-3">
 						<DialogTitle>
-							<div className="bg-error-focus rounded-full p-2.5">
+							<div className="bg-error-focus w-fit rounded-full p-2.5">
 								<Trash2 className="text-error" />
 							</div>
 						</DialogTitle>
 						<div className="flex flex-col gap-1">
-							<DialogTitle closeButton={false}>Confirm deletion</DialogTitle>
+							<DialogTitle closeButton="hidden">Confirm deletion</DialogTitle>
 							<DialogDescription>
 								You are about to permanently delete this resource. Enter the
 								confirmation text below to proceed.

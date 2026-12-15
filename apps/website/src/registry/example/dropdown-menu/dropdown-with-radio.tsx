@@ -170,7 +170,10 @@ const DropdownWithRadioExample = () => {
 						tabIndex={0}
 					/>
 				</DropdownMenuLabel>
-				<RadioGroup value={quickSelect} onValueChange={handleQuickSelect}>
+				<RadioGroup
+					className="gap-0.5"
+					value={quickSelect}
+					onValueChange={handleQuickSelect}>
 					<DropdownMenuItem
 						onSelect={(event) => {
 							event.preventDefault()

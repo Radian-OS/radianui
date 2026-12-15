@@ -49,7 +49,9 @@ export default function FormPreview() {
 
 	return (
 		<Form {...form}>
-			<form onSubmit={form.handleSubmit(onSubmit)} className="w-80 space-y-6">
+			<form
+				onSubmit={form.handleSubmit(onSubmit)}
+				className="flex w-80 flex-col gap-5">
 				<FormField
 					control={form.control}
 					name="email"

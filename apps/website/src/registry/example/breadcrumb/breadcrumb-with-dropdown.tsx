@@ -31,7 +31,7 @@ function BreadcrumbWithDropdown() {
 				<BreadcrumbItem>
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
-							<Button color="neutral" variant="outline" size="lg">
+							<Button color="neutral" variant="outline">
 								Installation
 								<ChevronDown />
 							</Button>

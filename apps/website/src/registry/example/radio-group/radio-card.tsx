@@ -58,12 +58,10 @@ export default function RadioCard() {
 							</p>
 						</div>
 
-						{/* Radio */}
-						<RadioGroupItem
-							className="self-start"
-							value={view.value}
-							id={view.id}
-						/>
+						<div className="self-start py-0.5">
+							{/* Radio */}
+							<RadioGroupItem value={view.value} id={view.id} />
+						</div>
 					</Label>
 				)
 			})}

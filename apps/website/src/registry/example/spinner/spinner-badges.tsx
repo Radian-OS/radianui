@@ -24,10 +24,6 @@ export default function SpinnerBadge() {
 				<Spinner variant="activity" data-icon="inline-start" />
 				Syncing
 			</Badge>
-			<Badge variant="soft" color="primary">
-				<Spinner variant="activity" data-icon="inline-start" />
-				Loading
-			</Badge>
 		</div>
 	)
 }

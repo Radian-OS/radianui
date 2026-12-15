@@ -68,7 +68,7 @@ export default function InternationalPhone({
 							variant="outline"
 							role="combobox"
 							aria-expanded={open}
-							className="w-fit justify-between gap-2 rounded-r-none border-r-1">
+							className="w-fit justify-between gap-1 rounded-r-none border-r-1">
 							<FlagImage iso2={country.iso2} className="size-4" />
 							<ChevronDown className="size-4 opacity-50" />
 						</Button>
@@ -94,10 +94,10 @@ export default function InternationalPhone({
 																setCountry(parsed.iso2 as CountryIso2)
 																setOpen(false)
 															}}>
-															<div className="flex flex-1 items-center gap-2">
+															<div className="flex flex-1 items-center gap-1.5">
 																<FlagImage
 																	iso2={parsed.iso2}
-																	className="size-5"
+																	className="size-4"
 																/>
 																<span className="truncate">{parsed.name}</span>
 																<span className="text-fg-secondary ml-auto text-sm">
@@ -132,8 +132,8 @@ export default function InternationalPhone({
 														setCountry(parsed.iso2 as CountryIso2)
 														setOpen(false)
 													}}>
-													<div className="flex flex-1 items-center gap-2">
-														<FlagImage iso2={parsed.iso2} className="size-5" />
+													<div className="flex flex-1 items-center gap-1.5">
+														<FlagImage iso2={parsed.iso2} className="size-4" />
 														<span className="truncate">{parsed.name}</span>
 														<span className="text-fg-secondary ml-auto text-sm">
 															+{parsed.dialCode}

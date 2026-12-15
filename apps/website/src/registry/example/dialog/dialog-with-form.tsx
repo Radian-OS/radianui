@@ -82,7 +82,7 @@ export default function DialogWithForm() {
 					Edit Profile
 				</Button>
 			</DialogTrigger>
-			<DialogContent className="w-125 p-0">
+			<DialogContent className="w-125">
 				<DialogHeader>
 					<DialogTitle>Edit Profile</DialogTitle>
 				</DialogHeader>
@@ -145,19 +145,11 @@ export default function DialogWithForm() {
 
 								{/* Action buttons */}
 								<div className="flex gap-2">
-									<Button
-										type="button"
-										size="lg"
-										variant="outline"
-										color="neutral">
+									<Button type="button" variant="outline" color="neutral">
 										<Link className="size-3.5" />
 										Copy link
 									</Button>
-									<Button
-										type="button"
-										size="lg"
-										variant="outline"
-										color="neutral">
+									<Button type="button" variant="outline" color="neutral">
 										View profile
 									</Button>
 								</div>
@@ -234,7 +226,7 @@ export default function DialogWithForm() {
 							/>
 						</DialogBody>
 
-						<DialogFooter>
+						<DialogFooter className="mt-3">
 							<DialogClose asChild>
 								<Button type="button" color="neutral" variant="outline">
 									Cancel
