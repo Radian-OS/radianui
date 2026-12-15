@@ -13,8 +13,8 @@ const ToastColor = () => {
 				color="neutral"
 				onClick={() =>
 					toast.custom((t) => (
-						<div className="bg-elevation-level1 border-border flex w-[416px] items-center justify-between gap-2 rounded-lg border px-3 py-2.5">
-							<Box size={20} className="text-primary" />
+						<div className="bg-elevation-level1 border-border flex w-104 items-center justify-between gap-2 rounded-lg border px-3 py-2.5">
+							<Box size={20} className="text-fg" />
 							<div>
 								<p className="text-fg text-sm font-medium">Toast Title</p>
 								<p className="text-fg-secondary text-sm font-normal">
@@ -45,7 +45,7 @@ const ToastColor = () => {
 				color="neutral"
 				onClick={() =>
 					toast.custom((t) => (
-						<div className="bg-primary text-primary-fg flex w-[416px] items-center justify-between gap-2 rounded-lg px-3 py-2.5">
+						<div className="bg-primary text-primary-fg flex w-104 items-center justify-between gap-2 rounded-lg px-3 py-2.5">
 							<Box size={20} className="text-primary-fg" />
 							<div className="text-primary-fg">
 								<p className="text-sm font-medium">Toast Title</p>
@@ -77,8 +77,8 @@ const ToastColor = () => {
 				color="neutral"
 				onClick={() =>
 					toast.custom((t) => (
-						<div className="bg-black-inverse text-fg-inverse flex w-[416px] items-center justify-between gap-2 rounded-lg px-3 py-2.5">
-							<Box size={20} className="text-primary" />
+						<div className="bg-black-inverse text-fg-inverse flex w-104 items-center justify-between gap-2 rounded-lg px-3 py-2.5">
+							<Box size={20} className="text-fg-inverse" />
 							<div className="text-fg-inverse">
 								<p className="text-sm font-medium">Toast Title</p>
 								<p className="text-sm font-normal">

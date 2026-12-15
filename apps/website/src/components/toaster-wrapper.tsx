@@ -6,12 +6,12 @@ import { useToast } from "@/contexts/toast-context"
 
 export default function ToasterWrapper() {
 	const { theme = "system" } = useTheme()
-	const { position, isExpandable } = useToast()
+	const { position } = useToast()
 
 	return (
 		<Toaster
-			expand={isExpandable}
 			position={position}
+			richColors
 			theme={theme as ToasterProps["theme"]}
 		/>
 	)

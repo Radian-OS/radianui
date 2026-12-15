@@ -48,6 +48,8 @@ const DropdownWithCheckboxExample = () => {
 					Switch Workspace
 				</DropdownMenuLabel>
 				<DropdownMenuCheckboxItem
+					className="[&_[data-slot=avatar]]:size-8"
+
 					checked={isWorkspaceChecked("debcon")}
 					onCheckedChange={(checked) =>
 						setWorkspaceChecked("debcon", checked === true)
@@ -66,6 +68,8 @@ const DropdownWithCheckboxExample = () => {
 					</Badge>
 				</DropdownMenuCheckboxItem>
 				<DropdownMenuCheckboxItem
+					className="[&_[data-slot=avatar]]:size-8"
+
 					checked={isWorkspaceChecked("xavion")}
 					onCheckedChange={(checked) =>
 						setWorkspaceChecked("xavion", checked === true)
@@ -84,6 +88,8 @@ const DropdownWithCheckboxExample = () => {
 					</Badge>
 				</DropdownMenuCheckboxItem>
 				<DropdownMenuCheckboxItem
+					className="[&_[data-slot=avatar]]:size-8"
+
 					checked={isWorkspaceChecked("qubio")}
 					onCheckedChange={(checked) =>
 						setWorkspaceChecked("qubio", checked === true)
@@ -102,6 +108,7 @@ const DropdownWithCheckboxExample = () => {
 					</Badge>
 				</DropdownMenuCheckboxItem>
 				<DropdownMenuCheckboxItem
+					className="[&_[data-slot=avatar]]:size-8"
 					checked={isWorkspaceChecked("personal")}
 					onCheckedChange={(checked) =>
 						setWorkspaceChecked("personal", checked === true)

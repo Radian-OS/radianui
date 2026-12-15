@@ -1,11 +1,12 @@
-import React from "react"
+"use client"
+
+import React, { useState } from "react"
 import {
 	ChevronFirst,
 	ChevronLast,
 	ChevronLeft,
 	ChevronRight,
 } from "lucide-react"
-import Link from "next/link"
 import { IconButton } from "@/registry/ui/button"
 import {
 	Pagination,
@@ -14,7 +15,27 @@ import {
 	PaginationItem,
 } from "@/registry/ui/pagination"
 
+const TOTAL_PAGES = 8
+
+function getPages(currentPage: number): (number | "ellipsis")[] {
+	if (currentPage <= 3) return [1, 2, 3, "ellipsis", TOTAL_PAGES]
+	if (currentPage >= TOTAL_PAGES - 2)
+		return [1, "ellipsis", TOTAL_PAGES - 2, TOTAL_PAGES - 1, TOTAL_PAGES]
+	return [
+		1,
+		"ellipsis",
+		currentPage - 1,
+		currentPage,
+		currentPage + 1,
+		"ellipsis",
+		TOTAL_PAGES,
+	]
+}
+
 function PaginationExamplePreview() {
+	const [currentPage, setCurrentPage] = useState(2)
+	const pages = getPages(currentPage)
+
 	return (
 		<div className="flex items-center justify-center">
 			<Pagination>
@@ -24,11 +45,9 @@ function PaginationExamplePreview() {
 							aria-label="First Page"
 							color="neutral"
 							variant="ghost"
-							asChild
-							disabled>
-							<Link href="#">
-								<ChevronFirst className="text-fg-secondary rtl:rotate-180" />
-							</Link>
+							disabled={currentPage === 1}
+							onClick={() => setCurrentPage(1)}>
+							<ChevronFirst className="text-fg-secondary rtl:rotate-180" />
 						</IconButton>
 					</PaginationItem>
 					<PaginationItem>
@@ -36,61 +55,38 @@ function PaginationExamplePreview() {
 							aria-label="Previous Page"
 							color="neutral"
 							variant="ghost"
-							asChild
-							disabled>
-							<Link href="#">
-								<ChevronLeft className="text-fg-secondary rtl:rotate-180" />
-							</Link>
+							disabled={currentPage === 1}
+							onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}>
+							<ChevronLeft className="text-fg-secondary rtl:rotate-180" />
 						</IconButton>
 					</PaginationItem>
-					<PaginationItem>
-						<IconButton
-							aria-label="Page 1"
-							color="neutral"
-							variant="ghost"
-							asChild>
-							<Link href="#">1</Link>
-						</IconButton>
-					</PaginationItem>
-					<PaginationItem>
-						<IconButton
-							aria-label="Page 2"
-							color="neutral"
-							variant="outline"
-							asChild>
-							<Link href="#">2</Link>
-						</IconButton>
-					</PaginationItem>
-					<PaginationItem>
-						<IconButton
-							aria-label="Page 3"
-							color="neutral"
-							variant="ghost"
-							asChild>
-							<Link href="#">3</Link>
-						</IconButton>
-					</PaginationItem>
-					<PaginationItem>
-						<PaginationEllipsis />
-					</PaginationItem>
-					<PaginationItem>
-						<IconButton
-							aria-label="Page 8"
-							color="neutral"
-							variant="ghost"
-							asChild>
-							<Link href="#">8</Link>
-						</IconButton>
-					</PaginationItem>
+					{pages.map((page, index) => (
+						<PaginationItem
+							key={page === "ellipsis" ? `ellipsis-${index}` : page}>
+							{page === "ellipsis" ? (
+								<PaginationEllipsis />
+							) : (
+								<IconButton
+									aria-label={`Page ${page}`}
+									aria-current={currentPage === page ? "page" : undefined}
+									color="neutral"
+									variant={currentPage === page ? "outline" : "ghost"}
+									onClick={() => setCurrentPage(page)}>
+									{page}
+								</IconButton>
+							)}
+						</PaginationItem>
+					))}
 					<PaginationItem>
 						<IconButton
 							aria-label="Next Page"
 							color="neutral"
 							variant="ghost"
-							asChild>
-							<Link href="#">
-								<ChevronRight className="text-fg-secondary rtl:rotate-180" />
-							</Link>
+							disabled={currentPage === TOTAL_PAGES}
+							onClick={() =>
+								setCurrentPage((p) => Math.min(TOTAL_PAGES, p + 1))
+							}>
+							<ChevronRight className="text-fg-secondary rtl:rotate-180" />
 						</IconButton>
 					</PaginationItem>
 					<PaginationItem>
@@ -98,10 +94,9 @@ function PaginationExamplePreview() {
 							aria-label="Last Page"
 							color="neutral"
 							variant="ghost"
-							asChild>
-							<Link href="#">
-								<ChevronLast className="text-fg-secondary rtl:rotate-180" />
-							</Link>
+							disabled={currentPage === TOTAL_PAGES}
+							onClick={() => setCurrentPage(TOTAL_PAGES)}>
+							<ChevronLast className="text-fg-secondary rtl:rotate-180" />
 						</IconButton>
 					</PaginationItem>
 				</PaginationContent>

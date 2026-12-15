@@ -2,7 +2,7 @@ import { Skeleton } from "@/registry/ui/skeleton"
 
 export default function SkeletonSocialPost() {
 	return (
-		<div className="bg-bg border-soft w-100 rounded-xl border p-5">
+		<div className="bg-bg border-soft w-100 rounded-xl border p-4">
 			<div className="flex flex-col gap-4">
 				{/* Header: avatar + name/meta */}
 				<div className="flex items-center gap-3">

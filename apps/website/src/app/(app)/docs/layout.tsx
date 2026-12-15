@@ -1,6 +1,5 @@
 import React, { ReactNode } from "react"
 import Sidebar from "@/components/sidebar-app"
-import ToasterWrapper from "@/components/toaster-wrapper"
 
 interface Props {
 	children: ReactNode
@@ -10,8 +9,6 @@ interface Props {
 const DocsLayout = ({ children, aside }: Props) => {
 	return (
 		<div className="mx-auto flex w-full max-w-368 px-4 md:px-5">
-			<ToasterWrapper />
-
 			{/* Left Sidebar */}
 			<Sidebar />
 
