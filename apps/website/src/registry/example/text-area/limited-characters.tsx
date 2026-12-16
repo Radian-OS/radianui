@@ -15,6 +15,7 @@ export default function LimitedCharacters() {
 			<Label htmlFor={id}>Type a message</Label>
 			<TextArea
 				id={id}
+				className="max-h-72 min-h-16 resize-y"
 				value={value}
 				onChange={handleChange}
 				placeholder="Type your message here"

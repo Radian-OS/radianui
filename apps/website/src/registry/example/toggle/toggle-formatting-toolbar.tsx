@@ -6,27 +6,23 @@ import { Toggle } from "@/registry/ui/toggle"
 export default function ToggleFormattingToolbar() {
 	return (
 		<div className="border-border bg-bg flex items-center justify-center gap-1 rounded-lg border p-1">
-			<Toggle
-				variant="ghost"
-				className="p-1.5"
-				size="lg"
-				aria-label="Toggle bold">
+			<Toggle variant="ghost" className="p-2" aria-label="Toggle bold">
 				<BoldIcon className="text-fg-secondary" />
 			</Toggle>
 			<Toggle
 				defaultPressed
 				variant="ghost"
-				className="p-1.5"
-				size="lg"
+				className="p-2"
+
 				aria-label="Toggle italic">
 				<ItalicIcon className="text-fg-secondary" />
 			</Toggle>
 			<Toggle
-				className="p-1.5"
+				className="p-2"
 				variant="ghost"
-				size="lg"
+
 				aria-label="Toggle underline">
-				<UnderlineIcon className="text-fg-secondary !size-5" />
+				<UnderlineIcon className="text-fg-secondary size-5!" />
 			</Toggle>
 		</div>
 	)

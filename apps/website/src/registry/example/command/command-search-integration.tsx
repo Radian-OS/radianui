@@ -34,7 +34,7 @@ const INTEGRATIONS: Integration[] = [
 		name: "Airtable",
 		tagline: "Project management",
 		category: "Project Management",
-		logo: "/airtable.svg",
+		logo: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/productivity-work/icon/airtable.svg",
 		description:
 			"A flexible, all-in-one platform to build custom project management workflows, databases, and automated business applications.",
 		features: [
@@ -49,7 +49,7 @@ const INTEGRATIONS: Integration[] = [
 		name: "Asana",
 		tagline: "Task Management",
 		category: "Project Management",
-		logo: "/asana.svg",
+		logo: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/productivity-work/icon/asana.svg",
 		description:
 			"Manage your team's work, projects, and tasks in one place to stay on top of deadlines.",
 		features: [
@@ -64,7 +64,7 @@ const INTEGRATIONS: Integration[] = [
 		name: "Click Up",
 		tagline: "Work OS",
 		category: "Project Management",
-		logo: "/clickup.svg",
+		logo: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/productivity-work/icon/clickup.svg",
 		description:
 			"One app to replace them all — tasks, docs, goals, and chat in a single productivity platform.",
 		features: [
@@ -124,7 +124,7 @@ const INTEGRATIONS: Integration[] = [
 		name: "Discord",
 		tagline: "Community Chat",
 		category: "Communication",
-		logo: "/discord.svg",
+		logo: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/social-content/icon/discord.svg",
 		description:
 			"Voice, video, and text communication built for communities and teams of all sizes.",
 		features: [

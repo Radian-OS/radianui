@@ -9,6 +9,8 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@/registry/ui/dropdown-menu"
+import { Button } from "@/registry/ui/button"
+import Link from "next/link"
 
 const UserMenuDropdownExample = () => {
 	return (
@@ -45,9 +47,9 @@ const UserMenuDropdownExample = () => {
 							Your account has 2GB storage
 						</p>
 					</div>
-					<Badge variant="soft" color="primary">
-						Manage
-					</Badge>
+					<Button variant="link" color="primary">
+						<Link href="#link-button">Manage</Link>
+					</Button>
 				</div>
 				<DropdownMenuDivider />
 				<DropdownMenuItem className="px-2 py-1.5">

@@ -45,7 +45,7 @@ export default function SearchInput() {
 			<PopoverTrigger asChild>
 				<div className="w-full max-w-80">
 					<InputWrapper className="w-full">
-						<Search className="size-5" />
+						<Search />
 						<Input
 							placeholder="eg, Apple, Banana, Orange..."
 							value={query}

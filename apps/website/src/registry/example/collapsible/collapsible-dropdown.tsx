@@ -46,7 +46,7 @@ function NavItem({ item }: { item: (typeof NAV_ITEMS)[number] }) {
 	if (!item.children) {
 		return (
 			<div className="hover:bg-fill1-alpha group flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 transition-colors">
-				<Icon className="text-fg-secondary size-5 shrink-0" />
+				<Icon className="text-fg-secondary size-4 shrink-0" />
 				<span className="text-fg flex-1 text-sm">{item.label}</span>
 			</div>
 		)
@@ -56,12 +56,12 @@ function NavItem({ item }: { item: (typeof NAV_ITEMS)[number] }) {
 		<Collapsible open={open} onOpenChange={setOpen}>
 			<CollapsibleTrigger asChild>
 				<div className="hover:bg-fill1-alpha flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 transition-colors">
-					<Icon className="text-fg-secondary size-5 shrink-0" />
+					<Icon className="text-fg-secondary size-4 shrink-0" />
 					<span className="text-fg flex-1 text-sm">{item.label}</span>
 					{open ? (
-						<ChevronDown className="text-fg-tertiary size-5 shrink-0" />
+						<ChevronDown className="text-fg-tertiary size-4 shrink-0" />
 					) : (
-						<ChevronRight className="text-fg-tertiary size-5 shrink-0" />
+						<ChevronRight className="text-fg-tertiary size-4 shrink-0" />
 					)}
 				</div>
 			</CollapsibleTrigger>
@@ -74,7 +74,7 @@ function NavItem({ item }: { item: (typeof NAV_ITEMS)[number] }) {
 							<div
 								key={child.id}
 								className="hover:bg-fill1-alpha flex cursor-pointer items-center gap-3 rounded-lg py-1.5 pr-3 pl-11 transition-colors">
-								<ChildIcon className="text-fg-secondary size-5 shrink-0" />
+								<ChildIcon className="text-fg-secondary size-4 shrink-0" />
 								<span className="text-fg text-sm">{child.label}</span>
 							</div>
 						)

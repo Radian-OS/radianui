@@ -156,11 +156,7 @@ export default function DocumentUpload() {
 					{/* Remove all files button */}
 					{files.length > 1 && (
 						<div>
-							<Button
-								size="lg"
-								variant="outline"
-								color="neutral"
-								onClick={clearFiles}>
+							<Button variant="outline" color="neutral" onClick={clearFiles}>
 								Remove all files
 							</Button>
 						</div>

@@ -22,12 +22,7 @@ const BannerPrimaryExamples = () => {
 					Have questions or need help ?{" "}
 				</BannerDescription>
 				<div className="pl-1">
-					<Button
-						className="text-fg-secondary bg-white hover:bg-white"
-						color="neutral"
-						size="lg">
-						Talk to Sales
-					</Button>
+					<Button color="neutral">Talk to Sales</Button>
 				</div>
 			</Banner>
 

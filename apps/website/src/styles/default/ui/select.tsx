@@ -63,7 +63,7 @@ const selectTriggerVariants = cva(
 		variants: {
 			size: {
 				xs: "rounded-control-md h-7 gap-0.5 px-2 py-1.5 text-[13px]",
-				sm: "rounded-control-md h-8 gap-0.5 px-2 py-1.5 text-sm",
+				sm: "rounded-control-md h-8 gap-0.5 px-1.5 py-1.5 text-sm",
 				md: "rounded-control-lg h-9 gap-1 px-2.5 py-2 text-sm",
 				lg: "rounded-control-lg h-10 gap-1 px-3 py-2.5 text-sm",
 				xl: "rounded-control-lg h-11 gap-1 px-3 py-2.5 text-base",

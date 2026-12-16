@@ -2,7 +2,7 @@
 
 import React from "react"
 import { Check, ChevronRight, Plus } from "lucide-react"
-import { Avatar, AvatarImage } from "@/registry/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar"
 import { Button } from "@/registry/ui/button"
 import {
 	Command,
@@ -14,11 +14,26 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
 
 const DATA = [
-	{ icon: "/media/male-1.jpg", email: "alex@radian.com" },
-	{ icon: "/media/female-3.jpg", email: "maria@radian.com" },
-	{ icon: "/media/male-2.jpg", email: "david@radian.com" },
-	{ icon: "/media/male-3.jpg", email: "james@radian.com" },
-	{ icon: "/media/female-4.jpg", email: "sophia@radian.com" },
+	{
+		icon: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/1.png",
+		email: "alex@radian.com",
+	},
+	{
+		icon: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/2.png",
+		email: "maria@radian.com",
+	},
+	{
+		icon: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/3.png",
+		email: "david@radian.com",
+	},
+	{
+		icon: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/4.png",
+		email: "james@radian.com",
+	},
+	{
+		icon: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/5.png",
+		email: "sophia@radian.com",
+	},
 ]
 
 export default function ComboboxEmailInvite() {
@@ -48,8 +63,14 @@ export default function ComboboxEmailInvite() {
 								<CommandItem
 									key={d.email}
 									onSelect={() => toggleSelection(d.email)}>
-									<Avatar size="2xs">
-										<AvatarImage src={d.icon} />
+									<Avatar
+										size="2xs"
+										rounded="circle"
+										className="bg-info border-soft border">
+										<AvatarImage src={d.icon} alt={d.email} />
+										<AvatarFallback>
+											{d.email.charAt(0).toUpperCase()}
+										</AvatarFallback>
 									</Avatar>
 									{d.email}
 									{selectedValues.includes(d.email) && (
