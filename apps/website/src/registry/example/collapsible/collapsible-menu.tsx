@@ -174,8 +174,14 @@ export default function CollapsibleMenu() {
 	return (
 		<div className="border-soft bg-bg flex w-full max-w-67.5 flex-col rounded-xl border text-sm shadow-xs">
 			<header className="flex items-center gap-2 px-4 py-3">
-				<Avatar size="lg">
-					<AvatarImage src="/media/female-3.jpg" alt="Amelie Laurent" />
+				<Avatar
+					size="lg"
+					rounded="circle"
+					className="bg-info border-soft border">
+					<AvatarImage
+						src="https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/3.png"
+						alt="Amelie Laurent"
+					/>
 					<AvatarFallback>AL</AvatarFallback>
 					<AvatarStatus variant={"online"} className="right-0 bottom-0" />
 				</Avatar>

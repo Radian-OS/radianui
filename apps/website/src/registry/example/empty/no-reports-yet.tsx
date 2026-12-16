@@ -41,7 +41,7 @@ function EmptyMediaContent(props: SVGProps<SVGSVGElement>) {
 					y={0}
 					width={80}
 					height={80}>
-					<path d="M80 0H0V80H80V0Z" className="fill-bg" />
+					<path d="M80 0H0V80H80V0Z" className="fill-primary-focus" />
 				</mask>
 				<g mask="url(#mask0_2124_3822)">
 					<path

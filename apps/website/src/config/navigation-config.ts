@@ -139,6 +139,7 @@ export const COMPONENTS_DATA = [
 ]
 
 const NEW_COMPONENTS = new Set([
+	"Chart",
 	"Area Chart",
 	"Bar Chart",
 	"Donut Chart",
@@ -227,7 +228,6 @@ const MISCELLANEOUS_ITEMS: NavigationItem[] = [
 		description: "Accessible country flags for React",
 		url: "/docs/miscellaneous/flags",
 		icon: FlagIcon,
-		isNew: true,
 	},
 ]
 

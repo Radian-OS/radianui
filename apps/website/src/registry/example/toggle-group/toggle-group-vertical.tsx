@@ -7,7 +7,7 @@ export default function ToggleGroupVertical() {
 			<ToggleGroup
 				type="multiple"
 				orientation="vertical"
-				spacing={1}
+				spacing={2}
 				defaultValue={["wifi", "bluetooth"]}>
 				<ToggleGroupItem value="wifi" aria-label="Wi-Fi" className="w-full">
 					<Wifi className="text-fg-secondary" />

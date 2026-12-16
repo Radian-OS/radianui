@@ -9,22 +9,28 @@ const BadgeAvatarExample = () => {
 				className="rounded-full py-1 pr-2 pl-1"
 				variant="outline"
 				color="neutral">
-				<Avatar size="3xs">
+				<Avatar
+					size="3xs"
+					rounded="circle"
+					className="bg-info border-soft border">
 					<AvatarImage
-						src="https://randomuser.me/api/portraits/men/1.jpg"
-						alt="man1"
+						src="https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/1.png"
+						alt="Jean Marine"
 					/>
-					<AvatarFallback>S</AvatarFallback>
+					<AvatarFallback>JM</AvatarFallback>
 				</Avatar>
 				Jean Marine
 			</Badge>
 			<Badge className="rounded-full py-1 pr-2 pl-1" variant="soft">
-				<Avatar size="3xs">
+				<Avatar
+					size="3xs"
+					rounded="circle"
+					className="bg-info border-soft border">
 					<AvatarImage
-						src="https://randomuser.me/api/portraits/men/1.jpg"
-						alt="man2"
+						src="https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/2.png"
+						alt="Jean Marine"
 					/>
-					<AvatarFallback>S</AvatarFallback>
+					<AvatarFallback>JM</AvatarFallback>
 				</Avatar>
 				Jean Marine
 			</Badge>
@@ -32,12 +38,15 @@ const BadgeAvatarExample = () => {
 				className="rounded-full py-1 pr-2 pl-1"
 				variant="outline"
 				color="primary">
-				<Avatar size="3xs">
+				<Avatar
+					size="3xs"
+					rounded="circle"
+					className="bg-info border-soft border">
 					<AvatarImage
-						src="https://randomuser.me/api/portraits/men/1.jpg"
-						alt="man3"
+						src="https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/3.png"
+						alt="Jean Marine"
 					/>
-					<AvatarFallback>S</AvatarFallback>
+					<AvatarFallback>JM</AvatarFallback>
 				</Avatar>
 				Jean Marine
 			</Badge>
@@ -45,12 +54,15 @@ const BadgeAvatarExample = () => {
 				className="rounded-full py-1 pr-2 pl-1"
 				variant="strong"
 				color="primary">
-				<Avatar size="3xs">
+				<Avatar
+					size="3xs"
+					rounded="circle"
+					className="bg-info border-soft border">
 					<AvatarImage
-						src="https://randomuser.me/api/portraits/men/1.jpg"
-						alt="man4"
+						src="https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/4.png"
+						alt="Jean Marine"
 					/>
-					<AvatarFallback>S</AvatarFallback>
+					<AvatarFallback>JM</AvatarFallback>
 				</Avatar>
 				Jean Marine
 			</Badge>

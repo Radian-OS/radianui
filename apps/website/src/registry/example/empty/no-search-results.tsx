@@ -82,7 +82,7 @@ function EmptyMediaContent(props: SVGProps<SVGSVGElement>) {
 						width={119}
 						height={27}
 						rx={5.5}
-						className="stroke-fill3"
+						className="stroke-primary-focus"
 						shapeRendering="crispEdges"
 					/>
 					<rect
@@ -91,7 +91,7 @@ function EmptyMediaContent(props: SVGProps<SVGSVGElement>) {
 						width={15}
 						height={15}
 						rx={7.5}
-						className="fill-fill1-alpha stroke-fill3"
+						className="fill-primary-accent stroke-primary-focus"
 					/>
 					<rect
 						x={30}
@@ -125,7 +125,7 @@ function EmptyMediaContent(props: SVGProps<SVGSVGElement>) {
 						width={119}
 						height={27}
 						rx={5.5}
-						className="stroke-fill3"
+						className="stroke-primary-focus"
 						shapeRendering="crispEdges"
 					/>
 					<rect
@@ -134,7 +134,7 @@ function EmptyMediaContent(props: SVGProps<SVGSVGElement>) {
 						width={15}
 						height={15}
 						rx={7.5}
-						className="fill-fill1-alpha stroke-fill3"
+						className="fill-primary-accent stroke-primary-focus"
 					/>
 					<rect
 						x={30}

@@ -28,13 +28,15 @@ const BannerExample = () => {
 					</BannerDescription>
 				</BannerContent>
 				<section className="flex shrink-0 items-center justify-center gap-2 px-1 sm:gap-3">
-					<ButtonGroup className="hidden md:flex">
+					<ButtonGroup size="xs" className="hidden md:flex">
 						<Button>00h</Button>
 						<Button>00m</Button>
 						<Button>00s</Button>
 					</ButtonGroup>
-					<Button className="hidden sm:flex">Buy Now</Button>
-					<X className="size-4 cursor-pointer sm:size-5" />
+					<Button size="xs" className="hidden sm:flex">
+						Buy Now
+					</Button>
+					<X className="size-4 cursor-pointer" />
 				</section>
 			</Banner>
 		</div>

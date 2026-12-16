@@ -39,7 +39,7 @@ const rangeMeta: Record<
 const chartConfig = {
 	cashFlow: {
 		label: "Monthly revenue",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 } satisfies ChartConfig
 

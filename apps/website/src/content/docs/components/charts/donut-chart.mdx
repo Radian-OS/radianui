@@ -1,6 +1,6 @@
 ---
 title: Donut Chart
-description: A donut chart is a pie chart with a hollow center that you can use to display a summary value or label.
+description: Build a React donut chart with Recharts. Highlight a slice or use the center to display a total and label.
 links:
   github:
     href: https://github.com/Radian-os/radianui/blob/main/apps/website/src/registry/ui/chart.tsx
@@ -93,33 +93,33 @@ import {
 <ComponentDocContent
 	name={"Donut Chart"}
 	description={
-		"A donut chart displays data as a ring divided into slices making it useful for showing how individual categories contribute to a total. It is commonly used in dashboards for displaying budget allocation, device usage, market share, task completion, project status or customer segments. A key metric or summary value can also be displayed in the center of the chart for quick reference."
+		"A donut chart, also called a doughnut chart, uses a ring to show how categories contribute to one total. The center leaves room for a summary such as total deals or accounts. The previews show both an active slice and a center label."
 	}
 	features={[
 		{
-			title: "Composable Architecture",
+			title: "Donut ring",
 			description:
-				"Exports a suite of flexible wrappers: <ChartContainer>, <ChartTooltip>, <ChartLegend>, and more.",
+				"Set an inner radius on Pie to leave an opening for a summary.",
 		},
 		{
-			title: "Recharts Integration",
+			title: "Center text",
 			description:
-				"Built seamlessly on top of the powerful Recharts library, giving you full access to its native components and APIs.",
+				"Put a total and its unit or label in the hole so readers can understand the slices in context.",
 		},
 		{
-			title: "Theme Ready",
+			title: "Active slice",
 			description:
-				"Automatically adapts to light and dark modes by utilizing CSS variables for consistent theming across your application.",
+				"Highlight a segment when you want readers to follow one category around the ring.",
 		},
 		{
-			title: "Responsive",
+			title: "Slice colors",
 			description:
-				"Scales perfectly to fit any container size, ensuring your data visualizations look great on mobile and desktop.",
+				"Give each row a fill. Match the series colors in the tooltip or legend.",
 		},
 		{
-			title: "Customizable",
+			title: "Exact values on demand",
 			description:
-				"Define your own color palettes, labels, and styles through a simple configuration object passed to the <ChartContainer>.",
+				"Show a slice count in the tooltip when the ring itself only needs to convey a share.",
 		},
 	]}
 	related={[
@@ -135,27 +135,39 @@ import {
 				"Can be utilized near chart legends or headers to highlight specific data points or status.",
 			href: "/docs/components/badge",
 		},
+		{
+			title: "Tabs",
+			description:
+				"Switch between chart views, metrics, or time ranges within the same chart container.",
+			href: "/docs/components/tabs",
+		},
+		{
+			title: "Select",
+			description:
+				"Filter chart datasets by time period, category, or series from a compact dropdown.",
+			href: "/docs/components/select",
+		},
 	]}
 	faqs={[
 		{
-			question: "How do I change the chart colors?",
+			question: "How do I create a donut chart in Recharts?",
 			answer:
-				"Pass a custom config object to the <ChartContainer> with your desired theme colors mapped to CSS variables.",
+				"Use PieChart and Pie, then set innerRadius above zero. The difference between innerRadius and outerRadius determines the thickness of the ring.",
 		},
 		{
-			question: "Is the chart accessible?",
+			question: "How do I put a total in the center of a donut chart?",
 			answer:
-				"Yes, you can add the accessibilityLayer prop to your Recharts components to ensure screen readers can accurately interpret the data.",
+				"Use a custom Label on Pie. Calculate the total from the same rows you pass to the chart so the label stays in sync with the slices.",
 		},
 		{
-			question: "Can I use native Recharts components?",
+			question: "When should I use a donut chart instead of a pie chart?",
 			answer:
-				"Absolutely! You can import and use any native Recharts components (like <Line>, <Area>, or <Pie>) alongside our wrappers.",
+				"Choose a donut chart when you need space for a total or label in the center. Both charts work best with a few categories that form one whole.",
 		},
 		{
-			question: "How do I format the tooltip values?",
+			question: "How do I make small slices easier to identify?",
 			answer:
-				"You can pass a custom formatter function or use the built-in formatting options within the <ChartTooltipContent> component.",
+				"Use a labeled legend or show values in a tooltip. If several slices are similar, bars make their lengths easier to compare.",
 		},
 	]}
 />

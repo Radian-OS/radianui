@@ -62,11 +62,11 @@ const rangeData: Record<RangeKey, SleepPoint[]> = {
 const chartConfig = {
 	jake: {
 		label: "Jake R.",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 	anna: {
 		label: "Anna M.",
-		color: "var(--color-primary-border)",
+		color: "var(--color-chart-primary-border)",
 	},
 } satisfies ChartConfig
 

@@ -1,6 +1,6 @@
 ---
 title: Bar Chart
-description: A bar chart displays values as rectangular bars, making it simple to compare data across different categories side by side.
+description: Build a React bar chart with Recharts. Try horizontal, grouped, and stacked examples for comparing category values.
 links:
   github:
     href: https://github.com/Radian-os/radianui/blob/main/apps/website/src/registry/ui/chart.tsx
@@ -107,33 +107,32 @@ import {
 <ComponentDocContent
 	name={"Bar Chart"}
 	description={
-		" A bar chart represents data using vertical or horizontal bars where the length of each bar corresponds to it's value. It is commonly used to compare categories such as monthly sales, product performance, survey results, expenses, population sizes or the number of users across different regions."
+		"A bar chart makes category differences easy to see. Use it to compare signups by channel, revenue by plan, or counts by region. A grouped bar chart puts series side by side, while a stacked bar chart shows how the series add up."
 	}
 	features={[
 		{
-			title: "Composable Architecture",
-			description:
-				"Exports a suite of flexible wrappers: <ChartContainer>, <ChartTooltip>, <ChartLegend>, and more.",
+			title: "Horizontal bar chart",
+			description: "Turn the bars sideways when category names need more room.",
 		},
 		{
-			title: "Recharts Integration",
+			title: "Grouped bars",
 			description:
-				"Built seamlessly on top of the powerful Recharts library, giving you full access to its native components and APIs.",
+				"Put series side by side to compare their values within the same category.",
 		},
 		{
-			title: "Theme Ready",
+			title: "Stacked bars",
 			description:
-				"Automatically adapts to light and dark modes by utilizing CSS variables for consistent theming across your application.",
+				"Show the category total and the contribution of each series in a single bar.",
 		},
 		{
-			title: "Responsive",
+			title: "Value labels",
 			description:
-				"Scales perfectly to fit any container size, ensuring your data visualizations look great on mobile and desktop.",
+				"Show values directly on the bars when readers need exact numbers at a glance.",
 		},
 		{
-			title: "Customizable",
+			title: "Negative bars",
 			description:
-				"Define your own color palettes, labels, and styles through a simple configuration object passed to the <ChartContainer>.",
+				"Use a visible zero baseline when the data includes gains and losses.",
 		},
 	]}
 	related={[
@@ -149,27 +148,39 @@ import {
 				"Can be utilized near chart legends or headers to highlight specific data points or status.",
 			href: "/docs/components/badge",
 		},
+		{
+			title: "Tabs",
+			description:
+				"Switch between chart views, metrics, or time ranges within the same chart container.",
+			href: "/docs/components/tabs",
+		},
+		{
+			title: "Select",
+			description:
+				"Filter chart datasets by time period, category, or series from a compact dropdown.",
+			href: "/docs/components/select",
+		},
 	]}
 	faqs={[
 		{
-			question: "How do I change the chart colors?",
+			question: "How do I make a horizontal bar chart in React?",
 			answer:
-				"Pass a custom config object to the <ChartContainer> with your desired theme colors mapped to CSS variables.",
+				"Use BarChart with a vertical layout, a numeric X-axis, and a categorical Y-axis. Bind the category names to the Y-axis and the values to Bar.",
 		},
 		{
-			question: "Is the chart accessible?",
+			question: "How do I choose between grouped and stacked bars?",
 			answer:
-				"Yes, you can add the accessibilityLayer prop to your Recharts components to ensure screen readers can accurately interpret the data.",
+				"Group the bars to compare individual series. Stack the bars when the total matters and all segments use the same unit.",
 		},
 		{
-			question: "Can I use native Recharts components?",
+			question: "How do I stack bars in Recharts?",
 			answer:
-				"Absolutely! You can import and use any native Recharts components (like <Line>, <Area>, or <Pie>) alongside our wrappers.",
+				"Give each Bar its own dataKey and assign the same stackId to the bars that belong in one stack.",
 		},
 		{
-			question: "How do I format the tooltip values?",
+			question: "Should a bar chart start at zero?",
 			answer:
-				"You can pass a custom formatter function or use the built-in formatting options within the <ChartTooltipContent> component.",
+				"Use a zero baseline when bar length represents magnitude. If the data includes negative values, show both sides of zero and label the scale.",
 		},
 	]}
 />

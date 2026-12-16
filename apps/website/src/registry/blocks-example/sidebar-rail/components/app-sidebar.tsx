@@ -262,11 +262,12 @@ export function AppSidebar() {
 										<SidebarMenuItem key={item.label}>
 											<SidebarMenuButton
 												size="sm"
+												className="[&>svg]:size-4"
 												isActive={item.isActive}
 												tooltip={item.label}
 												asChild>
 												<a href={item.href}>
-													{item.icon && <item.icon className="size-5" />}
+													{item.icon && <item.icon className="size-4" />}
 													<span>{item.label}</span>
 													{item.badge && (
 														<SidebarMenuBadge
@@ -293,6 +294,7 @@ export function AppSidebar() {
 												className="group/trigger w-full"
 												asChild>
 												<SidebarMenuButton
+													className="[&>svg]:size-4"
 													onMouseEnter={() => openMenu(item.label)}
 													onMouseLeave={closeMenu}
 													onPointerDown={(e) => e.preventDefault()}>
@@ -312,7 +314,7 @@ export function AppSidebar() {
 												{item.subitems.map((subitem) => (
 													<DropdownMenuItem
 														key={subitem.label}
-														className="[&_svg]:size-5!"
+														className="[&_svg]:size-4!"
 														asChild>
 														<a href={subitem.href}>
 															<subitem.icon />
@@ -329,7 +331,9 @@ export function AppSidebar() {
 									<SidebarCollapsible key={item.label}>
 										<SidebarMenuItem>
 											<SidebarCollapsibleTrigger className="w-full" asChild>
-												<SidebarMenuButton tooltip={item.label}>
+												<SidebarMenuButton
+													className="[&>svg]:size-4"
+													tooltip={item.label}>
 													{item.icon && <item.icon />}
 													<span>{item.label}</span>
 													<ChevronDown className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-180" />
@@ -339,7 +343,9 @@ export function AppSidebar() {
 												<SidebarMenuSub>
 													{item.subitems.map((subitem) => (
 														<SidebarMenuSubItem key={subitem.label}>
-															<SidebarMenuButton asChild>
+															<SidebarMenuButton
+																className="[&>svg]:size-4"
+																asChild>
 																<a href={subitem.href}>
 																	<subitem.icon />
 																	{subitem.label}
@@ -400,7 +406,9 @@ export function AppSidebar() {
 
 									{section.items.map((item) => (
 										<SidebarMenuItem key={item.label}>
-											<SidebarMenuButton tooltip={item.label}>
+											<SidebarMenuButton
+												className="[&>svg]:size-4"
+												tooltip={item.label}>
 												{item.icon && <item.icon />}
 												<span>{item.label}</span>
 											</SidebarMenuButton>

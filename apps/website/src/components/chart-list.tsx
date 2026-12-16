@@ -21,49 +21,47 @@ const charts: ChartItem[] = [
 	{
 		name: "Area Chart",
 		description:
-			"Shows area below the line to highlight trends, growth or volume changes over time.",
+			"Show the magnitude of a trend over time with a filled line or stacked areas.",
 		link: "/docs/components/charts/area-chart",
 		thumbnail: <AreaChartThumbnail />,
 	},
 	{
 		name: "Bar Chart",
 		description:
-			"Compares values across categories to highlight differences, rankings or patterns.",
+			"Compare categories with horizontal, grouped, or stacked bars.",
 		link: "/docs/components/charts/bar-chart",
 		thumbnail: <BarChartThumbnail />,
 	},
 	{
 		name: "Donut Chart",
 		description:
-			"A pie chart with a hollow center that you can use to display a summary value or label.",
+			"Show each category's share with room for a total in the center.",
 		link: "/docs/components/charts/donut-chart",
 		thumbnail: <DonutChartThumbnail />,
 	},
 	{
 		name: "Line Chart",
 		description:
-			"Shows changes over time to highlight trends, growth, decline or fluctuations.",
+			"Track a time series or compare several trends on the same axis.",
 		link: "/docs/components/charts/line-chart",
 		thumbnail: <LineChartThumbnail />,
 	},
 	{
 		name: "Pie Chart",
-		description:
-			"Shows parts of a whole to compare proportions, percentages or category shares.",
+		description: "Show how a few categories add up to one total.",
 		link: "/docs/components/charts/pie-chart",
 		thumbnail: <PieChartThumbnail />,
 	},
 	{
 		name: "Radar Chart",
-		description:
-			"Compares multiple variables to highlight strength, weaknesses or performance.",
+		description: "Compare profiles across several metrics on a spider chart.",
 		link: "/docs/components/charts/radar-chart",
 		thumbnail: <RadarChartThumbnail />,
 	},
 	{
 		name: "Heatmap Chart",
 		description:
-			"Shows parts of a whole to compare proportions, percentages or category shares.",
+			"Find busy times in a day-by-hour grid or track daily activity on a contribution calendar.",
 		link: "/docs/components/charts/heatmap-chart",
 		thumbnail: <HeatmapChartThumbnail />,
 	},

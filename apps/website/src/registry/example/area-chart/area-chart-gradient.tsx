@@ -118,11 +118,11 @@ const chartData = rawData.map((item) => ({
 const chartConfig = {
 	recurring: {
 		label: "Subscriptions",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 	oneTime: {
 		label: "Services",
-		color: "var(--color-primary-border)",
+		color: "var(--color-chart-primary-border)",
 	},
 } satisfies ChartConfig
 

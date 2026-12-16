@@ -1,6 +1,6 @@
 ---
 title: Line Chart
-description: A line chart connects data points with a line to show how values change over time.
+description: Build a React line chart for time series data with Recharts. See examples with multiple lines, step changes, dots, and labels.
 links:
   github:
     href: https://github.com/Radian-os/radianui/blob/main/apps/website/src/registry/ui/chart.tsx
@@ -106,33 +106,33 @@ import {
 <ComponentDocContent
 	name={"Line Chart"}
 	description={
-		"A line chart draws a continuous line through data points to show how values change over a period of time. It is commonly used for monitoring stock prices, website visitors, revenue, temperature, sales, application performance or other time-based metrics. Line charts are especially useful for identifying trends, peaks, dips and comparing multiple data series over the same period."
+		"A line chart connects observations in order so readers can follow a time series, such as monthly cash flow. Add multiple lines when you need to compare trends over the same period, and use a tooltip to read their values together."
 	}
 	features={[
 		{
-			title: "Composable Architecture",
+			title: "Time series data",
 			description:
-				"Exports a suite of flexible wrappers: <ChartContainer>, <ChartTooltip>, <ChartLegend>, and more.",
+				"Sort the rows by date and use a shared time axis for each series.",
 		},
 		{
-			title: "Recharts Integration",
+			title: "Multiple lines",
 			description:
-				"Built seamlessly on top of the powerful Recharts library, giving you full access to its native components and APIs.",
+				"Add a Line for each metric, with a distinct data key and color.",
 		},
 		{
-			title: "Theme Ready",
+			title: "Linear and step lines",
 			description:
-				"Automatically adapts to light and dark modes by utilizing CSS variables for consistent theming across your application.",
+				"Connect points directly with a linear curve, or use steps for values that hold until the next update.",
 		},
 		{
-			title: "Responsive",
+			title: "Data point markers",
 			description:
-				"Scales perfectly to fit any container size, ensuring your data visualizations look great on mobile and desktop.",
+				"Use dots to show where observations were recorded. Hide them when a dense series is clearer as a line.",
 		},
 		{
-			title: "Customizable",
+			title: "Value labels",
 			description:
-				"Define your own color palettes, labels, and styles through a simple configuration object passed to the <ChartContainer>.",
+				"Place labels on individual points when the chart has room to keep them readable.",
 		},
 	]}
 	related={[
@@ -148,27 +148,39 @@ import {
 				"Can be utilized near chart legends or headers to highlight specific data points or status.",
 			href: "/docs/components/badge",
 		},
+		{
+			title: "Tabs",
+			description:
+				"Switch between chart views, metrics, or time ranges within the same chart container.",
+			href: "/docs/components/tabs",
+		},
+		{
+			title: "Select",
+			description:
+				"Filter chart datasets by time period, category, or series from a compact dropdown.",
+			href: "/docs/components/select",
+		},
 	]}
 	faqs={[
 		{
-			question: "How do I change the chart colors?",
+			question: "How do I add multiple lines to a React line chart?",
 			answer:
-				"Pass a custom config object to the <ChartContainer> with your desired theme colors mapped to CSS variables.",
+				"Pass one row per period to LineChart and give each Line a dataKey that points to a different numeric field.",
 		},
 		{
-			question: "Is the chart accessible?",
+			question: "How do I plot dates that are not evenly spaced?",
 			answer:
-				"Yes, you can add the accessibilityLayer prop to your Recharts components to ensure screen readers can accurately interpret the data.",
+				"Use numeric timestamps on a numeric X-axis and format the ticks as dates. A category axis gives each row the same spacing.",
 		},
 		{
-			question: "Can I use native Recharts components?",
+			question: "When should I choose a step line chart?",
 			answer:
-				"Absolutely! You can import and use any native Recharts components (like <Line>, <Area>, or <Pie>) alongside our wrappers.",
+				"Use a step line for settings, prices, or rates that stay fixed between recorded changes.",
 		},
 		{
-			question: "How do I format the tooltip values?",
+			question: "How should I display a missing data point?",
 			answer:
-				"You can pass a custom formatter function or use the built-in formatting options within the <ChartTooltipContent> component.",
+				"Leave a gap when you have no measurement. Connect the line across the gap only if the implied continuation makes sense for the metric.",
 		},
 	]}
 />

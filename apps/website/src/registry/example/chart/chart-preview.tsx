@@ -36,7 +36,7 @@ const rangeMeta: Record<RangeKey, { total: string; sliceCount: number }> = {
 const chartConfig = {
 	cashFlow: {
 		label: "Monthly revenue",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 } satisfies ChartConfig
 

@@ -60,7 +60,7 @@ const levelData: Record<LevelKey, StatPoint[]> = {
 const chartConfig = {
 	value: {
 		label: "Jordan R.",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 } satisfies ChartConfig
 

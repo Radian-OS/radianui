@@ -24,19 +24,19 @@ const paymentMethods = [
 		id: "mastercard",
 		name: "MasterCard",
 		description: "Primary card used for recurring payments.",
-		logo: "/mastercard.svg",
+		logo: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/finance-payments/icon/mastercard.svg",
 	},
 	{
 		id: "visa",
 		name: "Visa",
 		description: "Backup payment method for failed charges.",
-		logo: "/visa.svg",
+		logo: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/finance-payments/icon/visa.svg",
 	},
 	{
 		id: "paypal",
 		name: "PayPal",
 		description: "Available for one-time purchases and checkout.",
-		logo: "/paypal.svg",
+		logo: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@main/packages/brand-logos/src/dark/colored/finance-payments/icon/paypal.svg",
 	},
 ]
 

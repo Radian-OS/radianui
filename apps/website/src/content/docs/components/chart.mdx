@@ -1,6 +1,6 @@
 ---
 title: Chart
-description: A chart components that makes it easy to display your data visually with ready-to-use tooltips and legends.
+description: Build React charts with Recharts and Tailwind CSS. Browse seven chart types with live examples and source code for dashboards and reports.
 links:
   github:
     href: https://github.com/Radian-os/radianui/blob/main/apps/website/src/registry/ui/chart.tsx
@@ -32,8 +32,8 @@ links:
 		```bash
 		npm install recharts
 		```
-    	<Step>Copy and paste the following code into your project.</Step>
-    	<ComponentSource src="styles/default/ui/chart.tsx" title="components/ui/chart.tsx" collapsible />
+		<Step>Copy and paste the following code into your project.</Step>
+		<ComponentSource src="styles/default/ui/chart.tsx" title="components/ui/chart.tsx" collapsible />
 
     	<Step>Update the import paths as per your project structure.</Step>
     </Steps>
@@ -85,33 +85,33 @@ import {
 <ComponentDocContent
 	name={"Chart"}
 	description={
-		"A chart is a collection of ready-to-use chart wrappers built on top of Recharts. It helps to visualize data in formats such as bar, line, area, pie, radar or other chart types. Charts can be used across dashboards, analytics pages, reporting systems, finance applications, admin panels and other data-driven interfaces to help users understand trends, comparisons, distributions and key metrics more quickly."
+		"The Radian UI Chart component gives Recharts plots a shared layout, color scheme, tooltip, and legend. Use a bar chart for category comparisons, a line or area chart for time series, a pie or donut chart for shares, a radar chart for profiles, or a heatmap for activity patterns."
 	}
 	features={[
 		{
-			title: "Composable Architecture",
+			title: "Responsive chart container",
 			description:
-				"Exports a suite of flexible wrappers: <ChartContainer>, <ChartTooltip>, <ChartLegend>, and more.",
+				"Use ChartContainer to size the plot to a dashboard card. Give it an aspect ratio or an explicit height so it has room to draw.",
 		},
 		{
-			title: "Recharts Integration",
+			title: "Recharts components",
 			description:
-				"Built seamlessly on top of the powerful Recharts library, giving you full access to its native components and APIs.",
+				"Build the plot with Recharts primitives for axes, grids, bars, lines, and other marks.",
 		},
 		{
-			title: "Theme Ready",
+			title: "Light and dark themes",
 			description:
-				"Automatically adapts to light and dark modes by utilizing CSS variables for consistent theming across your application.",
+				"Set a theme-aware color token or define separate light and dark colors for a series.",
 		},
 		{
-			title: "Responsive",
+			title: "Tooltips and legends",
 			description:
-				"Scales perfectly to fit any container size, ensuring your data visualizations look great on mobile and desktop.",
+				"Keep the display label and color for a series in one ChartConfig entry. Tooltips and legends can read from the same config.",
 		},
 		{
-			title: "Customizable",
+			title: "React chart examples",
 			description:
-				"Define your own color palettes, labels, and styles through a simple configuration object passed to the <ChartContainer>.",
+				"Open the Code tab on any live example for the data, chart options, and rendering code used in the preview.",
 		},
 	]}
 	related={[
@@ -127,27 +127,40 @@ import {
 				"Can be utilized near chart legends or headers to highlight specific data points or status.",
 			href: "/docs/components/badge",
 		},
+		{
+			title: "Tabs",
+			description:
+				"Switch between chart views, metrics or time ranges within the same chart container.",
+			href: "/docs/components/tabs",
+		},
+		{
+			title: "Select",
+			description:
+				"Filter chart datasets by time period, category or series from a compact dropdown.",
+			href: "/docs/components/select",
+		},
 	]}
 	faqs={[
 		{
-			question: "How do I change the chart colors?",
+			question: "Which chart type should I use?",
 			answer:
-				"Pass a custom config object to the <ChartContainer> with your desired theme colors mapped to CSS variables.",
+				"Use bars to compare categories and a line to follow a metric over time. Use a pie or donut for a few shares of one total, a radar chart to compare profiles, or a heatmap to spot patterns across a grid.",
 		},
 		{
-			question: "Is the chart accessible?",
+			question: "How do I use custom colors with Recharts?",
 			answer:
-				"Yes, you can add the accessibilityLayer prop to your Recharts components to ensure screen readers can accurately interpret the data.",
+				"Add each series to ChartConfig and give it a color or a light and dark theme. Use the resulting CSS variable, such as --color-revenue, for a series fill or stroke.",
 		},
 		{
-			question: "Can I use native Recharts components?",
+			question:
+				"How do I make a chart easier to read with a keyboard or screen reader?",
 			answer:
-				"Absolutely! You can import and use any native Recharts components (like <Line>, <Area>, or <Pie>) alongside our wrappers.",
+				"Enable the Recharts accessibility layer on supported charts. Include a short text summary or a data table when readers need the values outside the plot.",
 		},
 		{
-			question: "How do I format the tooltip values?",
+			question: "How do I format numbers in a chart tooltip?",
 			answer:
-				"You can pass a custom formatter function or use the built-in formatting options within the <ChartTooltipContent> component.",
+				"Pass a formatter to ChartTooltipContent. Use it to display units, convert values to percentages, or format currency.",
 		},
 	]}
 />

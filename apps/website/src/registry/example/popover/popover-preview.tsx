@@ -40,7 +40,7 @@ export default function PopoverPreview() {
 					{profile.name}
 				</Button>
 			</PopoverTrigger>
-			<PopoverContent className="flex w-80 flex-col gap-4">
+			<PopoverContent className="flex w-85 flex-col gap-3 p-3">
 				<div className="flex items-start justify-between">
 					<Avatar size="xl">
 						<AvatarImage src={profile.avatar} />

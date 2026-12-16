@@ -1,6 +1,6 @@
 ---
 title: Area Chart
-description: An area chart shows the region below the line filled in to highlight trends, growth or volume changes over time.
+description: Build a React area chart with Recharts. Explore gradient fills, stacked areas, negative values, and a date range picker.
 links:
   github:
     href: https://github.com/Radian-os/radianui/blob/main/apps/website/src/registry/ui/chart.tsx
@@ -118,33 +118,33 @@ import {
 <ComponentDocContent
 	name={"Area Chart"}
 	description={
-		"An area chart makes it easy to see the volume and magnitude of values at a glance, especially as they change over time. It is commonly used for tracking website traffic, revenue growth, energy consumption, inventory levels or user activity, where the overall volume and cumulative change are important. It can also be used to compare multiple datasets by stacking them together."
+		"An area chart fills the space below a line to show how the size of a metric changes over time. The examples use cash flow and revenue to illustrate when to fill a single series, compare colored areas, or normalize a stack to show each series' share."
 	}
 	features={[
 		{
-			title: "Composable Architecture",
+			title: "Linear and step area charts",
 			description:
-				"Exports a suite of flexible wrappers: <ChartContainer>, <ChartTooltip>, <ChartLegend>, and more.",
+				"Use a linear curve to connect measurements with straight segments. Use a step curve when values stay constant between changes.",
 		},
 		{
-			title: "Recharts Integration",
+			title: "Gradient fill",
 			description:
-				"Built seamlessly on top of the powerful Recharts library, giving you full access to its native components and APIs.",
+				"Keep the trend line visible while fading the fill toward the baseline.",
 		},
 		{
-			title: "Theme Ready",
+			title: "100% stacked area chart",
 			description:
-				"Automatically adapts to light and dark modes by utilizing CSS variables for consistent theming across your application.",
+				"Use an expanded stack to compare how much each series contributes across periods.",
 		},
 		{
-			title: "Responsive",
+			title: "Positive and negative values",
 			description:
-				"Scales perfectly to fit any container size, ensuring your data visualizations look great on mobile and desktop.",
+				"Show the zero baseline so readers can see when a metric crosses it.",
 		},
 		{
-			title: "Customizable",
+			title: "Date range picker",
 			description:
-				"Define your own color palettes, labels, and styles through a simple configuration object passed to the <ChartContainer>.",
+				"Filter the source rows to the selected dates before passing them to the chart.",
 		},
 	]}
 	related={[
@@ -160,27 +160,39 @@ import {
 				"Can be utilized near chart legends or headers to highlight specific data points or status.",
 			href: "/docs/components/badge",
 		},
+		{
+			title: "Tabs",
+			description:
+				"Switch between chart views, metrics, or time ranges within the same chart container.",
+			href: "/docs/components/tabs",
+		},
+		{
+			title: "Select",
+			description:
+				"Filter chart datasets by time period, category, or series from a compact dropdown.",
+			href: "/docs/components/select",
+		},
 	]}
 	faqs={[
 		{
-			question: "How do I change the chart colors?",
+			question: "When should I use an area chart instead of a line chart?",
 			answer:
-				"Pass a custom config object to the <ChartContainer> with your desired theme colors mapped to CSS variables.",
+				"Use a filled area when the magnitude matters, such as daily traffic or monthly revenue. A line chart is easier to read when you need to distinguish multiple overlapping trends.",
 		},
 		{
-			question: "Is the chart accessible?",
+			question: "How do I make a stacked area chart in Recharts?",
 			answer:
-				"Yes, you can add the accessibilityLayer prop to your Recharts components to ensure screen readers can accurately interpret the data.",
+				"Assign the same stackId to each Area. The top edge shows the combined value, and each band shows an individual series.",
 		},
 		{
-			question: "Can I use native Recharts components?",
+			question: "When should I use a 100% stacked area chart?",
 			answer:
-				"Absolutely! You can import and use any native Recharts components (like <Line>, <Area>, or <Pie>) alongside our wrappers.",
+				"Use it to compare the mix over time. Set stackOffset to expand to normalize each period. Use an absolute stack if the size of the total also matters.",
 		},
 		{
-			question: "How do I format the tooltip values?",
+			question: "How can I show a shorter time period?",
 			answer:
-				"You can pass a custom formatter function or use the built-in formatting options within the <ChartTooltipContent> component.",
+				"Filter the data to the selected dates. Keep the same units and scale across ranges when readers need to compare them.",
 		},
 	]}
 />

@@ -21,7 +21,7 @@ const radioItemVariants = cva(
 	cn(
 		"cn-radio-item border-alpha data-[state=checked]:bg-primary focus-visible:ring-primary focus-visible:ring-offset-bg peer flex aspect-square items-center justify-center rounded-full border outline-hidden transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-none",
 		"aria-invalid:border-error-text aria-invalid:ring-error",
-		"[[data-invalid=true]_&]:border-error-text [[data-invalid=true]_&]:ring-error"
+		"in-data-[invalid=true]:border-error-text in-data-[invalid=true]:ring-error"
 	),
 	{
 		variants: {

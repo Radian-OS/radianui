@@ -20,8 +20,14 @@ export default function CardWithImageExample() {
 
 			{/* Content above gradients */}
 			<CardHeader className="relative z-[2] flex items-center justify-center gap-3 p-0">
-				<Avatar size="lg">
-					<AvatarImage src="/media/female-5.jpg" />
+				<Avatar
+					size="lg"
+					rounded="circle"
+					className="bg-info border-soft border">
+					<AvatarImage
+						src="https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/8.png"
+						alt="Anna Murreum"
+					/>
 					<AvatarFallback>AM</AvatarFallback>
 				</Avatar>
 				<div className="flex flex-1 flex-col gap-0.5">

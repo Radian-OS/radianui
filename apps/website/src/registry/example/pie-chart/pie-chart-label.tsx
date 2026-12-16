@@ -52,15 +52,15 @@ const chartConfig = {
 	},
 	timing: {
 		label: "Bad Timing",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 	competitor: {
 		label: "Went with Competitor",
-		color: "var(--color-primary-hover)",
+		color: "var(--color-chart-primary-hover)",
 	},
 	decision: {
 		label: "No Decision",
-		color: "var(--color-primary-border)",
+		color: "var(--color-chart-primary-border)",
 	},
 } satisfies ChartConfig
 

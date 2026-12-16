@@ -60,7 +60,7 @@ const dailyData = Array.from({ length: 90 }, (_, index) => {
 const chartConfig = {
 	revenue: {
 		label: "Daily revenue",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 } satisfies ChartConfig
 

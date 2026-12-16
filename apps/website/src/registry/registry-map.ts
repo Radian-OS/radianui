@@ -23,7 +23,6 @@ const groupLoaders = {
   "calendar": () => import("./example-loaders/calendar"),
   "card": () => import("./example-loaders/card"),
   "carousel": () => import("./example-loaders/carousel"),
-  "chart": () => import("./example-loaders/chart"),
   "checkbox": () => import("./example-loaders/checkbox"),
   "code-area": () => import("./example-loaders/code-area"),
   "collapsible": () => import("./example-loaders/collapsible"),
@@ -71,6 +70,7 @@ const groupLoaders = {
   "toggle": () => import("./example-loaders/toggle"),
   "toggle-group": () => import("./example-loaders/toggle-group"),
   "tooltip": () => import("./example-loaders/tooltip"),
+  "chart": () => import("./example-loaders/chart"),
 }
 
 const nameToGroup: Record<string, keyof typeof groupLoaders> = {
@@ -208,7 +208,6 @@ const nameToGroup: Record<string, keyof typeof groupLoaders> = {
   "carousel-scale": "carousel",
   "carousel-size": "carousel",
   "carousel-space": "carousel",
-  "chart-preview": "chart",
   "checkbox-card": "checkbox",
   "checkbox-checked": "checkbox",
   "checkbox-disabled": "checkbox",
@@ -513,6 +512,7 @@ const nameToGroup: Record<string, keyof typeof groupLoaders> = {
   "tooltip-with-icon-title": "tooltip",
   "tooltip-with-image": "tooltip",
   "tooltip-with-title-description": "tooltip",
+  "chart-preview": "chart",
 }
 
 export function getComponent(path: string) {
@@ -545,7 +545,6 @@ export const registryExampleGroups: RegistryExampleGroup[] = [
   { name: "calendar", examples: ["calendar-footer-preview", "calendar-preview", "calendar-scrollable-time", "calendar-time-input", "calendar-year-month-selector-example", "multiple-months-calendar-example", "quick-selection-preview", "time-picker-calendar-preview"] },
   { name: "card", examples: ["card-billing-example", "card-dashboard-example", "card-default-example", "card-fancy-example", "card-feature-example", "card-header-footer-example", "card-info-example", "card-signin-example", "card-with-image-example"] },
   { name: "carousel", examples: ["carousel-autoplay", "carousel-dotbutton", "carousel-loop", "carousel-orientation", "carousel-preview", "carousel-scale", "carousel-size", "carousel-space"] },
-  { name: "chart", examples: ["chart-preview"] },
   { name: "checkbox", examples: ["checkbox-card", "checkbox-checked", "checkbox-disabled", "checkbox-dropdown", "checkbox-form", "checkbox-group", "checkbox-preview", "checkbox-setup", "checkbox-size", "indeterminate-checkbox"] },
   { name: "code-area", examples: ["code-area-preview", "code-language-javascript-example", "code-language-python-example", "code-language-typescript-example", "code-theme-example", "code-with-copy-example", "code-with-tabs-preview"] },
   { name: "collapsible", examples: ["collapsible-accordion", "collapsible-billing-card", "collapsible-dropdown", "collapsible-list", "collapsible-menu", "collapsible-preview", "collapsible-radio", "collapsible-text"] },
@@ -593,5 +592,6 @@ export const registryExampleGroups: RegistryExampleGroup[] = [
   { name: "toggle", examples: ["toggle-disabled", "toggle-favorite", "toggle-formatting-toolbar", "toggle-heart", "toggle-notification", "toggle-preview", "toggle-sizes", "toggle-variants"] },
   { name: "toggle-group", examples: ["toggle-group-disabled", "toggle-group-ghost-variant", "toggle-group-outline-variant", "toggle-group-preview", "toggle-group-spacing", "toggle-group-vertical"] },
   { name: "tooltip", examples: ["tooltip-align", "tooltip-preview", "tooltip-side", "tooltip-theme", "tooltip-with-arrow", "tooltip-with-chart", "tooltip-with-icon-title", "tooltip-with-image", "tooltip-with-title-description"] },
+  { name: "chart", examples: ["chart-preview"] },
 ]
 
