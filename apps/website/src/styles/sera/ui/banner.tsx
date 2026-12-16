@@ -1,6 +1,6 @@
+import { X } from "lucide-react"
 import * as React from "react"
 import { type VariantProps, cva } from "class-variance-authority"
-import { X } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export type BannerProps = Omit<React.HTMLAttributes<HTMLDivElement>, "color"> &
@@ -26,7 +26,7 @@ const bannerVariants = cva(
 				warning: "",
 			},
 			variant: {
-				strong: "[&_[data-slot=banner-close]]:text-white",
+				strong: "[&_[data-slot=banner-close]]:text-[current]",
 				soft: "[&_[data-slot=banner-title]]:text-fg [&_[data-slot=banner-description]]:text-fg [&_[data-slot=banner-close]]:text-[current]",
 				outline:
 					"border-soft [&_[data-slot=banner-close]]:text-fg-secondary [&_[data-slot=banner-title]]:text-fg [&_[data-slot=banner-description]]:text-fg-secondary border border-t-0 border-r-0 border-l-0",
@@ -71,7 +71,7 @@ const bannerVariants = cva(
 			{
 				color: "primary",
 				variant: "strong",
-				className: "bg-primary text-white",
+				className: "bg-primary text-primary-fg",
 			},
 			{ color: "info", variant: "strong", className: "bg-info text-white" },
 			{
@@ -149,7 +149,7 @@ function Banner({
 					className={cn(
 						"group flex size-5 shrink-0 cursor-pointer items-center justify-center"
 					)}>
-					<X className="size-5 group-hover:opacity-60" />
+					<X className="size-4 group-hover:opacity-60" />
 				</button>
 			)}
 		</div>
@@ -197,7 +197,10 @@ function BannerIcon({ className, ...props }: BannerIconProps) {
 	return (
 		<div
 			data-slot="banner-icon"
-			className={cn("flex shrink-0 items-center justify-center", className)}
+			className={cn(
+				"flex shrink-0 items-center justify-center [&>svg]:size-4",
+				className
+			)}
 			{...props}
 		/>
 	)

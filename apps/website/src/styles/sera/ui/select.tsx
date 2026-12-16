@@ -1,10 +1,10 @@
 "use client"
 
+import { ChevronDown, ChevronUp, Check } from "lucide-react"
 import * as React from "react"
 import { type ReactNode, isValidElement } from "react"
 import * as SelectPrimitive from "@radix-ui/react-select"
 import { type VariantProps, cva } from "class-variance-authority"
-import { Check, ChevronDown, ChevronUp } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export type SelectContextType = {
@@ -58,12 +58,12 @@ export type SelectDividerProps = React.ComponentProps<
 const SelectContext = React.createContext<SelectContextType | null>(null)
 
 const selectTriggerVariants = cva(
-	`bg-bg border-border text-fg data-placeholder:text-fg-tertiary focus-visible:ring-primary-focus focus-visible:border-primary aria-invalid:border-error aria-invalid:ring-error [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:ring-error flex w-full items-center border shadow-xs shadow-black/5 transition-shadow outline-none focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1`,
+	`bg-bg border-border text-fg data-placeholder:text-fg-tertiary focus-visible:border-fg-tertiary focus-visible:ring-fg-tertiary/30 aria-invalid:border-error aria-invalid:ring-error [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:ring-error flex w-full items-center border shadow-xs shadow-black/5 transition-colors outline-none focus-visible:ring-3 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1`,
 	{
 		variants: {
 			size: {
-				xs: "h-7 gap-0.5 rounded-none px-3 py-1.5 text-[13px]",
-				sm: "h-8 gap-0.5 rounded-none px-3 py-1.5 text-sm",
+				xs: "h-7 gap-1 rounded-none px-3 py-1.5 text-[13px]",
+				sm: "h-8 gap-1 rounded-none px-3 py-1.5 text-sm",
 				md: "h-9 gap-1 rounded-none px-3.5 py-2 text-sm",
 				lg: "h-10 gap-1 rounded-none px-4 py-2.5 text-sm",
 				xl: "h-11 gap-1 rounded-none px-4 py-2.5 text-base",
@@ -119,7 +119,16 @@ function SelectTrigger({
 			{...props}>
 			{children}
 			<SelectPrimitive.Icon asChild>
-				<ChevronDown className="-me-0.5 ml-auto size-5 opacity-60" />
+				<ChevronDown
+					className={cn(
+						"-me-0.5 ml-auto shrink-0 opacity-60",
+						size === "xs"
+							? "size-3"
+							: size === "xl" || size === "2xl"
+								? "size-5"
+								: "size-4"
+					)}
+				/>
 			</SelectPrimitive.Icon>
 		</SelectPrimitive.Trigger>
 	)
@@ -227,7 +236,7 @@ function SelectItem({ className, children, ...props }: SelectItemProps) {
 							indicatorPosition === "left" ? "start-2" : "end-2"
 						)}>
 						<SelectPrimitive.ItemIndicator>
-							<Check className="text-fg-secondary size-5" />
+							<Check className="text-fg-secondary size-4" />
 						</SelectPrimitive.ItemIndicator>
 					</span>
 				))}

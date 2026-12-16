@@ -1,5 +1,5 @@
+import { Ellipsis } from "lucide-react"
 import * as React from "react"
-import { MoreHorizontal } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export type PaginationProps = React.ComponentProps<"nav">
@@ -24,7 +24,10 @@ function PaginationContent({ className, ...props }: PaginationContentProps) {
 	return (
 		<ul
 			data-slot="pagination-content"
-			className={cn("flex flex-row items-center gap-1", className)}
+			className={cn(
+				"flex flex-row items-center gap-1 [&_:is(button,a)>svg]:size-4",
+				className
+			)}
 			{...props}
 		/>
 	)
@@ -43,7 +46,7 @@ function PaginationEllipsis({ className, ...props }: PaginationEllipsisProps) {
 			aria-hidden
 			className={cn("flex h-9 w-9 items-center justify-center", className)}
 			{...props}>
-			<MoreHorizontal className="text-fg-secondarys h-4 w-4" />
+			<Ellipsis className="text-fg-secondary size-4" />
 			<span className="sr-only">More pages</span>
 		</span>
 	)

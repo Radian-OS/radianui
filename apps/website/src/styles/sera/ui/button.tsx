@@ -66,12 +66,12 @@ export const buttonVariants = cva(
 				"smooth-inverted": "",
 			},
 			size: {
-				xs: "rounded-none px-1 text-[13px] leading-4.5 [&>svg]:size-4",
-				sm: "rounded-none px-1 text-sm [&>svg]:size-4.5",
-				md: "rounded-none px-1 text-sm [&>svg]:size-5",
-				lg: "rounded-none px-1 text-sm [&>svg]:size-5",
-				xl: "rounded-none px-1 text-base [&>svg]:size-5",
-				"2xl": "rounded-none px-1 text-base [&>svg]:size-6",
+				xs: "h-7 gap-1.5 rounded-none px-2 py-1.5 text-[13px] leading-4.5 [&>svg]:size-4",
+				sm: "h-8 gap-1.5 rounded-none px-2 py-1.5 text-sm [&>svg]:size-4 [&>svg]:shrink-0",
+				md: "h-9 gap-2 rounded-none px-3 py-2 text-sm [&>svg]:size-4 [&>svg]:shrink-0",
+				lg: "h-10 gap-2 rounded-none px-3 py-2.5 text-sm [&>svg]:size-4 [&>svg]:shrink-0",
+				xl: "h-11 gap-2 rounded-none px-3 py-2.5 text-base [&>svg]:size-5",
+				"2xl": "h-12 gap-2 rounded-none px-4 py-3 text-base [&>svg]:size-6",
 			},
 			loading: {
 				true: "",
@@ -93,14 +93,6 @@ export const buttonVariants = cva(
 			loading: false,
 		},
 		compoundVariants: [
-			// Default size styles (for buttons with text)
-			{ size: "xs", className: "h-7 gap-1 px-2 py-1.5" },
-			{ size: "sm", className: "h-8 gap-1.5 px-2 py-1.5" },
-			{ size: "md", className: "h-9 gap-2 px-3 py-2" },
-			{ size: "lg", className: "h-10 gap-2 px-3 py-2.5" },
-			{ size: "xl", className: "h-11 gap-2 px-3 py-2.5" },
-			{ size: "2xl", className: "h-12 gap-2 px-4 py-3" },
-
 			// Strong variant + colors
 			{
 				variant: "strong",
@@ -466,9 +458,9 @@ const buttonSpinnerSizes: Record<string, number> = {
 
 function Button({
 	loading = false,
-	variant = "strong",
-	size = "md",
-	color = "primary",
+	variant,
+	size,
+	color,
 	className,
 	children,
 	disabled,
@@ -587,7 +579,7 @@ function ButtonGroup({
 ButtonGroup.displayName = "ButtonGroup"
 
 export const compactButtonVariants = cva(
-	"focus-visible:ring-offset-bg-bg box-border inline-flex w-fit items-center justify-center rounded-md whitespace-nowrap hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none",
+	"focus-visible:ring-offset-bg box-border inline-flex w-fit items-center justify-center rounded-md whitespace-nowrap hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none",
 	{
 		variants: {
 			variant: {
@@ -730,7 +722,7 @@ export const compactButtonVariants = cva(
 				variant: "outline",
 				color: "neutral",
 				className:
-					"bg-elevation-level1 text-fg-secondary border-border hover:bg-fill1-alpha focus-visible:ring-border border font-medium",
+					"bg-elevation-level1 text-fg-secondary border-border hover:bg-fill1-alpha focus-visible:ring-fg-secondary border font-medium",
 			},
 
 			// Ghost variant + colors
@@ -933,9 +925,9 @@ const compactButtonSpinnerSizes: Record<string, number> = {
 
 function CompactButton({
 	loading = false,
-	variant = "strong",
-	size = "md",
-	color = "primary",
+	variant,
+	size,
+	color,
 	className,
 	children,
 	disabled,
@@ -971,9 +963,9 @@ export const iconButtonSizeVariants = cva("", {
 	variants: {
 		size: {
 			xs: "size-7 rounded-none p-1.5 [&>svg]:size-4",
-			sm: "size-8 rounded-none p-1.75 [&>svg]:size-4.5",
-			md: "size-9 rounded-none p-2 [&>svg]:size-5",
-			lg: "size-10 rounded-none p-2.5 [&>svg]:size-5",
+			sm: "size-8 rounded-none p-2 [&>svg]:size-4 [&>svg]:shrink-0",
+			md: "size-9 rounded-none p-2.5 [&>svg]:size-4 [&>svg]:shrink-0",
+			lg: "size-10 rounded-none p-3 [&>svg]:size-4 [&>svg]:shrink-0",
 			xl: "size-11 rounded-none p-3 [&>svg]:size-5",
 			"2xl": "size-12 rounded-none p-3 [&>svg]:size-6",
 		},
@@ -981,6 +973,10 @@ export const iconButtonSizeVariants = cva("", {
 			outline: "",
 			default: "",
 		},
+	},
+	defaultVariants: {
+		size: "md",
+		variant: "default",
 	},
 	compoundVariants: [
 		// Adjusted padding for outline variant (accounting for border)
@@ -995,9 +991,9 @@ export const iconButtonSizeVariants = cva("", {
 
 function IconButton({
 	loading = false,
-	variant = "strong",
-	size = "md",
-	color = "primary",
+	variant,
+	size,
+	color,
 	className,
 	children,
 	disabled,

@@ -1,6 +1,6 @@
+import { ChevronRight, Ellipsis } from "lucide-react"
 import * as React from "react"
 import * as SlotPrimitive from "@radix-ui/react-slot"
-import { ChevronRight, MoreHorizontal } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export type BreadcrumbType = React.ComponentProps<"nav"> & {
@@ -98,7 +98,7 @@ function BreadcrumbEllipsis({ className, ...props }: BreadcrumbEllipsisType) {
 			aria-hidden="true"
 			className={cn("flex size-9 items-center justify-center", className)}
 			{...props}>
-			<MoreHorizontal className="size-4" />
+			<Ellipsis className="size-4" />
 			<span className="sr-only">More</span>
 		</span>
 	)

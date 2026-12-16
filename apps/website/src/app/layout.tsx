@@ -1,10 +1,10 @@
 import type { Metadata } from "next"
 import { Inter, Geist } from "next/font/google"
-import { Toaster } from "sonner"
 import AhrefsAnalytics from "@/components/ahrefs-analytics"
 import { PostHogProvider } from "@/components/posthog-provider"
 import { ReactQueryProvider } from "@/components/react-query-provider"
 import { ThemeProvider } from "@/components/theme-provider"
+import ToasterWrapper from "@/components/toaster-wrapper"
 import { websiteMetadata } from "@/config/website-metadata-config"
 import { ToastProvider } from "@/contexts/toast-context"
 import "@/css/globals.css"
@@ -86,6 +86,11 @@ export default async function RootLayout({
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<head>
+				<script
+					dangerouslySetInnerHTML={{
+						__html: `try{var c=localStorage.getItem("radian-primary-color");if(c&&c!=="neutral"){document.documentElement.setAttribute("data-color",c);}}catch(e){}`,
+					}}
+				/>
 				<AhrefsAnalytics />
 			</head>
 			<body
@@ -103,11 +108,11 @@ export default async function RootLayout({
 								enableSystem
 								disableTransitionOnChange>
 								{children}
+								<ToasterWrapper />
 							</ThemeProvider>
 						</ToastProvider>
 					</PostHogProvider>
 				</ReactQueryProvider>
-				<Toaster theme="system" richColors />
 			</body>
 		</html>
 	)

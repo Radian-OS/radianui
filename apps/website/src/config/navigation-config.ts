@@ -322,16 +322,16 @@ const CHART_ITEMS: NavigationItem[] = [
 }))
 
 // ===== Animations Section =====
-const ANIMATIONS_ITEMS: NavigationItem[] = [
-	"Fade",
-	"Infinite Scroll",
-	"Pointer",
-].map((title) => ({
-	title,
-	url: "#",
-	isComingSoon: true,
-	disabled: true,
-}))
+// const ANIMATIONS_ITEMS: NavigationItem[] = [
+// 	"Fade",
+// 	"Infinite Scroll",
+// 	"Pointer",
+// ].map((title) => ({
+// 	title,
+// 	url: "#",
+// 	isComingSoon: true,
+// 	disabled: true,
+// }))
 
 // ===== Fundamentals Items Mapping =====
 const FUNDAMENTALS_ITEMS: NavigationItem[] = FUNDAMENTALS_DATA.map((item) => ({

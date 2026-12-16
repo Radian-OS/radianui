@@ -1,11 +1,15 @@
 "use client"
 
 import { useEffect, useLayoutEffect, useMemo, useState } from "react"
-import { useThemerPreset } from "@/lib/themer-preset"
+import {
+	getThemerStyleClasses,
+	isShuffleAllShortcut,
+	useThemerPreset,
+} from "@/lib/themer-preset"
 import { buildRegistryConfig } from "@/registry/config"
-import { FONTS } from "@/registry/fonts"
+import { FONTS, type Font } from "@/registry/fonts"
 import { IconLibraryProvider } from "@/registry/icon/icon-library"
-import { RADIUS } from "@/registry/radius"
+import { ScrollArea, ScrollBar } from "@/styles/default/ui/scroll-area"
 
 const MANAGED_BODY_CLASS_PREFIXES = ["style-"] as const
 
@@ -27,69 +31,38 @@ const buildCssRule = (selector: string, cssVars?: Record<string, string>) => {
 }
 
 const buildStyleCssText = (cssVars: RegistryThemeCssVars) => {
-	const lightVars = buildCssRule(":root", {
+	const lightVars = buildCssRule(":root, :root[data-color], html[data-color]", {
 		...cssVars.light,
 		...cssVars.theme,
 	})
-	const darkVars = buildCssRule(".dark", cssVars.dark)
+	const darkVars = buildCssRule(
+		".dark, .dark[data-color], html.dark[data-color]",
+		cssVars.dark
+	)
 
 	return [lightVars, darkVars].join("\n")
 }
 
-const useFontLoader = (
-	font: (typeof FONTS)[number] | undefined,
-	cssVar: string
-) => {
+const useFontLoader = (font: Font | undefined, cssVar: string) => {
 	useEffect(() => {
 		if (!font) return
 
-		const link = document.createElement("link")
-		link.rel = "stylesheet"
-		link.href = font.font.googleFontsUrl
-		document.head.appendChild(link)
-
-		const fontFamily = font.font.family
-		document.documentElement.style.setProperty(cssVar, fontFamily)
-
-		return () => {
-			document.head.removeChild(link)
+		document.documentElement.style.setProperty(cssVar, font.font.family)
+		if (font.font.googleFontsUrl) {
+			const link = document.createElement("link")
+			link.rel = "stylesheet"
+			link.href = font.font.googleFontsUrl
+			document.head.appendChild(link)
+			return () => link.remove()
 		}
 	}, [font, cssVar])
 }
 
 const THEMER_STYLE_ID = "themer-style"
 
-const RADIUS_PRESETS = Object.fromEntries(
-	RADIUS.map((r) => [r.value, r.radius])
-)
-
-const buildRadiusCssText = (preset: string) => {
-	const radii = RADIUS_PRESETS[preset]
-	if (!radii) return ""
-
-	const declarations = Object.entries(radii)
-		.map(([key, value]) => `--${key}: ${value};`)
-		.join("\n")
-
-	return `:root {\n${declarations}\n}\n`
-}
-
-const buildThemerCssText = (
-	cssVars: RegistryThemeCssVars | undefined,
-	radius: string | undefined
-) => {
-	const parts: string[] = []
-
-	if (cssVars) {
-		parts.push(buildStyleCssText(cssVars))
-	}
-
-	if (radius) {
-		const radiusCss = buildRadiusCssText(radius)
-		if (radiusCss) parts.push(radiusCss)
-	}
-
-	return parts.join("\n")
+const buildThemerCssText = (cssVars: RegistryThemeCssVars | undefined) => {
+	if (!cssVars) return ""
+	return buildStyleCssText(cssVars)
 }
 
 function removeManagedBodyClasses(body: Element) {
@@ -122,54 +95,40 @@ export function PreviewClient({ children }: { children: React.ReactNode }) {
 			document.head.appendChild(style)
 		}
 
-		style.textContent = buildThemerCssText(config?.cssVars, params.radius)
+		style.textContent = buildThemerCssText(config?.cssVars)
 
 		removeManagedBodyClasses(document.body)
-		document.body.classList.add(`style-${params.style}`)
-		setIsReady(true)
-
-		return () => {
-			if (style && document.head.contains(style)) {
-				document.head.removeChild(style)
-			}
-		}
-	}, [config, params.radius, params.style])
+		document.body.classList.add(...getThemerStyleClasses(params))
+	}, [config, params])
 
 	useFontLoader(selectedHeadingFont, "--font-heading")
 	useFontLoader(selectedBodyFont, "--font-body")
 
 	useEffect(() => {
+		if (window.parent === window) {
+			setIsReady(true)
+		}
+
 		const handleMessage = (event: MessageEvent) => {
-			if (event.data.type === "primary-color-change") {
-				setParams({ primaryColor: event.data.primaryColor })
-			}
-			if (event.data.type === "base-color-change") {
-				setParams({ baseColor: event.data.baseColor })
-			}
-			if (event.data.type === "heading-font-change") {
-				setParams({ headingFont: event.data.headingFont })
-			}
-			if (event.data.type === "body-font-change") {
-				setParams({ bodyFont: event.data.bodyFont })
-			}
-			if (event.data.type === "radius-change") {
-				setParams({ radius: event.data.radius })
-			}
-			if (event.data.type === "template-change") {
-				setParams({ template: event.data.template })
-			}
-			if (event.data.type === "style-change") {
-				setParams({ style: event.data.style })
-			}
-			if (event.data.type === "icon-library-change") {
-				setParams({ iconLibrary: event.data.iconLibrary })
+			if (event.data?.type === "all-params-sync" && event.data.params) {
+				setParams(event.data.params)
+				setIsReady(true)
 			}
 		}
 
+		const handleKeyDown = (event: KeyboardEvent) => {
+			if (window.parent === window || !isShuffleAllShortcut(event)) return
+			event.preventDefault()
+			window.parent.postMessage({ type: "shortcut-shuffle-all" }, "*")
+		}
+
 		window.addEventListener("message", handleMessage)
+		window.addEventListener("keydown", handleKeyDown)
+		window.parent?.postMessage({ type: "preview-ready" }, "*")
 
 		return () => {
 			window.removeEventListener("message", handleMessage)
+			window.removeEventListener("keydown", handleKeyDown)
 		}
 	}, [setParams])
 
@@ -177,7 +136,10 @@ export function PreviewClient({ children }: { children: React.ReactNode }) {
 
 	return (
 		<IconLibraryProvider value={params.iconLibrary}>
-			{children}
+			<ScrollArea className="h-dvh w-full overflow-hidden" type="auto">
+				{children}
+				<ScrollBar orientation="horizontal" />
+			</ScrollArea>
 		</IconLibraryProvider>
 	)
 }

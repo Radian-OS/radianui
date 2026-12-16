@@ -1,9 +1,9 @@
 "use client"
 
+import { ChevronDown, Plus } from "lucide-react"
 import React from "react"
 import * as AccordionPrimitive from "@radix-ui/react-accordion"
 import { type VariantProps, cva } from "class-variance-authority"
-import { ChevronDownIcon, Plus } from "lucide-react"
 import { cn as classNames } from "@/lib/utils"
 
 // Defining the types for the accordion
@@ -67,7 +67,7 @@ const accordionItemVariants = cva("overflow-hidden", {
 })
 
 const accordionTriggerVariants = cva(
-	"text-fg flex flex-1 cursor-pointer items-center justify-between text-left leading-5 font-medium outline-hidden transition-all data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
+	"text-fg flex flex-1 cursor-pointer items-center justify-between gap-2.5 text-left leading-5 font-medium outline-hidden transition-all data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 [&_svg:not([class*=size-])]:size-4",
 	{
 		variants: {
 			variant: {
@@ -84,15 +84,15 @@ const accordionTriggerVariants = cva(
 		compoundVariants: [
 			{
 				variant: "open",
-				class: "px-0 py-3",
+				class: "px-0 py-2.5",
 			},
 			{
 				variant: ["box", "table"],
-				class: "p-3",
+				class: "p-2.5",
 			},
 			{
 				indicator: ["chevron", "plus-minus"],
-				class: "[&>.AccordionChevron]:size-5 [&>.AccordionPlus]:size-5",
+				class: "[&>.AccordionChevron]:size-4 [&>.AccordionPlus]:size-4",
 			},
 		],
 		defaultVariants: {
@@ -117,11 +117,11 @@ const accordionContentInnerVariants = cva("pt-0", {
 	compoundVariants: [
 		{
 			variant: "open",
-			class: "px-0 pb-3",
+			class: "px-0 pb-2.5",
 		},
 		{
 			variant: ["box", "table"],
-			class: "px-3 pb-3",
+			class: "px-2.5 pb-2.5",
 		},
 	],
 	defaultVariants: {
@@ -199,16 +199,10 @@ function AccordionTrigger({
 				{...props}>
 				{children}
 				{indicator === "chevron" && (
-					<ChevronDownIcon
-						className="AccordionChevron text-fg-tertiary shrink-0 transition-transform duration-200"
-						aria-hidden
-					/>
+					<ChevronDown className="AccordionChevron text-fg-tertiary shrink-0 transition-transform duration-200" />
 				)}
 				{indicator === "plus-minus" && (
-					<Plus
-						className="AccordionPlus text-fg-tertiary shrink-0 transition-transform duration-200"
-						aria-hidden
-					/>
+					<Plus className="AccordionPlus text-fg-tertiary shrink-0 transition-transform duration-200" />
 				)}
 			</AccordionPrimitive.Trigger>
 		</AccordionPrimitive.Header>

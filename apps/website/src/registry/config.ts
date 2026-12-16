@@ -1,21 +1,31 @@
 import z from "zod"
 import { BASE_COLORS } from "./base-colors"
+import { DENSITIES } from "./density"
 import { FONTS } from "./fonts"
 import { ICON_LIBRARIES, IconLibrary } from "./icon/icon-libraries"
 import { PRIMARY_COLORS } from "./primary-colors"
 import { RADIUS } from "./radius"
 import { STYLES } from "./styles"
 import { TEMPLATES } from "./templates"
+import { generateCustomColorShades } from "@/lib/shade-generator"
+import ntc from "ntcjs"
+import { buttonConfigSchema } from "./component-presets/button-presets"
+import { badgeConfigSchema } from "./component-presets/badge-presets"
+import { DEFAULT_THEME, THEMES } from "./themes"
 
 const fontValues = FONTS.map((font) => font.value)
 const radiusValues = RADIUS.map((radius) => radius.value)
 const styleValues = STYLES.map((style) => style.value)
+const densityValues = DENSITIES.map((density) => density.value)
 
 const cssValueSchema = z.union([z.string(), z.record(z.string(), z.string())])
 
 const ICON_DEPENDENCIES: Record<IconLibrary, string[]> = {
 	lucide: ["lucide-react"],
 	hugeicons: ["@hugeicons/react", "@hugeicons/core-free-icons"],
+	phosphor: ["@phosphor-icons/react"],
+	tabler: ["@tabler/icons-react"],
+	heroicons: ["@heroicons/react"],
 }
 
 export const registryConfigSchema = z.object({
@@ -33,6 +43,7 @@ export const registryConfigSchema = z.object({
 		template: z.enum(TEMPLATES),
 		useSrcDir: z.boolean().default(true),
 		style: z.enum(styleValues).default("default"),
+		defaultTheme: z.enum(THEMES).default(DEFAULT_THEME),
 	}),
 })
 
@@ -40,9 +51,8 @@ export type RegistryConfig = z.infer<typeof registryConfigSchema>
 
 export const themerConfigSchema = z.object({
 	name: z.string().optional(),
-	primaryColor: z
-		.enum(PRIMARY_COLORS.map((color) => color.value))
-		.default("violet-blue"),
+	// TODO: using a object might be better than string for primaryColor
+	primaryColor: z.string().default("violet-blue"),
 	baseColor: z.enum(BASE_COLORS.map((color) => color.value)).default("default"),
 	headingFont: z
 		.enum(fontValues, {
@@ -53,18 +63,35 @@ export const themerConfigSchema = z.object({
 		.enum(fontValues, { error: "Invalid font value" })
 		.default("inter"),
 	template: z.enum(TEMPLATES).default("next"),
-	radius: z
-		.enum(radiusValues, {
-			error: "Invalid radius value",
-		})
-		.default("medium"),
+	radius: z.string().default("default"),
+	controlRadius: z.string().default("default"),
 	style: z
 		.enum(styleValues, {
 			error: "Invalid style valiue",
 		})
 		.default("default"),
+	density: z.enum(densityValues).default("default"),
 	useSrcDir: z.boolean().default(true),
 	iconLibrary: z.enum(ICON_LIBRARIES).default("lucide"),
+	extraColorSchemes: z.array(z.string()).default([]),
+	componentOverrides: z
+		.array(
+			z.object({
+				selector: z.string(),
+				customColorId: z.string().optional(),
+				property: z.string(),
+				value: z.string().optional(),
+			})
+		)
+		.default([]),
+	defaultTheme: z.enum(THEMES).default(DEFAULT_THEME),
+	// Compnentwise customizations
+	components: z
+		.object({
+			Button: buttonConfigSchema.optional(),
+			Badge: badgeConfigSchema.optional(),
+		})
+		.default({}),
 })
 
 export type ThemerConfig = z.infer<typeof themerConfigSchema>
@@ -74,12 +101,18 @@ export const DEFAULT_CONFIG: ThemerConfig = {
 	headingFont: "geist",
 	bodyFont: "inter",
 	template: "next",
-	radius: "medium",
+	radius: "default",
+	controlRadius: "default",
 	style: "default",
+	density: "default",
 	name: "my-project",
 	useSrcDir: true,
 	iconLibrary: "lucide",
 	baseColor: "default",
+	defaultTheme: DEFAULT_THEME,
+	extraColorSchemes: [],
+	componentOverrides: [],
+	components: {},
 }
 
 export type Preset = ThemerConfig & {
@@ -97,11 +130,17 @@ export const PRESETS: Preset[] = [
 		headingFont: "geist",
 		bodyFont: "inter",
 		template: "next",
-		radius: "medium",
+		radius: "default",
+		controlRadius: "default",
 		style: "default",
+		density: "default",
 		useSrcDir: true,
 		iconLibrary: "lucide",
 		baseColor: "default",
+		defaultTheme: "system",
+		extraColorSchemes: [],
+		componentOverrides: [],
+		components: {},
 	},
 	{
 		name: "sera",
@@ -111,11 +150,17 @@ export const PRESETS: Preset[] = [
 		headingFont: "playfair-display",
 		bodyFont: "playfair-display",
 		template: "next",
-		radius: "none",
+		radius: "flat",
+		controlRadius: "flat",
 		style: "sera",
+		density: "default",
 		useSrcDir: true,
 		iconLibrary: "lucide",
 		baseColor: "default",
+		defaultTheme: "system",
+		extraColorSchemes: [],
+		componentOverrides: [],
+		components: {},
 	},
 ]
 
@@ -283,15 +328,103 @@ function normalizePrimaryColorVars(
 	return result
 }
 
+function resolveColorPrefix(colorValue: string, fallbackIndex: number): string {
+	const preset = PRIMARY_COLORS.find(
+		(c) =>
+			c.value === colorValue ||
+			c.cssVars.light["--color-primary"]?.toLowerCase() ===
+				colorValue.toLowerCase()
+	)
+	if (preset) {
+		return preset.value === "neutral" ? "black" : preset.value
+	}
+	if (colorValue.startsWith("#")) {
+		const name = ntc.name(colorValue)[1]
+		if (name) {
+			const slug = name
+				.toLowerCase()
+				.replace(/[^a-z0-9]+/g, "-")
+				.replace(/^-|-$/g, "")
+			if (slug) return slug
+		}
+	}
+	return `color-${fallbackIndex}`
+}
+
 export function buildRegistryConfig(config: ThemerConfig): RegistryConfig {
 	const primaryColor = config.primaryColor ?? DEFAULT_CONFIG.primaryColor
-	const colorEntry = PRIMARY_COLORS.find((c) => c.value === primaryColor)
-	const lightVars = normalizePrimaryColorVars(colorEntry?.cssVars.light)
-	const darkVars = normalizePrimaryColorVars(colorEntry?.cssVars.dark)
+
+	let lightVars: Record<string, string> = {}
+	let darkVars: Record<string, string> = {}
+
+	if (primaryColor.startsWith("#")) {
+		lightVars = normalizePrimaryColorVars(
+			generateCustomColorShades(primaryColor, "primary", "light")
+		)
+		darkVars = normalizePrimaryColorVars(
+			generateCustomColorShades(primaryColor, "primary", "dark")
+		)
+	} else {
+		const colorEntry = PRIMARY_COLORS.find((c) => c.value === primaryColor)
+		lightVars = normalizePrimaryColorVars(colorEntry?.cssVars.light)
+		darkVars = normalizePrimaryColorVars(colorEntry?.cssVars.dark)
+	}
 
 	const baseColorEntry = BASE_COLORS.find((c) => c.value === config.baseColor)
 	const baseLightVars = baseColorEntry?.cssVars.light
 	const baseDarkVars = baseColorEntry?.cssVars.dark
+
+	// Extra color schemes named on their color (e.g. orange, fuchsia, teal)
+	const extraLightVars: Record<string, string> = {}
+	const extraDarkVars: Record<string, string> = {}
+	const usedPrefixes = new Set<string>(["primary"])
+
+	for (const [i, colorValue] of (config.extraColorSchemes ?? []).entries()) {
+		let prefix = resolveColorPrefix(colorValue, i + 2)
+		if (usedPrefixes.has(prefix)) {
+			prefix = `${prefix}-${i + 2}`
+		}
+		usedPrefixes.add(prefix)
+
+		if (colorValue.startsWith("#")) {
+			Object.assign(
+				extraLightVars,
+				normalizePrimaryColorVars(
+					generateCustomColorShades(colorValue, prefix, "light")
+				)
+			)
+			Object.assign(
+				extraDarkVars,
+				normalizePrimaryColorVars(
+					generateCustomColorShades(colorValue, prefix, "dark")
+				)
+			)
+		} else {
+			const entry = PRIMARY_COLORS.find((c) => c.value === colorValue)
+			if (entry) {
+				// Re-key the preset vars from "primary" prefix to the target color prefix
+				const remap = (vars: Record<string, string>) =>
+					Object.fromEntries(
+						Object.entries(vars).map(([k, v]) => [
+							k.replace(/--color-primary/, `--color-${prefix}`),
+							v,
+						])
+					)
+				Object.assign(
+					extraLightVars,
+					normalizePrimaryColorVars(
+						remap(entry.cssVars.light as Record<string, string>)
+					)
+				)
+				Object.assign(
+					extraDarkVars,
+					normalizePrimaryColorVars(
+						remap(entry.cssVars.dark as Record<string, string>)
+					)
+				)
+			}
+		}
+	}
 
 	const theme: Record<string, string> = {}
 
@@ -303,11 +436,41 @@ export function buildRegistryConfig(config: ThemerConfig): RegistryConfig {
 
 	if (config.bodyFont) theme["--font-body"] = bodyFont?.font.family || ""
 
-	const radius = RADIUS.find((r) => r.value === config.radius)
-	if (radius) {
-		for (const [key, value] of Object.entries(radius.radius)) {
-			theme[`--${key}`] = value
-		}
+	const resolveRadius = (
+		val: string,
+		key: "radius-base" | "control-radius-base"
+	) => {
+		const preset = RADIUS.find((r) => r.value === val)
+		if (preset) return preset.radius[key]
+		return val.endsWith("px") || val.includes("calc") ? val : `${val}px`
+	}
+
+	if (config.radius)
+		theme["--radius-base"] = resolveRadius(config.radius, "radius-base")
+	if (config.controlRadius)
+		theme["--control-radius-base"] = resolveRadius(
+			config.controlRadius,
+			"control-radius-base"
+		)
+
+	// These radius variables should always be present
+	theme["--radius-control-md"] =
+		"round(down, calc(var(--control-radius-base) * 0.8), 1px)"
+	theme["--radius-control-lg"] = "var(--control-radius-base)"
+	theme["--radius-control-xl"] =
+		"round(down, calc(var(--control-radius-base) * 1.5), 1px)"
+	theme["--radius-xs"] = "round(down, calc(var(--radius-base) * 0.3), 1px)"
+	theme["--radius-sm"] = "round(down, calc(var(--radius-base) * 0.6), 1px)"
+	theme["--radius-md"] = "round(down, calc(var(--radius-base) * 0.8), 1px)"
+	theme["--radius-lg"] = "var(--radius-base)"
+	theme["--radius-xl"] = "round(down, calc(var(--radius-base) * 1.5), 1px)"
+	theme["--radius-2xl"] = "calc(var(--radius-base) * 2)"
+	theme["--radius-3xl"] = "calc(var(--radius-base) * 3)"
+	theme["--radius-4xl"] = "calc(var(--radius-base) * 4)"
+
+	const density = DENSITIES.find((d) => d.value === config.density)
+	if (density) {
+		theme["--spacing"] = density.density.spacing
 	}
 
 	const dependencies = [
@@ -317,7 +480,7 @@ export function buildRegistryConfig(config: ThemerConfig): RegistryConfig {
 		...ICON_DEPENDENCIES[config.iconLibrary],
 	]
 
-	const registryDependencies = ["button"]
+	const registryDependencies: string[] = []
 
 	const projectConfig = {
 		name: config.name ?? DEFAULT_CONFIG.name!,
@@ -326,11 +489,13 @@ export function buildRegistryConfig(config: ThemerConfig): RegistryConfig {
 				...BASE_THEME.light,
 				...(lightVars || {}),
 				...baseLightVars,
+				...extraLightVars,
 			},
 			dark: {
 				...BASE_THEME.dark,
 				...(darkVars || {}),
 				...baseDarkVars,
+				...extraDarkVars,
 			},
 			theme: {
 				...theme,
@@ -380,6 +545,7 @@ export function buildRegistryConfig(config: ThemerConfig): RegistryConfig {
 			template: config.template,
 			useSrcDir: config.useSrcDir,
 			style: config.style,
+			defaultTheme: config.defaultTheme,
 		},
 	}
 

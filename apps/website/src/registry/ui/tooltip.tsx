@@ -13,7 +13,7 @@ type TooltipContentProps = React.ComponentProps<
 	VariantProps<typeof tooltipContentVariants> & { withArrow?: boolean }
 
 const tooltipContentVariants = cva(
-	"animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 max-w-70 rounded-md px-2 py-1.5 text-[13px]/4 shadow-md shadow-black/5",
+	"animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 max-w-70 rounded-md px-2 py-1.5 text-[13px]/4 shadow-md shadow-black/5 [&_svg:not([class*=size-]):not([data-slot=tooltip-arrow])]:size-4",
 	{
 		variants: {
 			theme: {
@@ -38,8 +38,14 @@ function Tooltip({ children, ...props }: TooltipProps) {
 }
 Tooltip.displayName = TooltipPrimitive.Root.displayName
 
-function TooltipTrigger(props: TooltipTriggerProps) {
-	return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
+function TooltipTrigger({ className, ...props }: TooltipTriggerProps) {
+	return (
+		<TooltipPrimitive.Trigger
+			data-slot="tooltip-trigger"
+			className={cn("[&>svg:not([class*=size-])]:size-4", className)}
+			{...props}
+		/>
+	)
 }
 TooltipTrigger.displayName = TooltipPrimitive.Trigger.displayName
 

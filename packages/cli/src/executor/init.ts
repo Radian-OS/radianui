@@ -3,7 +3,7 @@ import path from "path"
 import prompts from "prompts"
 import { addComponentsToProject } from "@/commands/add"
 import { type InitConfig } from "@/config/initSchema"
-import { ICON_DEPENDENCIES } from "@/registry/constants"
+import { DEFAULT_THEME, ICON_DEPENDENCIES } from "@/registry/constants"
 import {
 	getTemplateForFramework,
 	resolveTemplate,
@@ -26,6 +26,7 @@ import { getRegistryComponents, resolveComponents } from "@/utils/registry"
 import { spinner } from "@/utils/spinner"
 import { updateCssWithTheme } from "@/utils/updaters/updateCss"
 import { updateCssWithPreset } from "@/utils/updaters/updateCssWithPreset"
+import { updateDefaultTheme } from "@/utils/updaters/updateDefaultTheme"
 
 /**
  * Executes init with a fully-resolved config.
@@ -45,7 +46,8 @@ export async function executeInitFromConfig(config: InitConfig) {
 			projectPath,
 			config.useSrcDir,
 			config.style,
-			config.iconLibrary
+			config.iconLibrary,
+			config.preset?.id
 		)
 	}
 
@@ -60,16 +62,16 @@ export async function executeInitFromConfig(config: InitConfig) {
 	configSpinner.succeed()
 
 	// ── Step 4: Install dependencies ──────────────────────────────────────
-	const dependencies = config.preset?.config.dependencies?.length
-		? config.preset.config.dependencies
+	const dependencies = config.preset?.dependencies?.length
+		? config.preset.dependencies
 		: [
-				"class-variance-authority",
-				"clsx",
-				"tailwind-merge",
-				"tw-animate-css",
-				"radix-ui",
-				...ICON_DEPENDENCIES[config.iconLibrary!],
-			]
+			"class-variance-authority",
+			"clsx",
+			"tailwind-merge",
+			"tw-animate-css",
+			"radix-ui",
+			...ICON_DEPENDENCIES[config.iconLibrary!],
+		]
 	await installDependencies(
 		projectPath,
 		dependencies,
@@ -148,6 +150,9 @@ async function scaffoldNewProject(config: InitConfig): Promise<string> {
 		}
 	}
 
+	const defaultTheme = config.preset?.config?.defaultTheme ?? DEFAULT_THEME
+	await updateDefaultTheme(projectPath, config.useSrcDir, defaultTheme)
+
 	return projectPath
 }
 
@@ -209,11 +214,20 @@ async function installComponents(config: InitConfig, projectPath: string) {
 			// with preset's registryDependencies, prompt user to update
 			await updateExistingComponents(config, projectPath, addOpts, projectInfo)
 		} else {
-			// New project with preset: install all UI components
-			const allComponents = (await getRegistryComponents(rawConfig)).filter(
+			const allRegistry = (await getRegistryComponents(rawConfig)).filter(
 				(c) => c.type === "ui"
 			)
-			await addComponentsToProject(allComponents, addOpts, projectInfo)
+			const uiNames = allRegistry.filter((c) => c.type === 'ui').map((c) => c.name)
+
+			const presetDeps = config.preset.registryDependencies ?? []
+
+			let finalComponents = await resolveComponents(
+				allRegistry,
+				[...presetDeps, ...uiNames],
+				new Set(),
+				config.preset?.id
+			)
+			await addComponentsToProject(finalComponents, addOpts, projectInfo)
 		}
 	} else {
 		// No preset: install button and badge as starters
@@ -247,16 +261,24 @@ async function updateExistingComponents(
 		}
 	}
 
-	const presetDeps = config.preset?.config.registryDependencies ?? []
+	const presetDeps = config.preset?.registryDependencies ?? []
 	const allComponentNames = [...new Set([...existingComponents, ...presetDeps])]
 
 	if (allComponentNames.length === 0) return
+
+	const displayNames = allComponentNames.map((name) => {
+		if (/^https?:\/\//i.test(name)) {
+			const filename = name.split("/").pop()?.replace(/\.json$/, "")
+			return filename ? `${filename} (custom)` : name
+		}
+		return name
+	})
 
 	const { updateComponents } = await prompts(
 		{
 			type: "confirm",
 			name: "updateComponents",
-			message: `Update ${txt.bold(String(allComponentNames.length))} UI components (${allComponentNames.join(", ")})?`,
+			message: `Update ${txt.bold(String(allComponentNames.length))} UI components (${displayNames.join(", ")})?`,
 			initial: true,
 		},
 		{ onCancel: () => handlePromptCancel() }
@@ -268,7 +290,9 @@ async function updateExistingComponents(
 	const allRegistry = await getRegistryComponents(rawConfig)
 	const resolvedComponents = await resolveComponents(
 		allRegistry,
-		allComponentNames
+		allComponentNames,
+		new Set(),
+		config.preset?.id
 	)
 	await addComponentsToProject(resolvedComponents, addOpts, projectInfo)
 }

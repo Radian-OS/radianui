@@ -1,10 +1,10 @@
 "use client"
 
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import * as React from "react"
 import useEmblaCarousel, {
 	type UseEmblaCarouselType,
 } from "embla-carousel-react"
-import { ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { IconButton } from "@/styles/default/ui/button"
 
@@ -196,7 +196,7 @@ function CarouselPrevious({
 			onClick={scrollPrev}
 			aria-label="Previous Button"
 			{...props}>
-			{children ?? <ChevronLeft />}
+			{children ?? <ChevronLeft className="rtl:rotate-180" />}
 			<span className="sr-only">Previous slide</span>
 		</IconButton>
 	)
@@ -231,7 +231,8 @@ function CarouselNext({
 			disabled={!canScrollNext}
 			onClick={scrollNext}
 			{...props}>
-			{children ?? <ChevronRight />} <span className="sr-only">Next slide</span>
+			{children ?? <ChevronRight className="rtl:rotate-180" />}{" "}
+			<span className="sr-only">Next slide</span>
 		</IconButton>
 	)
 }

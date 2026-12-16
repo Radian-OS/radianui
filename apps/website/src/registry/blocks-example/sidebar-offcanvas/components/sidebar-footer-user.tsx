@@ -34,7 +34,7 @@ export function SidebarFooterUser() {
 			<SidebarMenuItem>
 				<DropdownMenu>
 					<DropdownMenuTrigger asChild>
-						<SidebarMenuButton size="lg">
+						<SidebarMenuButton size="lg" className="[&>svg]:size-4">
 							<Avatar size="sm">
 								<AvatarImage src="/media/male-3.jpg" />
 								<AvatarFallback>JS</AvatarFallback>
