@@ -8,7 +8,7 @@ import {
 	LogOut,
 	Sparkles,
 } from "lucide-react"
-import { Avatar, AvatarFallback, AvatarImage } from "@/styles/default/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -18,13 +18,13 @@ import {
 	DropdownMenuLabel,
 	DropdownMenuShortcut,
 	DropdownMenuTrigger,
-} from "@/styles/default/ui/dropdown-menu"
+} from "@/registry/ui/dropdown-menu"
 import {
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
 	useSidebar,
-} from "@/styles/default/ui/sidebar"
+} from "@/registry/ui/sidebar"
 
 export function SidebarFooterUser() {
 	const { isMobile } = useSidebar()

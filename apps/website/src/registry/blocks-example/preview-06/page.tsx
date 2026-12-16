@@ -47,18 +47,14 @@ import {
 	CardDescription,
 	CardContent,
 	CardFooter,
-} from "@/styles/default/ui/card"
+} from "@/registry/ui/card"
 import {
 	Avatar,
 	AvatarFallback,
 	AvatarImage,
 	AvatarIndicator,
-} from "@/styles/default/ui/avatar"
-import {
-	Banner,
-	BannerDescription,
-	BannerIcon,
-} from "@/styles/default/ui/banner"
+} from "@/registry/ui/avatar"
+import { Banner, BannerDescription, BannerIcon } from "@/registry/ui/banner"
 import {
 	NavigationMenu,
 	NavigationMenuList,
@@ -67,35 +63,26 @@ import {
 	NavigationMenuTrigger,
 	NavigationMenuContent,
 } from "@/registry/ui/navigation-menu"
-import {
-	Tabs,
-	TabsList,
-	TabsTrigger,
-	TabsContent,
-} from "@/styles/default/ui/tabs"
-import { Input, InputWrapper } from "@/styles/default/ui/input"
-import { TextArea } from "@/styles/default/ui/text-area"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/registry/ui/tabs"
+import { Input, InputWrapper } from "@/registry/ui/input"
+import { TextArea } from "@/registry/ui/text-area"
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@/styles/default/ui/select"
-import { Slider } from "@/styles/default/ui/slider"
-import { Switch } from "@/styles/default/ui/switch"
-import { Progress } from "@/styles/default/ui/progress"
+} from "@/registry/ui/select"
+import { Slider } from "@/registry/ui/slider"
+import { Switch } from "@/registry/ui/switch"
+import { Progress } from "@/registry/ui/progress"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "@/styles/default/ui/dropdown-menu"
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from "@/styles/default/ui/tooltip"
+} from "@/registry/ui/dropdown-menu"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
 
 interface AgentItem {
 	id: string

@@ -23,9 +23,9 @@ const checkboxVariants = cva(
 	{
 		variants: {
 			size: {
-				sm: "size-4 rounded-sm [&_svg]:size-3.5",
-				md: "size-5 rounded-md [&_svg]:size-4",
-				lg: "size-6 rounded-md [&_svg]:size-4.5",
+				sm: "cn-checkbox-sm size-4 rounded-sm [&_svg]:size-3.5",
+				md: "cn-checkbox-md size-5 rounded-md [&_svg]:size-4",
+				lg: "cn-checkbox-lg size-6 rounded-md [&_svg]:size-4.5",
 			},
 		},
 		defaultVariants: {

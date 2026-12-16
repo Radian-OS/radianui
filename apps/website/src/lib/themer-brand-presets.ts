@@ -1,9 +1,11 @@
 import { useTheme } from "next-themes"
 import { useThemerPreset } from "@/lib/themer-preset"
-import type { ThemerConfig } from "@/registry/config"
+import { type ThemerConfig } from "@/registry/config"
+import { DEFAULT_THEME } from "@/registry/themes"
 
 type Fundamentals = Pick<
 	ThemerConfig,
+	| "style"
 	| "primaryColor"
 	| "extraColorSchemes"
 	| "baseColor"
@@ -17,6 +19,7 @@ type Fundamentals = Pick<
 >
 
 const defaults: Fundamentals = {
+	style: "default",
 	primaryColor: "violet-blue",
 	extraColorSchemes: [],
 	baseColor: "default",
@@ -30,9 +33,13 @@ const defaults: Fundamentals = {
 }
 
 const presets = {
-	radian: defaults,
+	radian: {
+		...defaults,
+		defaultTheme: DEFAULT_THEME,
+	},
 	google: {
 		...defaults,
+		style: "material",
 		primaryColor: "#0059D8",
 		extraColorSchemes: ["#DB4537", "#FBBD05", "#0B9D58"],
 		baseColor: "google-neutral",
@@ -181,6 +188,15 @@ const presets = {
 		density: "relaxed",
 		iconLibrary: "hugeicons",
 	},
+	sera: {
+		...defaults,
+		style: "sera",
+		headingFont: "playfair-display",
+		bodyFont: "playfair-display",
+		radius: "flat",
+		controlRadius: "flat",
+		defaultTheme: "system",
+	},
 } satisfies Record<string, Partial<Fundamentals>>
 
 type BrandPreset = keyof typeof presets
@@ -193,6 +209,13 @@ export function getActiveThemerBrandPreset(
 	params: ThemerConfig,
 	requireBaseColor = false
 ) {
+	if (
+		params.componentOverrides.length > 0 ||
+		Object.values(params.components ?? {}).some(Boolean)
+	) {
+		return undefined
+	}
+
 	return Object.entries<Partial<Fundamentals>>(presets).find(
 		([, preset]) =>
 			(!requireBaseColor || preset.baseColor !== undefined) &&
@@ -229,7 +252,7 @@ export function useThemerBrandPresets() {
 		applyBrand: (id: string) => {
 			if (!isThemerBrandPreset(id)) return
 			const preset = presets[id]
-			setParams(preset)
+			setParams({ style: "default", ...preset })
 			if ("defaultTheme" in preset) setTheme(preset.defaultTheme)
 		},
 	}

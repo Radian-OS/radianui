@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 import { useThemerPreset } from "@/lib/themer-preset"
 import { buildRegistryConfig } from "@/registry/config"
 import { TEMPLATES, type Template } from "@/registry/templates"
-import { Button } from "@/styles/default/ui/button"
+import { Button } from "@/registry/ui/button"
 import {
 	Dialog,
 	DialogContent,
@@ -16,11 +16,11 @@ import {
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
-} from "@/styles/default/ui/dialog"
-import { Input } from "@/styles/default/ui/input"
-import { Label } from "@/styles/default/ui/label"
-import { Switch } from "@/styles/default/ui/switch"
-import { Tabs, TabsList, TabsTrigger } from "@/styles/default/ui/tabs"
+} from "@/registry/ui/dialog"
+import { Input } from "@/registry/ui/input"
+import { Label } from "@/registry/ui/label"
+import { Switch } from "@/registry/ui/switch"
+import { Tabs, TabsList, TabsTrigger } from "@/registry/ui/tabs"
 import { createProjectAction } from "@/app/actions/themer/create-project"
 
 const PROJECT_NAME_REGEX = /^[a-z0-9][a-z0-9-]*$/

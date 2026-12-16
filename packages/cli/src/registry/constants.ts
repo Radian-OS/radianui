@@ -42,7 +42,7 @@ export const ICON_LIBRARIES = [
 ] as const
 export type IconLibrary = (typeof ICON_LIBRARIES)[number]["value"]
 
-export const STYLES = ["default", "sera"] as const
+export const STYLES = ["default", "sera", "material"] as const
 export type Style = (typeof STYLES)[number]
 
 export const DEFAULT_FRAMEWORK = "next-app"

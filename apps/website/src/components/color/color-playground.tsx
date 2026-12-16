@@ -3,14 +3,14 @@
 import React, { useEffect, useMemo, useState } from "react"
 import CommonCard from "@/components/common/common-card"
 import { useCopyPaste } from "@/hooks/use-copy-paste"
-import { Button } from "@/styles/default/ui/button"
+import { Button } from "@/registry/ui/button"
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@/styles/default/ui/select"
+} from "@/registry/ui/select"
 
 const COLORS = [
 	{ title: "Neutral (Default)", value: "neutral" },

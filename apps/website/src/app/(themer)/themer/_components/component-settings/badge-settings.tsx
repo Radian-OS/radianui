@@ -4,15 +4,15 @@ import { type ReactNode, useId, useState } from "react"
 import { CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Badge as RegistryBadge } from "@/registry/ui/badge"
-import { Card, CardContent } from "@/styles/default/ui/card"
-import { Label } from "@/styles/default/ui/label"
+import { Card, CardContent } from "@/registry/ui/card"
+import { Label } from "@/registry/ui/label"
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@/styles/default/ui/select"
+} from "@/registry/ui/select"
 import { useThemerPreset } from "@/lib/themer-preset"
 import { useThemerStore } from "@/lib/themer-store"
 import {
@@ -26,13 +26,9 @@ import {
 	type BadgePaddingPreset,
 	DEFAULT_BADGE_CONFIG,
 } from "@/registry/component-presets/badge-presets"
-import { Button as ControlButton, IconButton } from "@/styles/default/ui/button"
-import {
-	Popover,
-	PopoverTrigger,
-	PopoverContent,
-} from "@/styles/default/ui/popover"
-import { ScrollArea } from "@/styles/default/ui/scroll-area"
+import { Button as ControlButton, IconButton } from "@/registry/ui/button"
+import { Popover, PopoverTrigger, PopoverContent } from "@/registry/ui/popover"
+import { ScrollArea } from "@/registry/ui/scroll-area"
 import { ComponentSettingsPopover } from "../components-settings-popover"
 import { ComponentPreview, type PreviewDimensions } from "./component-preview"
 import { useThemerPickerPlacement } from "../themer-picker-placement"

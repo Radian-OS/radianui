@@ -35,7 +35,7 @@ const switchVariants = cva(
 			},
 			permanent: {
 				true: "bg-fill3",
-				false: "data-[state=checked]:bg-primary",
+				false: "cn-switch-toggleable data-[state=checked]:bg-primary",
 			},
 		},
 		defaultVariants: {

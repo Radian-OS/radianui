@@ -1,13 +1,10 @@
 import fs from "fs-extra"
 import path from "path"
-import { Project, SourceFile } from "ts-morph"
-
-function formatCode(code: string) {
-	code = code
-		.replaceAll("@/styles/default", "@/registry")
-		.replaceAll("@/styles/sera", "@/registry")
-	return code
-}
+import { format as formatCodeWithOxfmt } from "oxfmt"
+import { Project, type SourceFile } from "ts-morph"
+import { formatCode } from "@/lib/format-code"
+import { createStyleMap, type StyleMap } from "./utils/create-style-map"
+import { transformStyle } from "./utils/transform"
 
 export type RegistryType = "ui" | "component" | "page" | "hook" | "animated"
 
@@ -27,7 +24,7 @@ type RegistryFile = {
 }
 
 const project = new Project({
-	compilerOptions: {},
+	useInMemoryFileSystem: true,
 })
 
 // Define constants for file paths and ignored dependencies
@@ -39,9 +36,39 @@ const IGNORED_DEPENDENCIES = [
 	"next",
 ]
 
-const STYLES_DIRECTORY_PATH = path.resolve("src/styles")
+const REGISTRY_UI_PATH = path.resolve("src/registry/ui")
+const REGISTRY_STYLES_PATH = path.resolve("src/registry/styles")
 const PUBLIC_STYLES_PATH = path.resolve("public/r/styles")
 const DOCS_COMPONENTS_PATH = path.resolve("src/content/docs/components")
+
+let oxfmtConfigPromise: Promise<Record<string, unknown>> | null = null
+
+async function loadOxfmtConfig(): Promise<Record<string, unknown>> {
+	const candidates = [
+		path.join(process.cwd(), ".oxfmtrc.json"),
+		path.join(process.cwd(), "../../.oxfmtrc.json"),
+	]
+	for (const candidate of candidates) {
+		try {
+			const raw = await fs.readFile(candidate, "utf8")
+			return JSON.parse(raw)
+		} catch {
+			// Continue
+		}
+	}
+	return {}
+}
+
+async function formatGeneratedSource(content: string, filePath: string) {
+	oxfmtConfigPromise ??= loadOxfmtConfig()
+	const config = await oxfmtConfigPromise
+	try {
+		const res = await formatCodeWithOxfmt(filePath, content, config)
+		return res.code ?? content
+	} catch {
+		return content
+	}
+}
 
 /**
  * Extracts the description from a component's MDX documentation frontmatter.
@@ -61,28 +88,15 @@ async function getComponentDescription(
 	return descriptionMatch?.[1]?.trim()
 }
 
-/**
- * Reads the content of a given file.
- */
-async function getContent(filePath: string): Promise<string> {
-	return await fs.readFile(filePath, "utf-8")
-}
-
-/**
- * Creates a TypeScript AST source file from the given file path.
- */
-async function getSourceFile(filePath: string): Promise<SourceFile> {
-	const content = await getContent(filePath)
+function getSourceFile(filePath: string, content: string): SourceFile {
 	return project.createSourceFile(filePath, content, { overwrite: true })
 }
 
 /**
- * Extracts external dependencies (npm modules) from a component file.
- * Ignores predefined dependencies like React and other UI libraries.
+ * Extracts external dependencies (npm modules) from transformed component code.
  */
-async function getDependencyArray(filePath: string): Promise<string[]> {
+function getDependencyArray(sourceFile: SourceFile): string[] {
 	const dependencies = new Set<string>()
-	const sourceFile = await getSourceFile(filePath)
 
 	sourceFile.getImportDeclarations().forEach((importDeclaration) => {
 		const moduleName = importDeclaration.getModuleSpecifierValue()
@@ -106,21 +120,21 @@ async function getDependencyArray(filePath: string): Promise<string[]> {
 }
 
 /**
- * Extracts registry dependencies (local component imports) from a file.
- * Filters out ignored dependencies and ensures only valid component references are added.
+ * Extracts registry dependencies (local component imports) from transformed component code.
  */
-async function getRegistryDependencyArray(filePath: string): Promise<string[]> {
+function getRegistryDependencyArray(
+	filePath: string,
+	sourceFile: SourceFile
+): string[] {
 	const registryDependencies = new Set<string>()
-	const sourceFile = await getSourceFile(filePath)
 
 	sourceFile.getImportDeclarations().forEach((importDeclaration) => {
 		const moduleName = importDeclaration.getModuleSpecifierValue()
 
 		if (IGNORED_DEPENDENCIES.includes(moduleName)) return
 
-		// Check if import is a local component inside the registry or styles
 		if (
-			moduleName.startsWith("@/styles/") ||
+			moduleName.startsWith("@/components/ui/") ||
 			moduleName.startsWith("@/registry/ui/") ||
 			moduleName.startsWith("./") ||
 			moduleName.startsWith("../")
@@ -129,8 +143,7 @@ async function getRegistryDependencyArray(filePath: string): Promise<string[]> {
 			const importedFile = path
 				.basename(importedPath)
 				.replace(/\.(tsx?|js)$/, "")
-			// Make sure we only add it if it doesn't map to a generic internal path like lib utils
-			if (importedFile !== "utils") {
+			if (importedFile !== "utils" && importedFile !== "icon-library") {
 				registryDependencies.add(importedFile)
 			}
 		}
@@ -139,86 +152,101 @@ async function getRegistryDependencyArray(filePath: string): Promise<string[]> {
 	return Array.from(registryDependencies)
 }
 
+async function loadStyleMaps(): Promise<Record<string, StyleMap>> {
+	const defaultCss = await fs.readFile(
+		path.join(REGISTRY_STYLES_PATH, "style-default.css"),
+		"utf8"
+	)
+	const defaultStyleMap = createStyleMap(defaultCss)
+	const styleMaps: Record<string, StyleMap> = { default: defaultStyleMap }
+
+	const files = (await fs.readdir(REGISTRY_STYLES_PATH))
+		.filter((f) => f.startsWith("style-") && f.endsWith(".css"))
+		.sort()
+
+	for (const file of files) {
+		const styleName = file.replace(/^style-/, "").replace(/\.css$/, "")
+		if (styleName === "default") continue
+		const css = await fs.readFile(path.join(REGISTRY_STYLES_PATH, file), "utf8")
+		styleMaps[styleName] = {
+			...defaultStyleMap,
+			...createStyleMap(css),
+		}
+	}
+
+	return styleMaps
+}
+
 /**
- * Generates and writes the `<style>.json` registry files.
- * Scans all styles, extracts dependencies, and saves the structured output.
+ * Generates `<style>.json` registry files directly in memory from `src/registry/ui`
+ * and `src/registry/styles/style-*.css` (partial overrides layered on `default`).
  */
 async function writeStylesJSON() {
 	try {
-		// Ensure output directory exists
 		await fs.ensureDir(PUBLIC_STYLES_PATH)
 
-		// Get all style directories (e.g., default, sera)
-		const styleDirs = await fs.readdir(STYLES_DIRECTORY_PATH)
+		const styleMaps = await loadStyleMaps()
+		const uiFiles = (await fs.readdir(REGISTRY_UI_PATH))
+			.filter((f) => f.endsWith(".tsx"))
+			.sort()
 
-		for (const styleName of styleDirs) {
-			const stylePath = path.join(STYLES_DIRECTORY_PATH, styleName)
+		const componentSources = await Promise.all(
+			uiFiles.map(async (fileName) => {
+				const filePath = path.join(REGISTRY_UI_PATH, fileName)
+				const name = fileName.replace(/\.tsx$/, "")
+				const [rawCode, description] = await Promise.all([
+					fs.readFile(filePath, "utf8"),
+					getComponentDescription(name),
+				])
+				return { fileName, filePath, name, rawCode, description }
+			})
+		)
 
-			// Only process directories
-			const stat = await fs.stat(stylePath)
-			if (
-				!stat.isDirectory() ||
-				styleName === "fonts" ||
-				styleName === "themes"
-			)
-				continue
-
-			const uiPath = path.join(stylePath, "ui")
-			if (!(await fs.pathExists(uiPath))) continue
-
+		for (const [styleName, styleMap] of Object.entries(styleMaps)) {
 			const componentJSONContent: RegistryItem[] = []
-			const uiComponents = await fs.readdir(uiPath)
 
-			const items: {
-				name: string
-				type: RegistryType
-			}[] = []
+			for (const component of componentSources) {
+				const isClientComponent =
+					component.rawCode.trim().startsWith('"use client"') ||
+					component.rawCode.trim().startsWith("'use client'")
 
-			uiComponents.map((component) =>
-				items.push({ name: component, type: "ui" })
-			)
+				const styledCode = await transformStyle(component.rawCode, {
+					styleMap,
+				})
+				let content = formatCode(styledCode)
+				content = await formatGeneratedSource(content, component.fileName)
 
-			for (const component of items) {
-				// Process only TypeScript component files
-				if (!component.name.endsWith(".tsx")) continue
-
-				const filePath = path.join(uiPath, component.name)
-
-				const name = component.name.replace(/\.(tsx?|js)$/, "")
-
-				// Extract dependencies, description, and content asynchronously
-				const [dependencyArray, registryDependencyArray, content, description] =
-					await Promise.all([
-						getDependencyArray(filePath),
-						getRegistryDependencyArray(filePath),
-						formatCode(await getContent(filePath)),
-						getComponentDescription(name),
-					])
-
-				// Create the registry file object
-				const registryFile: RegistryFile = {
-					name: component.name,
-					content: content,
-					type: component.type,
+				if (isClientComponent && !content.trim().startsWith('"use client"')) {
+					content = content.replace(/^;?\(?["']use client["']\)?;?\s*/m, "")
+					content = `"use client"\n\n${content}`
 				}
 
-				// Construct the registry item
-				const registryItem: RegistryItem = {
-					name,
-					...(description && { description }),
-					files: [registryFile],
+				const sourceFile = getSourceFile(component.filePath, content)
+				const dependencyArray = getDependencyArray(sourceFile)
+				const registryDependencyArray = getRegistryDependencyArray(
+					component.filePath,
+					sourceFile
+				)
+
+				componentJSONContent.push({
+					name: component.name,
+					...(component.description && { description: component.description }),
+					files: [
+						{
+							name: component.fileName,
+							content,
+							type: "ui",
+						},
+					],
 					...(dependencyArray.length > 0 && { dependencies: dependencyArray }),
 					...(registryDependencyArray.length > 0 && {
 						registryDependencies: registryDependencyArray,
 					}),
-					type: component.type,
-				}
-
-				componentJSONContent.push(registryItem)
+					type: "ui",
+				})
 			}
 
 			const outputPath = path.join(PUBLIC_STYLES_PATH, `${styleName}.json`)
-			// Write the collected registry data to the JSON file
 			await fs.writeFile(
 				outputPath,
 				JSON.stringify(componentJSONContent, null, 2)
@@ -227,6 +255,7 @@ async function writeStylesJSON() {
 		}
 	} catch (error) {
 		console.error("Error generating style JSON:", error)
+		process.exit(1)
 	}
 }
 

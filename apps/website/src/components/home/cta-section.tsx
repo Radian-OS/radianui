@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Button } from "@/styles/default/ui/button"
+import { Button } from "@/registry/ui/button"
 import DiagonalDivider from "./SvgDivider"
 
 export default function CTASection() {

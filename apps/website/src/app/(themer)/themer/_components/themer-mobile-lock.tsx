@@ -1,5 +1,5 @@
 import { Lock, Unlock } from "lucide-react"
-import { IconButton } from "@/styles/default/ui/button"
+import { IconButton } from "@/registry/ui/button"
 import { areAllThemerSettingsLocked, useThemerStore } from "@/lib/themer-store"
 
 export function ThemerMobileLock() {

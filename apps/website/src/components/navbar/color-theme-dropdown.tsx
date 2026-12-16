@@ -1,11 +1,7 @@
 "use client"
 
 import React, { useEffect, useState } from "react"
-import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from "@/styles/default/ui/popover"
+import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
 import { cn } from "@/lib/utils"
 
 export interface ThemeColorOption {

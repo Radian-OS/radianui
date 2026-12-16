@@ -10,20 +10,12 @@ import { getActiveThemerBrandPreset } from "@/lib/themer-brand-presets"
 import { useThemerStore } from "@/lib/themer-store"
 import * as React from "react"
 import { Check, ChevronLeft, Info, Shuffle } from "lucide-react"
-import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from "@/styles/default/ui/popover"
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from "@/styles/default/ui/tooltip"
-import { Button, IconButton } from "@/styles/default/ui/button"
-import { ScrollArea } from "@/styles/default/ui/scroll-area"
+import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
+import { Button, IconButton } from "@/registry/ui/button"
+import { ScrollArea } from "@/registry/ui/scroll-area"
 import { cn } from "@/lib/utils"
-import { Badge } from "@/styles/default/ui/badge"
+import { Badge } from "@/registry/ui/badge"
 import { BaseColorValue } from "@/registry/base-colors"
 import { PRIMARY_COLORS } from "@/registry/primary-colors"
 import { converter, formatHex, parse } from "culori"

@@ -1,6 +1,6 @@
 import { ThemerMobileLock } from "./themer-mobile-lock"
 import { useThemerPickerPlacement } from "./themer-picker-placement"
-import { Button, CompactButton, IconButton } from "@/styles/default/ui/button"
+import { Button, CompactButton, IconButton } from "@/registry/ui/button"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -8,12 +8,8 @@ import {
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
-} from "@/styles/default/ui/dropdown-menu"
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from "@/styles/default/ui/tooltip"
+} from "@/registry/ui/dropdown-menu"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
 import { Check, ChevronLeft, Info } from "lucide-react"
 import { useThemerPreset } from "@/lib/themer-preset"
 import { DrawerTitle } from "@/registry/ui/drawer"

@@ -5,6 +5,7 @@
 
 @import "../registry/styles/style-default.css" layer(base);
 @import "../registry/styles/style-sera.css" layer(base);
+@import "../registry/styles/style-material.css" layer(utilities);
 
 @custom-variant style-default (&:where(.style-default *));
 @custom-variant style-sera (&:where(.style-sera *));

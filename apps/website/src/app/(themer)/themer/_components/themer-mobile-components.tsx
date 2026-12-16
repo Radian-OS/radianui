@@ -7,8 +7,8 @@ import {
 	DrawerDescription,
 	DrawerTitle,
 } from "@/registry/ui/drawer"
-import { Button, IconButton } from "@/styles/default/ui/button"
-import { ScrollArea } from "@/styles/default/ui/scroll-area"
+import { Button, IconButton } from "@/registry/ui/button"
+import { ScrollArea } from "@/registry/ui/scroll-area"
 import { BadgeSettings } from "./component-settings/badge-settings"
 import { ButtonSettings } from "./component-settings/button-settings"
 import { useThemerPreset } from "@/lib/themer-preset"

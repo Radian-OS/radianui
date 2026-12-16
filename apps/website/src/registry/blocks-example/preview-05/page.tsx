@@ -24,13 +24,8 @@ import {
 } from "lucide-react"
 import { Button, CompactButton } from "@/components/ui/button"
 import { useForm } from "react-hook-form"
-import {
-	Form,
-	FormControl,
-	FormField,
-	FormItem,
-} from "@/styles/default/ui/form"
-import { TextArea } from "@/styles/default/ui/text-area"
+import { Form, FormControl, FormField, FormItem } from "@/registry/ui/form"
+import { TextArea } from "@/registry/ui/text-area"
 import { cn } from "@/lib/utils"
 import {
 	NavigationMenu,
@@ -41,11 +36,7 @@ import {
 	NavigationMenuTrigger,
 	navigationMenuTriggerStyle,
 } from "@/registry/ui/navigation-menu"
-import {
-	Banner,
-	BannerDescription,
-	BannerIcon,
-} from "@/styles/default/ui/banner"
+import { Banner, BannerDescription, BannerIcon } from "@/registry/ui/banner"
 
 export function AgentlabAnnouncementBar() {
 	return (

@@ -1,5 +1,5 @@
 import { useThemerPickerPlacement } from "./themer-picker-placement"
-import { Button } from "@/styles/default/ui/button"
+import { Button } from "@/registry/ui/button"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -7,7 +7,7 @@ import {
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
-} from "@/styles/default/ui/dropdown-menu"
+} from "@/registry/ui/dropdown-menu"
 import {
 	HeroiconsIcon,
 	HugeIcon,

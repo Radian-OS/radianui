@@ -11,17 +11,12 @@ import {
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
-} from "@/styles/default/ui/sidebar"
-import { Button } from "@/styles/default/ui/button"
+} from "@/registry/ui/sidebar"
+import { Button } from "@/registry/ui/button"
 import { ChevronRight, Component, RotateCcw, Shuffle } from "lucide-react"
 import { BadgeSettings } from "./component-settings/badge-settings"
-import {
-	Tabs,
-	TabsContent,
-	TabsList,
-	TabsTrigger,
-} from "@/styles/default/ui/tabs"
-import { ScrollArea } from "@/styles/default/ui/scroll-area"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs"
+import { ScrollArea } from "@/registry/ui/scroll-area"
 import { COMPONENTS_DATA } from "@/config/navigation-config"
 import { ButtonSettings } from "./component-settings/button-settings"
 import { ComponentSettingsPopover } from "./components-settings-popover"

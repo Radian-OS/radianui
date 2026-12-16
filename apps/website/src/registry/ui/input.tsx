@@ -90,11 +90,12 @@ const inputWrapperVariants = cva(
 	}
 )
 
-function Input({ className, type, size, ...props }: InputProps) {
+function Input({ className, type, size, placeholder, ...props }: InputProps) {
 	return (
 		<input
 			data-slot="input"
 			type={type}
+			placeholder={placeholder || " "}
 			className={cn(inputVariants({ size }), className)}
 			{...props}
 		/>

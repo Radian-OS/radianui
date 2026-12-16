@@ -5,12 +5,7 @@ import { Check, Clipboard } from "lucide-react"
 import dynamic from "next/dynamic"
 import { toast } from "sonner"
 import { Button } from "@/registry/ui/button"
-import {
-	Tabs,
-	TabsContent,
-	TabsList,
-	TabsTrigger,
-} from "@/styles/default/ui/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs"
 
 const PAGES = [
 	{

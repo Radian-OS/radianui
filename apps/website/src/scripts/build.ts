@@ -5,8 +5,6 @@ const commands = [
 	"pnpm run generate-examples-json",
 	"pnpm run generate-example-registry",
 	"pnpm run generate-blocks-index",
-	"pnpm run generate-styles",
-	"pnpm run update-icon-slot",
 	"pnpm run generate-css",
 	"pnpm run generate-styles-json",
 	"pnpm run generate-colors",

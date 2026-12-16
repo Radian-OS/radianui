@@ -1,7 +1,7 @@
 import React from "react"
 import { CircleDashed } from "lucide-react"
 import { RadiusOption, usePlayground } from "@/contexts/playground"
-import { IconButton } from "@/styles/default/ui/button"
+import { IconButton } from "@/registry/ui/button"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -9,7 +9,7 @@ import {
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
-} from "@/styles/default/ui/dropdown-menu"
+} from "@/registry/ui/dropdown-menu"
 
 export default function Radius() {
 	const { radius, setRadius } = usePlayground()

@@ -8,9 +8,9 @@ import {
 	RotateCcw,
 	Shuffle,
 } from "lucide-react"
-import { Button as ControlButton, IconButton } from "@/styles/default/ui/button"
-import { Card, CardContent } from "@/styles/default/ui/card"
-import { ScrollArea } from "@/styles/default/ui/scroll-area"
+import { Button as ControlButton, IconButton } from "@/registry/ui/button"
+import { Card, CardContent } from "@/registry/ui/card"
+import { ScrollArea } from "@/registry/ui/scroll-area"
 import { cn } from "@/lib/utils"
 
 export function MobileComponentSettings<T extends string>({

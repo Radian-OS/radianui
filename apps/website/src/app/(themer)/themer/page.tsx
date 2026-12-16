@@ -1,6 +1,6 @@
 "use client"
 
-import { SidebarProvider, SidebarInset } from "@/styles/default/ui/sidebar"
+import { SidebarProvider, SidebarInset } from "@/registry/ui/sidebar"
 import { ThemerSidebar } from "./_components/themer-sidebar"
 import {
 	ThemerMobileDrawer,

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
-import { Button, IconButton } from "@/styles/default/ui/button"
+import { Button, IconButton } from "@/registry/ui/button"
 import {
 	Monitor,
 	Tablet,
@@ -15,7 +15,7 @@ import {
 	Menu,
 } from "lucide-react"
 import PagePicker from "./page-picker"
-import { Tabs, TabsList, TabsTrigger } from "@/styles/default/ui/tabs"
+import { Tabs, TabsList, TabsTrigger } from "@/registry/ui/tabs"
 import { CreateProjectDialog } from "./create-project-dialog"
 import { MobileNavigation } from "@/components/navbar/mobile-tablet-navigation"
 

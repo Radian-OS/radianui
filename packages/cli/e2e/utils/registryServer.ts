@@ -58,6 +58,9 @@ export const startRegistryServer = async (
 		if (url.pathname === "/r/styles/sera.json") {
 			return json(res, 200, registry.components ?? [])
 		}
+		if (url.pathname === "/r/styles/material.json") {
+			return json(res, 200, registry.components ?? [])
+		}
 		if (url.pathname === "/api/components") {
 			return json(res, 200, registry.components ?? [])
 		}

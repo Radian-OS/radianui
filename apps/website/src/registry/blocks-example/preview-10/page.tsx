@@ -4,19 +4,15 @@ import * as React from "react"
 import { useState, useRef, useEffect } from "react"
 import { IconSlot } from "@/registry/icon/icon-library"
 import { Button, IconButton } from "@/components/ui/button"
-import { Avatar, AvatarFallback, AvatarImage } from "@/styles/default/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuDivider,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "@/styles/default/ui/dropdown-menu"
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from "@/styles/default/ui/tooltip"
+} from "@/registry/ui/dropdown-menu"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
 import {
 	Sidebar,
 	SidebarContent,
@@ -32,7 +28,7 @@ import {
 	SidebarProvider,
 	SidebarTrigger,
 	useSidebar,
-} from "@/styles/default/ui/sidebar"
+} from "@/registry/ui/sidebar"
 import { motion, AnimatePresence } from "motion/react"
 import { cn } from "@/lib/utils"
 

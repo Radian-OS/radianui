@@ -2,16 +2,15 @@ import { ThemerMobileLock } from "./themer-mobile-lock"
 import { type CSSProperties, useState } from "react"
 import { useTheme } from "next-themes"
 import { Check, ChevronLeft, RotateCcw, Search, Shuffle } from "lucide-react"
-import { Button, IconButton } from "@/styles/default/ui/button"
-import { Input } from "@/styles/default/ui/input"
-import { Tabs, TabsList, TabsTrigger } from "@/styles/default/ui/tabs"
+import { Button, IconButton } from "@/registry/ui/button"
+import { Input } from "@/registry/ui/input"
+import { Tabs, TabsList, TabsTrigger } from "@/registry/ui/tabs"
 import {
 	DrawerClose,
 	DrawerDescription,
 	DrawerTitle,
 } from "@/registry/ui/drawer"
 import { useThemerStore } from "@/lib/themer-store"
-import { STYLES } from "@/registry/styles"
 import {
 	isThemerBrandPreset,
 	useThemerBrandPresets,
@@ -121,13 +120,8 @@ export function ThemerMobilePresets() {
 		primary?.cssVars[mode]["--color-primary"] ??
 		(primaryColor.startsWith("#") ? primaryColor : "var(--color-violet-blue)")
 	const { activeBrand, applyBrand } = useThemerBrandPresets()
-	const style = useThemerStore((state) => state.params.style)
-	const setParams = useThemerStore((state) => state.setParams)
 	const [searchOpen, setSearchOpen] = useState(false)
 	const [query, setQuery] = useState("")
-	const visibleStyles = STYLES.filter(({ name }) =>
-		name.toLowerCase().includes(query.trim().toLowerCase())
-	)
 
 	return (
 		<div
@@ -196,31 +190,6 @@ export function ThemerMobilePresets() {
 					value={query}
 					onChange={(event) => setQuery(event.target.value)}
 				/>
-			)}
-			{visibleStyles.length > 0 && (
-				<section className="flex flex-col gap-2">
-					<h3 className="text-fg-tertiary text-xs font-medium">Styles</h3>
-					<div className="flex flex-col">
-						{visibleStyles.map(({ value, name }) => (
-							<Button
-								key={value}
-								size="lg"
-								variant="ghost"
-								color="neutral"
-								aria-pressed={style === value}
-								onClick={() => setParams({ style: value })}
-								className={cn(
-									"w-full justify-between px-2 text-sm font-normal",
-									style === value && "bg-fill1-alpha"
-								)}>
-								{name}
-								{style === value && (
-									<Check className="text-fg-tertiary" aria-hidden="true" />
-								)}
-							</Button>
-						))}
-					</div>
-				</section>
 			)}
 			{groups.map(({ label, presets }) => {
 				const visible = presets.filter((preset) =>

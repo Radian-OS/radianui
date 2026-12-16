@@ -1,0 +1,254 @@
+.style-material {
+	/* MARK: Button */
+	.cn-btn-strong {
+		@apply shadow-[0_3px_1px_-2px_rgba(0,0,0,0.2),0_2px_2px_0_rgba(0,0,0,0.14),0_1px_5px_0_rgba(0,0,0,0.12)] transition-[color,background-color,box-shadow] duration-150 hover:shadow-[0_2px_4px_-1px_rgba(0,0,0,0.2),0_4px_5px_0_rgba(0,0,0,0.14),0_1px_10px_0_rgba(0,0,0,0.12)] active:shadow-[0_5px_5px_-3px_rgba(0,0,0,0.2),0_8px_10px_1px_rgba(0,0,0,0.14),0_3px_14px_2px_rgba(0,0,0,0.12)] disabled:shadow-none;
+	}
+
+	/* MARK: Card */
+	.cn-card {
+		@apply bg-card border-transparent dark:border-fg-tertiary/20 gap-6 rounded-xs border py-6 shadow-[0_2px_1px_-1px_rgba(0,0,0,0.2),0_1px_1px_0_rgba(0,0,0,0.14),0_1px_3px_0_rgba(0,0,0,0.12)] [[data-slot=card]_&]:shadow-none [[data-slot=card]_&:not([class*=border-])]:border-border [[data-slot=card]_&:not([class*=bg-])]:bg-transparent;
+	}
+
+	.cn-card-title {
+		@apply font-medium tracking-normal;
+	}
+
+	/* MARK: Field */
+	.cn-field {
+		@apply data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:relative
+			data-[orientation=vertical]:[&_[data-slot=input]]:h-12
+			data-[orientation=vertical]:[&_[data-slot=input]]:px-3.5
+			data-[orientation=vertical]:[&_[data-slot=input]]:text-base
+			data-[orientation=vertical]:[&_[data-slot=input-wrapper]]:h-12
+			data-[orientation=vertical]:[&_[data-slot=input-wrapper]]:px-3.5
+			data-[orientation=vertical]:[&_[data-slot=input-wrapper]]:text-base
+			data-[orientation=vertical]:[&_[data-slot=input-wrapper]_[data-slot=input]]:h-auto
+			data-[orientation=vertical]:[&_[data-slot=input-wrapper]_[data-slot=input]]:px-0
+			data-[orientation=vertical]:[&_[data-slot=input-wrapper]_[data-slot=input]]:text-base
+			data-[orientation=vertical]:[&_[data-slot=select-trigger]]:h-12
+			data-[orientation=vertical]:[&_[data-slot=select-trigger]]:px-3.5
+			data-[orientation=vertical]:[&_[data-slot=select-trigger]]:text-base
+			data-[orientation=vertical]:[&_[data-slot=textarea]]:min-h-12
+			data-[orientation=vertical]:[&_[data-slot=textarea]]:px-3.5
+			data-[orientation=vertical]:[&_[data-slot=textarea]]:py-3
+			data-[orientation=vertical]:[&_[data-slot=textarea]]:text-base
+			[--field-surface:var(--color-bg)]
+			[[data-slot=card]_&]:[--field-surface:var(--color-elevation-level1)]
+			[[data-slot=popover-content]_&]:[--field-surface:var(--color-elevation-level1)]
+			[[data-slot=dialog-content]_&]:[--field-surface:var(--color-bg)]
+			data-[orientation=vertical]:[&_:is([data-slot=input],[data-slot=textarea])]:placeholder:text-transparent
+			data-[orientation=vertical]:[&_:is([data-slot=input],[data-slot=textarea])]:placeholder:transition-colors
+			data-[orientation=vertical]:[&_:is([data-slot=input],[data-slot=textarea]):focus]:placeholder:text-fg-tertiary
+			data-[orientation=vertical]:[&_[data-slot=select-trigger][data-placeholder]]:text-transparent
+			data-[orientation=vertical]:[&_[data-slot=select-trigger][data-placeholder]:is(:focus,[data-state=open])]:text-fg-tertiary
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:[&>[data-slot=field-label]]:pointer-events-none
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:[&>[data-slot=field-label]]:absolute
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:[&>[data-slot=field-label]]:top-6
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:[&>[data-slot=field-label]]:left-3.5
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:[&>[data-slot=field-label]]:z-10
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:[&>[data-slot=field-label]]:w-fit
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:[&>[data-slot=field-label]]:max-w-[calc(100%-1.75rem)]
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:[&>[data-slot=field-label]]:-translate-y-1/2
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:[&>[data-slot=field-label]]:truncate
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:[&>[data-slot=field-label]]:font-normal
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:[&>[data-slot=field-label]]:text-fg-secondary
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:[&>[data-slot=field-label]]:transition-all
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:[&>[data-slot=field-label]]:duration-150
+			data-[orientation=vertical]:has-[[data-slot=input-wrapper]>:first-child:not([data-slot=input])]:[&>[data-slot=field-label]]:left-9.5
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:has-[:focus,:is([data-slot=input],[data-slot=textarea]):not(:placeholder-shown),[data-slot=select-trigger]:not([data-placeholder]),[data-slot=select-trigger][data-state=open]]:[&>[data-slot=field-label]]:top-0
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:has-[:focus,:is([data-slot=input],[data-slot=textarea]):not(:placeholder-shown),[data-slot=select-trigger]:not([data-placeholder]),[data-slot=select-trigger][data-state=open]]:[&>[data-slot=field-label]]:left-2.5
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:has-[:focus,:is([data-slot=input],[data-slot=textarea]):not(:placeholder-shown),[data-slot=select-trigger]:not([data-placeholder]),[data-slot=select-trigger][data-state=open]]:[&>[data-slot=field-label]]:bg-(--field-surface)
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:has-[:focus,:is([data-slot=input],[data-slot=textarea]):not(:placeholder-shown),[data-slot=select-trigger]:not([data-placeholder]),[data-slot=select-trigger][data-state=open]]:[&>[data-slot=field-label]]:px-1
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:has-[:focus,:is([data-slot=input],[data-slot=textarea]):not(:placeholder-shown),[data-slot=select-trigger]:not([data-placeholder]),[data-slot=select-trigger][data-state=open]]:[&>[data-slot=field-label]]:py-0.5
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:has-[:focus,:is([data-slot=input],[data-slot=textarea]):not(:placeholder-shown),[data-slot=select-trigger]:not([data-placeholder]),[data-slot=select-trigger][data-state=open]]:[&>[data-slot=field-label]]:text-xs
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:has-[:focus,:is([data-slot=input],[data-slot=textarea]):not(:placeholder-shown),[data-slot=select-trigger]:not([data-placeholder]),[data-slot=select-trigger][data-state=open]]:[&>[data-slot=field-label]]:leading-none
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:has-[:focus,:is([data-slot=input],[data-slot=textarea]):not(:placeholder-shown),[data-slot=select-trigger]:not([data-placeholder]),[data-slot=select-trigger][data-state=open]]:[&>[data-slot=field-label]]:font-medium
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:has-[:focus,[data-slot=select-trigger][data-state=open]]:[&>[data-slot=field-label]]:text-primary
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:data-[invalid=true]:[&>[data-slot=field-label]]:text-error-text
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:has-[[aria-invalid=true]]:[&>[data-slot=field-label]]:text-error-text
+			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:has-[:disabled]:[&>[data-slot=field-label]]:text-fg-disabled;
+	}
+
+	/* MARK: Slider */
+	.cn-slider-track {
+		@apply bg-primary/30 h-1 rounded-full data-[orientation=vertical]:w-1;
+	}
+
+	.cn-slider-range {
+		@apply bg-primary;
+	}
+
+	.cn-slider-thumb {
+		@apply bg-primary hover:ring-primary/15 focus-visible:ring-primary/20 active:ring-primary/25 relative size-4.5 rounded-full border-0 shadow-sm drop-shadow-none transition-[box-shadow,transform] duration-150 before:pointer-events-none before:absolute before:bottom-full before:left-1/2 before:mb-1 before:size-0 before:-translate-x-1/2 before:scale-90 before:border-x-4 before:border-t-4 before:border-x-transparent before:border-t-fg-secondary before:opacity-0 before:transition-all before:duration-150 before:content-[''] after:pointer-events-none after:absolute after:bottom-full after:left-1/2 after:mb-2 after:-translate-x-1/2 after:scale-90 after:rounded-sm after:bg-fg-secondary after:px-1.5 after:py-1 after:text-xs after:leading-none after:font-medium after:whitespace-nowrap after:text-white after:opacity-0 after:shadow-xs after:transition-all after:duration-150 after:content-[attr(aria-valuenow)] hover:ring-8 hover:before:scale-100 hover:before:opacity-100 hover:after:scale-100 hover:after:opacity-100 focus-visible:ring-8 focus-visible:before:scale-100 focus-visible:before:opacity-100 focus-visible:after:scale-100 focus-visible:after:opacity-100 active:ring-8 active:before:scale-100 active:before:opacity-100 active:after:scale-100 active:after:opacity-100 dark:before:border-t-fill4 dark:after:bg-fill4 dark:after:text-fg;
+	}
+
+	/* MARK: RadioGroup */
+	.cn-radio-item {
+		@apply border-fg-secondary hover:ring-fg-secondary/15 data-[state=checked]:border-primary data-[state=checked]:hover:ring-primary/15 focus-visible:ring-primary/20 size-[20px] border-2 bg-transparent transition-[border-color,box-shadow] duration-150 hover:ring-6 focus-visible:ring-6 focus-visible:ring-offset-0 data-[state=checked]:border-2 data-[state=checked]:border-solid data-[state=checked]:bg-transparent [&_[data-slot=radio-group-indicator]]:size-[10px] [&_[data-slot=radio-group-indicator]]:bg-primary;
+	}
+
+	/* MARK: Switch */
+	.cn-switch-sm,
+	.cn-switch-md,
+	.cn-switch-lg {
+		@apply bg-fg-tertiary/65 disabled:bg-fill4 transition-colors duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] focus-visible:ring-0 focus-visible:ring-offset-0 disabled:opacity-100;
+	}
+
+	.cn-switch-sm {
+		@apply h-3 w-7.5;
+	}
+
+	.cn-switch-md {
+		@apply h-3.5 w-9;
+	}
+
+	.cn-switch-lg {
+		@apply h-4.5 w-11;
+	}
+
+	.cn-switch-toggleable {
+		@apply data-[state=checked]:bg-primary/50 disabled:data-[state=checked]:bg-primary/20;
+	}
+
+	.cn-switch-thumb-sm,
+	.cn-switch-thumb-md,
+	.cn-switch-thumb-lg {
+		@apply bg-white dark:bg-fg data-[state=checked]:bg-primary [[data-disabled]_&]:bg-fill1 dark:[[data-disabled]_&]:bg-fg-disabled [[data-disabled][data-state=checked]_&]:bg-[color-mix(in_srgb,var(--color-primary)_42%,var(--color-bg))] shadow-[0_2px_1px_-1px_rgba(0,0,0,0.2),0_1px_1px_0_rgba(0,0,0,0.14),0_1px_3px_0_rgba(0,0,0,0.12)] [[data-disabled]_&]:shadow-[0_1px_2px_rgba(0,0,0,0.18)] ring-fg/10 data-[state=checked]:ring-primary/15 transition-[transform,translate,scale,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] [[data-slot=switch]:not([data-disabled]):hover_&]:ring-6 [[data-slot=switch]:focus-visible_&]:ring-8 [[data-slot=switch]:not([data-disabled]):active_&]:scale-95 [[data-slot=switch]:not([data-disabled]):active_&]:ring-8 data-[state=unchecked]:translate-x-0 rtl:data-[state=unchecked]:translate-x-0;
+	}
+
+	.cn-switch-thumb-sm {
+		@apply size-4 data-[state=checked]:translate-x-3.5 rtl:data-[state=checked]:-translate-x-3.5;
+	}
+
+	.cn-switch-thumb-md {
+		@apply size-5 data-[state=checked]:translate-x-4 rtl:data-[state=checked]:-translate-x-4;
+	}
+
+	.cn-switch-thumb-lg {
+		@apply size-6 data-[state=checked]:translate-x-5 rtl:data-[state=checked]:-translate-x-5;
+	}
+
+	/* MARK: Input & TextArea */
+	.cn-input-xs,
+	.cn-input-sm,
+	.cn-input-md,
+	.cn-input-lg,
+	.cn-input-xl,
+	.cn-input-2xl {
+		@apply not-disabled:bg-transparent border-fg-tertiary/45 hover:border-fg focus-visible:border-primary focus-visible:hover:border-primary focus-visible:ring-0 focus-visible:shadow-[inset_0_0_0_1px_var(--color-primary)] aria-invalid:border-error aria-invalid:hover:border-error aria-invalid:ring-0 aria-invalid:focus-visible:shadow-[inset_0_0_0_1px_var(--color-error)] rounded-xs shadow-none transition-[border-color,box-shadow] duration-150 disabled:hover:border-fg-tertiary/45;
+	}
+
+	.cn-input-xs {
+		@apply px-2 text-[13px];
+	}
+
+	.cn-input-sm {
+		@apply px-2 text-sm;
+	}
+
+	.cn-input-md {
+		@apply px-2.5 text-sm;
+	}
+
+	.cn-input-lg {
+		@apply px-3 text-sm;
+	}
+
+	.cn-input-xl {
+		@apply px-3 text-base;
+	}
+
+	.cn-input-2xl {
+		@apply px-3.5 text-base;
+	}
+
+	.cn-input-wrapper-xs,
+	.cn-input-wrapper-sm,
+	.cn-input-wrapper-md,
+	.cn-input-wrapper-lg,
+	.cn-input-wrapper-xl,
+	.cn-input-wrapper-2xl {
+		@apply has-[:focus-visible]:ring-0 has-[:focus-visible]:border-primary has-[:focus-visible]:hover:border-primary has-[:focus-visible]:shadow-[inset_0_0_0_1px_var(--color-primary)] has-[[aria-invalid=true]]:border-error has-[[aria-invalid=true]]:hover:border-error has-[[aria-invalid=true]]:ring-0 has-[[aria-invalid=true]:focus-visible]:shadow-[inset_0_0_0_1px_var(--color-error)] [&_[data-slot=input]]:border-0 [&_[data-slot=input]]:shadow-none [&_[data-slot=input]:focus-visible]:shadow-none;
+	}
+
+	.cn-input-wrapper-xs,
+	.cn-input-wrapper-sm,
+	.cn-input-wrapper-md,
+	.cn-input-wrapper-lg {
+		@apply gap-1.5;
+	}
+
+	.cn-input-wrapper-xl,
+	.cn-input-wrapper-2xl {
+		@apply gap-2;
+	}
+
+	.cn-textarea-rounded {
+		@apply not-disabled:bg-transparent border-fg-tertiary/45 hover:border-fg focus:border-primary focus:hover:border-primary focus:ring-0 focus:shadow-[inset_0_0_0_1px_var(--color-primary)] aria-invalid:border-error aria-invalid:hover:border-error aria-invalid:ring-0 aria-invalid:focus:shadow-[inset_0_0_0_1px_var(--color-error)] rounded-xs drop-shadow-none shadow-none transition-[border-color,box-shadow] duration-150 disabled:hover:border-fg-tertiary/45;
+	}
+
+	/* MARK: Select */
+	.cn-select-trigger-xs,
+	.cn-select-trigger-sm,
+	.cn-select-trigger-md,
+	.cn-select-trigger-lg,
+	.cn-select-trigger-xl,
+	.cn-select-trigger-2xl {
+		@apply not-disabled:bg-transparent border-fg-tertiary/45 hover:border-fg focus-visible:border-primary focus-visible:hover:border-primary data-[state=open]:border-primary data-[state=open]:hover:border-primary aria-invalid:border-error aria-invalid:hover:border-error [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:hover:border-error rounded-xs shadow-none focus-visible:ring-0 focus-visible:shadow-[inset_0_0_0_1px_var(--color-primary)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--color-primary)] aria-invalid:ring-0 aria-invalid:focus-visible:shadow-[inset_0_0_0_1px_var(--color-error)] aria-invalid:data-[state=open]:shadow-[inset_0_0_0_1px_var(--color-error)] [[data-invalid=true]_&]:ring-0 [[data-invalid=true]_&]:focus-visible:shadow-[inset_0_0_0_1px_var(--color-error)] [[data-invalid=true]_&]:data-[state=open]:shadow-[inset_0_0_0_1px_var(--color-error)] disabled:hover:border-fg-tertiary/45 disabled:text-fg-disabled transition-[border-color,box-shadow] duration-150 [&_[data-slot=select-icon]]:hidden after:content-[''] after:ms-auto after:shrink-0 after:size-0 after:border-x-4 after:border-t-5 after:border-x-transparent after:border-t-fg-secondary after:transition-transform after:duration-150 data-[state=open]:after:rotate-180 data-[state=open]:after:border-t-primary aria-invalid:after:border-t-error [[data-invalid=true]_&]:after:border-t-error;
+	}
+
+	.cn-select-trigger-xs {
+		@apply rounded-xs h-7 px-2 py-1.5 text-[13px];
+	}
+
+	.cn-select-trigger-sm {
+		@apply rounded-xs h-8 px-2 py-1.5 text-sm;
+	}
+
+	.cn-select-trigger-md {
+		@apply rounded-xs h-9 px-2.5 py-2 text-sm;
+	}
+
+	.cn-select-trigger-lg {
+		@apply rounded-xs h-10 px-3 py-2.5 text-sm;
+	}
+
+	.cn-select-trigger-xl {
+		@apply rounded-xs h-11 px-3 py-2.5 text-base;
+	}
+
+	.cn-select-trigger-2xl {
+		@apply rounded-xs h-12 px-3.5 py-3 text-base;
+	}
+
+	.cn-select-content {
+		@apply bg-elevation-level2 border-border/50 rounded-xs shadow-[0_5px_5px_-3px_rgba(0,0,0,0.2),0_8px_10px_1px_rgba(0,0,0,0.14),0_3px_14px_2px_rgba(0,0,0,0.12)];
+	}
+
+	.cn-select-viewport {
+		@apply px-0 py-1.5;
+	}
+
+	.cn-select-item {
+		@apply rounded-none py-2 transition-colors focus:bg-fill1-alpha data-[state=checked]:bg-primary/10 data-[state=checked]:text-primary data-[state=checked]:focus:bg-primary/15;
+	}
+
+	/* MARK: Checkbox */
+	.cn-checkbox-sm,
+	.cn-checkbox-md,
+	.cn-checkbox-lg {
+		@apply border-fg-secondary rounded-xs border-2 bg-transparent transition-[background-color,border-color,box-shadow] duration-150 ring-fg-secondary/15 data-[state=checked]:ring-primary/15 data-[state=indeterminate]:ring-primary/15 hover:ring-6 focus-visible:ring-6 focus-visible:ring-offset-0 data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-fg data-[state=indeterminate]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:text-primary-fg disabled:opacity-100 disabled:border-fg-disabled/65 disabled:hover:ring-0 disabled:data-[state=checked]:bg-fg-disabled disabled:data-[state=checked]:border-transparent disabled:data-[state=checked]:text-bg disabled:data-[state=indeterminate]:bg-fg-disabled disabled:data-[state=indeterminate]:border-transparent disabled:data-[state=indeterminate]:text-bg aria-invalid:border-error aria-invalid:ring-error/15 [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:ring-error/15 [&_svg]:stroke-[2.5];
+	}
+
+	.cn-checkbox-sm {
+		@apply size-4.5 [&_svg]:size-3.5;
+	}
+
+	.cn-checkbox-md {
+		@apply size-5 [&_svg]:size-4;
+	}
+
+	.cn-checkbox-lg {
+		@apply size-6 [&_svg]:size-4.5;
+	}
+}

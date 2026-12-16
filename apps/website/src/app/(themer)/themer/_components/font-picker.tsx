@@ -12,13 +12,9 @@ import {
 	CommandGroup,
 	CommandItem,
 	CommandList,
-} from "@/styles/default/ui/command"
-import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from "@/styles/default/ui/popover"
-import { ScrollArea } from "@/styles/default/ui/scroll-area"
+} from "@/registry/ui/command"
+import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
+import { ScrollArea } from "@/registry/ui/scroll-area"
 import { CommandInput as CmdkInput } from "cmdk"
 import {
 	Check,
@@ -33,14 +29,14 @@ import {
 import { BODY_SHUFFLE_FONTS, HEADING_SHUFFLE_FONTS } from "@/lib/themer-store"
 import { FONTS, type Font } from "@/registry/fonts"
 import { useVirtualizer } from "@tanstack/react-virtual"
-import { Button, IconButton } from "@/styles/default/ui/button"
+import { Button, IconButton } from "@/registry/ui/button"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
-} from "@/styles/default/ui/dropdown-menu"
+} from "@/registry/ui/dropdown-menu"
 import { DEFAULT_CONFIG } from "@/registry/config"
 import { cn } from "@/lib/utils"
 

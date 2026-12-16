@@ -16,8 +16,8 @@ import {
 } from "@/registry/ui/card"
 import { Checkbox } from "@/registry/ui/checkbox"
 import { Divider } from "@/registry/ui/divider"
-import { Input } from "@/registry/ui/input"
-import { Label } from "@/registry/ui/label"
+import { Field, FieldGroup, FieldLabel } from "@/registry/ui/field"
+import { Input, InputWrapper } from "@/registry/ui/input"
 import { Progress } from "@/registry/ui/progress"
 import { RadioGroup, RadioGroupItem } from "@/registry/ui/radio-group"
 import { ScrollArea } from "@/registry/ui/scroll-area"
@@ -118,48 +118,54 @@ function PayoutThresholdCard() {
 			</CardHeader>
 
 			<CardContent className="space-y-5">
-				<div className="space-y-1.5">
-					<Label htmlFor="currency">Preferred Currency</Label>
-					<Select defaultValue="usd">
-						<SelectTrigger id="currency">
-							<SelectValue placeholder="Select currency" />
-						</SelectTrigger>
-						<SelectContent>
-							<SelectItem value="usd">USD — United States Dollar</SelectItem>
-							<SelectItem value="eur">EUR — Euro</SelectItem>
-							<SelectItem value="gbp">GBP — British Pound</SelectItem>
-						</SelectContent>
-					</Select>
-				</div>
+				<FieldGroup className="gap-5">
+					<Field>
+						<FieldLabel htmlFor="currency">Preferred Currency</FieldLabel>
+						<Select>
+							<SelectTrigger id="currency">
+								<SelectValue placeholder="Select currency" />
+							</SelectTrigger>
+							<SelectContent>
+								<SelectItem value="usd">USD — United States Dollar</SelectItem>
+								<SelectItem value="eur">EUR — Euro</SelectItem>
+								<SelectItem value="gbp">GBP — British Pound</SelectItem>
+							</SelectContent>
+						</Select>
+					</Field>
 
-				<div className="space-y-3">
-					<div className="flex items-center justify-between">
-						<Label>Minimum Payout Amount</Label>
-						<span className="text-2xl font-bold tracking-tight">
-							${amount[0].toLocaleString()}.00
-						</span>
-					</div>
-					<Slider
-						min={50}
-						max={10000}
-						step={50}
-						value={amount}
-						onValueChange={setAmount}
-					/>
-					<div className="text-fg-tertiary flex justify-between text-xs">
-						<span>$50 (MIN)</span>
-						<span>$10,000 (MAX)</span>
-					</div>
-				</div>
+					<Field className="gap-3">
+						<div className="flex items-center justify-between">
+							<FieldLabel htmlFor="payout-amount">
+								Minimum Payout Amount
+							</FieldLabel>
+							<span className="text-2xl font-bold tracking-tight">
+								${amount[0].toLocaleString()}.00
+							</span>
+						</div>
+						<Slider
+							id="payout-amount"
+							min={50}
+							max={10000}
+							step={50}
+							value={amount}
+							onValueChange={setAmount}>
+							<SliderThumb />
+						</Slider>
+						<div className="text-fg-tertiary flex justify-between text-xs">
+							<span>$50 (MIN)</span>
+							<span>$10,000 (MAX)</span>
+						</div>
+					</Field>
 
-				<div className="space-y-1.5">
-					<Label htmlFor="notes">Notes</Label>
-					<TextArea
-						id="notes"
-						placeholder="Add any notes for this payout configuration..."
-						rows={3}
-					/>
-				</div>
+					<Field>
+						<FieldLabel htmlFor="notes">Notes</FieldLabel>
+						<TextArea
+							id="notes"
+							placeholder="Add any notes for this payout configuration..."
+							rows={3}
+						/>
+					</Field>
+				</FieldGroup>
 			</CardContent>
 
 			<CardFooter>
@@ -242,32 +248,31 @@ function BuyInvestmentCard() {
 			</CardHeader>
 
 			<CardContent className="space-y-4">
-				<div className="space-y-1.5">
-					<Label htmlFor="invest-amount">Amount to Invest</Label>
-					<div className="relative">
-						<span className="text-fg-tertiary absolute top-1/2 left-3 -translate-y-1/2 text-sm">
-							$
-						</span>
-						<Input
-							id="invest-amount"
-							className="pl-7"
-							value={amount}
-							onChange={(e) => setAmount(e.target.value)}
-						/>
-					</div>
-				</div>
+				<FieldGroup>
+					<Field>
+						<FieldLabel htmlFor="invest-amount">Amount to Invest</FieldLabel>
+						<InputWrapper>
+							<span className="text-fg-tertiary text-sm">$</span>
+							<Input
+								id="invest-amount"
+								value={amount}
+								onChange={(e) => setAmount(e.target.value)}
+							/>
+						</InputWrapper>
+					</Field>
 
-				<div className="space-y-1.5">
-					<Label>Order Type</Label>
-					<Card className="px-2 py-2">
-						<CardContent className="space-y-2 px-1">
-							<p className="text-sm font-medium">Market Order</p>
-							<p className="text-fg-tertiary mt-0.5 text-xs">
-								Market orders execute at the current price.
-							</p>
-						</CardContent>
-					</Card>
-				</div>
+					<Field>
+						<FieldLabel>Order Type</FieldLabel>
+						<Card className="px-2 py-2">
+							<CardContent className="space-y-2 px-1">
+								<p className="text-sm font-medium">Market Order</p>
+								<p className="text-fg-tertiary mt-0.5 text-xs">
+									Market orders execute at the current price.
+								</p>
+							</CardContent>
+						</Card>
+					</Field>
+				</FieldGroup>
 
 				<div className="grid grid-cols-2 gap-3 text-sm">
 					<div>
@@ -626,35 +631,37 @@ function NotificationPreferencesCard() {
 					<p className="text-fg-tertiary mb-3 text-xs font-medium tracking-widest uppercase">
 						Alert Types
 					</p>
-					<Card className="gap-0 divide-y overflow-hidden py-1">
-						{notificationItems.map((item) => (
-							<label
-								key={item.key}
-								htmlFor={`chk-${item.key}`}
-								className="hover:bg-fill1/40 flex cursor-pointer items-start gap-3 px-4 py-3 transition-colors">
-								<Checkbox
-									id={`chk-${item.key}`}
-									checked={alerts[item.key]}
-									onCheckedChange={() => toggleAlert(item.key)}
-									className="mt-0.5 shrink-0"
-								/>
-								<div className="min-w-0">
-									<p className="text-sm leading-tight font-medium select-none">
-										{item.label}
-									</p>
-									<p className="text-fg-tertiary mt-0.5 text-xs select-none">
-										{item.desc}
-									</p>
-								</div>
-								{alerts[item.key] && (
-									<Badge
-										variant="soft"
-										className="ml-auto shrink-0 text-[10px]">
-										On
-									</Badge>
-								)}
-							</label>
-						))}
+					<Card className="gap-0 overflow-hidden py-1">
+						<FieldGroup className="gap-0 divide-y">
+							{notificationItems.map((item) => (
+								<Field
+									key={item.key}
+									orientation="horizontal"
+									className="hover:bg-fill1/40 items-start gap-3 px-4 py-3 transition-colors">
+									<Checkbox
+										id={`chk-${item.key}`}
+										checked={alerts[item.key]}
+										onCheckedChange={() => toggleAlert(item.key)}
+										className="mt-0.5 shrink-0"
+									/>
+									<FieldLabel
+										htmlFor={`chk-${item.key}`}
+										className="min-w-0 cursor-pointer flex-col items-start gap-0.5">
+										<span className="leading-tight">{item.label}</span>
+										<span className="text-fg-tertiary text-xs font-normal">
+											{item.desc}
+										</span>
+									</FieldLabel>
+									{alerts[item.key] && (
+										<Badge
+											variant="soft"
+											className="ml-auto shrink-0 text-[10px]">
+											On
+										</Badge>
+									)}
+								</Field>
+							))}
+						</FieldGroup>
 					</Card>
 				</div>
 
@@ -678,19 +685,23 @@ function NotificationPreferencesCard() {
 										? "border-primary bg-primary/5"
 										: "border-border hover:bg-fill1/40"
 								)}>
-								<Label
-									htmlFor={`freq-${f.value}`}
-									className={`flex cursor-pointer flex-col gap-1 px-4 py-3 transition-colors`}>
-									<div className="flex items-center gap-2">
-										<RadioGroupItem id={`freq-${f.value}`} value={f.value} />
-										<span className="text-sm font-medium select-none">
-											{f.label}
+								<Field
+									orientation="horizontal"
+									className="items-start gap-2.5 px-4 py-3">
+									<RadioGroupItem
+										id={`freq-${f.value}`}
+										value={f.value}
+										className="mt-0.5 shrink-0"
+									/>
+									<FieldLabel
+										htmlFor={`freq-${f.value}`}
+										className="cursor-pointer flex-col items-start gap-0.5">
+										<span>{f.label}</span>
+										<span className="text-fg-tertiary text-xs font-normal">
+											{f.desc}
 										</span>
-									</div>
-									<p className="text-fg-tertiary pl-6 text-xs select-none">
-										{f.desc}
-									</p>
-								</Label>
+									</FieldLabel>
+								</Field>
 							</Card>
 						))}
 					</RadioGroup>
@@ -801,28 +812,29 @@ function PrivacySettingsCard() {
 						<p className="text-fg-tertiary mb-3 text-[10px] font-medium tracking-widest uppercase">
 							{category}
 						</p>
-						<div className="divide-y overflow-hidden rounded-md border">
+						<FieldGroup className="gap-0 divide-y overflow-hidden rounded-md border">
 							{items.map((item) => (
-								<div
+								<Field
 									key={item.key}
-									className="hover:bg-fill1/40 flex items-center justify-between gap-4 px-4 py-3 transition-colors">
-									<div className="min-w-0">
-										<p className="text-sm leading-tight font-medium">
-											{item.label}
-										</p>
-										<p className="text-fg-tertiary mt-0.5 text-xs">
+									orientation="horizontal"
+									className="hover:bg-fill1/40 justify-between gap-4 px-4 py-3 transition-colors">
+									<FieldLabel
+										htmlFor={`sw-${item.key}`}
+										className="min-w-0 cursor-pointer flex-col items-start gap-0.5">
+										<span className="leading-tight">{item.label}</span>
+										<span className="text-fg-tertiary text-xs font-normal">
 											{item.desc}
-										</p>
-									</div>
+										</span>
+									</FieldLabel>
 									<Switch
 										id={`sw-${item.key}`}
 										checked={values[item.key]}
 										onCheckedChange={() => toggle(item.key)}
 										className="shrink-0"
 									/>
-								</div>
+								</Field>
 							))}
-						</div>
+						</FieldGroup>
 					</div>
 				))}
 			</CardContent>

@@ -17,7 +17,8 @@ export function getThemerStyleClasses({
 	"style" | "radius" | "controlRadius"
 >) {
 	return [
-		`style-${style}`,
+		"style-default",
+		...(style !== "default" ? [`style-${style}`] : []),
 		...(radius === "default" ? [] : ["style-theme-radius"]),
 		...(controlRadius === "default" ? [] : ["style-theme-control-radius"]),
 	]

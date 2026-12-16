@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { Lock, Unlock } from "lucide-react"
-import { SidebarGroup, SidebarGroupLabel } from "@/styles/default/ui/sidebar"
+import { SidebarGroup, SidebarGroupLabel } from "@/registry/ui/sidebar"
 import { ColorSchemesPicker } from "./color-schemes-picker"
 import BaseColorPicker from "./base-color-picker"
 import PresetPicker from "./preset-picker"

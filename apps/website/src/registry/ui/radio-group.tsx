@@ -3,7 +3,6 @@
 import * as React from "react"
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group"
 import { type VariantProps, cva } from "class-variance-authority"
-import { IconSlot } from "@/registry/icon/icon-library"
 import { cn } from "@/lib/utils"
 
 type RadioGroupContextType = {
@@ -20,16 +19,16 @@ type RadioGroupProps = React.ComponentProps<typeof RadioGroupPrimitive.Root> &
 
 const radioItemVariants = cva(
 	cn(
-		"border-alpha data-[state=checked]:bg-primary focus-visible:ring-primary focus-visible:ring-offset-bg peer flex aspect-square items-center justify-center rounded-full border outline-hidden transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-none",
+		"cn-radio-item border-alpha data-[state=checked]:bg-primary focus-visible:ring-primary focus-visible:ring-offset-bg peer flex aspect-square items-center justify-center rounded-full border outline-hidden transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-none",
 		"aria-invalid:border-error-text aria-invalid:ring-error",
 		"[[data-invalid=true]_&]:border-error-text [[data-invalid=true]_&]:ring-error"
 	),
 	{
 		variants: {
 			size: {
-				sm: "size-4 [&_svg]:size-2",
-				md: "size-5 [&_svg]:size-2.5",
-				lg: "size-6 [&_svg]:size-3",
+				sm: "size-4 [&_[data-slot=radio-group-indicator]]:size-2",
+				md: "size-5 [&_[data-slot=radio-group-indicator]]:size-2.5",
+				lg: "size-6 [&_[data-slot=radio-group-indicator]]:size-3",
 			},
 		},
 		defaultVariants: {
@@ -85,12 +84,8 @@ function RadioGroupItem({
 			{...props}>
 			<RadioGroupPrimitive.Indicator
 				data-slot="radio-group-indicator"
-				className="relative flex items-center justify-center">
-				<IconSlot
-					slot="circle"
-					className="fill-bg stroke-bg absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2"
-				/>
-			</RadioGroupPrimitive.Indicator>
+				className="bg-bg size-2 rounded-full"
+			/>
 		</RadioGroupPrimitive.Item>
 	)
 }

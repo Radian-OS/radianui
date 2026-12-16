@@ -2,7 +2,7 @@
 
 import { ThemerMobileLock } from "./themer-mobile-lock"
 import { ThemerMobilePicker } from "./themer-mobile-picker"
-import { ScrollArea } from "@/styles/default/ui/scroll-area"
+import { ScrollArea } from "@/registry/ui/scroll-area"
 import {
 	ThemerDrawerContext,
 	useThemerPickerPlacement,
@@ -26,34 +26,21 @@ import {
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useThemerStore } from "@/lib/themer-store"
-import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from "@/styles/default/ui/popover"
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from "@/styles/default/ui/tooltip"
+import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "@/styles/default/ui/dropdown-menu"
+} from "@/registry/ui/dropdown-menu"
 import { PRIMARY_COLORS } from "@/registry/primary-colors"
 import { generateCustomColorShades } from "@/lib/shade-generator"
 import ntc from "ntcjs"
-import { Badge } from "@/styles/default/ui/badge"
-import { Input, InputWrapper } from "@/styles/default/ui/input"
-import {
-	Tabs,
-	TabsContent,
-	TabsList,
-	TabsTrigger,
-} from "@/styles/default/ui/tabs"
-import { Button, IconButton } from "@/styles/default/ui/button"
+import { Badge } from "@/registry/ui/badge"
+import { Input, InputWrapper } from "@/registry/ui/input"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs"
+import { Button, IconButton } from "@/registry/ui/button"
 
 // Keep the 14 px mobile picker handle inside the gradient at both endpoints.
 function mobileHandlePosition(fraction: number) {

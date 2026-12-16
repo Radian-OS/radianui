@@ -55,7 +55,7 @@ export const buttonVariants = cva(
 	{
 		variants: {
 			variant: {
-				strong: "",
+				strong: "cn-btn-strong",
 				soft: "",
 				outline: "",
 				ghost: "",
@@ -583,7 +583,7 @@ export const compactButtonVariants = cva(
 	{
 		variants: {
 			variant: {
-				strong: "",
+				strong: "cn-btn-strong",
 				soft: "",
 				outline: "",
 				ghost: "",

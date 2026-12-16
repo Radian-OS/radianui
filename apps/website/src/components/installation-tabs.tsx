@@ -1,12 +1,7 @@
 "use client"
 
 import { usePreferences } from "@/lib/preferences"
-import {
-	Tabs,
-	TabsContent,
-	TabsList,
-	TabsTrigger,
-} from "@/styles/default/ui/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs"
 
 export function InstallationTabs({ children }: { children: React.ReactNode }) {
 	const { installMethod, setInstallMethod } = usePreferences()

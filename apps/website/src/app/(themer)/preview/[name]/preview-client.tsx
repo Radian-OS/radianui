@@ -9,7 +9,7 @@ import {
 import { buildRegistryConfig } from "@/registry/config"
 import { FONTS, type Font } from "@/registry/fonts"
 import { IconLibraryProvider } from "@/registry/icon/icon-library"
-import { ScrollArea, ScrollBar } from "@/styles/default/ui/scroll-area"
+import { ScrollArea, ScrollBar } from "@/registry/ui/scroll-area"
 
 const MANAGED_BODY_CLASS_PREFIXES = ["style-"] as const
 

@@ -5,7 +5,7 @@ import { useThemerPickerPlacement } from "./themer-picker-placement"
 import { useEffect, useState } from "react"
 import { useDebouncedCallback } from "use-debounce"
 import { Check, ChevronLeft, Info, RotateCcw, Shuffle } from "lucide-react"
-import { Button, IconButton } from "@/styles/default/ui/button"
+import { Button, IconButton } from "@/registry/ui/button"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -13,19 +13,15 @@ import {
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
-} from "@/styles/default/ui/dropdown-menu"
-import { DrawerTitle } from "@/styles/default/ui/drawer"
-import { ScrollArea } from "@/styles/default/ui/scroll-area"
-import { Slider, SliderThumb } from "@/styles/default/ui/slider"
+} from "@/registry/ui/dropdown-menu"
+import { DrawerTitle } from "@/registry/ui/drawer"
+import { ScrollArea } from "@/registry/ui/scroll-area"
+import { Slider, SliderThumb } from "@/registry/ui/slider"
 import { RADIUS } from "@/registry/radius"
 import { useThemerPreset } from "@/lib/themer-preset"
 import { cn } from "@/lib/utils"
-import { Divider } from "@/styles/default/ui/divider"
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from "@/styles/default/ui/tooltip"
+import { Divider } from "@/registry/ui/divider"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
 
 const SMALL = [0, 2, 4, 6, 8, 99] as const
 const CONTAINER = [0, 4, 8, 12, 16, 20] as const

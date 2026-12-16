@@ -26,7 +26,7 @@ import {
 import CornerPicker from "./corner-picker"
 import AppearanceModePicker from "./appearance-mode-picker"
 import DensityPicker from "./density-picker"
-import { Button, IconButton } from "@/styles/default/ui/button"
+import { Button, IconButton } from "@/registry/ui/button"
 import {
 	Drawer,
 	DrawerClose,
@@ -34,8 +34,8 @@ import {
 	DrawerDescription,
 	DrawerTitle,
 } from "@/registry/ui/drawer"
-import { Divider } from "@/styles/default/ui/divider"
-import { ScrollArea } from "@/styles/default/ui/scroll-area"
+import { Divider } from "@/registry/ui/divider"
+import { ScrollArea } from "@/registry/ui/scroll-area"
 import { cn } from "@/lib/utils"
 import { useThemerStore } from "@/lib/themer-store"
 import {

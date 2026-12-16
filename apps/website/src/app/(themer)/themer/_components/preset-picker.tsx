@@ -1,4 +1,4 @@
-import { Button } from "@/styles/default/ui/button"
+import { Button } from "@/registry/ui/button"
 import { useThemerPickerPlacement } from "./themer-picker-placement"
 import {
 	Command,
@@ -6,21 +6,15 @@ import {
 	CommandGroup,
 	CommandItem,
 	CommandList,
-} from "@/styles/default/ui/command"
+} from "@/registry/ui/command"
 import { CommandInput as CmdkInput } from "cmdk"
-import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from "@/styles/default/ui/popover"
-import { ScrollArea } from "@/styles/default/ui/scroll-area"
+import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
+import { ScrollArea } from "@/registry/ui/scroll-area"
 import { Check, Info, Search } from "lucide-react"
-import { useThemerPreset } from "@/lib/themer-preset"
 import {
 	isThemerBrandPreset,
 	useThemerBrandPresets,
 } from "@/lib/themer-brand-presets"
-import { STYLES } from "@/registry/styles"
 import { GoogleIcon, NotionIcon, SpotifyIcon, AppleIcon, XIcon } from "./icons"
 
 function BrandFavicon({ domain }: { domain: string }) {
@@ -97,6 +91,7 @@ export const THEMER_PRESET_GROUPS = [
 	{
 		group: "Pre Built Themes",
 		presets: [
+			{ icon: <PrebuiltThemeIcon />, title: "Sera", value: "sera" },
 			{ icon: <PrebuiltThemeIcon />, title: "Mivona", value: "mivona" },
 			{ icon: <PrebuiltThemeIcon />, title: "Debcon", value: "debcon" },
 			{ icon: <PrebuiltThemeIcon />, title: "Solara", value: "solara" },
@@ -128,7 +123,6 @@ function CommandInput() {
 
 export default function PresetPicker() {
 	const placement = useThemerPickerPlacement("start", 20)
-	const [params, setParams] = useThemerPreset()
 	const { activeBrand, applyBrand } = useThemerBrandPresets()
 	return (
 		<Popover>
@@ -142,8 +136,7 @@ export default function PresetPicker() {
 					<span className="text-fg-tertiary">
 						{THEMER_PRESET_GROUPS.flatMap(({ presets }) => [...presets]).find(
 							({ value }) => value === activeBrand
-						)?.title ??
-							STYLES.find(({ value }) => value === params.style)?.name}
+						)?.title ?? "Custom"}
 					</span>
 				</Button>
 			</PopoverTrigger>
@@ -155,22 +148,6 @@ export default function PresetPicker() {
 					<CommandList className="max-h-none overflow-visible">
 						<CommandEmpty>No preset found.</CommandEmpty>
 						<ScrollArea className="h-[min(30rem,max(8rem,calc(var(--radix-popover-content-available-height)-3rem)))]">
-							<CommandGroup heading="Styles">
-								{STYLES.map(({ value, name }) => (
-									<CommandItem
-										key={value}
-										value={name}
-										onSelect={() => setParams({ style: value })}>
-										<span>{name}</span>
-										{params.style === value && (
-											<Check
-												className="text-fg-tertiary ml-auto"
-												aria-label="Current style"
-											/>
-										)}
-									</CommandItem>
-								))}
-							</CommandGroup>
 							{THEMER_PRESET_GROUPS.map((group) => (
 								<CommandGroup heading={group.group} key={group.group}>
 									{group.presets.map((preset) => (

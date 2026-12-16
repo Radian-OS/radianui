@@ -3,12 +3,8 @@
 import { useThemerPickerPlacement } from "./themer-picker-placement"
 import { type ReactNode } from "react"
 import { RotateCcw, Shuffle } from "lucide-react"
-import { IconButton } from "@/styles/default/ui/button"
-import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from "@/styles/default/ui/popover"
+import { IconButton } from "@/registry/ui/button"
+import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
 
 export function ComponentSettingsPopover({
 	name,

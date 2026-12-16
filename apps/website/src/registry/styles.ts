@@ -9,6 +9,11 @@ export const STYLES = [
 		name: "Sera",
 		description: "Flat design without shadows and square corners",
 	},
+	{
+		value: "material",
+		name: "Material",
+		description: "Material Design style with outlined floating field labels",
+	},
 ] as const
 
 export type Style = (typeof STYLES)[number]
