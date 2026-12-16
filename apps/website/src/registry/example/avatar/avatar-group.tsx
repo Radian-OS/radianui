@@ -3,23 +3,28 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar"
 export const people = [
 	{
 		name: "Noah Brooks",
-		image: "/media/male-1.jpg",
+		image:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/1.png",
 	},
 	{
 		name: "Liam Reed",
-		image: "/media/male-2.jpg",
+		image:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/2.png",
 	},
 	{
 		name: "Ethan Cole",
-		image: "/media/male-3.jpg",
+		image:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/3.png",
 	},
 	{
 		name: "Ava Patel",
-		image: "/media/female-1.jpg",
+		image:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/4.png",
 	},
 	{
 		name: "Mia Chen",
-		image: "/media/female-2.jpg",
+		image:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/5.png",
 	},
 ]
 
@@ -41,13 +46,17 @@ export default function AvatarGroup() {
 			{people.map((person) => (
 				<Avatar
 					size="sm"
-					className="border-bg border-4 hover:z-10"
+					rounded="circle"
+					className="bg-info border-bg border-4 hover:z-10"
 					key={person.name}>
-					<AvatarImage src={person.image} />
+					<AvatarImage src={person.image} alt={person.name} />
 					<AvatarFallback>{getInitials(person.name)}</AvatarFallback>
 				</Avatar>
 			))}
-			<Avatar size="sm" className="border-bg border-4 hover:z-10">
+			<Avatar
+				size="sm"
+				rounded="circle"
+				className="bg-info border-bg border-4 hover:z-10">
 				<AvatarFallback className="text-sm font-semibold">+9</AvatarFallback>
 			</Avatar>
 		</div>

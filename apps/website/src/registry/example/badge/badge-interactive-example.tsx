@@ -13,12 +13,42 @@ import {
 } from "@/registry/ui/dropdown-menu"
 
 const PEOPLE = [
-	{ name: "Grace", initials: "GH", image: "/media/female-1.jpg" },
-	{ name: "Ritchie", initials: "DR", image: "/media/male-1.jpg" },
-	{ name: "Margaret", initials: "MH", image: "/media/female-2.jpg" },
-	{ name: "Brendan", initials: "BE", image: "/media/male-4.jpg" },
-	{ name: "Carmack", initials: "JC", image: "/media/male-3.jpg" },
-	{ name: "Stallman", initials: "RS", image: "/media/male-2.jpg" },
+	{
+		name: "Grace",
+		initials: "GH",
+		image:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/1.png",
+	},
+	{
+		name: "Ritchie",
+		initials: "DR",
+		image:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/2.png",
+	},
+	{
+		name: "Margaret",
+		initials: "MH",
+		image:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/3.png",
+	},
+	{
+		name: "Brendan",
+		initials: "BE",
+		image:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/4.png",
+	},
+	{
+		name: "Carmack",
+		initials: "JC",
+		image:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/5.png",
+	},
+	{
+		name: "Stallman",
+		initials: "RS",
+		image:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/6.png",
+	},
 ]
 
 function BadgeInteractiveExample() {
@@ -46,8 +76,11 @@ function BadgeInteractiveExample() {
 
 					return (
 						<Badge key={label} color="neutral" variant="outline" size="lg">
-							<Avatar size="3xs" rounded="circle">
-								<AvatarImage src={person.image} />
+							<Avatar
+								size="3xs"
+								rounded="circle"
+								className="bg-info border-soft border">
+								<AvatarImage src={person.image} alt={person.name} />
 								<AvatarFallback>{person.initials}</AvatarFallback>
 							</Avatar>
 							{person.name}
@@ -84,8 +117,11 @@ function BadgeInteractiveExample() {
 								onCheckedChange={(checked) =>
 									checked ? add(person.name) : remove(person.name)
 								}>
-								<Avatar size="3xs" rounded="circle">
-									<AvatarImage src={person.image} />
+								<Avatar
+									size="3xs"
+									rounded="circle"
+									className="bg-info border-soft border">
+									<AvatarImage src={person.image} alt={person.name} />
 									<AvatarFallback>{person.initials}</AvatarFallback>
 								</Avatar>
 								<span className="text-sm">{person.name}</span>

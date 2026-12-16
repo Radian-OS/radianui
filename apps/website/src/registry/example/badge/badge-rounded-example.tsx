@@ -20,12 +20,15 @@ function BadgeRoundedExample() {
 				variant="strong"
 				color="success"
 				className="rounded-full py-1 pr-2 pl-1">
-				<Avatar size="3xs">
+				<Avatar
+					size="3xs"
+					rounded="circle"
+					className="bg-info border-soft border">
 					<AvatarImage
-						src="https://randomuser.me/api/portraits/men/1.jpg"
-						alt="man5"
+						src="https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/2.png"
+						alt="Samuel Eto"
 					/>
-					<AvatarFallback>S</AvatarFallback>
+					<AvatarFallback>SE</AvatarFallback>
 				</Avatar>
 				Samuel Eto
 			</Badge>
