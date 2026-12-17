@@ -966,7 +966,7 @@ function TeamSyncCard() {
 				<div className="space-y-3">
 					{members.map((member) => (
 						<div key={member.name} className="flex items-center gap-3">
-							<Avatar>
+							<Avatar className="bg-info border-soft border">
 								<AvatarImage src={member.src} alt={member.name} />
 								<AvatarFallback>{member.initials}</AvatarFallback>
 							</Avatar>
