@@ -1,0 +1,112 @@
+.style-encore {
+  /* MARK: Input */
+  .cn-input-xs,
+  .cn-input-sm,
+  .cn-input-md,
+  .cn-input-lg,
+  .cn-input-xl,
+  .cn-input-2xl {
+    @apply bg-fill3 hover:bg-fill4 focus-visible:bg-fill4 border-0 focus-visible:ring-2 focus-visible:ring-fg/40 aria-invalid:ring-2 aria-invalid:ring-error transition-[color,background-color,box-shadow] duration-150 disabled:hover:bg-fill3;
+  }
+
+  .cn-input-xs {
+    @apply rounded-control-md px-2 text-[13px];
+  }
+
+  .cn-input-sm {
+    @apply rounded-control-md px-1.5 text-sm;
+  }
+
+  .cn-input-md {
+    @apply rounded-control-lg px-2.5 text-sm;
+  }
+
+  .cn-input-lg {
+    @apply rounded-control-lg px-3 text-sm;
+  }
+
+  .cn-input-xl {
+    @apply rounded-control-lg px-3 text-base;
+  }
+
+  .cn-input-2xl {
+    @apply rounded-control-lg px-3.5 text-base;
+  }
+
+  .cn-input-wrapper-xs,
+  .cn-input-wrapper-sm,
+  .cn-input-wrapper-md,
+  .cn-input-wrapper-lg,
+  .cn-input-wrapper-xl,
+  .cn-input-wrapper-2xl {
+    @apply has-[:focus-visible]:bg-fill4 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-fg/40 has-[[aria-invalid=true]]:ring-2 has-[[aria-invalid=true]]:ring-error [&_[data-slot=input]]:bg-transparent [&_[data-slot=input]]:hover:bg-transparent [&_[data-slot=input]]:focus-visible:bg-transparent [&_[data-slot=input]]:focus-visible:ring-0;
+  }
+
+  .cn-input-wrapper-xs,
+  .cn-input-wrapper-sm,
+  .cn-input-wrapper-md,
+  .cn-input-wrapper-lg {
+    @apply gap-1;
+  }
+
+  .cn-input-wrapper-xl,
+  .cn-input-wrapper-2xl {
+    @apply gap-1.5;
+  }
+
+  /* MARK: TextArea */
+  .cn-textarea-rounded {
+    @apply bg-fill3 hover:bg-fill4 focus:bg-fill4 border-0 drop-shadow-none focus:ring-2 focus:ring-fg/40 aria-invalid:ring-2 aria-invalid:ring-error rounded-md transition-[color,background-color,box-shadow] duration-150 disabled:hover:bg-fill3;
+  }
+
+  /* MARK: Select */
+  .cn-select-trigger-xs,
+  .cn-select-trigger-sm,
+  .cn-select-trigger-md,
+  .cn-select-trigger-lg,
+  .cn-select-trigger-xl,
+  .cn-select-trigger-2xl {
+    @apply bg-fill3 hover:bg-fill4 focus-visible:bg-fill4 border-0 shadow-none focus-visible:ring-2 focus-visible:ring-fg/40 aria-invalid:ring-2 aria-invalid:ring-error [[data-invalid=true]_&]:ring-2 [[data-invalid=true]_&]:ring-error transition-[color,background-color,box-shadow] duration-150 disabled:hover:bg-fill3;
+  }
+
+  .cn-select-trigger-xs {
+    @apply rounded-control-md h-7 px-2 py-1.5 text-[13px];
+  }
+
+  .cn-select-trigger-sm {
+    @apply rounded-control-md h-8 px-1.5 py-1.5 text-sm;
+  }
+
+  .cn-select-trigger-md {
+    @apply rounded-control-lg h-9 px-2.5 py-2 text-sm;
+  }
+
+  .cn-select-trigger-lg {
+    @apply rounded-control-lg h-10 px-3 py-2.5 text-sm;
+  }
+
+  .cn-select-trigger-xl {
+    @apply rounded-control-lg h-11 px-3 py-2.5 text-base;
+  }
+
+  .cn-select-trigger-2xl {
+    @apply rounded-control-lg h-12 px-3.5 py-3 text-base;
+  }
+
+  /* MARK: Slider */
+  .cn-slider {
+    @apply py-1.5;
+  }
+
+  .cn-slider-track {
+    @apply bg-fg/25 h-1 rounded-full data-[orientation=vertical]:w-1;
+  }
+
+  .cn-slider-range {
+    @apply bg-fg [[data-slot=slider]:not([data-disabled]):hover_&]:bg-primary [[data-slot=slider]:not([data-disabled]):has(:focus-visible)_&]:bg-primary [[data-slot=slider]:not([data-disabled]):active_&]:bg-primary rounded-full transition-colors duration-150;
+  }
+
+  .cn-slider-thumb {
+    @apply size-3 scale-75 rounded-full border-0 bg-white opacity-0 shadow-[0_2px_4px_rgba(0,0,0,0.45)] drop-shadow-none transition-[opacity,transform,scale] duration-150 focus-visible:outline-hidden [[data-slot=slider]:not([data-disabled]):active_&]:scale-100 [[data-slot=slider]:not([data-disabled]):active_&]:opacity-100 [[data-slot=slider]:not([data-disabled]):has(:focus-visible)_&]:scale-100 [[data-slot=slider]:not([data-disabled]):has(:focus-visible)_&]:opacity-100 [[data-slot=slider]:not([data-disabled]):hover_&]:scale-100 [[data-slot=slider]:not([data-disabled]):hover_&]:opacity-100;
+  }
+}

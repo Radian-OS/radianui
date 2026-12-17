@@ -40,7 +40,7 @@ const presets = {
 	google: {
 		...defaults,
 		style: "material",
-		primaryColor: "#0059D8",
+		primaryColor: "#336EF3",
 		extraColorSchemes: ["#DB4537", "#FBBD05", "#0B9D58"],
 		baseColor: "google-neutral",
 		headingFont: "google-sans",
@@ -52,6 +52,7 @@ const presets = {
 	},
 	wise: {
 		...defaults,
+		style: "neptune",
 		primaryColor: "#9FE870",
 		extraColorSchemes: ["#163300", "#FFD8EF", "#A0E1E1"],
 		baseColor: "neutral-gray",
@@ -63,6 +64,7 @@ const presets = {
 	},
 	spotify: {
 		...defaults,
+		style: "encore",
 		primaryColor: "#1BD760",
 		extraColorSchemes: ["#91EEDA", "#FFA177", "#D8A3FF"],
 		headingFont: "manrope",
@@ -83,6 +85,7 @@ const presets = {
 	},
 	airbnb: {
 		...defaults,
+		style: "airbnb",
 		primaryColor: "#FF395C",
 		baseColor: "neutral-gray",
 		headingFont: "questrial",

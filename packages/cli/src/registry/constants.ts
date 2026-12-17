@@ -42,7 +42,14 @@ export const ICON_LIBRARIES = [
 ] as const
 export type IconLibrary = (typeof ICON_LIBRARIES)[number]["value"]
 
-export const STYLES = ["default", "sera", "material"] as const
+export const STYLES = [
+	"default",
+	"sera",
+	"material",
+	"neptune",
+	"encore",
+	"airbnb",
+] as const
 export type Style = (typeof STYLES)[number]
 
 export const DEFAULT_FRAMEWORK = "next-app"
@@ -76,6 +83,6 @@ export const ICON_DEPENDENCIES: Record<IconLibrary, string[]> = {
 	heroicons: ["@heroicons/react"],
 }
 
-export const THEMES = ['system', 'light', 'dark'] as const
+export const THEMES = ["system", "light", "dark"] as const
 export type Theme = (typeof THEMES)[number]
-export const DEFAULT_THEME: Theme = 'system'
+export const DEFAULT_THEME: Theme = "system"

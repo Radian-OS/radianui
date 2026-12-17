@@ -1,0 +1,231 @@
+.style-neptune {
+  /* MARK: Button */
+  .cn-btn-size-xs,
+  .cn-btn-size-sm,
+  .cn-btn-size-md,
+  .cn-btn-size-lg,
+  .cn-btn-size-xl,
+  .cn-btn-size-2xl,
+  .cn-icon-btn-size-xs,
+  .cn-icon-btn-size-sm,
+  .cn-icon-btn-size-md,
+  .cn-icon-btn-size-lg,
+  .cn-icon-btn-size-xl,
+  .cn-icon-btn-size-2xl {
+    @apply [&:not([class*=rounded-])]:rounded-full font-semibold;
+  }
+
+  .cn-btn-strong {
+    @apply shadow-none;
+  }
+
+  /* MARK: Badge */
+  .cn-badge-size-xs {
+    @apply h-4 rounded-full p-0.5 text-[11px] font-semibold [&_svg]:size-3;
+  }
+
+  .cn-badge-size-sm {
+    @apply h-5 rounded-full px-2 text-xs font-semibold [&_svg]:size-3.5;
+  }
+
+  .cn-badge-size-md {
+    @apply h-6 rounded-full px-2.5 text-[13px] font-semibold [&_svg]:size-3.5;
+  }
+
+  .cn-badge-size-lg {
+    @apply h-7 rounded-full px-2.5 text-sm font-semibold [&_svg]:size-4;
+  }
+
+  /* MARK: Slider */
+  .cn-slider-track {
+    @apply bg-fill3 h-2 rounded-full;
+  }
+
+  .cn-slider-range {
+    @apply bg-primary-text;
+  }
+
+  .cn-slider-thumb {
+    @apply border-primary-text bg-bg hover:ring-primary-text/15 focus-visible:ring-primary-text/20 rounded-full border-2 shadow-none drop-shadow-none transition-[box-shadow,transform] duration-150 hover:ring-6 focus-visible:ring-6;
+  }
+
+  /* MARK: RadioGroup */
+  .cn-radio-item {
+    @apply border-fg/35 hover:border-fg data-[state=checked]:border-primary-text data-[state=checked]:bg-primary-text focus-visible:ring-fg/15 border-2 bg-transparent transition-[border-color,background-color,box-shadow] duration-150 focus-visible:ring-4 focus-visible:ring-offset-0 [&_[data-slot=radio-group-indicator]]:bg-bg;
+  }
+
+  /* MARK: Switch */
+  .cn-switch-sm,
+  .cn-switch-md,
+  .cn-switch-lg {
+    @apply bg-fill3 border-fg/25 border transition-[background-color,border-color] duration-150 focus-visible:ring-fg/15 focus-visible:ring-4 focus-visible:ring-offset-0;
+  }
+
+  .cn-switch-sm {
+    @apply h-5 w-9;
+  }
+
+  .cn-switch-md {
+    @apply h-6 w-11;
+  }
+
+  .cn-switch-lg {
+    @apply h-7 w-13;
+  }
+
+  .cn-switch-toggleable {
+    @apply data-[state=checked]:bg-primary-text data-[state=checked]:border-primary-text;
+  }
+
+  .cn-switch-thumb-sm,
+  .cn-switch-thumb-md,
+  .cn-switch-thumb-lg {
+    @apply bg-bg dark:bg-fg data-[state=checked]:bg-bg dark:data-[state=checked]:bg-primary-fg shadow-xs transition-[transform,translate,background-color] duration-150;
+  }
+
+  .cn-switch-thumb-sm {
+    @apply size-3.5 data-[state=unchecked]:translate-x-0.5 data-[state=checked]:translate-x-4.5 rtl:data-[state=unchecked]:-translate-x-0.5 rtl:data-[state=checked]:-translate-x-4.5;
+  }
+
+  .cn-switch-thumb-md {
+    @apply size-4.5 data-[state=unchecked]:translate-x-0.5 data-[state=checked]:translate-x-5.5 rtl:data-[state=unchecked]:-translate-x-0.5 rtl:data-[state=checked]:-translate-x-5.5;
+  }
+
+  .cn-switch-thumb-lg {
+    @apply size-5.5 data-[state=unchecked]:translate-x-0.5 data-[state=checked]:translate-x-6.5 rtl:data-[state=unchecked]:-translate-x-0.5 rtl:data-[state=checked]:-translate-x-6.5;
+  }
+
+  /* MARK: Input & TextArea */
+  .cn-input-xs,
+  .cn-input-sm,
+  .cn-input-md,
+  .cn-input-lg,
+  .cn-input-xl,
+  .cn-input-2xl {
+    @apply bg-bg border-fg/20 hover:border-fg/45 focus-visible:border-fg focus-visible:hover:border-fg focus-visible:ring-0 focus-visible:shadow-[inset_0_0_0_1px_var(--color-fg)] aria-invalid:border-error aria-invalid:hover:border-error aria-invalid:ring-0 aria-invalid:focus-visible:shadow-[inset_0_0_0_1px_var(--color-error)] shadow-none transition-[border-color,box-shadow] duration-150 disabled:hover:border-fg/20;
+  }
+
+  .cn-input-xs {
+    @apply rounded-control-md px-2 text-[13px];
+  }
+
+  .cn-input-sm {
+    @apply rounded-control-md px-2 text-sm;
+  }
+
+  .cn-input-md {
+    @apply rounded-control-lg px-3 text-sm;
+  }
+
+  .cn-input-lg {
+    @apply rounded-control-lg px-3.5 text-sm;
+  }
+
+  .cn-input-xl {
+    @apply rounded-control-lg px-3.5 text-base;
+  }
+
+  .cn-input-2xl {
+    @apply rounded-control-lg px-4 text-base;
+  }
+
+  .cn-input-wrapper-xs,
+  .cn-input-wrapper-sm,
+  .cn-input-wrapper-md,
+  .cn-input-wrapper-lg,
+  .cn-input-wrapper-xl,
+  .cn-input-wrapper-2xl {
+    @apply has-[:focus-visible]:ring-0 has-[:focus-visible]:border-fg has-[:focus-visible]:hover:border-fg has-[:focus-visible]:shadow-[inset_0_0_0_1px_var(--color-fg)] has-[[aria-invalid=true]]:border-error has-[[aria-invalid=true]]:hover:border-error has-[[aria-invalid=true]]:ring-0 has-[[aria-invalid=true]:focus-visible]:shadow-[inset_0_0_0_1px_var(--color-error)] [&_[data-slot=input]]:border-0 [&_[data-slot=input]]:shadow-none [&_[data-slot=input]:focus-visible]:shadow-none;
+  }
+
+  .cn-input-wrapper-xs,
+  .cn-input-wrapper-sm,
+  .cn-input-wrapper-md,
+  .cn-input-wrapper-lg {
+    @apply gap-1.5;
+  }
+
+  .cn-input-wrapper-xl,
+  .cn-input-wrapper-2xl {
+    @apply gap-2;
+  }
+
+  .cn-textarea-rounded {
+    @apply bg-bg border-fg/20 hover:border-fg/45 focus:border-fg focus:hover:border-fg focus:ring-0 focus:shadow-[inset_0_0_0_1px_var(--color-fg)] aria-invalid:border-error aria-invalid:hover:border-error aria-invalid:ring-0 aria-invalid:focus:shadow-[inset_0_0_0_1px_var(--color-error)] rounded-control-lg shadow-none drop-shadow-none transition-[border-color,box-shadow] duration-150 disabled:hover:border-fg/20;
+  }
+
+  /* MARK: Select */
+  .cn-select-trigger-xs,
+  .cn-select-trigger-sm,
+  .cn-select-trigger-md,
+  .cn-select-trigger-lg,
+  .cn-select-trigger-xl,
+  .cn-select-trigger-2xl {
+    @apply bg-bg border-fg/20 hover:border-fg/45 focus-visible:border-fg focus-visible:hover:border-fg data-[state=open]:border-fg data-[state=open]:hover:border-fg aria-invalid:border-error aria-invalid:hover:border-error [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:hover:border-error shadow-none focus-visible:ring-0 focus-visible:shadow-[inset_0_0_0_1px_var(--color-fg)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--color-fg)] aria-invalid:ring-0 aria-invalid:focus-visible:shadow-[inset_0_0_0_1px_var(--color-error)] aria-invalid:data-[state=open]:shadow-[inset_0_0_0_1px_var(--color-error)] [[data-invalid=true]_&]:ring-0 [[data-invalid=true]_&]:focus-visible:shadow-[inset_0_0_0_1px_var(--color-error)] [[data-invalid=true]_&]:data-[state=open]:shadow-[inset_0_0_0_1px_var(--color-error)] disabled:hover:border-fg/20 transition-[border-color,box-shadow] duration-150;
+  }
+
+  .cn-select-trigger-xs {
+    @apply rounded-control-md h-7 px-2 py-1.5 text-[13px];
+  }
+
+  .cn-select-trigger-sm {
+    @apply rounded-control-md h-8 px-2 py-1.5 text-sm;
+  }
+
+  .cn-select-trigger-md {
+    @apply rounded-control-lg h-9 px-3 py-2 text-sm;
+  }
+
+  .cn-select-trigger-lg {
+    @apply rounded-control-lg h-10 px-3.5 py-2.5 text-sm;
+  }
+
+  .cn-select-trigger-xl {
+    @apply rounded-control-lg h-11 px-3.5 py-2.5 text-base;
+  }
+
+  .cn-select-trigger-2xl {
+    @apply rounded-control-lg h-12 px-4 py-3 text-base;
+  }
+
+  .cn-select-content {
+    @apply border-fg/12 bg-elevation-level2 rounded-xl border shadow-lg shadow-black/8;
+  }
+
+  .cn-select-viewport {
+    @apply flex flex-col gap-1 p-1.5 [&_[data-slot=select-group]]:flex [&_[data-slot=select-group]]:flex-col [&_[data-slot=select-group]]:gap-1;
+  }
+
+  .cn-select-item {
+    @apply rounded-lg py-2 transition-colors focus:bg-fill2-alpha data-[state=checked]:bg-primary/20 data-[state=checked]:text-fg data-[state=checked]:font-medium data-[state=checked]:focus:bg-primary/25;
+  }
+
+  /* MARK: Dialog */
+  .cn-dialog-overlay-backdrop-overlay {
+    @apply bg-black/40;
+  }
+
+  .cn-dialog-content {
+    @apply bg-bg border-fg/12 gap-5 rounded-2xl border p-6 shadow-xl shadow-black/10;
+  }
+
+  .cn-dialog-close-button {
+    @apply focus-visible:ring-offset-bg text-fg-secondary bg-fill2/70 hover:bg-fill3 focus-visible:ring-fg/20 rounded-full focus-visible:ring-offset-2;
+  }
+
+  .cn-dialog-header {
+    @apply space-y-1.5;
+  }
+
+  .cn-dialog-footer {
+    @apply gap-2.5;
+  }
+
+  .cn-dialog-title {
+    @apply text-xl font-semibold tracking-tight;
+  }
+
+  .cn-dialog-description {
+    @apply text-fg-secondary text-sm/5 leading-snug;
+  }
+}

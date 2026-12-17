@@ -1,0 +1,52 @@
+.style-airbnb {
+	/* MARK: Select */
+	.cn-select-trigger-xs,
+	.cn-select-trigger-sm,
+	.cn-select-trigger-md,
+	.cn-select-trigger-lg,
+	.cn-select-trigger-xl,
+	.cn-select-trigger-2xl {
+		@apply bg-fill2 hover:bg-fill3 focus-visible:bg-fill3 border-0 shadow-none focus-visible:ring-2 focus-visible:ring-fg/40 aria-invalid:ring-2 aria-invalid:ring-error [[data-invalid=true]_&]:ring-2 [[data-invalid=true]_&]:ring-error transition-[color,background-color,box-shadow] duration-150 disabled:hover:bg-fill2;
+	}
+
+	.cn-select-trigger-xs {
+		@apply rounded-control-md h-7 px-2 py-1.5 text-[13px];
+	}
+
+	.cn-select-trigger-sm {
+		@apply rounded-control-md h-8 px-1.5 py-1.5 text-sm;
+	}
+
+	.cn-select-trigger-md {
+		@apply rounded-control-lg h-9 px-2.5 py-2 text-sm;
+	}
+
+	.cn-select-trigger-lg {
+		@apply rounded-control-lg h-10 px-3 py-2.5 text-sm;
+	}
+
+	.cn-select-trigger-xl {
+		@apply rounded-control-lg h-11 px-3 py-2.5 text-base;
+	}
+
+	.cn-select-trigger-2xl {
+		@apply rounded-control-lg h-12 px-3.5 py-3 text-base;
+	}
+
+	/* MARK: Slider */
+	.cn-slider {
+		@apply py-3 data-[orientation=vertical]:px-3 data-[orientation=vertical]:py-0;
+	}
+
+	.cn-slider-track {
+		@apply bg-fill4 h-0.5 rounded-full data-[orientation=vertical]:w-0.5;
+	}
+
+	.cn-slider-range {
+		@apply bg-primary rounded-full;
+	}
+
+	.cn-slider-thumb {
+		@apply border-border focus-visible:ring-fg/15 size-7 rounded-full border bg-white shadow-[0_2px_6px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.06)] drop-shadow-none transition-shadow duration-150 focus-visible:ring-4;
+	}
+}
