@@ -51,7 +51,7 @@
 	"dependencies": {
 		"@changesets/cli": "^3.1.0",
 		"@radix-ui/react-tooltip": "^1.4.3",
-		"dotenv-cli": "^8.0.0",
+		"dotenv-cli": "^11.1.0",
 		"zod": "^3.24.4"
 	}
 }
