@@ -1,8 +1,10 @@
 "use client"
 
 import { useState } from "react"
+import { Bold, Italic, Pin } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { IconSlot } from "@/registry/icon/icon-library"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge, BadgeDot } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/registry/ui/calendar"
@@ -18,8 +20,9 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Divider } from "@/registry/ui/divider"
 import { Field, FieldGroup, FieldLabel } from "@/registry/ui/field"
 import { Input, InputWrapper } from "@/components/ui/input"
+import { OTPField, OTPInput } from "@/components/ui/otp-field"
 import { Progress } from "@/registry/ui/progress"
-import { RadioGroup, RadioGroupItem } from "@/registry/ui/radio-group"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { ScrollArea } from "@/registry/ui/scroll-area"
 import {
 	Select,
@@ -27,10 +30,13 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@/registry/ui/select"
+} from "@/components/ui/select"
 import { Slider, SliderThumb } from "@/registry/ui/slider"
-import { Switch } from "@/registry/ui/switch"
+import { Spinner } from "@/components/ui/spinner"
+import { Switch } from "@/components/ui/switch"
 import { TextArea } from "@/registry/ui/text-area"
+import { Toggle } from "@/components/ui/toggle"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 // ──────────────────────────────────────────────
 // Contribution History (no chart — just summary)
@@ -922,6 +928,170 @@ function ScheduleCard() {
 }
 
 // ──────────────────────────────────────────────
+// Team & Sync Status (Avatar + Spinner)
+// ──────────────────────────────────────────────
+function TeamSyncCard() {
+	const members = [
+		{
+			name: "Maya Lin",
+			role: "Treasury Lead",
+			initials: "ML",
+			src: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/1.png",
+		},
+		{
+			name: "Devon Brooks",
+			role: "Finance Ops",
+			initials: "DB",
+			src: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/2.png",
+		},
+		{
+			name: "Elena Rostova",
+			role: "Risk Analyst",
+			initials: "ER",
+			src: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/8.png",
+		},
+	]
+
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle className="text-base font-semibold">
+					Account Approvers
+				</CardTitle>
+				<CardDescription>
+					Team members with payout approval access
+				</CardDescription>
+			</CardHeader>
+			<CardContent className="space-y-4">
+				<div className="space-y-3">
+					{members.map((member) => (
+						<div key={member.name} className="flex items-center gap-3">
+							<Avatar>
+								<AvatarImage src={member.src} alt={member.name} />
+								<AvatarFallback>{member.initials}</AvatarFallback>
+							</Avatar>
+							<div className="min-w-0 flex-1">
+								<p className="truncate text-sm font-medium">{member.name}</p>
+								<p className="text-fg-tertiary truncate text-xs">
+									{member.role}
+								</p>
+							</div>
+						</div>
+					))}
+				</div>
+
+				<Divider />
+
+				<div className="bg-fill1/50 flex items-center justify-between rounded-lg px-3 py-2.5">
+					<div>
+						<p className="text-sm font-medium">Ledger Sync</p>
+						<p className="text-fg-tertiary text-xs">
+							Reconciling latest transfers...
+						</p>
+					</div>
+					<Spinner className="text-primary shrink-0" />
+				</div>
+			</CardContent>
+		</Card>
+	)
+}
+
+// ──────────────────────────────────────────────
+// Verification Code (OTP Field)
+// ──────────────────────────────────────────────
+function VerificationCodeCard() {
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle className="text-base font-semibold">
+					Two-Factor Verification
+				</CardTitle>
+				<CardDescription>
+					Enter the 4-digit code sent to your authenticator app.
+				</CardDescription>
+			</CardHeader>
+			<CardContent className="flex flex-1 flex-col justify-center gap-4">
+				<Field>
+					<FieldLabel>Security Code</FieldLabel>
+					<OTPField defaultValue="48" aria-label="Security code">
+						<OTPInput aria-label="Digit 1" />
+						<OTPInput aria-label="Digit 2" />
+						<OTPInput aria-label="Digit 3" />
+						<OTPInput aria-label="Digit 4" />
+					</OTPField>
+				</Field>
+				<p className="text-fg-tertiary text-xs">
+					Code refreshes automatically every 30 seconds.
+				</p>
+			</CardContent>
+			<CardFooter>
+				<Button className="w-full">Verify Transfer</Button>
+			</CardFooter>
+		</Card>
+	)
+}
+
+// ──────────────────────────────────────────────
+// Display Controls (Toggle + Toggle Group)
+// ──────────────────────────────────────────────
+function DisplayControlsCard() {
+	const [range, setRange] = useState("month")
+
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle className="text-base font-semibold">
+					Report Controls
+				</CardTitle>
+				<CardDescription>
+					Customize statement layout and timeframe.
+				</CardDescription>
+			</CardHeader>
+			<CardContent className="space-y-5">
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Quick Toggles
+					</p>
+					<div className="flex flex-wrap items-center gap-2">
+						<Toggle defaultPressed aria-label="Toggle bold">
+							<Bold />
+							Bold
+						</Toggle>
+						<Toggle aria-label="Toggle italic">
+							<Italic />
+							Italic
+						</Toggle>
+						<Toggle aria-label="Pin summary">
+							<Pin />
+							Pin
+						</Toggle>
+					</div>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Timeframe
+					</p>
+					<ToggleGroup
+						type="single"
+						value={range}
+						onValueChange={(value) => {
+							if (value) setRange(value)
+						}}
+						aria-label="Report timeframe">
+						<ToggleGroupItem value="day">Day</ToggleGroupItem>
+						<ToggleGroupItem value="week">Week</ToggleGroupItem>
+						<ToggleGroupItem value="month">Month</ToggleGroupItem>
+					</ToggleGroup>
+				</div>
+			</CardContent>
+		</Card>
+	)
+}
+
+// ──────────────────────────────────────────────
 // Page
 // ──────────────────────────────────────────────
 export default function DashboardPage() {
@@ -931,6 +1101,13 @@ export default function DashboardPage() {
 				<h1 className="text-2xl font-bold tracking-tight">
 					Financial Dashboard
 				</h1>
+
+				{/* Themed Components Preview Row */}
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+					<TeamSyncCard />
+					<VerificationCodeCard />
+					<DisplayControlsCard />
+				</div>
 
 				{/* Row 1 */}
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

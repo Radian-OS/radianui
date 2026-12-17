@@ -40,7 +40,7 @@ import {
 import { Input, InputWrapper } from "@/components/ui/input"
 import { ScrollArea, ScrollBar } from "@/registry/ui/scroll-area"
 import { Slider, SliderThumb } from "@/registry/ui/slider"
-import { Spinner } from "@/registry/ui/spinner"
+import { Spinner } from "@/components/ui/spinner"
 import {
 	Sidebar,
 	SidebarContent,

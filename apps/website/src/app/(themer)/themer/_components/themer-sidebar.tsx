@@ -22,6 +22,13 @@ import { COMPONENTS_DATA } from "@/config/navigation-config"
 import { ButtonSettings } from "./component-settings/button-settings"
 import { CheckboxSettings } from "./component-settings/checkbox-settings"
 import { InputSettings } from "./component-settings/input-settings"
+import { OtpFieldSettings } from "./component-settings/otp-field-settings"
+import { RadioGroupSettings } from "./component-settings/radio-group-settings"
+import { SelectSettings } from "./component-settings/select-settings"
+import { SpinnerSettings } from "./component-settings/spinner-settings"
+import { SwitchSettings } from "./component-settings/switch-settings"
+import { ToggleSettings } from "./component-settings/toggle-settings"
+import { ToggleGroupSettings } from "./component-settings/toggle-group-settings"
 import { ComponentSettingsPopover } from "./components-settings-popover"
 
 import { useThemerPreset } from "@/lib/themer-preset"
@@ -59,12 +66,22 @@ export function ThemerSettings() {
 							<SidebarMenu>
 								{components.map((name) => {
 									const hasOverrides =
-										(name === "Avatar" ||
-											name === "Button" ||
-											name === "Badge" ||
-											name === "Checkbox" ||
-											name === "Input") &&
-										params.components[name] !== undefined
+										name === "OTP Field"
+											? params.components.OTPField !== undefined
+											: name === "Radio Group"
+												? params.components.RadioGroup !== undefined
+												: name === "Toggle Group"
+													? params.components.ToggleGroup !== undefined
+													: (name === "Avatar" ||
+															name === "Button" ||
+															name === "Badge" ||
+															name === "Checkbox" ||
+															name === "Input" ||
+															name === "Select" ||
+															name === "Spinner" ||
+															name === "Switch" ||
+															name === "Toggle") &&
+														params.components[name] !== undefined
 									const item = (
 										<SidebarMenuButton
 											type="button"
@@ -106,6 +123,20 @@ export function ThemerSettings() {
 												<CheckboxSettings>{item}</CheckboxSettings>
 											) : name === "Input" ? (
 												<InputSettings>{item}</InputSettings>
+											) : name === "OTP Field" ? (
+												<OtpFieldSettings>{item}</OtpFieldSettings>
+											) : name === "Radio Group" ? (
+												<RadioGroupSettings>{item}</RadioGroupSettings>
+											) : name === "Select" ? (
+												<SelectSettings>{item}</SelectSettings>
+											) : name === "Spinner" ? (
+												<SpinnerSettings>{item}</SpinnerSettings>
+											) : name === "Switch" ? (
+												<SwitchSettings>{item}</SwitchSettings>
+											) : name === "Toggle" ? (
+												<ToggleSettings>{item}</ToggleSettings>
+											) : name === "Toggle Group" ? (
+												<ToggleGroupSettings>{item}</ToggleGroupSettings>
 											) : (
 												<ComponentSettingsPopover name={name}>
 													{item}

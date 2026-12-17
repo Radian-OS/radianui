@@ -97,4 +97,12 @@ function OTPHiddenInput({ className, ...props }: OTPHiddenInputProps) {
 }
 OTPHiddenInput.displayName = "OTPHiddenInput"
 
-export { OTPField, OTPInput, OTPHiddenInput }
+export {
+	OTPField,
+	OTPInput,
+	OTPHiddenInput,
+	otpInputVariants,
+	type OTPFieldProps,
+	type OTPInputProps,
+	type OTPHiddenInputProps,
+}

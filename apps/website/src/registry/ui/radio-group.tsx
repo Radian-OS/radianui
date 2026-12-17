@@ -92,4 +92,10 @@ function RadioGroupItem({
 
 RadioGroupItem.displayName = RadioGroupPrimitive.Item.displayName
 
-export { RadioGroup, RadioGroupItem }
+export {
+	RadioGroup,
+	RadioGroupItem,
+	radioItemVariants,
+	type RadioGroupProps,
+	type RadioGroupItemProps,
+}

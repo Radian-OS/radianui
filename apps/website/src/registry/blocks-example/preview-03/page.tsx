@@ -33,7 +33,7 @@ import {
 import { Input, InputWrapper } from "@/components/ui/input"
 import { Label } from "@/registry/ui/label"
 import { Progress } from "@/registry/ui/progress"
-import { RadioGroup, RadioGroupItem } from "@/registry/ui/radio-group"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { ScrollArea } from "@/registry/ui/scroll-area"
 import {
 	Select,
@@ -43,9 +43,9 @@ import {
 	SelectLabel,
 	SelectTrigger,
 	SelectValue,
-} from "@/registry/ui/select"
+} from "@/components/ui/select"
 import { Slider, SliderThumb } from "@/registry/ui/slider"
-import { Switch } from "@/registry/ui/switch"
+import { Switch } from "@/components/ui/switch"
 import { TextArea } from "@/registry/ui/text-area"
 
 // ──────────────────────────────────────────────

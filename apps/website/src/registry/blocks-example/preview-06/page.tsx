@@ -72,9 +72,9 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@/registry/ui/select"
+} from "@/components/ui/select"
 import { Slider } from "@/registry/ui/slider"
-import { Switch } from "@/registry/ui/switch"
+import { Switch } from "@/components/ui/switch"
 import { Progress } from "@/registry/ui/progress"
 import {
 	DropdownMenu,

@@ -3,6 +3,13 @@ import { transformBadgeCode } from "./transform-badge"
 import { transformButtonCode } from "./transform-button"
 import { transformCheckboxCode } from "./transform-checkbox"
 import { transformInputCode } from "./transform-input"
+import { transformOtpFieldCode } from "./transform-otp-field"
+import { transformRadioGroupCode } from "./transform-radio-group"
+import { transformSelectCode } from "./transform-select"
+import { transformSwitchCode } from "./transform-switch"
+import { transformSpinnerCode } from "./transform-spinner"
+import { transformToggleCode } from "./transform-toggle"
+import { transformToggleGroupCode } from "./transform-toggle-group"
 
 export interface RegistryFile {
 	name: string
@@ -33,4 +40,11 @@ export const COMPONENT_TRANSFORMERS: Record<
 	checkbox: transformCheckboxCode,
 	avatar: transformAvatarCode,
 	input: transformInputCode,
+	"otp-field": transformOtpFieldCode,
+	"radio-group": transformRadioGroupCode,
+	select: transformSelectCode,
+	switch: transformSwitchCode,
+	spinner: transformSpinnerCode,
+	toggle: transformToggleCode,
+	"toggle-group": transformToggleGroupCode,
 }

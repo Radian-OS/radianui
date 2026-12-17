@@ -14,6 +14,12 @@ import { badgeConfigSchema } from "./component-presets/badge-presets"
 import { checkboxConfigSchema } from "./component-presets/checkbox-presets"
 import { avatarConfigSchema } from "./component-presets/avatar-presets"
 import { inputConfigSchema } from "./component-presets/input-presets"
+import { otpFieldConfigSchema } from "./component-presets/otp-field-presets"
+import { radioGroupConfigSchema } from "./component-presets/radio-group-presets"
+import { selectConfigSchema } from "./component-presets/select-presets"
+import { switchConfigSchema } from "./component-presets/switch-presets"
+import { spinnerConfigSchema } from "./component-presets/spinner-presets"
+import { toggleConfigSchema } from "./component-presets/toggle-presets"
 import { DEFAULT_THEME, THEMES } from "./themes"
 
 const fontValues = FONTS.map((font) => font.value)
@@ -96,6 +102,13 @@ export const themerConfigSchema = z.object({
 			Checkbox: checkboxConfigSchema.optional(),
 			Avatar: avatarConfigSchema.optional(),
 			Input: inputConfigSchema.optional(),
+			OTPField: otpFieldConfigSchema.optional(),
+			RadioGroup: radioGroupConfigSchema.optional(),
+			Select: selectConfigSchema.optional(),
+			Switch: switchConfigSchema.optional(),
+			Spinner: spinnerConfigSchema.optional(),
+			Toggle: toggleConfigSchema.optional(),
+			ToggleGroup: toggleConfigSchema.optional(),
 		})
 		.default({}),
 })

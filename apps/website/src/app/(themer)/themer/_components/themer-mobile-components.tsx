@@ -14,6 +14,13 @@ import { BadgeSettings } from "./component-settings/badge-settings"
 import { ButtonSettings } from "./component-settings/button-settings"
 import { CheckboxSettings } from "./component-settings/checkbox-settings"
 import { InputSettings } from "./component-settings/input-settings"
+import { OtpFieldSettings } from "./component-settings/otp-field-settings"
+import { RadioGroupSettings } from "./component-settings/radio-group-settings"
+import { SelectSettings } from "./component-settings/select-settings"
+import { SpinnerSettings } from "./component-settings/spinner-settings"
+import { SwitchSettings } from "./component-settings/switch-settings"
+import { ToggleSettings } from "./component-settings/toggle-settings"
+import { ToggleGroupSettings } from "./component-settings/toggle-group-settings"
 import { useThemerPreset } from "@/lib/themer-preset"
 import { cn } from "@/lib/utils"
 
@@ -53,12 +60,22 @@ export function ThemerMobileComponents() {
 				<ul className="flex flex-col gap-0.5 px-3 pb-3">
 					{components.map((name) => {
 						const hasOverrides =
-							(name === "Avatar" ||
-								name === "Button" ||
-								name === "Badge" ||
-								name === "Checkbox" ||
-								name === "Input") &&
-							params.components[name] !== undefined
+							name === "OTP Field"
+								? params.components.OTPField !== undefined
+								: name === "Radio Group"
+									? params.components.RadioGroup !== undefined
+									: name === "Toggle Group"
+										? params.components.ToggleGroup !== undefined
+										: (name === "Avatar" ||
+												name === "Button" ||
+												name === "Badge" ||
+												name === "Checkbox" ||
+												name === "Input" ||
+												name === "Select" ||
+												name === "Spinner" ||
+												name === "Switch" ||
+												name === "Toggle") &&
+											params.components[name] !== undefined
 						const row = (
 							<Button
 								size="lg"
@@ -101,6 +118,20 @@ export function ThemerMobileComponents() {
 									<CheckboxSettings mobile>{row}</CheckboxSettings>
 								) : name === "Input" ? (
 									<InputSettings mobile>{row}</InputSettings>
+								) : name === "OTP Field" ? (
+									<OtpFieldSettings mobile>{row}</OtpFieldSettings>
+								) : name === "Radio Group" ? (
+									<RadioGroupSettings mobile>{row}</RadioGroupSettings>
+								) : name === "Select" ? (
+									<SelectSettings mobile>{row}</SelectSettings>
+								) : name === "Spinner" ? (
+									<SpinnerSettings mobile>{row}</SpinnerSettings>
+								) : name === "Switch" ? (
+									<SwitchSettings mobile>{row}</SwitchSettings>
+								) : name === "Toggle" ? (
+									<ToggleSettings mobile>{row}</ToggleSettings>
+								) : name === "Toggle Group" ? (
+									<ToggleGroupSettings mobile>{row}</ToggleGroupSettings>
 								) : (
 									row
 								)}

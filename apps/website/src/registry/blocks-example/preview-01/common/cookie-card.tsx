@@ -1,6 +1,6 @@
 import React from "react"
 import { Button } from "@/components/ui/button"
-import { Switch } from "@/registry/ui/switch"
+import { Switch } from "@/components/ui/switch"
 
 const CookieCard = () => {
 	return (

@@ -21,6 +21,18 @@ const ToggleGroupContext = React.createContext<
 	orientation: "horizontal",
 })
 
+export type ToggleGroupProps = React.ComponentProps<
+	typeof ToggleGroupPrimitive
+> &
+	VariantProps<typeof toggleVariants> & {
+		spacing?: number
+		orientation?: "horizontal" | "vertical"
+	}
+
+export type ToggleGroupItemProps = React.ComponentProps<
+	typeof ToggleGroupItemPrimitive
+>
+
 function ToggleGroup({
 	className,
 	variant = "outline",
@@ -29,11 +41,7 @@ function ToggleGroup({
 	orientation = "horizontal",
 	children,
 	...props
-}: React.ComponentProps<typeof ToggleGroupPrimitive> &
-	VariantProps<typeof toggleVariants> & {
-		spacing?: number
-		orientation?: "horizontal" | "vertical"
-	}) {
+}: ToggleGroupProps) {
 	return (
 		<ToggleGroupPrimitive
 			data-slot="toggle-group"
@@ -59,7 +67,7 @@ function ToggleGroupItem({
 	className,
 	children,
 	...props
-}: React.ComponentProps<typeof ToggleGroupItemPrimitive>) {
+}: ToggleGroupItemProps) {
 	const { variant, size, spacing, orientation } =
 		React.useContext(ToggleGroupContext)
 

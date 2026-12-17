@@ -289,4 +289,4 @@ function Spinner({
 	}
 }
 
-export { Spinner }
+export { Spinner, type SpinnerProps }
