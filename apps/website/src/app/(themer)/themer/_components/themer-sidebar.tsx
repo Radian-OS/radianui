@@ -14,11 +14,14 @@ import {
 } from "@/registry/ui/sidebar"
 import { Button } from "@/registry/ui/button"
 import { ChevronRight, Component, RotateCcw, Shuffle } from "lucide-react"
+import { AvatarSettings } from "./component-settings/avatar-settings"
 import { BadgeSettings } from "./component-settings/badge-settings"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs"
 import { ScrollArea } from "@/registry/ui/scroll-area"
 import { COMPONENTS_DATA } from "@/config/navigation-config"
 import { ButtonSettings } from "./component-settings/button-settings"
+import { CheckboxSettings } from "./component-settings/checkbox-settings"
+import { InputSettings } from "./component-settings/input-settings"
 import { ComponentSettingsPopover } from "./components-settings-popover"
 
 import { useThemerPreset } from "@/lib/themer-preset"
@@ -56,7 +59,11 @@ export function ThemerSettings() {
 							<SidebarMenu>
 								{components.map((name) => {
 									const hasOverrides =
-										(name === "Button" || name === "Badge") &&
+										(name === "Avatar" ||
+											name === "Button" ||
+											name === "Badge" ||
+											name === "Checkbox" ||
+											name === "Input") &&
 										params.components[name] !== undefined
 									const item = (
 										<SidebarMenuButton
@@ -89,10 +96,16 @@ export function ThemerSettings() {
 									)
 									return (
 										<SidebarMenuItem key={name}>
-											{name === "Button" ? (
+											{name === "Avatar" ? (
+												<AvatarSettings>{item}</AvatarSettings>
+											) : name === "Button" ? (
 												<ButtonSettings>{item}</ButtonSettings>
 											) : name === "Badge" ? (
 												<BadgeSettings>{item}</BadgeSettings>
+											) : name === "Checkbox" ? (
+												<CheckboxSettings>{item}</CheckboxSettings>
+											) : name === "Input" ? (
+												<InputSettings>{item}</InputSettings>
 											) : (
 												<ComponentSettingsPopover name={name}>
 													{item}

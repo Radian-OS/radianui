@@ -12,7 +12,7 @@ import {
 	AvatarImage,
 	AvatarIndicator,
 	AvatarStatus,
-} from "@/registry/ui/avatar"
+} from "@/components/ui/avatar"
 import { IconSlot } from "@/registry/icon/icon-library"
 import { Divider } from "@/registry/ui/divider"
 

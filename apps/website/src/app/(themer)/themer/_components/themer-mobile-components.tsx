@@ -9,8 +9,11 @@ import {
 } from "@/registry/ui/drawer"
 import { Button, IconButton } from "@/registry/ui/button"
 import { ScrollArea } from "@/registry/ui/scroll-area"
+import { AvatarSettings } from "./component-settings/avatar-settings"
 import { BadgeSettings } from "./component-settings/badge-settings"
 import { ButtonSettings } from "./component-settings/button-settings"
+import { CheckboxSettings } from "./component-settings/checkbox-settings"
+import { InputSettings } from "./component-settings/input-settings"
 import { useThemerPreset } from "@/lib/themer-preset"
 import { cn } from "@/lib/utils"
 
@@ -50,7 +53,11 @@ export function ThemerMobileComponents() {
 				<ul className="flex flex-col gap-0.5 px-3 pb-3">
 					{components.map((name) => {
 						const hasOverrides =
-							(name === "Button" || name === "Badge") &&
+							(name === "Avatar" ||
+								name === "Button" ||
+								name === "Badge" ||
+								name === "Checkbox" ||
+								name === "Input") &&
 							params.components[name] !== undefined
 						const row = (
 							<Button
@@ -84,10 +91,16 @@ export function ThemerMobileComponents() {
 						)
 						return (
 							<li key={name}>
-								{name === "Button" ? (
+								{name === "Avatar" ? (
+									<AvatarSettings mobile>{row}</AvatarSettings>
+								) : name === "Button" ? (
 									<ButtonSettings mobile>{row}</ButtonSettings>
 								) : name === "Badge" ? (
 									<BadgeSettings mobile>{row}</BadgeSettings>
+								) : name === "Checkbox" ? (
+									<CheckboxSettings mobile>{row}</CheckboxSettings>
+								) : name === "Input" ? (
+									<InputSettings mobile>{row}</InputSettings>
 								) : (
 									row
 								)}

@@ -1,5 +1,8 @@
+import { transformAvatarCode } from "./transform-avatar"
 import { transformBadgeCode } from "./transform-badge"
 import { transformButtonCode } from "./transform-button"
+import { transformCheckboxCode } from "./transform-checkbox"
+import { transformInputCode } from "./transform-input"
 
 export interface RegistryFile {
 	name: string
@@ -27,4 +30,7 @@ export const COMPONENT_TRANSFORMERS: Record<
 > = {
 	button: transformButtonCode,
 	badge: transformBadgeCode,
+	checkbox: transformCheckboxCode,
+	avatar: transformAvatarCode,
+	input: transformInputCode,
 }

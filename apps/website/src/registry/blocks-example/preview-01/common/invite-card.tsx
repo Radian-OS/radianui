@@ -1,6 +1,6 @@
 import React from "react"
 import { ChevronDown } from "lucide-react"
-import { Avatar, AvatarFallback } from "@/registry/ui/avatar"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/registry/ui/divider"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs"

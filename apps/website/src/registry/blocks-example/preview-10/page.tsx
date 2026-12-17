@@ -4,7 +4,7 @@ import * as React from "react"
 import { useState, useRef, useEffect } from "react"
 import { IconSlot } from "@/registry/icon/icon-library"
 import { Button, IconButton } from "@/components/ui/button"
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
 	DropdownMenu,
 	DropdownMenuContent,

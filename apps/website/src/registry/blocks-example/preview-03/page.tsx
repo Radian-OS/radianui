@@ -12,7 +12,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/registry/ui/card"
-import { Checkbox } from "@/registry/ui/checkbox"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Divider } from "@/registry/ui/divider"
 import {
 	DropdownMenu,
@@ -30,7 +30,7 @@ import {
 	DropdownMenuSubTrigger,
 	DropdownMenuTrigger,
 } from "@/registry/ui/dropdown-menu"
-import { Input, InputWrapper } from "@/registry/ui/input"
+import { Input, InputWrapper } from "@/components/ui/input"
 import { Label } from "@/registry/ui/label"
 import { Progress } from "@/registry/ui/progress"
 import { RadioGroup, RadioGroupItem } from "@/registry/ui/radio-group"

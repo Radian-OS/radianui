@@ -14,10 +14,10 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/registry/ui/card"
-import { Checkbox } from "@/registry/ui/checkbox"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Divider } from "@/registry/ui/divider"
 import { Field, FieldGroup, FieldLabel } from "@/registry/ui/field"
-import { Input, InputWrapper } from "@/registry/ui/input"
+import { Input, InputWrapper } from "@/components/ui/input"
 import { Progress } from "@/registry/ui/progress"
 import { RadioGroup, RadioGroupItem } from "@/registry/ui/radio-group"
 import { ScrollArea } from "@/registry/ui/scroll-area"

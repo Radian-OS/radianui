@@ -56,4 +56,4 @@ function Checkbox({ className, size, icon, ...props }: CheckboxProps) {
 }
 Checkbox.displayName = CheckboxPrimitive.Root.displayName
 
-export { Checkbox }
+export { Checkbox, checkboxVariants, type CheckboxProps }

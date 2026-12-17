@@ -13,7 +13,7 @@ import { Card, CardContent } from "@/registry/ui/card"
 import { ScrollArea } from "@/registry/ui/scroll-area"
 import { cn } from "@/lib/utils"
 
-export function MobileComponentSettings<T extends string>({
+export function MobileComponentSettings<T extends string = never>({
 	name,
 	children,
 	variant,
@@ -27,10 +27,10 @@ export function MobileComponentSettings<T extends string>({
 }: {
 	name: string
 	children: ReactNode
-	variant: T
-	variants: readonly { value: T; label: string }[]
-	onSelectVariant: (variant: T) => void
-	renderVariant: (variant: T) => ReactNode
+	variant?: T
+	variants?: readonly { value: T; label: string }[]
+	onSelectVariant?: (variant: T) => void
+	renderVariant?: (variant: T) => ReactNode
 	preview: ReactNode
 	controls: ReactNode
 	onReset: () => void
@@ -38,6 +38,9 @@ export function MobileComponentSettings<T extends string>({
 }) {
 	const [open, setOpen] = useState(false)
 	const [choosingVariant, setChoosingVariant] = useState(false)
+	const hasVariants = Boolean(
+		variants && variants.length > 0 && onSelectVariant && renderVariant
+	)
 
 	return (
 		<ThemerMobilePicker
@@ -111,7 +114,11 @@ export function MobileComponentSettings<T extends string>({
 						"flex flex-col px-3 pb-[max(12px,env(safe-area-inset-bottom))]",
 						choosingVariant ? "gap-2" : "gap-3"
 					)}>
-					{choosingVariant ? (
+					{choosingVariant &&
+					hasVariants &&
+					variants &&
+					onSelectVariant &&
+					renderVariant ? (
 						variants.map(({ value, label }) => (
 							<Card
 								key={value}
@@ -146,18 +153,20 @@ export function MobileComponentSettings<T extends string>({
 					) : (
 						<>
 							<Card className="bg-fill1 gap-1 rounded-xl border-0 p-1 shadow-none">
-								<ControlButton
-									size="xs"
-									color="neutral"
-									variant="ghost"
-									className="w-full justify-between px-1 text-xs"
-									onClick={() => setChoosingVariant(true)}>
-									Default variant
-									<span className="flex items-center gap-1">
-										{variants.find(({ value }) => value === variant)?.label}
-										<ChevronRight className="text-fg-tertiary size-5!" />
-									</span>
-								</ControlButton>
+								{hasVariants && variants && (
+									<ControlButton
+										size="xs"
+										color="neutral"
+										variant="ghost"
+										className="w-full justify-between px-1 text-xs"
+										onClick={() => setChoosingVariant(true)}>
+										Default variant
+										<span className="flex items-center gap-1">
+											{variants.find(({ value }) => value === variant)?.label}
+											<ChevronRight className="text-fg-tertiary size-5!" />
+										</span>
+									</ControlButton>
+								)}
 								<CardContent className="p-0">{preview}</CardContent>
 							</Card>
 							{controls}

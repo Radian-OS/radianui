@@ -33,7 +33,7 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@/registry/ui/dropdown-menu"
-import { Input, InputWrapper } from "@/registry/ui/input"
+import { Input, InputWrapper } from "@/components/ui/input"
 import {
 	NavigationMenu,
 	NavigationMenuContent,

@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Button, IconButton } from "@/components/ui/button"
 import { IconSlot } from "@/registry/icon/icon-library"
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
 	Breadcrumb,
 	BreadcrumbItem,
@@ -37,7 +37,7 @@ import {
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
 } from "@/registry/ui/dropdown-menu"
-import { Input, InputWrapper } from "@/registry/ui/input"
+import { Input, InputWrapper } from "@/components/ui/input"
 import { ScrollArea, ScrollBar } from "@/registry/ui/scroll-area"
 import { Slider, SliderThumb } from "@/registry/ui/slider"
 import { Spinner } from "@/registry/ui/spinner"
