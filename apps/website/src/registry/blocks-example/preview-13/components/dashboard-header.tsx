@@ -3,7 +3,7 @@
 import * as React from "react"
 
 import { IconSlot } from "@/registry/icon/icon-library"
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
 	Breadcrumb,
 	BreadcrumbItem,
@@ -14,7 +14,7 @@ import {
 } from "@/registry/ui/breadcrumb"
 import { IconButton } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuTrigger } from "@/registry/ui/dropdown-menu"
-import { Input, InputWrapper } from "@/registry/ui/input"
+import { Input, InputWrapper } from "@/components/ui/input"
 import { SidebarTrigger } from "@/registry/ui/sidebar"
 
 import { UserAccountMenuContent } from "./dashboard-sidebar"

@@ -11,6 +11,9 @@ import { generateCustomColorShades } from "@/lib/shade-generator"
 import ntc from "ntcjs"
 import { buttonConfigSchema } from "./component-presets/button-presets"
 import { badgeConfigSchema } from "./component-presets/badge-presets"
+import { checkboxConfigSchema } from "./component-presets/checkbox-presets"
+import { avatarConfigSchema } from "./component-presets/avatar-presets"
+import { inputConfigSchema } from "./component-presets/input-presets"
 import { DEFAULT_THEME, THEMES } from "./themes"
 
 const fontValues = FONTS.map((font) => font.value)
@@ -90,6 +93,9 @@ export const themerConfigSchema = z.object({
 		.object({
 			Button: buttonConfigSchema.optional(),
 			Badge: badgeConfigSchema.optional(),
+			Checkbox: checkboxConfigSchema.optional(),
+			Avatar: avatarConfigSchema.optional(),
+			Input: inputConfigSchema.optional(),
 		})
 		.default({}),
 })

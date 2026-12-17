@@ -17,7 +17,7 @@ import { IconSlot } from "@/registry/icon/icon-library"
 import { Button, IconButton } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardHeader, CardTitle } from "@/registry/ui/card"
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
 	Sidebar,
 	SidebarContent,
@@ -32,8 +32,8 @@ import {
 	SidebarMenuItem,
 	SidebarProvider,
 } from "@/registry/ui/sidebar"
-import { Checkbox } from "@/registry/ui/checkbox"
-import { Input } from "@/registry/ui/input"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Input } from "@/components/ui/input"
 import { Tabs, TabsList, TabsTrigger } from "@/registry/ui/tabs"
 import {
 	Table,

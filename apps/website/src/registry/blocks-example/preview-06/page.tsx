@@ -53,7 +53,7 @@ import {
 	AvatarFallback,
 	AvatarImage,
 	AvatarIndicator,
-} from "@/registry/ui/avatar"
+} from "@/components/ui/avatar"
 import { Banner, BannerDescription, BannerIcon } from "@/registry/ui/banner"
 import {
 	NavigationMenu,
@@ -64,7 +64,7 @@ import {
 	NavigationMenuContent,
 } from "@/registry/ui/navigation-menu"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/registry/ui/tabs"
-import { Input, InputWrapper } from "@/registry/ui/input"
+import { Input, InputWrapper } from "@/components/ui/input"
 import { TextArea } from "@/registry/ui/text-area"
 import {
 	Select,

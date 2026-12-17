@@ -9,10 +9,10 @@ import {
 	AvatarFallback,
 	AvatarImage,
 	AvatarIndicator,
-} from "@/registry/ui/avatar"
+} from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Card } from "@/registry/ui/card"
-import { Input, InputWrapper } from "@/registry/ui/input"
+import { Input, InputWrapper } from "@/components/ui/input"
 import {
 	DropdownMenu,
 	DropdownMenuCheckboxItem,
