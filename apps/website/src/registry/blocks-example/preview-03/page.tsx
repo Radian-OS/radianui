@@ -11,7 +11,7 @@ import {
 	CardFooter,
 	CardHeader,
 	CardTitle,
-} from "@/registry/ui/card"
+} from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Divider } from "@/registry/ui/divider"
 import {

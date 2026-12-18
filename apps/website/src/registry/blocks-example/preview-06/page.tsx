@@ -47,14 +47,14 @@ import {
 	CardDescription,
 	CardContent,
 	CardFooter,
-} from "@/registry/ui/card"
+} from "@/components/ui/card"
 import {
 	Avatar,
 	AvatarFallback,
 	AvatarImage,
 	AvatarIndicator,
 } from "@/components/ui/avatar"
-import { Banner, BannerDescription, BannerIcon } from "@/registry/ui/banner"
+import { Banner, BannerDescription, BannerIcon } from "@/components/ui/banner"
 import {
 	NavigationMenu,
 	NavigationMenuList,

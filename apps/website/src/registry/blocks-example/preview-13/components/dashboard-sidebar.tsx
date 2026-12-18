@@ -11,7 +11,7 @@ import {
 	AvatarIndicator,
 } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
-import { Card } from "@/registry/ui/card"
+import { Card } from "@/components/ui/card"
 import { Input, InputWrapper } from "@/components/ui/input"
 import {
 	DropdownMenu,

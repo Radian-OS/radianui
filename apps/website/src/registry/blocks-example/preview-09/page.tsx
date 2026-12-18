@@ -20,7 +20,7 @@ import { IconSlot } from "@/registry/icon/icon-library"
 import RadianLogo from "@/registry/blocks-example/signup/components/radian-logo"
 import { Button, IconButton } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Card } from "@/registry/ui/card"
+import { Card } from "@/components/ui/card"
 import {
 	Sidebar,
 	SidebarContent,

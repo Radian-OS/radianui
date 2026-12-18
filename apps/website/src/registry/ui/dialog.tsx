@@ -202,4 +202,13 @@ export {
 	DialogPortal,
 	DialogTitle,
 	DialogTrigger,
+	dialogOverlayVariants,
+	type Backdrop,
+	type DialogProps,
+	type DialogOverlayProps,
+	type DialogContentProps,
+	type DialogHeaderProps,
+	type DialogFooterProps,
+	type DialogTitleProps,
+	type DialogDescriptionProps,
 }

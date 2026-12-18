@@ -12,7 +12,7 @@ import {
 	CardContent,
 	CardHeader,
 	CardTitle,
-} from "@/registry/ui/card"
+} from "@/components/ui/card"
 import {
 	DropdownMenu,
 	DropdownMenuContent,

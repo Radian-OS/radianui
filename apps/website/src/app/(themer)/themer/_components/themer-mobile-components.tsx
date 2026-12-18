@@ -9,10 +9,17 @@ import {
 } from "@/registry/ui/drawer"
 import { Button, IconButton } from "@/registry/ui/button"
 import { ScrollArea } from "@/registry/ui/scroll-area"
+import { AccordionSettings } from "./component-settings/accordion-settings"
+import { AlertSettings } from "./component-settings/alert-settings"
+import { AlertDialogSettings } from "./component-settings/alert-dialog-settings"
 import { AvatarSettings } from "./component-settings/avatar-settings"
 import { BadgeSettings } from "./component-settings/badge-settings"
+import { BannerSettings } from "./component-settings/banner-settings"
 import { ButtonSettings } from "./component-settings/button-settings"
+import { CalendarSettings } from "./component-settings/calendar-settings"
+import { CardSettings } from "./component-settings/card-settings"
 import { CheckboxSettings } from "./component-settings/checkbox-settings"
+import { DialogSettings } from "./component-settings/dialog-settings"
 import { InputSettings } from "./component-settings/input-settings"
 import { OtpFieldSettings } from "./component-settings/otp-field-settings"
 import { RadioGroupSettings } from "./component-settings/radio-group-settings"
@@ -60,22 +67,30 @@ export function ThemerMobileComponents() {
 				<ul className="flex flex-col gap-0.5 px-3 pb-3">
 					{components.map((name) => {
 						const hasOverrides =
-							name === "OTP Field"
-								? params.components.OTPField !== undefined
-								: name === "Radio Group"
-									? params.components.RadioGroup !== undefined
-									: name === "Toggle Group"
-										? params.components.ToggleGroup !== undefined
-										: (name === "Avatar" ||
-												name === "Button" ||
-												name === "Badge" ||
-												name === "Checkbox" ||
-												name === "Input" ||
-												name === "Select" ||
-												name === "Spinner" ||
-												name === "Switch" ||
-												name === "Toggle") &&
-											params.components[name] !== undefined
+							name === "Alert Dialog"
+								? params.components.AlertDialog !== undefined
+								: name === "OTP Field"
+									? params.components.OTPField !== undefined
+									: name === "Radio Group"
+										? params.components.RadioGroup !== undefined
+										: name === "Toggle Group"
+											? params.components.ToggleGroup !== undefined
+											: (name === "Accordion" ||
+													name === "Alert" ||
+													name === "Avatar" ||
+													name === "Button" ||
+													name === "Badge" ||
+													name === "Banner" ||
+													name === "Calendar" ||
+													name === "Card" ||
+													name === "Checkbox" ||
+													name === "Dialog" ||
+													name === "Input" ||
+													name === "Select" ||
+													name === "Spinner" ||
+													name === "Switch" ||
+													name === "Toggle") &&
+												params.components[name] !== undefined
 						const row = (
 							<Button
 								size="lg"
@@ -108,14 +123,28 @@ export function ThemerMobileComponents() {
 						)
 						return (
 							<li key={name}>
-								{name === "Avatar" ? (
+								{name === "Accordion" ? (
+									<AccordionSettings mobile>{row}</AccordionSettings>
+								) : name === "Alert" ? (
+									<AlertSettings mobile>{row}</AlertSettings>
+								) : name === "Alert Dialog" ? (
+									<AlertDialogSettings mobile>{row}</AlertDialogSettings>
+								) : name === "Avatar" ? (
 									<AvatarSettings mobile>{row}</AvatarSettings>
 								) : name === "Button" ? (
 									<ButtonSettings mobile>{row}</ButtonSettings>
 								) : name === "Badge" ? (
 									<BadgeSettings mobile>{row}</BadgeSettings>
+								) : name === "Banner" ? (
+									<BannerSettings mobile>{row}</BannerSettings>
+								) : name === "Calendar" ? (
+									<CalendarSettings mobile>{row}</CalendarSettings>
+								) : name === "Card" ? (
+									<CardSettings mobile>{row}</CardSettings>
 								) : name === "Checkbox" ? (
 									<CheckboxSettings mobile>{row}</CheckboxSettings>
+								) : name === "Dialog" ? (
+									<DialogSettings mobile>{row}</DialogSettings>
 								) : name === "Input" ? (
 									<InputSettings mobile>{row}</InputSettings>
 								) : name === "OTP Field" ? (

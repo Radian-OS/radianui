@@ -9,7 +9,7 @@ import {
 	AccordionContent,
 	AccordionItem,
 	AccordionTrigger,
-} from "@/registry/ui/accordion"
+} from "@/components/ui/accordion"
 import { Badge, BadgeDot } from "@/components/ui/badge"
 import { Button, IconButton } from "@/components/ui/button"
 import {
@@ -19,7 +19,7 @@ import {
 	CardFooter,
 	CardHeader,
 	CardTitle,
-} from "@/registry/ui/card"
+} from "@/components/ui/card"
 import {
 	type ChartConfig,
 	ChartContainer,

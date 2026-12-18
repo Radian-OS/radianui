@@ -18,7 +18,7 @@ import {
 	BreadcrumbPage,
 	BreadcrumbSeparator,
 } from "@/registry/ui/breadcrumb"
-import { Card } from "@/registry/ui/card"
+import { Card } from "@/components/ui/card"
 import {
 	Collapsible,
 	CollapsibleContent,

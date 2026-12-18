@@ -6,7 +6,7 @@ import { Bar, BarChart, Cell, YAxis } from "recharts"
 
 import { cn } from "@/lib/utils"
 import { IconSlot } from "@/registry/icon/icon-library"
-import { Card } from "@/registry/ui/card"
+import { Card } from "@/components/ui/card"
 import { type ChartConfig, ChartContainer } from "@/registry/ui/chart"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
 

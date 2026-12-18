@@ -1,7 +1,14 @@
+import { transformAccordionCode } from "./transform-accordion"
+import { transformAlertCode } from "./transform-alert"
+import { transformAlertDialogCode } from "./transform-alert-dialog"
 import { transformAvatarCode } from "./transform-avatar"
 import { transformBadgeCode } from "./transform-badge"
+import { transformBannerCode } from "./transform-banner"
+import { transformCalendarCode } from "./transform-calendar"
+import { transformCardCode } from "./transform-card"
 import { transformButtonCode } from "./transform-button"
 import { transformCheckboxCode } from "./transform-checkbox"
+import { transformDialogCode } from "./transform-dialog"
 import { transformInputCode } from "./transform-input"
 import { transformOtpFieldCode } from "./transform-otp-field"
 import { transformRadioGroupCode } from "./transform-radio-group"
@@ -37,7 +44,14 @@ export const COMPONENT_TRANSFORMERS: Record<
 > = {
 	button: transformButtonCode,
 	badge: transformBadgeCode,
+	banner: transformBannerCode,
+	calendar: transformCalendarCode,
+	card: transformCardCode,
+	accordion: transformAccordionCode,
+	alert: transformAlertCode,
+	"alert-dialog": transformAlertDialogCode,
 	checkbox: transformCheckboxCode,
+	dialog: transformDialogCode,
 	avatar: transformAvatarCode,
 	input: transformInputCode,
 	"otp-field": transformOtpFieldCode,

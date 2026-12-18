@@ -5,7 +5,7 @@ import React, { CSSProperties, useId } from "react"
 import { cn } from "@/lib/utils"
 import { Button, IconButton } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Card } from "@/registry/ui/card"
+import { Card } from "@/components/ui/card"
 import {
 	Avatar,
 	AvatarFallback,

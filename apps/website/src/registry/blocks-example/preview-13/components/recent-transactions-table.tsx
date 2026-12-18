@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 import { IconSlot } from "@/registry/icon/icon-library"
 import { Badge, BadgeDot } from "@/components/ui/badge"
 import { Button, CompactButton, IconButton } from "@/components/ui/button"
-import { Card } from "@/registry/ui/card"
+import { Card } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
 	DropdownMenu,

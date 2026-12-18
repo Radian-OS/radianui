@@ -6,7 +6,7 @@ import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { Badge } from "@/components/ui/badge"
 import { CompactButton } from "@/components/ui/button"
 import { IconSlot } from "@/registry/icon/icon-library"
-import { Card } from "@/registry/ui/card"
+import { Card } from "@/components/ui/card"
 import {
 	type ChartConfig,
 	ChartContainer,

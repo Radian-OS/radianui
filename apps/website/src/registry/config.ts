@@ -20,6 +20,13 @@ import { selectConfigSchema } from "./component-presets/select-presets"
 import { switchConfigSchema } from "./component-presets/switch-presets"
 import { spinnerConfigSchema } from "./component-presets/spinner-presets"
 import { toggleConfigSchema } from "./component-presets/toggle-presets"
+import { accordionConfigSchema } from "./component-presets/accordion-presets"
+import { alertDialogConfigSchema } from "./component-presets/alert-dialog-presets"
+import { alertConfigSchema } from "./component-presets/alert-presets"
+import { bannerConfigSchema } from "./component-presets/banner-presets"
+import { calendarConfigSchema } from "./component-presets/calendar-presets"
+import { cardConfigSchema } from "./component-presets/card-presets"
+import { dialogConfigSchema } from "./component-presets/dialog-presets"
 import { DEFAULT_THEME, THEMES } from "./themes"
 
 const fontValues = FONTS.map((font) => font.value)
@@ -99,7 +106,11 @@ export const themerConfigSchema = z.object({
 		.object({
 			Button: buttonConfigSchema.optional(),
 			Badge: badgeConfigSchema.optional(),
+			Banner: bannerConfigSchema.optional(),
+			Calendar: calendarConfigSchema.optional(),
+			Card: cardConfigSchema.optional(),
 			Checkbox: checkboxConfigSchema.optional(),
+			Dialog: dialogConfigSchema.optional(),
 			Avatar: avatarConfigSchema.optional(),
 			Input: inputConfigSchema.optional(),
 			OTPField: otpFieldConfigSchema.optional(),
@@ -109,6 +120,9 @@ export const themerConfigSchema = z.object({
 			Spinner: spinnerConfigSchema.optional(),
 			Toggle: toggleConfigSchema.optional(),
 			ToggleGroup: toggleConfigSchema.optional(),
+			Accordion: accordionConfigSchema.optional(),
+			Alert: alertConfigSchema.optional(),
+			AlertDialog: alertDialogConfigSchema.optional(),
 		})
 		.default({}),
 })

@@ -32,7 +32,7 @@ import {
 	CardContent,
 	CardHeader,
 	CardTitle,
-} from "@/registry/ui/card"
+} from "@/components/ui/card"
 import { Tabs, TabsList, TabsTrigger } from "@/registry/ui/tabs"
 import {
 	Table,

@@ -36,7 +36,7 @@ import {
 	NavigationMenuTrigger,
 	navigationMenuTriggerStyle,
 } from "@/registry/ui/navigation-menu"
-import { Banner, BannerDescription, BannerIcon } from "@/registry/ui/banner"
+import { Banner, BannerDescription, BannerIcon } from "@/components/ui/banner"
 
 export function AgentlabAnnouncementBar() {
 	return (

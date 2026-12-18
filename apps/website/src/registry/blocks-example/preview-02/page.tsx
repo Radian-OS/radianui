@@ -7,7 +7,7 @@ import { IconSlot } from "@/registry/icon/icon-library"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge, BadgeDot } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Calendar } from "@/registry/ui/calendar"
+import { Calendar } from "@/components/ui/calendar"
 import {
 	Card,
 	CardContent,
@@ -15,7 +15,7 @@ import {
 	CardFooter,
 	CardHeader,
 	CardTitle,
-} from "@/registry/ui/card"
+} from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Divider } from "@/registry/ui/divider"
 import { Field, FieldGroup, FieldLabel } from "@/registry/ui/field"
