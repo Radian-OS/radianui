@@ -46,7 +46,7 @@ import {
 } from "@/components/ui/select"
 import { Slider, SliderThumb } from "@/registry/ui/slider"
 import { Switch } from "@/components/ui/switch"
-import { TextArea } from "@/registry/ui/text-area"
+import { TextArea } from "@/components/ui/text-area"
 
 // ──────────────────────────────────────────────
 // Input Showcase

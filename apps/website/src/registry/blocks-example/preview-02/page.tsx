@@ -1,7 +1,15 @@
 "use client"
 
 import { useState } from "react"
-import { Bold, Info, Italic, Megaphone, Pin } from "lucide-react"
+import {
+	Bold,
+	CreditCard,
+	Info,
+	Italic,
+	LayoutDashboard,
+	Megaphone,
+	Pin,
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 import { IconSlot } from "@/registry/icon/icon-library"
 import {
@@ -94,11 +102,47 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Field, FieldGroup, FieldLabel } from "@/registry/ui/field"
+import {
+	HoverCard,
+	HoverCardContent,
+	HoverCardTrigger,
+} from "@/components/ui/hover-card"
 import { Input, InputWrapper } from "@/components/ui/input"
+import {
+	Menubar,
+	MenubarContent,
+	MenubarItem,
+	MenubarMenu,
+	MenubarSeparator,
+	MenubarTrigger,
+} from "@/components/ui/menubar"
+import {
+	NavigationMenu,
+	NavigationMenuContent,
+	NavigationMenuItem,
+	NavigationMenuLink,
+	NavigationMenuList,
+	NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu"
 import { OTPField, OTPInput } from "@/components/ui/otp-field"
+import {
+	Popover,
+	PopoverContent,
+	PopoverTrigger,
+} from "@/components/ui/popover"
 import { Progress } from "@/registry/ui/progress"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { ScrollArea } from "@/registry/ui/scroll-area"
+import {
+	Sidebar,
+	SidebarContent,
+	SidebarGroup,
+	SidebarGroupContent,
+	SidebarMenu,
+	SidebarMenuButton,
+	SidebarMenuItem,
+	SidebarProvider,
+} from "@/components/ui/sidebar"
 import {
 	Select,
 	SelectContent,
@@ -109,9 +153,15 @@ import {
 import { Slider, SliderThumb } from "@/registry/ui/slider"
 import { Spinner } from "@/components/ui/spinner"
 import { Switch } from "@/components/ui/switch"
-import { TextArea } from "@/registry/ui/text-area"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { TextArea } from "@/components/ui/text-area"
 import { Toggle } from "@/components/ui/toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 // ──────────────────────────────────────────────
 // Contribution History (no chart — just summary)
@@ -1040,18 +1090,39 @@ function TeamSyncCard() {
 			<CardContent className="space-y-4">
 				<div className="space-y-3">
 					{members.map((member) => (
-						<div key={member.name} className="flex items-center gap-3">
-							<Avatar className="bg-info border-soft border">
-								<AvatarImage src={member.src} alt={member.name} />
-								<AvatarFallback>{member.initials}</AvatarFallback>
-							</Avatar>
-							<div className="min-w-0 flex-1">
-								<p className="truncate text-sm font-medium">{member.name}</p>
-								<p className="text-fg-tertiary truncate text-xs">
-									{member.role}
+						<HoverCard key={member.name} openDelay={150}>
+							<HoverCardTrigger asChild>
+								<div className="hover:bg-fill1/40 -m-1 flex cursor-pointer items-center gap-3 rounded-lg p-1 transition-colors">
+									<Avatar className="bg-info border-soft border">
+										<AvatarImage src={member.src} alt={member.name} />
+										<AvatarFallback>{member.initials}</AvatarFallback>
+									</Avatar>
+									<div className="min-w-0 flex-1">
+										<p className="truncate text-sm font-medium">
+											{member.name}
+										</p>
+										<p className="text-fg-tertiary truncate text-xs">
+											{member.role}
+										</p>
+									</div>
+								</div>
+							</HoverCardTrigger>
+							<HoverCardContent>
+								<div className="flex items-center gap-3">
+									<Avatar className="bg-info border-soft border">
+										<AvatarImage src={member.src} alt={member.name} />
+										<AvatarFallback>{member.initials}</AvatarFallback>
+									</Avatar>
+									<div className="min-w-0">
+										<p className="text-sm font-semibold">{member.name}</p>
+										<p className="text-fg-secondary text-xs">{member.role}</p>
+									</div>
+								</div>
+								<p className="text-fg-tertiary mt-2 text-xs">
+									Authorized to approve outgoing treasury payouts up to $50,000.
 								</p>
-							</div>
-						</div>
+							</HoverCardContent>
+						</HoverCard>
 					))}
 				</div>
 
@@ -1169,6 +1240,172 @@ function DisplayControlsCard() {
 						<ToggleGroupItem value="week">Week</ToggleGroupItem>
 						<ToggleGroupItem value="month">Month</ToggleGroupItem>
 					</ToggleGroup>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Menubar
+					</p>
+					<Menubar className="w-fit">
+						<MenubarMenu>
+							<MenubarTrigger>File</MenubarTrigger>
+							<MenubarContent>
+								<MenubarItem>New Statement</MenubarItem>
+								<MenubarItem>Export CSV</MenubarItem>
+								<MenubarSeparator />
+								<MenubarItem>Print</MenubarItem>
+							</MenubarContent>
+						</MenubarMenu>
+						<MenubarMenu>
+							<MenubarTrigger>View</MenubarTrigger>
+							<MenubarContent>
+								<MenubarItem>Compact</MenubarItem>
+								<MenubarItem>Detailed</MenubarItem>
+							</MenubarContent>
+						</MenubarMenu>
+					</Menubar>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Navigation Menu
+					</p>
+					<NavigationMenu viewport={false}>
+						<NavigationMenuList>
+							<NavigationMenuItem>
+								<NavigationMenuTrigger>Accounts</NavigationMenuTrigger>
+								<NavigationMenuContent align="left">
+									<div className="flex w-44 flex-col gap-1">
+										<NavigationMenuLink href="#checking">
+											<span className="font-medium">Checking</span>
+											<span className="text-fg-secondary text-xs">
+												Everyday balance & cards
+											</span>
+										</NavigationMenuLink>
+										<NavigationMenuLink href="#savings">
+											<span className="font-medium">Savings</span>
+											<span className="text-fg-secondary text-xs">
+												High-yield reserve vault
+											</span>
+										</NavigationMenuLink>
+									</div>
+								</NavigationMenuContent>
+							</NavigationMenuItem>
+							<NavigationMenuItem>
+								<NavigationMenuTrigger>Transfers</NavigationMenuTrigger>
+								<NavigationMenuContent align="left">
+									<div className="flex w-44 flex-col gap-1">
+										<NavigationMenuLink href="#wire">
+											<span className="font-medium">Wire Transfer</span>
+											<span className="text-fg-secondary text-xs">
+												Same-day domestic & FX
+											</span>
+										</NavigationMenuLink>
+									</div>
+								</NavigationMenuContent>
+							</NavigationMenuItem>
+						</NavigationMenuList>
+					</NavigationMenu>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Popover
+					</p>
+					<Popover>
+						<PopoverTrigger asChild>
+							<Button size="sm" variant="outline" color="neutral">
+								Quick Limits
+							</Button>
+						</PopoverTrigger>
+						<PopoverContent align="start" className="w-64 space-y-2">
+							<p className="text-fg text-sm font-medium">Daily transfer cap</p>
+							<p className="text-fg-secondary text-xs">
+								Standard accounts can transfer up to $25,000 per day without
+								manual review.
+							</p>
+						</PopoverContent>
+					</Popover>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Tabs
+					</p>
+					<Tabs defaultValue="overview" className="w-full">
+						<TabsList>
+							<TabsTrigger value="overview">Overview</TabsTrigger>
+							<TabsTrigger value="activity">Activity</TabsTrigger>
+							<TabsTrigger value="limits">Limits</TabsTrigger>
+						</TabsList>
+						<TabsContent value="overview" className="text-fg-secondary text-xs">
+							Active account summary and net balance.
+						</TabsContent>
+						<TabsContent value="activity" className="text-fg-secondary text-xs">
+							Recent card and ACH transactions.
+						</TabsContent>
+						<TabsContent value="limits" className="text-fg-secondary text-xs">
+							Daily transfer and withdrawal thresholds.
+						</TabsContent>
+					</Tabs>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Tooltip
+					</p>
+					<Tooltip>
+						<TooltipTrigger asChild>
+							<Button size="sm" variant="outline" color="neutral">
+								Hover for Fee Info
+							</Button>
+						</TooltipTrigger>
+						<TooltipContent>Zero wire fees on Pro accounts</TooltipContent>
+					</Tooltip>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Sidebar
+					</p>
+					<SidebarProvider className="min-h-0">
+						<Sidebar
+							collapsible="none"
+							className="border-border h-auto w-full rounded-lg border">
+							<SidebarContent>
+								<SidebarGroup>
+									<SidebarGroupContent>
+										<SidebarMenu>
+											<SidebarMenuItem>
+												<SidebarMenuButton size="sm" isActive>
+													<LayoutDashboard className="size-4" />
+													<span>Overview</span>
+												</SidebarMenuButton>
+											</SidebarMenuItem>
+											<SidebarMenuItem>
+												<SidebarMenuButton size="sm">
+													<CreditCard className="size-4" />
+													<span>Cards</span>
+												</SidebarMenuButton>
+											</SidebarMenuItem>
+										</SidebarMenu>
+									</SidebarGroupContent>
+								</SidebarGroup>
+							</SidebarContent>
+						</Sidebar>
+					</SidebarProvider>
 				</div>
 			</CardContent>
 		</Card>

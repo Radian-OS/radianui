@@ -14,14 +14,22 @@ import { transformCurrencyInputCode } from "./transform-currency-input"
 import { transformDialogCode } from "./transform-dialog"
 import { transformDrawerCode } from "./transform-drawer"
 import { transformDropdownMenuCode } from "./transform-dropdown-menu"
+import { transformHoverCardCode } from "./transform-hover-card"
 import { transformInputCode } from "./transform-input"
+import { transformMenubarCode } from "./transform-menubar"
+import { transformNavigationMenuCode } from "./transform-navigation-menu"
 import { transformOtpFieldCode } from "./transform-otp-field"
+import { transformPopoverCode } from "./transform-popover"
 import { transformRadioGroupCode } from "./transform-radio-group"
 import { transformSelectCode } from "./transform-select"
+import { transformSidebarCode } from "./transform-sidebar"
 import { transformSwitchCode } from "./transform-switch"
 import { transformSpinnerCode } from "./transform-spinner"
+import { transformTabsCode } from "./transform-tabs"
+import { transformTextAreaCode } from "./transform-text-area"
 import { transformToggleCode } from "./transform-toggle"
 import { transformToggleGroupCode } from "./transform-toggle-group"
+import { transformTooltipCode } from "./transform-tooltip"
 
 export interface RegistryFile {
 	name: string
@@ -62,13 +70,21 @@ export const COMPONENT_TRANSFORMERS: Record<
 	dialog: transformDialogCode,
 	drawer: transformDrawerCode,
 	"dropdown-menu": transformDropdownMenuCode,
+	"hover-card": transformHoverCardCode,
 	avatar: transformAvatarCode,
 	input: transformInputCode,
+	menubar: transformMenubarCode,
+	"navigation-menu": transformNavigationMenuCode,
 	"otp-field": transformOtpFieldCode,
+	popover: transformPopoverCode,
 	"radio-group": transformRadioGroupCode,
 	select: transformSelectCode,
+	sidebar: transformSidebarCode,
 	switch: transformSwitchCode,
 	spinner: transformSpinnerCode,
+	tabs: transformTabsCode,
+	"text-area": transformTextAreaCode,
 	toggle: transformToggleCode,
 	"toggle-group": transformToggleGroupCode,
+	tooltip: transformTooltipCode,
 }

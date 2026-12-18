@@ -25,14 +25,22 @@ import { CurrencyInputSettings } from "./component-settings/currency-input-setti
 import { DialogSettings } from "./component-settings/dialog-settings"
 import { DrawerSettings } from "./component-settings/drawer-settings"
 import { DropdownMenuSettings } from "./component-settings/dropdown-menu-settings"
+import { HoverCardSettings } from "./component-settings/hover-card-settings"
 import { InputSettings } from "./component-settings/input-settings"
+import { MenubarSettings } from "./component-settings/menubar-settings"
+import { NavigationMenuSettings } from "./component-settings/navigation-menu-settings"
 import { OtpFieldSettings } from "./component-settings/otp-field-settings"
+import { PopoverSettings } from "./component-settings/popover-settings"
 import { RadioGroupSettings } from "./component-settings/radio-group-settings"
 import { SelectSettings } from "./component-settings/select-settings"
+import { SidebarSettings } from "./component-settings/sidebar-settings"
 import { SpinnerSettings } from "./component-settings/spinner-settings"
 import { SwitchSettings } from "./component-settings/switch-settings"
+import { TabsSettings } from "./component-settings/tabs-settings"
+import { TextAreaSettings } from "./component-settings/text-area-settings"
 import { ToggleSettings } from "./component-settings/toggle-settings"
 import { ToggleGroupSettings } from "./component-settings/toggle-group-settings"
+import { TooltipSettings } from "./component-settings/tooltip-settings"
 import { useThemerPreset } from "@/lib/themer-preset"
 import { cn } from "@/lib/utils"
 
@@ -80,30 +88,41 @@ export function ThemerMobileComponents() {
 										? params.components.CurrencyInput !== undefined
 										: name === "Dropdown Menu"
 											? params.components.DropdownMenu !== undefined
-											: name === "OTP Field"
-												? params.components.OTPField !== undefined
-												: name === "Radio Group"
-													? params.components.RadioGroup !== undefined
-													: name === "Toggle Group"
-														? params.components.ToggleGroup !== undefined
-														: (name === "Accordion" ||
-																name === "Alert" ||
-																name === "Avatar" ||
-																name === "Button" ||
-																name === "Badge" ||
-																name === "Banner" ||
-																name === "Calendar" ||
-																name === "Card" ||
-																name === "Checkbox" ||
-																name === "Command" ||
-																name === "Dialog" ||
-																name === "Drawer" ||
-																name === "Input" ||
-																name === "Select" ||
-																name === "Spinner" ||
-																name === "Switch" ||
-																name === "Toggle") &&
-															params.components[name] !== undefined
+											: name === "Hover Card"
+												? params.components.HoverCard !== undefined
+												: name === "Navigation Menu"
+													? params.components.NavigationMenu !== undefined
+													: name === "OTP Field"
+														? params.components.OTPField !== undefined
+														: name === "Radio Group"
+															? params.components.RadioGroup !== undefined
+															: name === "Text Area"
+																? params.components.TextArea !== undefined
+																: name === "Toggle Group"
+																	? params.components.ToggleGroup !== undefined
+																	: (name === "Accordion" ||
+																			name === "Alert" ||
+																			name === "Avatar" ||
+																			name === "Button" ||
+																			name === "Badge" ||
+																			name === "Banner" ||
+																			name === "Calendar" ||
+																			name === "Card" ||
+																			name === "Checkbox" ||
+																			name === "Command" ||
+																			name === "Dialog" ||
+																			name === "Drawer" ||
+																			name === "Input" ||
+																			name === "Menubar" ||
+																			name === "Popover" ||
+																			name === "Select" ||
+																			name === "Sidebar" ||
+																			name === "Spinner" ||
+																			name === "Switch" ||
+																			name === "Tabs" ||
+																			name === "Toggle" ||
+																			name === "Tooltip") &&
+																		params.components[name] !== undefined
 						const row = (
 							<Button
 								size="lg"
@@ -168,22 +187,38 @@ export function ThemerMobileComponents() {
 									<DrawerSettings mobile>{row}</DrawerSettings>
 								) : name === "Dropdown Menu" ? (
 									<DropdownMenuSettings mobile>{row}</DropdownMenuSettings>
+								) : name === "Hover Card" ? (
+									<HoverCardSettings mobile>{row}</HoverCardSettings>
 								) : name === "Input" ? (
 									<InputSettings mobile>{row}</InputSettings>
+								) : name === "Menubar" ? (
+									<MenubarSettings mobile>{row}</MenubarSettings>
+								) : name === "Navigation Menu" ? (
+									<NavigationMenuSettings mobile>{row}</NavigationMenuSettings>
 								) : name === "OTP Field" ? (
 									<OtpFieldSettings mobile>{row}</OtpFieldSettings>
+								) : name === "Popover" ? (
+									<PopoverSettings mobile>{row}</PopoverSettings>
 								) : name === "Radio Group" ? (
 									<RadioGroupSettings mobile>{row}</RadioGroupSettings>
 								) : name === "Select" ? (
 									<SelectSettings mobile>{row}</SelectSettings>
+								) : name === "Sidebar" ? (
+									<SidebarSettings mobile>{row}</SidebarSettings>
 								) : name === "Spinner" ? (
 									<SpinnerSettings mobile>{row}</SpinnerSettings>
 								) : name === "Switch" ? (
 									<SwitchSettings mobile>{row}</SwitchSettings>
+								) : name === "Tabs" ? (
+									<TabsSettings mobile>{row}</TabsSettings>
+								) : name === "Text Area" ? (
+									<TextAreaSettings mobile>{row}</TextAreaSettings>
 								) : name === "Toggle" ? (
 									<ToggleSettings mobile>{row}</ToggleSettings>
 								) : name === "Toggle Group" ? (
 									<ToggleGroupSettings mobile>{row}</ToggleGroupSettings>
+								) : name === "Tooltip" ? (
+									<TooltipSettings mobile>{row}</TooltipSettings>
 								) : (
 									row
 								)}

@@ -8,7 +8,11 @@ import { cn } from "@/lib/utils"
 import { IconSlot } from "@/registry/icon/icon-library"
 import { Card } from "@/components/ui/card"
 import { type ChartConfig, ChartContainer } from "@/registry/ui/chart"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 import { STAT_METRICS } from "./data"
 

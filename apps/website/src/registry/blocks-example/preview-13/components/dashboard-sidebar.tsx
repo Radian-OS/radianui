@@ -35,7 +35,7 @@ import {
 	SidebarMenuItem,
 	SidebarSeparator,
 	useSidebar,
-} from "@/registry/ui/sidebar"
+} from "@/components/ui/sidebar"
 
 interface DashboardSidebarProps {
 	activeNav: string

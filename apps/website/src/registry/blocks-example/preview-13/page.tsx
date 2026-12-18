@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useState } from "react"
 
-import { SidebarInset, SidebarProvider } from "@/registry/ui/sidebar"
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 
 import { DashboardHeader } from "./components/dashboard-header"
 import { DashboardSidebar } from "./components/dashboard-sidebar"

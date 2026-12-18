@@ -25,7 +25,11 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/registry/ui/table"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 import { RECENT_TRANSACTIONS } from "./data"
 import type { TransactionItem, TransactionStatus } from "./types"

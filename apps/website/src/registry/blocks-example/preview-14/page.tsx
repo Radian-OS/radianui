@@ -56,10 +56,14 @@ import {
 	SidebarProvider,
 	SidebarTrigger,
 	useSidebar,
-} from "@/registry/ui/sidebar"
-import { Tabs, TabsList, TabsTrigger } from "@/registry/ui/tabs"
-import { TextArea } from "@/registry/ui/text-area"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
+} from "@/components/ui/sidebar"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { TextArea } from "@/components/ui/text-area"
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 // ──────────────────────────────────────────────
 // Types & Data

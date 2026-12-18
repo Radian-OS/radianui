@@ -42,7 +42,7 @@ import {
 	NavigationMenuList,
 	NavigationMenuTrigger,
 	navigationMenuTriggerStyle,
-} from "@/registry/ui/navigation-menu"
+} from "@/components/ui/navigation-menu"
 import { Progress } from "@/registry/ui/progress"
 import { ScrollArea, ScrollBar } from "@/registry/ui/scroll-area"
 import {
@@ -53,8 +53,12 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/registry/ui/table"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 const MotionButton = motion.create(Button)
 

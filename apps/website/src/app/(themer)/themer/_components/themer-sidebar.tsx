@@ -33,14 +33,22 @@ import { CurrencyInputSettings } from "./component-settings/currency-input-setti
 import { DialogSettings } from "./component-settings/dialog-settings"
 import { DrawerSettings } from "./component-settings/drawer-settings"
 import { DropdownMenuSettings } from "./component-settings/dropdown-menu-settings"
+import { HoverCardSettings } from "./component-settings/hover-card-settings"
 import { InputSettings } from "./component-settings/input-settings"
+import { MenubarSettings } from "./component-settings/menubar-settings"
+import { NavigationMenuSettings } from "./component-settings/navigation-menu-settings"
 import { OtpFieldSettings } from "./component-settings/otp-field-settings"
+import { PopoverSettings } from "./component-settings/popover-settings"
 import { RadioGroupSettings } from "./component-settings/radio-group-settings"
 import { SelectSettings } from "./component-settings/select-settings"
+import { SidebarSettings } from "./component-settings/sidebar-settings"
 import { SpinnerSettings } from "./component-settings/spinner-settings"
 import { SwitchSettings } from "./component-settings/switch-settings"
+import { TabsSettings } from "./component-settings/tabs-settings"
+import { TextAreaSettings } from "./component-settings/text-area-settings"
 import { ToggleSettings } from "./component-settings/toggle-settings"
 import { ToggleGroupSettings } from "./component-settings/toggle-group-settings"
+import { TooltipSettings } from "./component-settings/tooltip-settings"
 import { ComponentSettingsPopover } from "./components-settings-popover"
 
 import { useThemerPreset } from "@/lib/themer-preset"
@@ -86,30 +94,42 @@ export function ThemerSettings() {
 													? params.components.CurrencyInput !== undefined
 													: name === "Dropdown Menu"
 														? params.components.DropdownMenu !== undefined
-														: name === "OTP Field"
-															? params.components.OTPField !== undefined
-															: name === "Radio Group"
-																? params.components.RadioGroup !== undefined
-																: name === "Toggle Group"
-																	? params.components.ToggleGroup !== undefined
-																	: (name === "Accordion" ||
-																			name === "Alert" ||
-																			name === "Avatar" ||
-																			name === "Button" ||
-																			name === "Badge" ||
-																			name === "Banner" ||
-																			name === "Calendar" ||
-																			name === "Card" ||
-																			name === "Checkbox" ||
-																			name === "Command" ||
-																			name === "Dialog" ||
-																			name === "Drawer" ||
-																			name === "Input" ||
-																			name === "Select" ||
-																			name === "Spinner" ||
-																			name === "Switch" ||
-																			name === "Toggle") &&
-																		params.components[name] !== undefined
+														: name === "Hover Card"
+															? params.components.HoverCard !== undefined
+															: name === "Navigation Menu"
+																? params.components.NavigationMenu !== undefined
+																: name === "OTP Field"
+																	? params.components.OTPField !== undefined
+																	: name === "Radio Group"
+																		? params.components.RadioGroup !== undefined
+																		: name === "Text Area"
+																			? params.components.TextArea !== undefined
+																			: name === "Toggle Group"
+																				? params.components.ToggleGroup !==
+																					undefined
+																				: (name === "Accordion" ||
+																						name === "Alert" ||
+																						name === "Avatar" ||
+																						name === "Button" ||
+																						name === "Badge" ||
+																						name === "Banner" ||
+																						name === "Calendar" ||
+																						name === "Card" ||
+																						name === "Checkbox" ||
+																						name === "Command" ||
+																						name === "Dialog" ||
+																						name === "Drawer" ||
+																						name === "Input" ||
+																						name === "Menubar" ||
+																						name === "Popover" ||
+																						name === "Select" ||
+																						name === "Sidebar" ||
+																						name === "Spinner" ||
+																						name === "Switch" ||
+																						name === "Tabs" ||
+																						name === "Toggle" ||
+																						name === "Tooltip") &&
+																					params.components[name] !== undefined
 									const item = (
 										<SidebarMenuButton
 											type="button"
@@ -173,22 +193,38 @@ export function ThemerSettings() {
 												<DrawerSettings>{item}</DrawerSettings>
 											) : name === "Dropdown Menu" ? (
 												<DropdownMenuSettings>{item}</DropdownMenuSettings>
+											) : name === "Hover Card" ? (
+												<HoverCardSettings>{item}</HoverCardSettings>
 											) : name === "Input" ? (
 												<InputSettings>{item}</InputSettings>
+											) : name === "Menubar" ? (
+												<MenubarSettings>{item}</MenubarSettings>
+											) : name === "Navigation Menu" ? (
+												<NavigationMenuSettings>{item}</NavigationMenuSettings>
 											) : name === "OTP Field" ? (
 												<OtpFieldSettings>{item}</OtpFieldSettings>
+											) : name === "Popover" ? (
+												<PopoverSettings>{item}</PopoverSettings>
 											) : name === "Radio Group" ? (
 												<RadioGroupSettings>{item}</RadioGroupSettings>
 											) : name === "Select" ? (
 												<SelectSettings>{item}</SelectSettings>
+											) : name === "Sidebar" ? (
+												<SidebarSettings>{item}</SidebarSettings>
 											) : name === "Spinner" ? (
 												<SpinnerSettings>{item}</SpinnerSettings>
 											) : name === "Switch" ? (
 												<SwitchSettings>{item}</SwitchSettings>
+											) : name === "Tabs" ? (
+												<TabsSettings>{item}</TabsSettings>
+											) : name === "Text Area" ? (
+												<TextAreaSettings>{item}</TextAreaSettings>
 											) : name === "Toggle" ? (
 												<ToggleSettings>{item}</ToggleSettings>
 											) : name === "Toggle Group" ? (
 												<ToggleGroupSettings>{item}</ToggleGroupSettings>
+											) : name === "Tooltip" ? (
+												<TooltipSettings>{item}</TooltipSettings>
 											) : (
 												<ComponentSettingsPopover name={name}>
 													{item}

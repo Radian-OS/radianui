@@ -62,10 +62,10 @@ import {
 	NavigationMenuLink,
 	NavigationMenuTrigger,
 	NavigationMenuContent,
-} from "@/registry/ui/navigation-menu"
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/registry/ui/tabs"
+} from "@/components/ui/navigation-menu"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { Input, InputWrapper } from "@/components/ui/input"
-import { TextArea } from "@/registry/ui/text-area"
+import { TextArea } from "@/components/ui/text-area"
 import {
 	Select,
 	SelectContent,
@@ -82,7 +82,11 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 interface AgentItem {
 	id: string
