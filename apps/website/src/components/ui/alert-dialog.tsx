@@ -1,6 +1,7 @@
 "use client"
 
 import { cn } from "@/lib/utils"
+import { getPaddingClass, getRadiusClass } from "@/lib/themer/themer-classes"
 import { useThemerStore } from "@/lib/themer-store"
 import {
 	ALERT_DIALOG_FOOTER_PADDING_PRESETS,
@@ -59,13 +60,6 @@ export type {
 	Backdrop,
 }
 
-const getRadiusClass = (radius?: number) => {
-	if (radius === undefined) return undefined
-	if (radius >= 999) return "rounded-full"
-	if (radius === 0) return "rounded-none"
-	return `rounded-[${radius}px]`
-}
-
 export function AlertDialogOverlay({
 	backdrop,
 	...props
@@ -115,7 +109,7 @@ export function AlertDialogHeader({
 	return (
 		<RealAlertDialogHeader
 			{...props}
-			className={cn(px !== undefined && `p-[${px}px]`, className)}
+			className={cn(getPaddingClass(px), className)}
 		/>
 	)
 }
@@ -134,7 +128,7 @@ export function AlertDialogFooter({
 	return (
 		<RealAlertDialogFooter
 			{...props}
-			className={cn(px !== undefined && `p-[${px}px]`, className)}
+			className={cn(getPaddingClass(px), className)}
 		/>
 	)
 }

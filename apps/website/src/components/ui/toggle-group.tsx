@@ -2,6 +2,12 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import {
+	ROUNDED_LR_CLASSES,
+	ROUNDED_TB_CLASSES,
+	getPxClass,
+	getRadiusClass,
+} from "@/lib/themer/themer-classes"
 import { useThemerStore } from "@/lib/themer-store"
 import {
 	TOGGLE_PADDING_PRESETS,
@@ -30,18 +36,6 @@ const ToggleGroupThemerContext =
 		orientation: "horizontal",
 	})
 
-const getRadiusToken = (radius?: number) => {
-	if (radius === undefined) return undefined
-	if (radius >= 999) return "full"
-	if (radius === 0) return "none"
-	return `[${radius}px]`
-}
-
-const getPaddingClass = (padding?: number) => {
-	if (padding === undefined) return undefined
-	return `px-[${padding}px]`
-}
-
 export function ToggleGroup({
 	size,
 	variant,
@@ -54,8 +48,8 @@ export function ToggleGroup({
 	const config = useThemerStore((state) => state.params.components.ToggleGroup)
 	const effectiveSize = size ?? config?.size ?? "md"
 	const effectiveVariant = variant ?? config?.variant ?? "outline"
-	const radiusToken = config?.radius
-		? getRadiusToken(TOGGLE_RADIUS_PRESETS[config.radius][effectiveSize])
+	const radius = config?.radius
+		? TOGGLE_RADIUS_PRESETS[config.radius][effectiveSize]
 		: undefined
 
 	const ctxValue = React.useMemo(
@@ -71,7 +65,7 @@ export function ToggleGroup({
 				variant={effectiveVariant}
 				spacing={spacing}
 				orientation={orientation}
-				className={cn(radiusToken && `rounded-${radiusToken}`, className)}>
+				className={cn(getRadiusClass(radius), className)}>
 				{children}
 			</RealToggleGroup>
 		</ToggleGroupThemerContext.Provider>
@@ -83,26 +77,26 @@ export function ToggleGroupItem({ className, ...props }: ToggleGroupItemProps) {
 		ToggleGroupThemerContext
 	)
 	const config = useThemerStore((state) => state.params.components.ToggleGroup)
-	const radiusToken = config?.radius
-		? getRadiusToken(TOGGLE_RADIUS_PRESETS[config.radius][size])
+	const radius = config?.radius
+		? TOGGLE_RADIUS_PRESETS[config.radius][size]
 		: undefined
 	const padding = config?.padding
 		? TOGGLE_PADDING_PRESETS[config.padding][size]
 		: undefined
 
 	const radiusClass =
-		radiusToken === undefined
+		radius === undefined
 			? undefined
 			: spacing === 0
 				? orientation === "vertical"
-					? `first:rounded-t-${radiusToken} last:rounded-b-${radiusToken}`
-					: `first:rounded-l-${radiusToken} last:rounded-r-${radiusToken}`
-				: `rounded-${radiusToken}`
+					? ROUNDED_TB_CLASSES[radius]
+					: ROUNDED_LR_CLASSES[radius]
+				: getRadiusClass(radius)
 
 	return (
 		<RealToggleGroupItem
 			{...props}
-			className={cn(radiusClass, getPaddingClass(padding), className)}
+			className={cn(radiusClass, getPxClass(padding), className)}
 		/>
 	)
 }

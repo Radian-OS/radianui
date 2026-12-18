@@ -21,7 +21,7 @@ import {
 	DropdownMenuItem,
 	DropdownMenuLabel,
 	DropdownMenuTrigger,
-} from "@/registry/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu"
 import {
 	Sidebar,
 	SidebarContent,

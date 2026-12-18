@@ -1,6 +1,7 @@
 "use client"
 
 import { cn } from "@/lib/utils"
+import { getPaddingClass, getRadiusClass } from "@/lib/themer/themer-classes"
 import { useThemerStore } from "@/lib/themer-store"
 import {
 	BANNER_PADDING_PRESETS,
@@ -35,18 +36,6 @@ export type {
 	BannerProps,
 	BannerTitleProps,
 	BannerToolbarProps,
-}
-
-const getRadiusClass = (radius?: number) => {
-	if (radius === undefined) return undefined
-	if (radius >= 999) return "rounded-full"
-	if (radius === 0) return "rounded-none"
-	return `rounded-[${radius}px]`
-}
-
-const getPaddingClass = (padding?: number) => {
-	if (padding === undefined) return undefined
-	return `p-[${padding}px]`
 }
 
 export function Banner({ variant, className, ...props }: BannerProps) {

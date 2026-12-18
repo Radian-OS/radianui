@@ -1,6 +1,7 @@
 "use client"
 
 import { cn } from "@/lib/utils"
+import { getPaddingClass, getRadiusClass } from "@/lib/themer/themer-classes"
 import { useThemerStore } from "@/lib/themer-store"
 import {
 	ALERT_PADDING_PRESETS,
@@ -37,18 +38,6 @@ export type {
 	AlertProps,
 	AlertTitleProps,
 	AlertToolbarProps,
-}
-
-const getRadiusClass = (radius?: number) => {
-	if (radius === undefined) return undefined
-	if (radius >= 999) return "rounded-full"
-	if (radius === 0) return "rounded-none"
-	return `rounded-[${radius}px]`
-}
-
-const getPaddingClass = (padding?: number) => {
-	if (padding === undefined) return undefined
-	return `p-[${padding}px]`
 }
 
 export function Alert({ variant, className, ...props }: AlertProps) {

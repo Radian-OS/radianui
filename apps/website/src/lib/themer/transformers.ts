@@ -8,7 +8,12 @@ import { transformCalendarCode } from "./transform-calendar"
 import { transformCardCode } from "./transform-card"
 import { transformButtonCode } from "./transform-button"
 import { transformCheckboxCode } from "./transform-checkbox"
+import { transformCommandCode } from "./transform-command"
+import { transformContextMenuCode } from "./transform-context-menu"
+import { transformCurrencyInputCode } from "./transform-currency-input"
 import { transformDialogCode } from "./transform-dialog"
+import { transformDrawerCode } from "./transform-drawer"
+import { transformDropdownMenuCode } from "./transform-dropdown-menu"
 import { transformInputCode } from "./transform-input"
 import { transformOtpFieldCode } from "./transform-otp-field"
 import { transformRadioGroupCode } from "./transform-radio-group"
@@ -51,7 +56,12 @@ export const COMPONENT_TRANSFORMERS: Record<
 	alert: transformAlertCode,
 	"alert-dialog": transformAlertDialogCode,
 	checkbox: transformCheckboxCode,
+	command: transformCommandCode,
+	"context-menu": transformContextMenuCode,
+	"currency-input": transformCurrencyInputCode,
 	dialog: transformDialogCode,
+	drawer: transformDrawerCode,
+	"dropdown-menu": transformDropdownMenuCode,
 	avatar: transformAvatarCode,
 	input: transformInputCode,
 	"otp-field": transformOtpFieldCode,

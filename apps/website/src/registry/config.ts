@@ -12,6 +12,8 @@ import ntc from "ntcjs"
 import { buttonConfigSchema } from "./component-presets/button-presets"
 import { badgeConfigSchema } from "./component-presets/badge-presets"
 import { checkboxConfigSchema } from "./component-presets/checkbox-presets"
+import { commandConfigSchema } from "./component-presets/command-presets"
+import { contextMenuConfigSchema } from "./component-presets/context-menu-presets"
 import { avatarConfigSchema } from "./component-presets/avatar-presets"
 import { inputConfigSchema } from "./component-presets/input-presets"
 import { otpFieldConfigSchema } from "./component-presets/otp-field-presets"
@@ -27,6 +29,8 @@ import { bannerConfigSchema } from "./component-presets/banner-presets"
 import { calendarConfigSchema } from "./component-presets/calendar-presets"
 import { cardConfigSchema } from "./component-presets/card-presets"
 import { dialogConfigSchema } from "./component-presets/dialog-presets"
+import { drawerConfigSchema } from "./component-presets/drawer-presets"
+import { dropdownMenuConfigSchema } from "./component-presets/dropdown-menu-presets"
 import { DEFAULT_THEME, THEMES } from "./themes"
 
 const fontValues = FONTS.map((font) => font.value)
@@ -110,7 +114,12 @@ export const themerConfigSchema = z.object({
 			Calendar: calendarConfigSchema.optional(),
 			Card: cardConfigSchema.optional(),
 			Checkbox: checkboxConfigSchema.optional(),
+			Command: commandConfigSchema.optional(),
+			ContextMenu: contextMenuConfigSchema.optional(),
+			CurrencyInput: inputConfigSchema.optional(),
 			Dialog: dialogConfigSchema.optional(),
+			Drawer: drawerConfigSchema.optional(),
+			DropdownMenu: dropdownMenuConfigSchema.optional(),
 			Avatar: avatarConfigSchema.optional(),
 			Input: inputConfigSchema.optional(),
 			OTPField: otpFieldConfigSchema.optional(),

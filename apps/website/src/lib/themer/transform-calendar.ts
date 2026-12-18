@@ -1,5 +1,6 @@
 import {
 	CALENDAR_CELL_RADIUS_PRESETS,
+	CALENDAR_CELL_SIZE_PRESETS,
 	CALENDAR_PADDING_PRESETS,
 	CALENDAR_RADIUS_PRESETS,
 	type CalendarConfig,
@@ -55,6 +56,28 @@ export function transformCalendarCode(
 
 	if (padding) {
 		const px = CALENDAR_PADDING_PRESETS[padding]
+		const cellSize = CALENDAR_CELL_SIZE_PRESETS[padding]
+
+		for (const prop of calendarFn?.getDescendantsOfKind(
+			SyntaxKind.PropertyAssignment
+		) ?? []) {
+			const name = prop.getName()
+			if (name === "weekday" || name === "day" || name === "day_button") {
+				const lit = prop.getInitializerIfKind(SyntaxKind.StringLiteral)
+				if (lit) {
+					lit.setLiteralValue(
+						lit
+							.getLiteralValue()
+							.replace(
+								/(?:^|\s)size-(?:\[[^\]]+\]|[\d.]+)(?=\s|$)/,
+								` ${cellSize}`
+							)
+							.trim()
+					)
+				}
+			}
+		}
+
 		const rootLit = calendarFn
 			?.getDescendantsOfKind(SyntaxKind.StringLiteral)
 			.find((lit) =>

@@ -1,11 +1,42 @@
 "use client"
 
 import { useState } from "react"
-import { Bold, Italic, Pin } from "lucide-react"
+import { Bold, Info, Italic, Megaphone, Pin } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { IconSlot } from "@/registry/icon/icon-library"
+import {
+	Accordion,
+	AccordionContent,
+	AccordionItem,
+	AccordionTrigger,
+} from "@/components/ui/accordion"
+import {
+	Alert,
+	AlertContent,
+	AlertDescription,
+	AlertIcon,
+	AlertTitle,
+} from "@/components/ui/alert"
+import {
+	AlertDialog,
+	AlertDialogAction,
+	AlertDialogCancel,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle,
+	AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge, BadgeDot } from "@/components/ui/badge"
+import {
+	Banner,
+	BannerContent,
+	BannerDescription,
+	BannerIcon,
+	BannerTitle,
+} from "@/components/ui/banner"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import {
@@ -17,7 +48,51 @@ import {
 	CardTitle,
 } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
+import {
+	Command,
+	CommandGroup,
+	CommandInput,
+	CommandItem,
+	CommandList,
+} from "@/components/ui/command"
+import {
+	ContextMenu,
+	ContextMenuContent,
+	ContextMenuItem,
+	ContextMenuSeparator,
+	ContextMenuTrigger,
+} from "@/components/ui/context-menu"
+import { CurrencyInput } from "@/components/ui/currency-input"
+import {
+	Dialog,
+	DialogClose,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+	DialogTrigger,
+} from "@/components/ui/dialog"
 import { Divider } from "@/registry/ui/divider"
+import {
+	Drawer,
+	DrawerBody,
+	DrawerClose,
+	DrawerContent,
+	DrawerDescription,
+	DrawerFooter,
+	DrawerHeader,
+	DrawerTitle,
+	DrawerTrigger,
+} from "@/components/ui/drawer"
+import {
+	DropdownMenu,
+	DropdownMenuCheckboxItem,
+	DropdownMenuContent,
+	DropdownMenuDivider,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Field, FieldGroup, FieldLabel } from "@/registry/ui/field"
 import { Input, InputWrapper } from "@/components/ui/input"
 import { OTPField, OTPInput } from "@/components/ui/otp-field"
@@ -1012,6 +1087,15 @@ function VerificationCodeCard() {
 			</CardHeader>
 			<CardContent className="flex flex-1 flex-col justify-center gap-4">
 				<Field>
+					<FieldLabel htmlFor="transfer-amount">Transfer Amount</FieldLabel>
+					<CurrencyInput
+						id="transfer-amount"
+						prefix="$"
+						defaultValue="2500"
+						placeholder="$0.00"
+					/>
+				</Field>
+				<Field>
 					<FieldLabel>Security Code</FieldLabel>
 					<OTPField defaultValue="48" aria-label="Security code">
 						<OTPInput aria-label="Digit 1" />
@@ -1092,6 +1176,231 @@ function DisplayControlsCard() {
 }
 
 // ──────────────────────────────────────────────
+// Account FAQ (Accordion)
+// ──────────────────────────────────────────────
+function AccountFaqCard() {
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle className="text-base font-semibold">Billing FAQ</CardTitle>
+				<CardDescription>
+					Common payout and settlement questions.
+				</CardDescription>
+			</CardHeader>
+			<CardContent>
+				<Accordion type="single" collapsible defaultValue="faq-1">
+					<AccordionItem value="faq-1">
+						<AccordionTrigger>When do payouts settle?</AccordionTrigger>
+						<AccordionContent>
+							Standard transfers settle within 1–2 business days.
+						</AccordionContent>
+					</AccordionItem>
+					<AccordionItem value="faq-2">
+						<AccordionTrigger>Are wire fees included?</AccordionTrigger>
+						<AccordionContent>
+							Domestic ACH transfers are free; international wires incur a flat
+							fee.
+						</AccordionContent>
+					</AccordionItem>
+					<AccordionItem value="faq-3">
+						<AccordionTrigger>Can I change currencies?</AccordionTrigger>
+						<AccordionContent>
+							Yes, update your settlement currency anytime in Payout Threshold.
+						</AccordionContent>
+					</AccordionItem>
+				</Accordion>
+			</CardContent>
+		</Card>
+	)
+}
+
+// ──────────────────────────────────────────────
+// Account Notices (Alert)
+// ──────────────────────────────────────────────
+function AccountNoticesCard() {
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle className="text-base font-semibold">
+					Account Notices
+				</CardTitle>
+				<CardDescription>Live system and compliance alerts.</CardDescription>
+			</CardHeader>
+			<CardContent className="space-y-3">
+				<Alert>
+					<AlertIcon>
+						<Info className="size-4" />
+					</AlertIcon>
+					<AlertContent>
+						<AlertTitle>Payout schedule updated</AlertTitle>
+						<AlertDescription>
+							Next weekly disbursement runs Friday at 9:00 AM UTC.
+						</AlertDescription>
+					</AlertContent>
+				</Alert>
+				<Alert color="warning">
+					<AlertIcon>
+						<Info className="size-4" />
+					</AlertIcon>
+					<AlertContent>
+						<AlertTitle>Tax form pending</AlertTitle>
+						<AlertDescription>
+							Verify your W-9 details before month-end to avoid holds.
+						</AlertDescription>
+					</AlertContent>
+				</Alert>
+			</CardContent>
+		</Card>
+	)
+}
+
+// ──────────────────────────────────────────────
+// Quick Actions (Dialog + AlertDialog)
+// ──────────────────────────────────────────────
+function QuickDialogsCard() {
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle className="text-base font-semibold">
+					Account Actions
+				</CardTitle>
+				<CardDescription>
+					Preview Dialog and Alert Dialog overlays.
+				</CardDescription>
+			</CardHeader>
+			<CardContent className="flex flex-1 flex-col justify-center gap-3">
+				<Dialog>
+					<DialogTrigger asChild>
+						<Button variant="outline" color="neutral" className="w-full">
+							Open Profile Dialog
+						</Button>
+					</DialogTrigger>
+					<DialogContent>
+						<DialogHeader>
+							<DialogTitle>Edit account label</DialogTitle>
+							<DialogDescription>
+								Update the display name shown on monthly statements.
+							</DialogDescription>
+						</DialogHeader>
+						<Field>
+							<FieldLabel htmlFor="dialog-account-name">
+								Account Name
+							</FieldLabel>
+							<Input id="dialog-account-name" defaultValue="Primary Treasury" />
+						</Field>
+						<DialogFooter>
+							<DialogClose asChild>
+								<Button variant="outline" color="neutral">
+									Cancel
+								</Button>
+							</DialogClose>
+							<DialogClose asChild>
+								<Button>Save changes</Button>
+							</DialogClose>
+						</DialogFooter>
+					</DialogContent>
+				</Dialog>
+
+				<AlertDialog>
+					<AlertDialogTrigger asChild>
+						<Button variant="outline" color="error" className="w-full">
+							Open Revoke Alert Dialog
+						</Button>
+					</AlertDialogTrigger>
+					<AlertDialogContent>
+						<AlertDialogHeader>
+							<AlertDialogTitle>Revoke API credentials?</AlertDialogTitle>
+							<AlertDialogDescription>
+								Active integrations using this key will stop receiving payout
+								webhooks immediately.
+							</AlertDialogDescription>
+						</AlertDialogHeader>
+						<AlertDialogFooter>
+							<AlertDialogCancel asChild>
+								<Button variant="outline" color="neutral">
+									Cancel
+								</Button>
+							</AlertDialogCancel>
+							<AlertDialogAction asChild>
+								<Button color="error">Revoke key</Button>
+							</AlertDialogAction>
+						</AlertDialogFooter>
+					</AlertDialogContent>
+				</AlertDialog>
+
+				<DropdownMenu>
+					<DropdownMenuTrigger asChild>
+						<Button variant="outline" color="neutral" className="w-full">
+							Open Dropdown Menu
+						</Button>
+					</DropdownMenuTrigger>
+					<DropdownMenuContent>
+						<DropdownMenuItem>Download PDF</DropdownMenuItem>
+						<DropdownMenuItem>Share report</DropdownMenuItem>
+						<DropdownMenuDivider />
+						<DropdownMenuCheckboxItem checked>
+							Include pending items
+						</DropdownMenuCheckboxItem>
+					</DropdownMenuContent>
+				</DropdownMenu>
+
+				<Drawer>
+					<DrawerTrigger asChild>
+						<Button variant="outline" color="neutral" className="w-full">
+							Open Payout Drawer
+						</Button>
+					</DrawerTrigger>
+					<DrawerContent className="w-80">
+						<DrawerHeader>
+							<DrawerTitle>Payout Details</DrawerTitle>
+							<DrawerDescription>
+								Review your upcoming automated settlement.
+							</DrawerDescription>
+						</DrawerHeader>
+						<DrawerBody className="text-fg-secondary text-sm">
+							Scheduled transfer of $2,500.00 to Primary Treasury on Friday at
+							9:00 AM UTC.
+						</DrawerBody>
+						<DrawerFooter>
+							<DrawerClose>
+								<Button variant="outline" color="neutral">
+									Close
+								</Button>
+							</DrawerClose>
+						</DrawerFooter>
+					</DrawerContent>
+				</Drawer>
+
+				<Divider />
+
+				<Command>
+					<CommandInput placeholder="Quick command..." />
+					<CommandList>
+						<CommandGroup heading="Actions">
+							<CommandItem>Schedule payout</CommandItem>
+							<CommandItem>Export statement</CommandItem>
+							<CommandItem>Manage approvers</CommandItem>
+						</CommandGroup>
+					</CommandList>
+				</Command>
+
+				<ContextMenu>
+					<ContextMenuTrigger className="border-border text-fg-secondary flex h-16 items-center justify-center rounded-lg border border-dashed text-xs">
+						Right-click to preview Context Menu
+					</ContextMenuTrigger>
+					<ContextMenuContent>
+						<ContextMenuItem>Copy account ID</ContextMenuItem>
+						<ContextMenuItem>Export CSV</ContextMenuItem>
+						<ContextMenuSeparator />
+						<ContextMenuItem variant="error">Freeze account</ContextMenuItem>
+					</ContextMenuContent>
+				</ContextMenu>
+			</CardContent>
+		</Card>
+	)
+}
+
+// ──────────────────────────────────────────────
 // Page
 // ──────────────────────────────────────────────
 export default function DashboardPage() {
@@ -1102,11 +1411,30 @@ export default function DashboardPage() {
 					Financial Dashboard
 				</h1>
 
-				{/* Themed Components Preview Row */}
+				<Banner>
+					<BannerIcon>
+						<Megaphone className="size-4" />
+					</BannerIcon>
+					<BannerContent>
+						<BannerTitle>Instant payouts enabled</BannerTitle>
+						<BannerDescription>
+							Eligible accounts can now settle balances in under 30 minutes.
+						</BannerDescription>
+					</BannerContent>
+				</Banner>
+
+				{/* Themed Components Preview Row 1 */}
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					<TeamSyncCard />
 					<VerificationCodeCard />
 					<DisplayControlsCard />
+				</div>
+
+				{/* Themed Components Preview Row 2 */}
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+					<AccountFaqCard />
+					<AccountNoticesCard />
+					<QuickDialogsCard />
 				</div>
 
 				{/* Row 1 */}

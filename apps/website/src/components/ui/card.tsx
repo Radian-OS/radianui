@@ -2,6 +2,13 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import {
+	CARD_FOOTER_PADDING_CLASSES,
+	CARD_HEADER_PADDING_CLASSES,
+	getPxClass,
+	getPyClass,
+	getRadiusClass,
+} from "@/lib/themer/themer-classes"
 import { useThemerStore } from "@/lib/themer-store"
 import {
 	CARD_PADDING_PRESETS,
@@ -19,13 +26,6 @@ import {
 
 export { CardAction, CardDescription, CardTitle }
 
-const getRadiusClass = (radius?: number) => {
-	if (radius === undefined) return undefined
-	if (radius >= 999) return "rounded-full"
-	if (radius === 0) return "rounded-none"
-	return `rounded-[${radius}px]`
-}
-
 export function Card({ className, ...props }: React.ComponentProps<"div">) {
 	const config = useThemerStore((state) => state.params.components.Card)
 	const radius = config?.radius ? CARD_RADIUS_PRESETS[config.radius] : undefined
@@ -36,11 +36,7 @@ export function Card({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<RealCard
 			{...props}
-			className={cn(
-				getRadiusClass(radius),
-				padding !== undefined && `py-[${padding}px]`,
-				className
-			)}
+			className={cn(getRadiusClass(radius), getPyClass(padding), className)}
 		/>
 	)
 }
@@ -58,7 +54,7 @@ export function CardHeader({
 		<RealCardHeader
 			{...props}
 			className={cn(
-				px !== undefined && `px-[${px}px] [.border-b]:pb-[${px}px]`,
+				px !== undefined && CARD_HEADER_PADDING_CLASSES[px],
 				className
 			)}
 		/>
@@ -75,10 +71,7 @@ export function CardContent({
 	const px = paddingPreset ? CARD_PADDING_PRESETS[paddingPreset] : undefined
 
 	return (
-		<RealCardContent
-			{...props}
-			className={cn(px !== undefined && `px-[${px}px]`, className)}
-		/>
+		<RealCardContent {...props} className={cn(getPxClass(px), className)} />
 	)
 }
 
@@ -95,7 +88,7 @@ export function CardFooter({
 		<RealCardFooter
 			{...props}
 			className={cn(
-				px !== undefined && `px-[${px}px] [.border-t]:pt-[${px}px]`,
+				px !== undefined && CARD_FOOTER_PADDING_CLASSES[px],
 				className
 			)}
 		/>

@@ -8,6 +8,14 @@ export const CALENDAR_PADDING_PRESETS = {
 	xl: 20,
 } as const
 
+export const CALENDAR_CELL_SIZE_PRESETS = {
+	xs: "size-7",
+	sm: "size-8",
+	md: "size-9",
+	lg: "size-10",
+	xl: "size-11",
+} as const
+
 export const CALENDAR_RADIUS_PRESETS = {
 	xs: 0,
 	sm: 6,

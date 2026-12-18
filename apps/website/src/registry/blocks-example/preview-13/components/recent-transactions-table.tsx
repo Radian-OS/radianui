@@ -15,7 +15,7 @@ import {
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "@/registry/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu"
 import { Input, InputWrapper } from "@/components/ui/input"
 import {
 	Table,

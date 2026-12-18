@@ -2,6 +2,14 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import {
+	ROUNDED_TB_CLASSES,
+	getPaddingClass,
+	getPbClass,
+	getPxClass,
+	getPyClass,
+	getRadiusClass,
+} from "@/lib/themer/themer-classes"
 import { useThemerStore } from "@/lib/themer-store"
 import {
 	ACCORDION_PADDING_PRESETS,
@@ -30,13 +38,6 @@ export type {
 
 const AccordionThemerContext = React.createContext<AccordionVariant>("box")
 
-const getRadiusToken = (radius?: number) => {
-	if (radius === undefined) return undefined
-	if (radius >= 999) return "full"
-	if (radius === 0) return "none"
-	return `[${radius}px]`
-}
-
 export function Accordion({
 	variant,
 	indicator,
@@ -47,8 +48,8 @@ export function Accordion({
 	const config = useThemerStore((state) => state.params.components.Accordion)
 	const effectiveVariant = variant ?? config?.variant ?? "box"
 	const effectiveIndicator = indicator ?? config?.indicator ?? "chevron"
-	const radiusToken = config?.radius
-		? getRadiusToken(ACCORDION_RADIUS_PRESETS[config.radius])
+	const radius = config?.radius
+		? ACCORDION_RADIUS_PRESETS[config.radius]
 		: undefined
 
 	return (
@@ -58,9 +59,7 @@ export function Accordion({
 				variant={effectiveVariant}
 				indicator={effectiveIndicator}
 				className={cn(
-					effectiveVariant === "table" &&
-						radiusToken &&
-						`rounded-${radiusToken}`,
+					effectiveVariant === "table" && getRadiusClass(radius),
 					className
 				)}>
 				{children}
@@ -74,17 +73,17 @@ export function AccordionItem({ className, ...props }: AccordionItemProps) {
 	const radiusPreset = useThemerStore(
 		(state) => state.params.components.Accordion?.radius
 	)
-	const radiusToken = radiusPreset
-		? getRadiusToken(ACCORDION_RADIUS_PRESETS[radiusPreset])
+	const radius = radiusPreset
+		? ACCORDION_RADIUS_PRESETS[radiusPreset]
 		: undefined
 
 	const radiusClass =
-		radiusToken === undefined
+		radius === undefined
 			? undefined
 			: variant === "box"
-				? `rounded-${radiusToken}`
+				? getRadiusClass(radius)
 				: variant === "table"
-					? `first:rounded-t-${radiusToken} last:rounded-b-${radiusToken}`
+					? ROUNDED_TB_CLASSES[radius]
 					: undefined
 
 	return <RealAccordionItem {...props} className={cn(radiusClass, className)} />
@@ -106,8 +105,8 @@ export function AccordionTrigger({
 		px === undefined
 			? undefined
 			: variant === "open"
-				? `py-[${px}px]`
-				: `p-[${px}px]`
+				? getPyClass(px)
+				: getPaddingClass(px)
 
 	return (
 		<RealAccordionTrigger {...props} className={cn(paddingClass, className)} />
@@ -130,8 +129,8 @@ export function AccordionContent({
 		px === undefined
 			? undefined
 			: variant === "open"
-				? `pb-[${px}px]`
-				: `px-[${px}px] pb-[${px}px]`
+				? getPbClass(px)
+				: cn(getPxClass(px), getPbClass(px))
 
 	return (
 		<RealAccordionContent {...props} className={cn(paddingClass, className)} />

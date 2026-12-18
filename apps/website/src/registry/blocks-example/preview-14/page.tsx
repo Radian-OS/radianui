@@ -25,7 +25,7 @@ import {
 	CollapsibleTrigger,
 } from "@/registry/ui/collapsible"
 import { Divider } from "@/registry/ui/divider"
-import { Drawer, DrawerContent, DrawerTitle } from "@/registry/ui/drawer"
+import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer"
 import {
 	DropdownMenu,
 	DropdownMenuCheckboxItem,
@@ -36,7 +36,7 @@ import {
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
-} from "@/registry/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu"
 import { Input, InputWrapper } from "@/components/ui/input"
 import { ScrollArea, ScrollBar } from "@/registry/ui/scroll-area"
 import { Slider, SliderThumb } from "@/registry/ui/slider"

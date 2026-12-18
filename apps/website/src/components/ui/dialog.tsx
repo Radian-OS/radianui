@@ -1,6 +1,7 @@
 "use client"
 
 import { cn } from "@/lib/utils"
+import { getPaddingClass, getRadiusClass } from "@/lib/themer/themer-classes"
 import { useThemerStore } from "@/lib/themer-store"
 import {
 	DIALOG_PADDING_PRESETS,
@@ -52,13 +53,6 @@ export type {
 	DialogTitleProps,
 }
 
-const getRadiusClass = (radius?: number) => {
-	if (radius === undefined) return undefined
-	if (radius >= 999) return "rounded-full"
-	if (radius === 0) return "rounded-none"
-	return `rounded-[${radius}px]`
-}
-
 export function DialogOverlay({ backdrop, ...props }: DialogOverlayProps) {
 	const configBackdrop = useThemerStore(
 		(state) => state.params.components.Dialog?.backdrop
@@ -93,7 +87,7 @@ export function DialogContent({
 			closeButton={closeButton ?? config?.closeButton ?? "hidden"}
 			className={cn(
 				getRadiusClass(radius),
-				padding !== undefined && `p-[${padding}px]`,
+				getPaddingClass(padding),
 				className
 			)}
 		/>

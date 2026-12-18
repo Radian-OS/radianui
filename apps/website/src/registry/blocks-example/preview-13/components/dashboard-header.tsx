@@ -13,7 +13,10 @@ import {
 	BreadcrumbSeparator,
 } from "@/registry/ui/breadcrumb"
 import { IconButton } from "@/components/ui/button"
-import { DropdownMenu, DropdownMenuTrigger } from "@/registry/ui/dropdown-menu"
+import {
+	DropdownMenu,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Input, InputWrapper } from "@/components/ui/input"
 import { SidebarTrigger } from "@/registry/ui/sidebar"
 
