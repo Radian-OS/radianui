@@ -167,7 +167,6 @@ function DialogTitle({
 			{closeButton === "visible" && (
 				<DialogPrimitive.Close asChild>
 					<button
-						type="button"
 						aria-label="Close Button"
 						className="focus-visible:ring-offset-bg bg-fill2 text-fg-secondary hover:bg-fill1-alpha focus-visible:bg-bg focus-visible:ring-border box-border inline-flex h-6 w-6 items-center justify-center rounded-md p-1 font-medium whitespace-nowrap hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none [&>svg]:h-4! [&>svg]:w-4!">
 						<IconSlot slot="cross" />
