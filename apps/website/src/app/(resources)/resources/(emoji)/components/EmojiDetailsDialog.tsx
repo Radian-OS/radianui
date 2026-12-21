@@ -119,8 +119,8 @@ export function EmojiDetailsDialog({
 						{emoji.group}
 					</Badge>
 					<Title
-						{...(!mobile ? { closeButton: "hidden" as const } : {})}
-						className="gap-2 text-xl font-semibold wrap-break-word [&>span]:min-w-0">
+						{...(!mobile ? { closeButton: "hidden" } : {})}
+						className="gap-2 text-xl font-semibold [&>span]:min-w-0 [&>span]:break-words">
 						{displayName}
 					</Title>
 

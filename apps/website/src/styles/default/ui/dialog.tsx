@@ -3,6 +3,8 @@ import * as React from "react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { type VariantProps, cva } from "class-variance-authority"
 import { cn } from "@/lib/utils"
+import { IconSlot } from "@/registry/icon/icon-library"
+import { CompactButton } from "./button"
 
 type Backdrop = VariantProps<typeof dialogOverlayVariants>["backdrop"]
 
@@ -40,8 +42,8 @@ const dialogOverlayVariants = cva(
 			backdrop: {
 				whiteOverlay: "bg-white/50",
 				blackOverlay: "bg-black/50",
-				blur: "backdrop-blur-sm",
-				transparent: "bg-transparent",
+				blur: "cn-dialog-overlay-backdrop-blur",
+				transparent: "cn-dialog-overlay-backdrop-transparent",
 			},
 		},
 		defaultVariants: {
@@ -90,7 +92,7 @@ function DialogContent({
 			<DialogPrimitive.Content
 				data-slot="dialog-content"
 				className={cn(
-					"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 group bg-bg border-alpha fixed top-1/2 left-1/2 z-50 flex w-full max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col gap-5 rounded-2xl border p-4 shadow-lg duration-200",
+					"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 cn-dialog-content group fixed top-1/2 left-1/2 z-50 flex w-full max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col duration-200",
 					className
 				)}
 				{...props}>
@@ -100,12 +102,11 @@ function DialogContent({
 						<button
 							type="button"
 							className={cn(
-								"focus-visible:ring-offset-bg text-fg-tertiary hover:bg-fill2 focus-visible:ring-border absolute top-3 right-3 box-border inline-flex h-6 w-6 items-center justify-center rounded-md bg-transparent font-medium whitespace-nowrap hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none [&>svg]:h-4! [&>svg]:w-4!",
-								closeButton === "hover" &&
-									"opacity-0 transition-opacity group-hover:opacity-100"
+								"cn-dialog-close-button absolute top-3 right-3 box-border inline-flex h-6 w-6 items-center justify-center font-medium whitespace-nowrap hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none [&>svg]:!h-4 [&>svg]:!w-4",
+								closeButton === "hover" && "cn-dialog-close-button-hover"
 							)}
 							aria-label="Close">
-							<X />
+							<IconSlot slot="cross" />
 						</button>
 					</DialogPrimitive.Close>
 				)}
@@ -120,7 +121,7 @@ function DialogHeader({ className, ...props }: DialogHeaderProps) {
 		<div
 			data-slot="dialog-header"
 			className={cn(
-				"flex flex-col space-y-1 text-center sm:text-left",
+				"cn-dialog-header flex flex-col text-center sm:text-left",
 				className
 			)}
 			{...props}
@@ -133,7 +134,9 @@ function DialogBody({
 	className,
 	...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-	return <div data-slot="dialog-body" className={cn(className)} {...props} />
+	return (
+		<div data-slot="dialog-body" className={cn("", className)} {...props} />
+	)
 }
 DialogBody.displayName = "DialogBody"
 
@@ -141,10 +144,7 @@ function DialogFooter({ className, ...props }: DialogFooterProps) {
 	return (
 		<div
 			data-slot="dialog-footer"
-			className={cn(
-				"flex justify-end gap-2 [&_svg.size-5]:size-4 [&_svg:not([class*=size-])]:size-4",
-				className
-			)}
+			className={cn("cn-dialog-footer flex justify-end", className)}
 			{...props}
 		/>
 	)
@@ -160,7 +160,7 @@ function DialogTitle({
 	return (
 		<DialogPrimitive.Title
 			data-slot="dialog-title"
-			className={cn("text-lg font-semibold", className)}
+			className={cn("cn-dialog-title", className)}
 			{...props}>
 			<span className="self-center">{children}</span>
 			{closeButton === "visible" && (
@@ -168,9 +168,11 @@ function DialogTitle({
 					<button
 						type="button"
 						aria-label="Close Button"
-						className="focus-visible:ring-offset-bg bg-fill2 text-fg-secondary hover:bg-fill1-alpha focus-visible:bg-bg focus-visible:ring-border box-border inline-flex h-6 w-6 items-center justify-center rounded-md p-1 font-medium whitespace-nowrap hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none [&>svg]:h-4! [&>svg]:w-4!">
-						<X />
-					</button>
+						size="md"
+						variant="soft"
+						color="neutral">
+						<IconSlot slot="cross" />
+					</CompactButton>
 				</DialogPrimitive.Close>
 			)}
 		</DialogPrimitive.Title>
@@ -182,7 +184,7 @@ function DialogDescription({ className, ...props }: DialogDescriptionProps) {
 	return (
 		<DialogPrimitive.Description
 			data-slot="dialog-description"
-			className={cn("text-fg-secondary text-sm/5 leading-tight", className)}
+			className={cn("cn-dialog-description", className)}
 			{...props}
 		/>
 	)
