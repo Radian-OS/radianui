@@ -32,7 +32,7 @@ const tabsListStyles = cva(
 			variant: {
 				default: "bg-fill1-alpha",
 				open: "border-border data-[orientation=horizontal]:border-b data-[orientation=vertical]:border-r",
-				ghost: "",
+				ghost: "cn-tabs-list-ghost",
 			},
 		},
 		defaultVariants: {
@@ -42,12 +42,12 @@ const tabsListStyles = cva(
 		compoundVariants: [
 			{
 				variant: "default",
-				className: "rounded-lg p-0.5",
+				className: "cn-tabs-list-default rounded-lg p-0.5",
 			},
 			{
 				variant: "open",
 				className:
-					"data-[orientation=horizontal]:gap-3 data-[orientation=vertical]:gap-2",
+					"cn-tabs-list-open data-[orientation=horizontal]:gap-3 data-[orientation=vertical]:gap-2",
 			},
 		],
 	}
@@ -68,16 +68,17 @@ const tabsTriggerStyles = cva(
 		compoundVariants: [
 			{
 				variant: ["default"],
-				className: "h-full rounded-md px-2.5 py-1.5",
+				className: "cn-tabs-trigger-default h-full rounded-md px-2.5 py-1.5",
 			},
 			{
 				variant: "open",
 				className:
-					"h-9 data-[orientation=horizontal]:py-2 data-[orientation=vertical]:px-2",
+					"cn-tabs-trigger-open h-9 data-[orientation=horizontal]:py-2 data-[orientation=vertical]:px-2",
 			},
 			{
 				variant: ["ghost"],
-				className: "h-full p-2 data-[state=active]:rounded-lg",
+				className:
+					"cn-tabs-trigger-ghost h-full p-2 data-[state=active]:rounded-lg",
 			},
 		],
 		defaultVariants: {

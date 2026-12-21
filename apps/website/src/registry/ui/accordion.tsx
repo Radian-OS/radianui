@@ -38,7 +38,7 @@ const accordionVariants = cva("w-full text-sm/6", {
 	variants: {
 		variant: {
 			box: "",
-			table: "border-stroke rounded-xl border",
+			table: "cn-accordion-table border-stroke rounded-xl border",
 			open: "",
 		},
 	},
@@ -50,9 +50,10 @@ const accordionVariants = cva("w-full text-sm/6", {
 const accordionItemVariants = cva("overflow-hidden", {
 	variants: {
 		variant: {
-			box: "border-stroke rounded-lg border shadow-2xs last:mb-0",
-			table: "border-b first:rounded-t-xl last:rounded-b-xl last:border-b-0",
-			open: "border-b last:border-b-0",
+			box: "cn-accordion-item-box border-stroke rounded-lg border shadow-2xs last:mb-0",
+			table:
+				"cn-accordion-item-table border-b first:rounded-t-xl last:rounded-b-xl last:border-b-0",
+			open: "cn-accordion-item-open border-b last:border-b-0",
 		},
 	},
 	compoundVariants: [
@@ -84,11 +85,11 @@ const accordionTriggerVariants = cva(
 		compoundVariants: [
 			{
 				variant: "open",
-				class: "px-0 py-2.5",
+				class: "cn-accordion-trigger-open px-0 py-2.5",
 			},
 			{
 				variant: ["box", "table"],
-				class: "p-2.5",
+				class: "cn-accordion-trigger-box p-2.5",
 			},
 			{
 				indicator: ["chevron", "plus-minus"],

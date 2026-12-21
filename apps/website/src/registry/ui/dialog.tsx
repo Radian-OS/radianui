@@ -39,7 +39,7 @@ const dialogOverlayVariants = cva(
 		variants: {
 			backdrop: {
 				whiteOverlay: "bg-white/50",
-				blackOverlay: "bg-black/50",
+				blackOverlay: "cn-dialog-overlay-backdrop-overlay bg-black/50",
 				blur: "cn-dialog-overlay-backdrop-blur",
 				transparent: "cn-dialog-overlay-backdrop-transparent",
 			},

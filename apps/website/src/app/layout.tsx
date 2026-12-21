@@ -5,6 +5,7 @@ import { PostHogProvider } from "@/components/posthog-provider"
 import { ReactQueryProvider } from "@/components/react-query-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 import ToasterWrapper from "@/components/toaster-wrapper"
+import { WebsiteThemeProvider } from "@/components/website-theme-provider"
 import { websiteMetadata } from "@/config/website-metadata-config"
 import { ToastProvider } from "@/contexts/toast-context"
 import "@/css/globals.css"
@@ -107,8 +108,10 @@ export default async function RootLayout({
 								defaultTheme="dark"
 								enableSystem
 								disableTransitionOnChange>
-								{children}
-								<ToasterWrapper />
+								<WebsiteThemeProvider>
+									{children}
+									<ToasterWrapper />
+								</WebsiteThemeProvider>
 							</ThemeProvider>
 						</ToastProvider>
 					</PostHogProvider>

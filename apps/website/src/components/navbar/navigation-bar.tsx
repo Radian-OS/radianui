@@ -6,6 +6,7 @@ import dynamic from "next/dynamic"
 import { SearchDocs } from "@/components/navbar/search"
 import { DesktopThemeToggler } from "@/components/theme-toggler"
 import { ColorThemeDropdown } from "./color-theme-dropdown"
+import { ThemePresetDropdown } from "./theme-preset-dropdown"
 import { cn } from "@/lib/utils"
 import { IconButton } from "@/registry/ui/button"
 import { DesktopNavigation } from "./desktop-navigation"
@@ -56,6 +57,8 @@ export function NavigationBar({
 						<FigmaPreviewButton className="not-xl:hidden" />
 
 						<EarlyAccessButton className="gap-1.5 not-xl:hidden" />
+
+						<ThemePresetDropdown />
 
 						<ColorThemeDropdown />
 

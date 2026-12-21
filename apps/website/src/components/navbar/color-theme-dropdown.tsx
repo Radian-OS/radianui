@@ -1,6 +1,11 @@
 "use client"
 
 import React, { useEffect, useState } from "react"
+import {
+	useWebsiteTheme,
+	WEBSITE_COLOR_CHANGE_EVENT,
+} from "@/components/website-theme-provider"
+import { THEMER_BRAND_PRESETS } from "@/lib/themer-brand-presets-data"
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
 import { cn } from "@/lib/utils"
 
@@ -141,6 +146,16 @@ export const RADIAN_COLORS: ThemeColorOption[] = [
 ]
 
 const COLOR_STORAGE_KEY = "radian-primary-color"
+const THEME_CUSTOM_COLOR_ID = "__theme-custom__"
+
+function makeCustomColorOption(hex: string): ThemeColorOption {
+	return {
+		id: THEME_CUSTOM_COLOR_ID,
+		name: "Custom",
+		gradient: `radial-gradient(circle at 32% 32%, color-mix(in srgb, ${hex} 55%, white) 0%, ${hex} 55%, color-mix(in srgb, ${hex} 65%, black) 100%)`,
+		ringColor: hex,
+	}
+}
 
 function syncColor(colorId: string) {
 	const isDefault = colorId === "neutral" || colorId === "default"
@@ -173,60 +188,111 @@ function syncColor(colorId: string) {
 }
 
 export function ColorThemeDropdown() {
-	const [activeId, setActiveId] = useState<string>("neutral")
+	const { activeTheme } = useWebsiteTheme()
+	const [overrideId, setOverrideId] = useState<string | null>(null)
 	const [isOpen, setIsOpen] = useState(false)
 
 	useEffect(() => {
 		const saved = localStorage.getItem(COLOR_STORAGE_KEY)
 		const current =
-			saved || document.documentElement.getAttribute("data-color") || "neutral"
+			saved || document.documentElement.getAttribute("data-color") || null
 
-		const matched = RADIAN_COLORS.find((c) => c.id === current)
-		const initialId = matched ? matched.id : "neutral"
-		setActiveId(initialId)
-		syncColor(initialId)
+		const matched = current
+			? RADIAN_COLORS.find((c) => c.id === current && c.id !== "neutral")
+			: undefined
 
-		// const handleIframeLoad = () => {
-		// 	const active = localStorage.getItem(COLOR_STORAGE_KEY) || "neutral"
-		// 	syncColor(active)
-		// }
-
-		// const iframes = document.querySelectorAll("iframe")
-		// iframes.forEach((iframe) => {
-		// 	iframe.addEventListener("load", handleIframeLoad)
-		// })
+		if (matched) {
+			setOverrideId(matched.id)
+			syncColor(matched.id)
+		} else {
+			setOverrideId(null)
+			syncColor("neutral")
+		}
 
 		const handleStorage = (e: StorageEvent) => {
-			if (e.key === COLOR_STORAGE_KEY && e.newValue) {
-				const updateMatch = RADIAN_COLORS.find((c) => c.id === e.newValue)
-				if (updateMatch) {
-					setActiveId(updateMatch.id)
-					syncColor(updateMatch.id)
-				}
+			if (e.key !== COLOR_STORAGE_KEY) return
+			const updateMatch = e.newValue
+				? RADIAN_COLORS.find((c) => c.id === e.newValue && c.id !== "neutral")
+				: undefined
+			if (updateMatch) {
+				setOverrideId(updateMatch.id)
+				syncColor(updateMatch.id)
+			} else {
+				setOverrideId(null)
+				syncColor("neutral")
+			}
+		}
+
+		const handleColorChange = (e: Event) => {
+			const detail = (e as CustomEvent<string>).detail
+			const updateMatch =
+				detail && detail !== "neutral"
+					? RADIAN_COLORS.find((c) => c.id === detail)
+					: undefined
+			if (updateMatch) {
+				setOverrideId(updateMatch.id)
+				syncColor(updateMatch.id)
+			} else {
+				setOverrideId(null)
+				syncColor("neutral")
 			}
 		}
 
 		window.addEventListener("storage", handleStorage)
+		window.addEventListener(WEBSITE_COLOR_CHANGE_EVENT, handleColorChange)
 		return () => {
 			window.removeEventListener("storage", handleStorage)
-			// iframes.forEach((iframe) => {
-			// 	iframe.removeEventListener("load", handleIframeLoad)
-			// })
+			window.removeEventListener(WEBSITE_COLOR_CHANGE_EVENT, handleColorChange)
 		}
 	}, [])
 
-	const handleSelect = (colorOption: ThemeColorOption) => {
-		setActiveId(colorOption.id)
-		try {
-			localStorage.setItem(COLOR_STORAGE_KEY, colorOption.id)
-		} catch {}
-
-		syncColor(colorOption.id)
-		setIsOpen(false)
-	}
+	const presetPrimary =
+		activeTheme !== "radian"
+			? THEMER_BRAND_PRESETS[activeTheme].primaryColor
+			: undefined
+	const themeNamedColor =
+		presetPrimary && !presetPrimary.startsWith("#")
+			? RADIAN_COLORS.find((c) => c.id === presetPrimary)
+			: undefined
+	const themeCustomColor = presetPrimary?.startsWith("#")
+		? makeCustomColorOption(presetPrimary)
+		: undefined
 
 	const currentColor =
-		RADIAN_COLORS.find((c) => c.id === activeId) || RADIAN_COLORS[0]
+		(overrideId ? RADIAN_COLORS.find((c) => c.id === overrideId) : undefined) ??
+		themeCustomColor ??
+		themeNamedColor ??
+		RADIAN_COLORS[0]
+
+	const colorOptions =
+		activeTheme === "radian"
+			? RADIAN_COLORS
+			: themeCustomColor
+				? [themeCustomColor, ...RADIAN_COLORS.filter((c) => c.id !== "neutral")]
+				: RADIAN_COLORS.filter((c) => c.id !== "neutral")
+
+	const handleSelect = (colorOption: ThemeColorOption) => {
+		const isThemeDefault =
+			colorOption.id === THEME_CUSTOM_COLOR_ID ||
+			colorOption.id === "neutral" ||
+			(themeNamedColor !== undefined && colorOption.id === themeNamedColor.id)
+
+		if (isThemeDefault) {
+			setOverrideId(null)
+			try {
+				localStorage.removeItem(COLOR_STORAGE_KEY)
+			} catch {}
+			syncColor("neutral")
+		} else {
+			setOverrideId(colorOption.id)
+			try {
+				localStorage.setItem(COLOR_STORAGE_KEY, colorOption.id)
+			} catch {}
+			syncColor(colorOption.id)
+		}
+
+		setIsOpen(false)
+	}
 
 	return (
 		<Popover open={isOpen} onOpenChange={setIsOpen}>
@@ -247,8 +313,8 @@ export function ColorThemeDropdown() {
 				sideOffset={8}
 				className="border-border bg-elevation-level1 no-scrollbar max-h-[380px] w-[290px] overflow-y-auto rounded-2xl border p-4 shadow-2xl backdrop-blur-md">
 				<div className="grid grid-cols-4 gap-x-2 gap-y-3.5">
-					{RADIAN_COLORS.map((colorOption) => {
-						const isSelected = colorOption.id === activeId
+					{colorOptions.map((colorOption) => {
+						const isSelected = colorOption.id === currentColor.id
 
 						return (
 							<button

@@ -17,8 +17,9 @@ const tooltipContentVariants = cva(
 	{
 		variants: {
 			theme: {
-				light: "bg-elevation-level1 text-fg-secondary border-border border",
-				default: "bg-black-inverse text-white-inverse",
+				light:
+					"cn-tooltip-light bg-elevation-level1 text-fg-secondary border-border border",
+				default: "cn-tooltip-default bg-black-inverse text-white-inverse",
 			},
 		},
 		defaultVariants: {
