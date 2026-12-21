@@ -10,12 +10,19 @@ import {
 import { CommandInput as CmdkInput } from "cmdk"
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
 import { ScrollArea } from "@/registry/ui/scroll-area"
-import { Check, Info, Search } from "lucide-react"
+import { Check, Search } from "lucide-react"
 import {
 	isThemerBrandPreset,
 	useThemerBrandPresets,
 } from "@/lib/themer-brand-presets"
-import { GoogleIcon, NotionIcon, SpotifyIcon, AppleIcon, XIcon } from "./icons"
+import {
+	GoogleIcon,
+	NotionIcon,
+	RadianIcon,
+	SpotifyIcon,
+	AppleIcon,
+	XIcon,
+} from "./icons"
 
 function BrandFavicon({ domain }: { domain: string }) {
 	return (
@@ -45,7 +52,7 @@ export const THEMER_PRESET_GROUPS = [
 	{
 		group: "Popular Brands",
 		presets: [
-			{ icon: <Info />, title: "Radian Default", value: "radian" },
+			{ icon: <RadianIcon />, title: "Radian Default", value: "radian" },
 			{
 				icon: <GoogleIcon />,
 				title: "Google",

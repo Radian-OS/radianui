@@ -17,23 +17,19 @@ import {
 } from "@/lib/themer-brand-presets"
 import { cn } from "@/lib/utils"
 import { PRIMARY_COLORS } from "@/registry/primary-colors"
+import { RadianIcon } from "./icons"
 import { PrebuiltThemeIcon, THEMER_PRESET_GROUPS } from "./preset-picker"
 
-type PresetAppearance =
-	| { domain: string; logo?: string }
-	| { colors: readonly [string, string, string, string] }
+type PresetAppearance = { domain: string; logo?: string }
 
-type Preset = { name: string } & (
+type Preset = { name: string; value: PresetId } & (
 	| PresetAppearance
-	| { colors?: never; domain?: never }
+	| { domain?: never }
 )
 type PresetId =
 	(typeof THEMER_PRESET_GROUPS)[number]["presets"][number]["value"]
 
 const presetAppearance: Partial<Record<PresetId, PresetAppearance>> = {
-	radian: {
-		colors: ["violet-blue", "violet-blue", "violet-blue", "violet-blue"],
-	},
 	wise: { domain: "wise.com" },
 	airbnb: { domain: "airbnb.com" },
 	uber: { domain: "uber.com" },
@@ -69,6 +65,8 @@ const groups = THEMER_PRESET_GROUPS.map(({ group, presets }) => ({
 }))
 
 function PresetIcon({ preset }: { preset: Preset }) {
+	if (preset.value === "radian") return <RadianIcon />
+
 	if ("domain" in preset && preset.domain) {
 		const fallback = `https://www.google.com/s2/favicons?sz=32&domain=${preset.domain}`
 		return (
@@ -90,25 +88,7 @@ function PresetIcon({ preset }: { preset: Preset }) {
 		)
 	}
 
-	if (!("colors" in preset) || !preset.colors) return <PrebuiltThemeIcon />
-
-	return (
-		<span
-			aria-hidden="true"
-			className="bg-fill1 grid size-5 grid-cols-2 gap-0.5 rounded p-0.5">
-			{preset.colors.map((color) => (
-				<span
-					key={color}
-					className="rounded-[2px]"
-					style={{
-						backgroundColor: PRIMARY_COLORS.find(
-							(entry) => entry.value === color
-						)?.cssVars.light["--color-primary"],
-					}}
-				/>
-			))}
-		</span>
-	)
+	return <PrebuiltThemeIcon />
 }
 
 export function ThemerMobilePresets() {
