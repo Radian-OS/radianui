@@ -164,7 +164,7 @@ function DialogTitle({
 			<span className="self-center">{children}</span>
 			{closeButton === "visible" && (
 				<DialogPrimitive.Close asChild>
-					<button
+					<CompactButton
 						type="button"
 						aria-label="Close Button"
 						size="md"

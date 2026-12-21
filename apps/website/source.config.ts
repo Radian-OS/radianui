@@ -33,7 +33,8 @@ const mdxOptions: DefaultMDXOptions = {
 export const { docs, meta } = defineDocs({
 	dir: "src/content/docs",
 	docs: {
-		schema: frontmatterSchema.extend({
+		schema: z.object({
+			...frontmatterSchema.shape,
 			apiRef: z.string().optional(),
 			seoTitle: z.string().optional(),
 			source: z.string().optional(),
