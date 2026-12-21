@@ -23,7 +23,7 @@ import {
 	Collapsible,
 	CollapsibleContent,
 	CollapsibleTrigger,
-} from "@/registry/ui/collapsible"
+} from "@/components/ui/collapsible"
 import { Divider } from "@/registry/ui/divider"
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer"
 import {
@@ -39,7 +39,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Input, InputWrapper } from "@/components/ui/input"
 import { ScrollArea, ScrollBar } from "@/registry/ui/scroll-area"
-import { Slider, SliderThumb } from "@/registry/ui/slider"
+import { Slider, SliderThumb } from "@/components/ui/slider"
 import { Spinner } from "@/components/ui/spinner"
 import {
 	Sidebar,

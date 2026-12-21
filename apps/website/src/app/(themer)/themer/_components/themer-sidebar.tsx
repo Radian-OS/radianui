@@ -17,6 +17,7 @@ import { ChevronRight, Component, RotateCcw, Shuffle } from "lucide-react"
 import { AccordionSettings } from "./component-settings/accordion-settings"
 import { AlertSettings } from "./component-settings/alert-settings"
 import { AlertDialogSettings } from "./component-settings/alert-dialog-settings"
+import { AspectRatioSettings } from "./component-settings/aspect-ratio-settings"
 import { AvatarSettings } from "./component-settings/avatar-settings"
 import { BadgeSettings } from "./component-settings/badge-settings"
 import { BannerSettings } from "./component-settings/banner-settings"
@@ -27,6 +28,7 @@ import { ButtonSettings } from "./component-settings/button-settings"
 import { CalendarSettings } from "./component-settings/calendar-settings"
 import { CardSettings } from "./component-settings/card-settings"
 import { CheckboxSettings } from "./component-settings/checkbox-settings"
+import { CollapsibleSettings } from "./component-settings/collapsible-settings"
 import { CommandSettings } from "./component-settings/command-settings"
 import { ContextMenuSettings } from "./component-settings/context-menu-settings"
 import { CurrencyInputSettings } from "./component-settings/currency-input-settings"
@@ -40,8 +42,10 @@ import { NavigationMenuSettings } from "./component-settings/navigation-menu-set
 import { OtpFieldSettings } from "./component-settings/otp-field-settings"
 import { PopoverSettings } from "./component-settings/popover-settings"
 import { RadioGroupSettings } from "./component-settings/radio-group-settings"
+import { ResizableSettings } from "./component-settings/resizable-settings"
 import { SelectSettings } from "./component-settings/select-settings"
 import { SidebarSettings } from "./component-settings/sidebar-settings"
+import { SliderSettings } from "./component-settings/slider-settings"
 import { SpinnerSettings } from "./component-settings/spinner-settings"
 import { SwitchSettings } from "./component-settings/switch-settings"
 import { TabsSettings } from "./component-settings/tabs-settings"
@@ -88,48 +92,57 @@ export function ThemerSettings() {
 									const hasOverrides =
 										name === "Alert Dialog"
 											? params.components.AlertDialog !== undefined
-											: name === "Context Menu"
-												? params.components.ContextMenu !== undefined
-												: name === "Currency Input"
-													? params.components.CurrencyInput !== undefined
-													: name === "Dropdown Menu"
-														? params.components.DropdownMenu !== undefined
-														: name === "Hover Card"
-															? params.components.HoverCard !== undefined
-															: name === "Navigation Menu"
-																? params.components.NavigationMenu !== undefined
-																: name === "OTP Field"
-																	? params.components.OTPField !== undefined
-																	: name === "Radio Group"
-																		? params.components.RadioGroup !== undefined
-																		: name === "Text Area"
-																			? params.components.TextArea !== undefined
-																			: name === "Toggle Group"
-																				? params.components.ToggleGroup !==
+											: name === "Aspect Ratio"
+												? params.components.AspectRatio !== undefined
+												: name === "Context Menu"
+													? params.components.ContextMenu !== undefined
+													: name === "Currency Input"
+														? params.components.CurrencyInput !== undefined
+														: name === "Dropdown Menu"
+															? params.components.DropdownMenu !== undefined
+															: name === "Hover Card"
+																? params.components.HoverCard !== undefined
+																: name === "Navigation Menu"
+																	? params.components.NavigationMenu !==
+																		undefined
+																	: name === "OTP Field"
+																		? params.components.OTPField !== undefined
+																		: name === "Radio Group"
+																			? params.components.RadioGroup !==
+																				undefined
+																			: name === "Text Area"
+																				? params.components.TextArea !==
 																					undefined
-																				: (name === "Accordion" ||
-																						name === "Alert" ||
-																						name === "Avatar" ||
-																						name === "Button" ||
-																						name === "Badge" ||
-																						name === "Banner" ||
-																						name === "Calendar" ||
-																						name === "Card" ||
-																						name === "Checkbox" ||
-																						name === "Command" ||
-																						name === "Dialog" ||
-																						name === "Drawer" ||
-																						name === "Input" ||
-																						name === "Menubar" ||
-																						name === "Popover" ||
-																						name === "Select" ||
-																						name === "Sidebar" ||
-																						name === "Spinner" ||
-																						name === "Switch" ||
-																						name === "Tabs" ||
-																						name === "Toggle" ||
-																						name === "Tooltip") &&
-																					params.components[name] !== undefined
+																				: name === "Toggle Group"
+																					? params.components.ToggleGroup !==
+																						undefined
+																					: (name === "Accordion" ||
+																							name === "Alert" ||
+																							name === "Avatar" ||
+																							name === "Button" ||
+																							name === "Badge" ||
+																							name === "Banner" ||
+																							name === "Calendar" ||
+																							name === "Card" ||
+																							name === "Checkbox" ||
+																							name === "Collapsible" ||
+																							name === "Command" ||
+																							name === "Dialog" ||
+																							name === "Drawer" ||
+																							name === "Input" ||
+																							name === "Menubar" ||
+																							name === "Popover" ||
+																							name === "Resizable" ||
+																							name === "Select" ||
+																							name === "Sidebar" ||
+																							name === "Slider" ||
+																							name === "Spinner" ||
+																							name === "Switch" ||
+																							name === "Tabs" ||
+																							name === "Toggle" ||
+																							name === "Tooltip") &&
+																						params.components[name] !==
+																							undefined
 									const item = (
 										<SidebarMenuButton
 											type="button"
@@ -167,6 +180,8 @@ export function ThemerSettings() {
 												<AlertSettings>{item}</AlertSettings>
 											) : name === "Alert Dialog" ? (
 												<AlertDialogSettings>{item}</AlertDialogSettings>
+											) : name === "Aspect Ratio" ? (
+												<AspectRatioSettings>{item}</AspectRatioSettings>
 											) : name === "Avatar" ? (
 												<AvatarSettings>{item}</AvatarSettings>
 											) : name === "Button" ? (
@@ -181,6 +196,8 @@ export function ThemerSettings() {
 												<CardSettings>{item}</CardSettings>
 											) : name === "Checkbox" ? (
 												<CheckboxSettings>{item}</CheckboxSettings>
+											) : name === "Collapsible" ? (
+												<CollapsibleSettings>{item}</CollapsibleSettings>
 											) : name === "Command" ? (
 												<CommandSettings>{item}</CommandSettings>
 											) : name === "Context Menu" ? (
@@ -207,10 +224,14 @@ export function ThemerSettings() {
 												<PopoverSettings>{item}</PopoverSettings>
 											) : name === "Radio Group" ? (
 												<RadioGroupSettings>{item}</RadioGroupSettings>
+											) : name === "Resizable" ? (
+												<ResizableSettings>{item}</ResizableSettings>
 											) : name === "Select" ? (
 												<SelectSettings>{item}</SelectSettings>
 											) : name === "Sidebar" ? (
 												<SidebarSettings>{item}</SidebarSettings>
+											) : name === "Slider" ? (
+												<SliderSettings>{item}</SliderSettings>
 											) : name === "Spinner" ? (
 												<SpinnerSettings>{item}</SpinnerSettings>
 											) : name === "Switch" ? (

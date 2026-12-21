@@ -37,6 +37,7 @@ import {
 	AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge, BadgeDot } from "@/components/ui/badge"
 import {
 	Banner,
@@ -56,6 +57,11 @@ import {
 	CardTitle,
 } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
+import {
+	Collapsible,
+	CollapsibleContent,
+	CollapsibleTrigger,
+} from "@/components/ui/collapsible"
 import {
 	Command,
 	CommandGroup,
@@ -132,6 +138,11 @@ import {
 } from "@/components/ui/popover"
 import { Progress } from "@/registry/ui/progress"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import {
+	ResizableGroup,
+	ResizablePanel,
+	ResizableSeparator,
+} from "@/components/ui/resizable"
 import { ScrollArea } from "@/registry/ui/scroll-area"
 import {
 	Sidebar,
@@ -150,7 +161,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select"
-import { Slider, SliderThumb } from "@/registry/ui/slider"
+import { Slider, SliderThumb } from "@/components/ui/slider"
 import { Spinner } from "@/components/ui/spinner"
 import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -1406,6 +1417,62 @@ function DisplayControlsCard() {
 							</SidebarContent>
 						</Sidebar>
 					</SidebarProvider>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Aspect Ratio
+					</p>
+					<AspectRatio className="border-border bg-fill1 flex items-center justify-center rounded-lg border">
+						<span className="text-fg-secondary text-xs font-medium">
+							Media Preview
+						</span>
+					</AspectRatio>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Collapsible
+					</p>
+					<Collapsible defaultOpen className="space-y-2">
+						<CollapsibleTrigger asChild>
+							<Button size="sm" variant="outline" color="neutral">
+								Toggle Details
+							</Button>
+						</CollapsibleTrigger>
+						<CollapsibleContent className="border-border bg-fill1 rounded-lg border p-3 text-xs">
+							<p className="text-fg-secondary">
+								Wire routing #021000021 · Instant ACH enabled.
+							</p>
+						</CollapsibleContent>
+					</Collapsible>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Resizable
+					</p>
+					<ResizableGroup
+						orientation="horizontal"
+						className="border-border h-20 rounded-lg border">
+						<ResizablePanel defaultSize={50}>
+							<div className="flex h-full items-center justify-center p-2 text-xs font-medium">
+								Left
+							</div>
+						</ResizablePanel>
+						<ResizableSeparator />
+						<ResizablePanel defaultSize={50}>
+							<div className="flex h-full items-center justify-center p-2 text-xs font-medium">
+								Right
+							</div>
+						</ResizablePanel>
+					</ResizableGroup>
 				</div>
 			</CardContent>
 		</Card>

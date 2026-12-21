@@ -12,6 +12,7 @@ import ntc from "ntcjs"
 import { buttonConfigSchema } from "./component-presets/button-presets"
 import { badgeConfigSchema } from "./component-presets/badge-presets"
 import { checkboxConfigSchema } from "./component-presets/checkbox-presets"
+import { collapsibleConfigSchema } from "./component-presets/collapsible-presets"
 import { commandConfigSchema } from "./component-presets/command-presets"
 import { contextMenuConfigSchema } from "./component-presets/context-menu-presets"
 import { avatarConfigSchema } from "./component-presets/avatar-presets"
@@ -19,8 +20,10 @@ import { inputConfigSchema } from "./component-presets/input-presets"
 import { otpFieldConfigSchema } from "./component-presets/otp-field-presets"
 import { popoverConfigSchema } from "./component-presets/popover-presets"
 import { radioGroupConfigSchema } from "./component-presets/radio-group-presets"
+import { resizableConfigSchema } from "./component-presets/resizable-presets"
 import { selectConfigSchema } from "./component-presets/select-presets"
 import { sidebarConfigSchema } from "./component-presets/sidebar-presets"
+import { sliderConfigSchema } from "./component-presets/slider-presets"
 import { switchConfigSchema } from "./component-presets/switch-presets"
 import { tabsConfigSchema } from "./component-presets/tabs-presets"
 import { textAreaConfigSchema } from "./component-presets/text-area-presets"
@@ -30,6 +33,7 @@ import { tooltipConfigSchema } from "./component-presets/tooltip-presets"
 import { accordionConfigSchema } from "./component-presets/accordion-presets"
 import { alertDialogConfigSchema } from "./component-presets/alert-dialog-presets"
 import { alertConfigSchema } from "./component-presets/alert-presets"
+import { aspectRatioConfigSchema } from "./component-presets/aspect-ratio-presets"
 import { bannerConfigSchema } from "./component-presets/banner-presets"
 import { calendarConfigSchema } from "./component-presets/calendar-presets"
 import { cardConfigSchema } from "./component-presets/card-presets"
@@ -122,6 +126,7 @@ export const themerConfigSchema = z.object({
 			Calendar: calendarConfigSchema.optional(),
 			Card: cardConfigSchema.optional(),
 			Checkbox: checkboxConfigSchema.optional(),
+			Collapsible: collapsibleConfigSchema.optional(),
 			Command: commandConfigSchema.optional(),
 			ContextMenu: contextMenuConfigSchema.optional(),
 			CurrencyInput: inputConfigSchema.optional(),
@@ -136,8 +141,10 @@ export const themerConfigSchema = z.object({
 			OTPField: otpFieldConfigSchema.optional(),
 			Popover: popoverConfigSchema.optional(),
 			RadioGroup: radioGroupConfigSchema.optional(),
+			Resizable: resizableConfigSchema.optional(),
 			Select: selectConfigSchema.optional(),
 			Sidebar: sidebarConfigSchema.optional(),
+			Slider: sliderConfigSchema.optional(),
 			Switch: switchConfigSchema.optional(),
 			Spinner: spinnerConfigSchema.optional(),
 			Tabs: tabsConfigSchema.optional(),
@@ -148,6 +155,7 @@ export const themerConfigSchema = z.object({
 			Accordion: accordionConfigSchema.optional(),
 			Alert: alertConfigSchema.optional(),
 			AlertDialog: alertDialogConfigSchema.optional(),
+			AspectRatio: aspectRatioConfigSchema.optional(),
 		})
 		.default({}),
 })

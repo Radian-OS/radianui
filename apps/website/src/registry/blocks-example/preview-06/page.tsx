@@ -73,7 +73,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select"
-import { Slider } from "@/registry/ui/slider"
+import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { Progress } from "@/registry/ui/progress"
 import {
