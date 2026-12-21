@@ -11,7 +11,7 @@ import {
 	AvatarIndicator,
 } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
-import { Card } from "@/registry/ui/card"
+import { Card } from "@/components/ui/card"
 import { Input, InputWrapper } from "@/components/ui/input"
 import {
 	DropdownMenu,
@@ -21,7 +21,7 @@ import {
 	DropdownMenuItem,
 	DropdownMenuLabel,
 	DropdownMenuTrigger,
-} from "@/registry/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu"
 import {
 	Sidebar,
 	SidebarContent,
@@ -35,7 +35,7 @@ import {
 	SidebarMenuItem,
 	SidebarSeparator,
 	useSidebar,
-} from "@/registry/ui/sidebar"
+} from "@/components/ui/sidebar"
 
 interface DashboardSidebarProps {
 	activeNav: string

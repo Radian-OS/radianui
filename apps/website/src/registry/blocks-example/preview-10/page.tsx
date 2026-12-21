@@ -11,8 +11,12 @@ import {
 	DropdownMenuDivider,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "@/registry/ui/dropdown-menu"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
+} from "@/components/ui/dropdown-menu"
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip"
 import {
 	Sidebar,
 	SidebarContent,
@@ -28,7 +32,7 @@ import {
 	SidebarProvider,
 	SidebarTrigger,
 	useSidebar,
-} from "@/registry/ui/sidebar"
+} from "@/components/ui/sidebar"
 import { motion, AnimatePresence } from "motion/react"
 import { cn } from "@/lib/utils"
 

@@ -14,7 +14,7 @@ import {
 	BannerDescription,
 	BannerIcon,
 	BannerTitle,
-} from "@/registry/ui/banner"
+} from "@/components/ui/banner"
 import { Button } from "@/components/ui/button"
 
 export default function Page() {

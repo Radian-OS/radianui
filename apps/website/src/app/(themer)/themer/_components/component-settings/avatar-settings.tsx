@@ -79,11 +79,11 @@ function AvatarPreview({
 					/>
 				)
 			}>
-			<Avatar rounded={rounded}>
+			<Avatar rounded={rounded} className="bg-info border-soft border">
 				<AvatarImage src={AVATAR_PREVIEW_SRC} alt="Avatar preview" />
 				<AvatarFallback>RD</AvatarFallback>
 			</Avatar>
-			<Avatar rounded={rounded}>
+			<Avatar rounded={rounded} className="bg-info border-soft border">
 				<AvatarFallback>UI</AvatarFallback>
 			</Avatar>
 		</ComponentPreview>

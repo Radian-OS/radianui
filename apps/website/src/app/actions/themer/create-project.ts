@@ -47,8 +47,12 @@ export async function createProjectAction(
 		)) {
 			if (!componentConfig) continue
 
-			// Normalizes "Button" -> "button", "Card" -> "card", etc.
-			const componentSlug = componentKey.toLowerCase()
+			// Normalizes "Button" -> "button", "OTPField" -> "otp-field", etc.
+			const componentSlug = componentKey
+				.replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+				.replace(/([A-Z]+)([A-Z][a-z])/g, "$1-$2")
+				.replace(/\s+/g, "-")
+				.toLowerCase()
 			const transformer = COMPONENT_TRANSFORMERS[componentSlug]
 
 			if (!transformer) continue

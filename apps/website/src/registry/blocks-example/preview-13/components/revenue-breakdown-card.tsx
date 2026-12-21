@@ -6,7 +6,7 @@ import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { Badge } from "@/components/ui/badge"
 import { CompactButton } from "@/components/ui/button"
 import { IconSlot } from "@/registry/icon/icon-library"
-import { Card } from "@/registry/ui/card"
+import { Card } from "@/components/ui/card"
 import {
 	type ChartConfig,
 	ChartContainer,
@@ -17,9 +17,13 @@ import {
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "@/registry/ui/dropdown-menu"
-import { Tabs, TabsList, TabsTrigger } from "@/registry/ui/tabs"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
+} from "@/components/ui/dropdown-menu"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 type AcquisitionTab = "Sessions" | "Signups"
 

@@ -12,8 +12,37 @@ import ntc from "ntcjs"
 import { buttonConfigSchema } from "./component-presets/button-presets"
 import { badgeConfigSchema } from "./component-presets/badge-presets"
 import { checkboxConfigSchema } from "./component-presets/checkbox-presets"
+import { collapsibleConfigSchema } from "./component-presets/collapsible-presets"
+import { commandConfigSchema } from "./component-presets/command-presets"
+import { contextMenuConfigSchema } from "./component-presets/context-menu-presets"
 import { avatarConfigSchema } from "./component-presets/avatar-presets"
 import { inputConfigSchema } from "./component-presets/input-presets"
+import { otpFieldConfigSchema } from "./component-presets/otp-field-presets"
+import { popoverConfigSchema } from "./component-presets/popover-presets"
+import { radioGroupConfigSchema } from "./component-presets/radio-group-presets"
+import { resizableConfigSchema } from "./component-presets/resizable-presets"
+import { selectConfigSchema } from "./component-presets/select-presets"
+import { sidebarConfigSchema } from "./component-presets/sidebar-presets"
+import { sliderConfigSchema } from "./component-presets/slider-presets"
+import { switchConfigSchema } from "./component-presets/switch-presets"
+import { tabsConfigSchema } from "./component-presets/tabs-presets"
+import { textAreaConfigSchema } from "./component-presets/text-area-presets"
+import { spinnerConfigSchema } from "./component-presets/spinner-presets"
+import { toggleConfigSchema } from "./component-presets/toggle-presets"
+import { tooltipConfigSchema } from "./component-presets/tooltip-presets"
+import { accordionConfigSchema } from "./component-presets/accordion-presets"
+import { alertDialogConfigSchema } from "./component-presets/alert-dialog-presets"
+import { alertConfigSchema } from "./component-presets/alert-presets"
+import { aspectRatioConfigSchema } from "./component-presets/aspect-ratio-presets"
+import { bannerConfigSchema } from "./component-presets/banner-presets"
+import { calendarConfigSchema } from "./component-presets/calendar-presets"
+import { cardConfigSchema } from "./component-presets/card-presets"
+import { dialogConfigSchema } from "./component-presets/dialog-presets"
+import { drawerConfigSchema } from "./component-presets/drawer-presets"
+import { dropdownMenuConfigSchema } from "./component-presets/dropdown-menu-presets"
+import { hoverCardConfigSchema } from "./component-presets/hover-card-presets"
+import { menubarConfigSchema } from "./component-presets/menubar-presets"
+import { navigationMenuConfigSchema } from "./component-presets/navigation-menu-presets"
 import { DEFAULT_THEME, THEMES } from "./themes"
 
 const fontValues = FONTS.map((font) => font.value)
@@ -93,9 +122,40 @@ export const themerConfigSchema = z.object({
 		.object({
 			Button: buttonConfigSchema.optional(),
 			Badge: badgeConfigSchema.optional(),
+			Banner: bannerConfigSchema.optional(),
+			Calendar: calendarConfigSchema.optional(),
+			Card: cardConfigSchema.optional(),
 			Checkbox: checkboxConfigSchema.optional(),
+			Collapsible: collapsibleConfigSchema.optional(),
+			Command: commandConfigSchema.optional(),
+			ContextMenu: contextMenuConfigSchema.optional(),
+			CurrencyInput: inputConfigSchema.optional(),
+			Dialog: dialogConfigSchema.optional(),
+			Drawer: drawerConfigSchema.optional(),
+			DropdownMenu: dropdownMenuConfigSchema.optional(),
+			HoverCard: hoverCardConfigSchema.optional(),
 			Avatar: avatarConfigSchema.optional(),
 			Input: inputConfigSchema.optional(),
+			Menubar: menubarConfigSchema.optional(),
+			NavigationMenu: navigationMenuConfigSchema.optional(),
+			OTPField: otpFieldConfigSchema.optional(),
+			Popover: popoverConfigSchema.optional(),
+			RadioGroup: radioGroupConfigSchema.optional(),
+			Resizable: resizableConfigSchema.optional(),
+			Select: selectConfigSchema.optional(),
+			Sidebar: sidebarConfigSchema.optional(),
+			Slider: sliderConfigSchema.optional(),
+			Switch: switchConfigSchema.optional(),
+			Spinner: spinnerConfigSchema.optional(),
+			Tabs: tabsConfigSchema.optional(),
+			TextArea: textAreaConfigSchema.optional(),
+			Toggle: toggleConfigSchema.optional(),
+			ToggleGroup: toggleConfigSchema.optional(),
+			Tooltip: tooltipConfigSchema.optional(),
+			Accordion: accordionConfigSchema.optional(),
+			Alert: alertConfigSchema.optional(),
+			AlertDialog: alertDialogConfigSchema.optional(),
+			AspectRatio: aspectRatioConfigSchema.optional(),
 		})
 		.default({}),
 })

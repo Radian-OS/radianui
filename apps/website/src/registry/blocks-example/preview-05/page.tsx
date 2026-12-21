@@ -25,7 +25,7 @@ import {
 import { Button, CompactButton } from "@/components/ui/button"
 import { useForm } from "react-hook-form"
 import { Form, FormControl, FormField, FormItem } from "@/registry/ui/form"
-import { TextArea } from "@/registry/ui/text-area"
+import { TextArea } from "@/components/ui/text-area"
 import { cn } from "@/lib/utils"
 import {
 	NavigationMenu,
@@ -35,8 +35,8 @@ import {
 	NavigationMenuList,
 	NavigationMenuTrigger,
 	navigationMenuTriggerStyle,
-} from "@/registry/ui/navigation-menu"
-import { Banner, BannerDescription, BannerIcon } from "@/registry/ui/banner"
+} from "@/components/ui/navigation-menu"
+import { Banner, BannerDescription, BannerIcon } from "@/components/ui/banner"
 
 export function AgentlabAnnouncementBar() {
 	return (

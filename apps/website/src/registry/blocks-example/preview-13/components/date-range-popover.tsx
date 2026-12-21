@@ -6,8 +6,12 @@ import type { DateRange } from "react-day-picker"
 
 import { IconSlot } from "@/registry/icon/icon-library"
 import { Button } from "@/components/ui/button"
-import { Calendar } from "@/registry/ui/calendar"
-import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
+import { Calendar } from "@/components/ui/calendar"
+import {
+	Popover,
+	PopoverContent,
+	PopoverTrigger,
+} from "@/components/ui/popover"
 
 const today = new Date()
 

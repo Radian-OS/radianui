@@ -39,13 +39,15 @@ const toggleVariants = cva(
 	}
 )
 
+export type ToggleProps = React.ComponentProps<typeof TogglePrimitive.Root> &
+	VariantProps<typeof toggleVariants>
+
 function Toggle({
 	className,
 	variant = "outline",
 	size = "md",
 	...props
-}: React.ComponentProps<typeof TogglePrimitive.Root> &
-	VariantProps<typeof toggleVariants>) {
+}: ToggleProps) {
 	return (
 		<TogglePrimitive.Root
 			data-slot="toggle"

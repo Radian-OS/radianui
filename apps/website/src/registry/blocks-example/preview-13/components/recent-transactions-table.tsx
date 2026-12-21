@@ -8,14 +8,14 @@ import { cn } from "@/lib/utils"
 import { IconSlot } from "@/registry/icon/icon-library"
 import { Badge, BadgeDot } from "@/components/ui/badge"
 import { Button, CompactButton, IconButton } from "@/components/ui/button"
-import { Card } from "@/registry/ui/card"
+import { Card } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "@/registry/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu"
 import { Input, InputWrapper } from "@/components/ui/input"
 import {
 	Table,
@@ -25,7 +25,11 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/registry/ui/table"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 import { RECENT_TRANSACTIONS } from "./data"
 import type { TransactionItem, TransactionStatus } from "./types"

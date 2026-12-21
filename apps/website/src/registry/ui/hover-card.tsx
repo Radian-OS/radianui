@@ -48,4 +48,11 @@ function HoverCardContent({
 }
 HoverCardContent.displayName = HoverCardPrimitive.Content.displayName
 
-export { HoverCard, HoverCardContent, HoverCardTrigger }
+export {
+	HoverCard,
+	HoverCardContent,
+	HoverCardTrigger,
+	type HoverCardProps,
+	type HoverCardTriggerProps,
+	type HoverCardContentProps,
+}

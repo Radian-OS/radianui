@@ -176,4 +176,13 @@ export {
 	CommandItem,
 	CommandShortcut,
 	CommandDivider,
+	type CommandProps,
+	type CommandDialogProps,
+	type CommandInputProps,
+	type CommandListProps,
+	type CommandEmptyProps,
+	type CommandGroupProps,
+	type CommandDividerProps,
+	type CommandItemProps,
+	type CommandShortcutProps,
 }

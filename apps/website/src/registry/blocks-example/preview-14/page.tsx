@@ -18,14 +18,14 @@ import {
 	BreadcrumbPage,
 	BreadcrumbSeparator,
 } from "@/registry/ui/breadcrumb"
-import { Card } from "@/registry/ui/card"
+import { Card } from "@/components/ui/card"
 import {
 	Collapsible,
 	CollapsibleContent,
 	CollapsibleTrigger,
-} from "@/registry/ui/collapsible"
+} from "@/components/ui/collapsible"
 import { Divider } from "@/registry/ui/divider"
-import { Drawer, DrawerContent, DrawerTitle } from "@/registry/ui/drawer"
+import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer"
 import {
 	DropdownMenu,
 	DropdownMenuCheckboxItem,
@@ -36,11 +36,11 @@ import {
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
-} from "@/registry/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu"
 import { Input, InputWrapper } from "@/components/ui/input"
 import { ScrollArea, ScrollBar } from "@/registry/ui/scroll-area"
-import { Slider, SliderThumb } from "@/registry/ui/slider"
-import { Spinner } from "@/registry/ui/spinner"
+import { Slider, SliderThumb } from "@/components/ui/slider"
+import { Spinner } from "@/components/ui/spinner"
 import {
 	Sidebar,
 	SidebarContent,
@@ -56,10 +56,14 @@ import {
 	SidebarProvider,
 	SidebarTrigger,
 	useSidebar,
-} from "@/registry/ui/sidebar"
-import { Tabs, TabsList, TabsTrigger } from "@/registry/ui/tabs"
-import { TextArea } from "@/registry/ui/text-area"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
+} from "@/components/ui/sidebar"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { TextArea } from "@/components/ui/text-area"
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 // ──────────────────────────────────────────────
 // Types & Data

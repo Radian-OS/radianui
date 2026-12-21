@@ -21,7 +21,7 @@ import {
 	SidebarProvider,
 	SidebarSeparator,
 	SidebarTrigger,
-} from "@/registry/ui/sidebar"
+} from "@/components/ui/sidebar"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button, IconButton } from "@/components/ui/button"
 import { Input, InputWrapper } from "@/components/ui/input"
@@ -32,8 +32,8 @@ import {
 	CardContent,
 	CardHeader,
 	CardTitle,
-} from "@/registry/ui/card"
-import { Tabs, TabsList, TabsTrigger } from "@/registry/ui/tabs"
+} from "@/components/ui/card"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
 	Table,
 	TableBody,

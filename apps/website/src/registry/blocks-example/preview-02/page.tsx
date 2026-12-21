@@ -1,11 +1,53 @@
 "use client"
 
 import { useState } from "react"
+import {
+	Bold,
+	CreditCard,
+	Info,
+	Italic,
+	LayoutDashboard,
+	Megaphone,
+	Pin,
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 import { IconSlot } from "@/registry/icon/icon-library"
+import {
+	Accordion,
+	AccordionContent,
+	AccordionItem,
+	AccordionTrigger,
+} from "@/components/ui/accordion"
+import {
+	Alert,
+	AlertContent,
+	AlertDescription,
+	AlertIcon,
+	AlertTitle,
+} from "@/components/ui/alert"
+import {
+	AlertDialog,
+	AlertDialogAction,
+	AlertDialogCancel,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle,
+	AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge, BadgeDot } from "@/components/ui/badge"
+import {
+	Banner,
+	BannerContent,
+	BannerDescription,
+	BannerIcon,
+	BannerTitle,
+} from "@/components/ui/banner"
 import { Button } from "@/components/ui/button"
-import { Calendar } from "@/registry/ui/calendar"
+import { Calendar } from "@/components/ui/calendar"
 import {
 	Card,
 	CardContent,
@@ -13,24 +55,124 @@ import {
 	CardFooter,
 	CardHeader,
 	CardTitle,
-} from "@/registry/ui/card"
+} from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
+import {
+	Collapsible,
+	CollapsibleContent,
+	CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+import {
+	Command,
+	CommandGroup,
+	CommandInput,
+	CommandItem,
+	CommandList,
+} from "@/components/ui/command"
+import {
+	ContextMenu,
+	ContextMenuContent,
+	ContextMenuItem,
+	ContextMenuSeparator,
+	ContextMenuTrigger,
+} from "@/components/ui/context-menu"
+import { CurrencyInput } from "@/components/ui/currency-input"
+import {
+	Dialog,
+	DialogClose,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+	DialogTrigger,
+} from "@/components/ui/dialog"
 import { Divider } from "@/registry/ui/divider"
+import {
+	Drawer,
+	DrawerBody,
+	DrawerClose,
+	DrawerContent,
+	DrawerDescription,
+	DrawerFooter,
+	DrawerHeader,
+	DrawerTitle,
+	DrawerTrigger,
+} from "@/components/ui/drawer"
+import {
+	DropdownMenu,
+	DropdownMenuCheckboxItem,
+	DropdownMenuContent,
+	DropdownMenuDivider,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Field, FieldGroup, FieldLabel } from "@/registry/ui/field"
+import {
+	HoverCard,
+	HoverCardContent,
+	HoverCardTrigger,
+} from "@/components/ui/hover-card"
 import { Input, InputWrapper } from "@/components/ui/input"
+import {
+	Menubar,
+	MenubarContent,
+	MenubarItem,
+	MenubarMenu,
+	MenubarSeparator,
+	MenubarTrigger,
+} from "@/components/ui/menubar"
+import {
+	NavigationMenu,
+	NavigationMenuContent,
+	NavigationMenuItem,
+	NavigationMenuLink,
+	NavigationMenuList,
+	NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu"
+import { OTPField, OTPInput } from "@/components/ui/otp-field"
+import {
+	Popover,
+	PopoverContent,
+	PopoverTrigger,
+} from "@/components/ui/popover"
 import { Progress } from "@/registry/ui/progress"
-import { RadioGroup, RadioGroupItem } from "@/registry/ui/radio-group"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import {
+	ResizableGroup,
+	ResizablePanel,
+	ResizableSeparator,
+} from "@/components/ui/resizable"
 import { ScrollArea } from "@/registry/ui/scroll-area"
+import {
+	Sidebar,
+	SidebarContent,
+	SidebarGroup,
+	SidebarGroupContent,
+	SidebarMenu,
+	SidebarMenuButton,
+	SidebarMenuItem,
+	SidebarProvider,
+} from "@/components/ui/sidebar"
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@/registry/ui/select"
-import { Slider, SliderThumb } from "@/registry/ui/slider"
-import { Switch } from "@/registry/ui/switch"
-import { TextArea } from "@/registry/ui/text-area"
+} from "@/components/ui/select"
+import { Slider, SliderThumb } from "@/components/ui/slider"
+import { Spinner } from "@/components/ui/spinner"
+import { Switch } from "@/components/ui/switch"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { TextArea } from "@/components/ui/text-area"
+import { Toggle } from "@/components/ui/toggle"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 // ──────────────────────────────────────────────
 // Contribution History (no chart — just summary)
@@ -922,6 +1064,647 @@ function ScheduleCard() {
 }
 
 // ──────────────────────────────────────────────
+// Team & Sync Status (Avatar + Spinner)
+// ──────────────────────────────────────────────
+function TeamSyncCard() {
+	const members = [
+		{
+			name: "Maya Lin",
+			role: "Treasury Lead",
+			initials: "ML",
+			src: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/1.png",
+		},
+		{
+			name: "Devon Brooks",
+			role: "Finance Ops",
+			initials: "DB",
+			src: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/2.png",
+		},
+		{
+			name: "Elena Rostova",
+			role: "Risk Analyst",
+			initials: "ER",
+			src: "https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/8.png",
+		},
+	]
+
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle className="text-base font-semibold">
+					Account Approvers
+				</CardTitle>
+				<CardDescription>
+					Team members with payout approval access
+				</CardDescription>
+			</CardHeader>
+			<CardContent className="space-y-4">
+				<div className="space-y-3">
+					{members.map((member) => (
+						<HoverCard key={member.name} openDelay={150}>
+							<HoverCardTrigger asChild>
+								<div className="hover:bg-fill1/40 -m-1 flex cursor-pointer items-center gap-3 rounded-lg p-1 transition-colors">
+									<Avatar className="bg-info border-soft border">
+										<AvatarImage src={member.src} alt={member.name} />
+										<AvatarFallback>{member.initials}</AvatarFallback>
+									</Avatar>
+									<div className="min-w-0 flex-1">
+										<p className="truncate text-sm font-medium">
+											{member.name}
+										</p>
+										<p className="text-fg-tertiary truncate text-xs">
+											{member.role}
+										</p>
+									</div>
+								</div>
+							</HoverCardTrigger>
+							<HoverCardContent>
+								<div className="flex items-center gap-3">
+									<Avatar className="bg-info border-soft border">
+										<AvatarImage src={member.src} alt={member.name} />
+										<AvatarFallback>{member.initials}</AvatarFallback>
+									</Avatar>
+									<div className="min-w-0">
+										<p className="text-sm font-semibold">{member.name}</p>
+										<p className="text-fg-secondary text-xs">{member.role}</p>
+									</div>
+								</div>
+								<p className="text-fg-tertiary mt-2 text-xs">
+									Authorized to approve outgoing treasury payouts up to $50,000.
+								</p>
+							</HoverCardContent>
+						</HoverCard>
+					))}
+				</div>
+
+				<Divider />
+
+				<div className="bg-fill1/50 flex items-center justify-between rounded-lg px-3 py-2.5">
+					<div>
+						<p className="text-sm font-medium">Ledger Sync</p>
+						<p className="text-fg-tertiary text-xs">
+							Reconciling latest transfers...
+						</p>
+					</div>
+					<Spinner className="text-primary shrink-0" />
+				</div>
+			</CardContent>
+		</Card>
+	)
+}
+
+// ──────────────────────────────────────────────
+// Verification Code (OTP Field)
+// ──────────────────────────────────────────────
+function VerificationCodeCard() {
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle className="text-base font-semibold">
+					Two-Factor Verification
+				</CardTitle>
+				<CardDescription>
+					Enter the 4-digit code sent to your authenticator app.
+				</CardDescription>
+			</CardHeader>
+			<CardContent className="flex flex-1 flex-col justify-center gap-4">
+				<Field>
+					<FieldLabel htmlFor="transfer-amount">Transfer Amount</FieldLabel>
+					<CurrencyInput
+						id="transfer-amount"
+						prefix="$"
+						defaultValue="2500"
+						placeholder="$0.00"
+					/>
+				</Field>
+				<Field>
+					<FieldLabel>Security Code</FieldLabel>
+					<OTPField defaultValue="48" aria-label="Security code">
+						<OTPInput aria-label="Digit 1" />
+						<OTPInput aria-label="Digit 2" />
+						<OTPInput aria-label="Digit 3" />
+						<OTPInput aria-label="Digit 4" />
+					</OTPField>
+				</Field>
+				<p className="text-fg-tertiary text-xs">
+					Code refreshes automatically every 30 seconds.
+				</p>
+			</CardContent>
+			<CardFooter>
+				<Button className="w-full">Verify Transfer</Button>
+			</CardFooter>
+		</Card>
+	)
+}
+
+// ──────────────────────────────────────────────
+// Display Controls (Toggle + Toggle Group)
+// ──────────────────────────────────────────────
+function DisplayControlsCard() {
+	const [range, setRange] = useState("month")
+
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle className="text-base font-semibold">
+					Report Controls
+				</CardTitle>
+				<CardDescription>
+					Customize statement layout and timeframe.
+				</CardDescription>
+			</CardHeader>
+			<CardContent className="space-y-5">
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Quick Toggles
+					</p>
+					<div className="flex flex-wrap items-center gap-2">
+						<Toggle defaultPressed aria-label="Toggle bold">
+							<Bold />
+							Bold
+						</Toggle>
+						<Toggle aria-label="Toggle italic">
+							<Italic />
+							Italic
+						</Toggle>
+						<Toggle aria-label="Pin summary">
+							<Pin />
+							Pin
+						</Toggle>
+					</div>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Timeframe
+					</p>
+					<ToggleGroup
+						type="single"
+						value={range}
+						onValueChange={(value) => {
+							if (value) setRange(value)
+						}}
+						aria-label="Report timeframe">
+						<ToggleGroupItem value="day">Day</ToggleGroupItem>
+						<ToggleGroupItem value="week">Week</ToggleGroupItem>
+						<ToggleGroupItem value="month">Month</ToggleGroupItem>
+					</ToggleGroup>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Menubar
+					</p>
+					<Menubar className="w-fit">
+						<MenubarMenu>
+							<MenubarTrigger>File</MenubarTrigger>
+							<MenubarContent>
+								<MenubarItem>New Statement</MenubarItem>
+								<MenubarItem>Export CSV</MenubarItem>
+								<MenubarSeparator />
+								<MenubarItem>Print</MenubarItem>
+							</MenubarContent>
+						</MenubarMenu>
+						<MenubarMenu>
+							<MenubarTrigger>View</MenubarTrigger>
+							<MenubarContent>
+								<MenubarItem>Compact</MenubarItem>
+								<MenubarItem>Detailed</MenubarItem>
+							</MenubarContent>
+						</MenubarMenu>
+					</Menubar>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Navigation Menu
+					</p>
+					<NavigationMenu viewport={false}>
+						<NavigationMenuList>
+							<NavigationMenuItem>
+								<NavigationMenuTrigger>Accounts</NavigationMenuTrigger>
+								<NavigationMenuContent align="left">
+									<div className="flex w-44 flex-col gap-1">
+										<NavigationMenuLink href="#checking">
+											<span className="font-medium">Checking</span>
+											<span className="text-fg-secondary text-xs">
+												Everyday balance & cards
+											</span>
+										</NavigationMenuLink>
+										<NavigationMenuLink href="#savings">
+											<span className="font-medium">Savings</span>
+											<span className="text-fg-secondary text-xs">
+												High-yield reserve vault
+											</span>
+										</NavigationMenuLink>
+									</div>
+								</NavigationMenuContent>
+							</NavigationMenuItem>
+							<NavigationMenuItem>
+								<NavigationMenuTrigger>Transfers</NavigationMenuTrigger>
+								<NavigationMenuContent align="left">
+									<div className="flex w-44 flex-col gap-1">
+										<NavigationMenuLink href="#wire">
+											<span className="font-medium">Wire Transfer</span>
+											<span className="text-fg-secondary text-xs">
+												Same-day domestic & FX
+											</span>
+										</NavigationMenuLink>
+									</div>
+								</NavigationMenuContent>
+							</NavigationMenuItem>
+						</NavigationMenuList>
+					</NavigationMenu>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Popover
+					</p>
+					<Popover>
+						<PopoverTrigger asChild>
+							<Button size="sm" variant="outline" color="neutral">
+								Quick Limits
+							</Button>
+						</PopoverTrigger>
+						<PopoverContent align="start" className="w-64 space-y-2">
+							<p className="text-fg text-sm font-medium">Daily transfer cap</p>
+							<p className="text-fg-secondary text-xs">
+								Standard accounts can transfer up to $25,000 per day without
+								manual review.
+							</p>
+						</PopoverContent>
+					</Popover>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Tabs
+					</p>
+					<Tabs defaultValue="overview" className="w-full">
+						<TabsList>
+							<TabsTrigger value="overview">Overview</TabsTrigger>
+							<TabsTrigger value="activity">Activity</TabsTrigger>
+							<TabsTrigger value="limits">Limits</TabsTrigger>
+						</TabsList>
+						<TabsContent value="overview" className="text-fg-secondary text-xs">
+							Active account summary and net balance.
+						</TabsContent>
+						<TabsContent value="activity" className="text-fg-secondary text-xs">
+							Recent card and ACH transactions.
+						</TabsContent>
+						<TabsContent value="limits" className="text-fg-secondary text-xs">
+							Daily transfer and withdrawal thresholds.
+						</TabsContent>
+					</Tabs>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Tooltip
+					</p>
+					<Tooltip>
+						<TooltipTrigger asChild>
+							<Button size="sm" variant="outline" color="neutral">
+								Hover for Fee Info
+							</Button>
+						</TooltipTrigger>
+						<TooltipContent>Zero wire fees on Pro accounts</TooltipContent>
+					</Tooltip>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Sidebar
+					</p>
+					<SidebarProvider className="min-h-0">
+						<Sidebar
+							collapsible="none"
+							className="border-border h-auto w-full rounded-lg border">
+							<SidebarContent>
+								<SidebarGroup>
+									<SidebarGroupContent>
+										<SidebarMenu>
+											<SidebarMenuItem>
+												<SidebarMenuButton size="sm" isActive>
+													<LayoutDashboard className="size-4" />
+													<span>Overview</span>
+												</SidebarMenuButton>
+											</SidebarMenuItem>
+											<SidebarMenuItem>
+												<SidebarMenuButton size="sm">
+													<CreditCard className="size-4" />
+													<span>Cards</span>
+												</SidebarMenuButton>
+											</SidebarMenuItem>
+										</SidebarMenu>
+									</SidebarGroupContent>
+								</SidebarGroup>
+							</SidebarContent>
+						</Sidebar>
+					</SidebarProvider>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Aspect Ratio
+					</p>
+					<AspectRatio className="border-border bg-fill1 flex items-center justify-center rounded-lg border">
+						<span className="text-fg-secondary text-xs font-medium">
+							Media Preview
+						</span>
+					</AspectRatio>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Collapsible
+					</p>
+					<Collapsible defaultOpen className="space-y-2">
+						<CollapsibleTrigger asChild>
+							<Button size="sm" variant="outline" color="neutral">
+								Toggle Details
+							</Button>
+						</CollapsibleTrigger>
+						<CollapsibleContent className="border-border bg-fill1 rounded-lg border p-3 text-xs">
+							<p className="text-fg-secondary">
+								Wire routing #021000021 · Instant ACH enabled.
+							</p>
+						</CollapsibleContent>
+					</Collapsible>
+				</div>
+
+				<Divider />
+
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Resizable
+					</p>
+					<ResizableGroup
+						orientation="horizontal"
+						className="border-border h-20 rounded-lg border">
+						<ResizablePanel defaultSize={50}>
+							<div className="flex h-full items-center justify-center p-2 text-xs font-medium">
+								Left
+							</div>
+						</ResizablePanel>
+						<ResizableSeparator />
+						<ResizablePanel defaultSize={50}>
+							<div className="flex h-full items-center justify-center p-2 text-xs font-medium">
+								Right
+							</div>
+						</ResizablePanel>
+					</ResizableGroup>
+				</div>
+			</CardContent>
+		</Card>
+	)
+}
+
+// ──────────────────────────────────────────────
+// Account FAQ (Accordion)
+// ──────────────────────────────────────────────
+function AccountFaqCard() {
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle className="text-base font-semibold">Billing FAQ</CardTitle>
+				<CardDescription>
+					Common payout and settlement questions.
+				</CardDescription>
+			</CardHeader>
+			<CardContent>
+				<Accordion type="single" collapsible defaultValue="faq-1">
+					<AccordionItem value="faq-1">
+						<AccordionTrigger>When do payouts settle?</AccordionTrigger>
+						<AccordionContent>
+							Standard transfers settle within 1–2 business days.
+						</AccordionContent>
+					</AccordionItem>
+					<AccordionItem value="faq-2">
+						<AccordionTrigger>Are wire fees included?</AccordionTrigger>
+						<AccordionContent>
+							Domestic ACH transfers are free; international wires incur a flat
+							fee.
+						</AccordionContent>
+					</AccordionItem>
+					<AccordionItem value="faq-3">
+						<AccordionTrigger>Can I change currencies?</AccordionTrigger>
+						<AccordionContent>
+							Yes, update your settlement currency anytime in Payout Threshold.
+						</AccordionContent>
+					</AccordionItem>
+				</Accordion>
+			</CardContent>
+		</Card>
+	)
+}
+
+// ──────────────────────────────────────────────
+// Account Notices (Alert)
+// ──────────────────────────────────────────────
+function AccountNoticesCard() {
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle className="text-base font-semibold">
+					Account Notices
+				</CardTitle>
+				<CardDescription>Live system and compliance alerts.</CardDescription>
+			</CardHeader>
+			<CardContent className="space-y-3">
+				<Alert>
+					<AlertIcon>
+						<Info className="size-4" />
+					</AlertIcon>
+					<AlertContent>
+						<AlertTitle>Payout schedule updated</AlertTitle>
+						<AlertDescription>
+							Next weekly disbursement runs Friday at 9:00 AM UTC.
+						</AlertDescription>
+					</AlertContent>
+				</Alert>
+				<Alert color="warning">
+					<AlertIcon>
+						<Info className="size-4" />
+					</AlertIcon>
+					<AlertContent>
+						<AlertTitle>Tax form pending</AlertTitle>
+						<AlertDescription>
+							Verify your W-9 details before month-end to avoid holds.
+						</AlertDescription>
+					</AlertContent>
+				</Alert>
+			</CardContent>
+		</Card>
+	)
+}
+
+// ──────────────────────────────────────────────
+// Quick Actions (Dialog + AlertDialog)
+// ──────────────────────────────────────────────
+function QuickDialogsCard() {
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle className="text-base font-semibold">
+					Account Actions
+				</CardTitle>
+				<CardDescription>
+					Preview Dialog and Alert Dialog overlays.
+				</CardDescription>
+			</CardHeader>
+			<CardContent className="flex flex-1 flex-col justify-center gap-3">
+				<Dialog>
+					<DialogTrigger asChild>
+						<Button variant="outline" color="neutral" className="w-full">
+							Open Profile Dialog
+						</Button>
+					</DialogTrigger>
+					<DialogContent>
+						<DialogHeader>
+							<DialogTitle>Edit account label</DialogTitle>
+							<DialogDescription>
+								Update the display name shown on monthly statements.
+							</DialogDescription>
+						</DialogHeader>
+						<Field>
+							<FieldLabel htmlFor="dialog-account-name">
+								Account Name
+							</FieldLabel>
+							<Input id="dialog-account-name" defaultValue="Primary Treasury" />
+						</Field>
+						<DialogFooter>
+							<DialogClose asChild>
+								<Button variant="outline" color="neutral">
+									Cancel
+								</Button>
+							</DialogClose>
+							<DialogClose asChild>
+								<Button>Save changes</Button>
+							</DialogClose>
+						</DialogFooter>
+					</DialogContent>
+				</Dialog>
+
+				<AlertDialog>
+					<AlertDialogTrigger asChild>
+						<Button variant="outline" color="error" className="w-full">
+							Open Revoke Alert Dialog
+						</Button>
+					</AlertDialogTrigger>
+					<AlertDialogContent>
+						<AlertDialogHeader>
+							<AlertDialogTitle>Revoke API credentials?</AlertDialogTitle>
+							<AlertDialogDescription>
+								Active integrations using this key will stop receiving payout
+								webhooks immediately.
+							</AlertDialogDescription>
+						</AlertDialogHeader>
+						<AlertDialogFooter>
+							<AlertDialogCancel asChild>
+								<Button variant="outline" color="neutral">
+									Cancel
+								</Button>
+							</AlertDialogCancel>
+							<AlertDialogAction asChild>
+								<Button color="error">Revoke key</Button>
+							</AlertDialogAction>
+						</AlertDialogFooter>
+					</AlertDialogContent>
+				</AlertDialog>
+
+				<DropdownMenu>
+					<DropdownMenuTrigger asChild>
+						<Button variant="outline" color="neutral" className="w-full">
+							Open Dropdown Menu
+						</Button>
+					</DropdownMenuTrigger>
+					<DropdownMenuContent>
+						<DropdownMenuItem>Download PDF</DropdownMenuItem>
+						<DropdownMenuItem>Share report</DropdownMenuItem>
+						<DropdownMenuDivider />
+						<DropdownMenuCheckboxItem checked>
+							Include pending items
+						</DropdownMenuCheckboxItem>
+					</DropdownMenuContent>
+				</DropdownMenu>
+
+				<Drawer>
+					<DrawerTrigger asChild>
+						<Button variant="outline" color="neutral" className="w-full">
+							Open Payout Drawer
+						</Button>
+					</DrawerTrigger>
+					<DrawerContent className="w-80">
+						<DrawerHeader>
+							<DrawerTitle>Payout Details</DrawerTitle>
+							<DrawerDescription>
+								Review your upcoming automated settlement.
+							</DrawerDescription>
+						</DrawerHeader>
+						<DrawerBody className="text-fg-secondary text-sm">
+							Scheduled transfer of $2,500.00 to Primary Treasury on Friday at
+							9:00 AM UTC.
+						</DrawerBody>
+						<DrawerFooter>
+							<DrawerClose>
+								<Button variant="outline" color="neutral">
+									Close
+								</Button>
+							</DrawerClose>
+						</DrawerFooter>
+					</DrawerContent>
+				</Drawer>
+
+				<Divider />
+
+				<Command>
+					<CommandInput placeholder="Quick command..." />
+					<CommandList>
+						<CommandGroup heading="Actions">
+							<CommandItem>Schedule payout</CommandItem>
+							<CommandItem>Export statement</CommandItem>
+							<CommandItem>Manage approvers</CommandItem>
+						</CommandGroup>
+					</CommandList>
+				</Command>
+
+				<ContextMenu>
+					<ContextMenuTrigger className="border-border text-fg-secondary flex h-16 items-center justify-center rounded-lg border border-dashed text-xs">
+						Right-click to preview Context Menu
+					</ContextMenuTrigger>
+					<ContextMenuContent>
+						<ContextMenuItem>Copy account ID</ContextMenuItem>
+						<ContextMenuItem>Export CSV</ContextMenuItem>
+						<ContextMenuSeparator />
+						<ContextMenuItem variant="error">Freeze account</ContextMenuItem>
+					</ContextMenuContent>
+				</ContextMenu>
+			</CardContent>
+		</Card>
+	)
+}
+
+// ──────────────────────────────────────────────
 // Page
 // ──────────────────────────────────────────────
 export default function DashboardPage() {
@@ -931,6 +1714,32 @@ export default function DashboardPage() {
 				<h1 className="text-2xl font-bold tracking-tight">
 					Financial Dashboard
 				</h1>
+
+				<Banner>
+					<BannerIcon>
+						<Megaphone className="size-4" />
+					</BannerIcon>
+					<BannerContent>
+						<BannerTitle>Instant payouts enabled</BannerTitle>
+						<BannerDescription>
+							Eligible accounts can now settle balances in under 30 minutes.
+						</BannerDescription>
+					</BannerContent>
+				</Banner>
+
+				{/* Themed Components Preview Row 1 */}
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+					<TeamSyncCard />
+					<VerificationCodeCard />
+					<DisplayControlsCard />
+				</div>
+
+				{/* Themed Components Preview Row 2 */}
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+					<AccountFaqCard />
+					<AccountNoticesCard />
+					<QuickDialogsCard />
+				</div>
 
 				{/* Row 1 */}
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

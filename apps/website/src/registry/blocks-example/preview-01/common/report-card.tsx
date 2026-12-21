@@ -2,7 +2,7 @@ import React from "react"
 import { Button } from "@/components/ui/button"
 import { Field, FieldGroup, FieldLabel } from "@/registry/ui/field"
 import { Input } from "@/components/ui/input"
-import { TextArea } from "@/registry/ui/text-area"
+import { TextArea } from "@/components/ui/text-area"
 
 const ReportCard = () => {
 	return (
