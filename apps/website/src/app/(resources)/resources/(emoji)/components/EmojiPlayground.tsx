@@ -9,6 +9,7 @@ import {
 	useState,
 } from "react"
 import { Search, SearchX } from "lucide-react"
+import { useRouter } from "next/navigation"
 import {
 	Empty,
 	EmptyDescription,
@@ -49,6 +50,7 @@ export default function EmojiPlayground({
 }: {
 	initialSelectedEmoji?: EmojiData | null
 }) {
+	const router = useRouter()
 	const [query, setQuery] = useState("")
 	const [category, setCategory] = useState(
 		initialSelectedEmoji?.group ?? ALL_EMOJI_CATEGORY
@@ -178,6 +180,13 @@ export default function EmojiPlayground({
 		if (open) return
 
 		setSelectedEmoji(null)
+		if (initialSelectedEmoji) {
+			// A direct emoji page has server-rendered hero content and metadata.
+			// Changing only browser history leaves those details on the collection.
+			ownsDrawerHistoryEntryRef.current = false
+			router.replace(EMOJI_PAGE_PATH, { scroll: false })
+			return
+		}
 		if (ownsDrawerHistoryEntryRef.current) {
 			ownsDrawerHistoryEntryRef.current = false
 			window.history.back()
@@ -251,7 +260,7 @@ export default function EmojiPlayground({
 					: `${emojis.length} emojis in the collection.`}
 			</p>
 			<div ref={sentinelRef} className="pointer-events-none h-px w-full" />
-			<div className="bg-bg/95 sticky top-0 z-100 py-3 backdrop-blur-sm">
+			<div className="bg-bg/95 sticky top-0 z-40 py-3 backdrop-blur-sm sm:z-100">
 				<InputGroup className="w-full">
 					<EmojiCategoryDropdown
 						value={category}

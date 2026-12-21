@@ -2,7 +2,7 @@ import { Skeleton } from "@/registry/ui/skeleton"
 
 export default function SkeletonTableRow() {
 	return (
-		<div className="bg-bg border-soft w-78.5 rounded-xl border p-5">
+		<div className="bg-bg border-soft w-78.5 rounded-xl border p-4">
 			<div className="flex flex-col gap-3">
 				{Array.from({ length: 3 }).map((_, i) => (
 					<div key={i} className="flex items-center gap-3">

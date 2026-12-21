@@ -15,12 +15,12 @@ export default function DatePickerDemo() {
 		<div className="flex flex-col gap-1.5">
 			<Popover open={open} onOpenChange={setOpen}>
 				<PopoverTrigger asChild>
-					<div className="relative w-60">
+					<div className="relative w-50">
 						<Button
 							type="button"
 							variant="outline"
 							color="neutral"
-							className="text-fg hover:bg-elevation-level1 flex w-full gap-2">
+							className="flex w-full gap-1.5">
 							<CalendarIcon className="text-fg-tertiary size-4" />
 							{format(date, "PPP")}
 						</Button>

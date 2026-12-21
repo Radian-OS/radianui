@@ -1,3 +1,4 @@
+import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar"
 import {
 	ContextMenu,
 	ContextMenuCheckboxItem,
@@ -70,10 +71,36 @@ export default function ContextMenuPreview() {
 				<ContextMenuGroup>
 					<ContextMenuRadioGroup value="pedro">
 						<ContextMenuLabel>People</ContextMenuLabel>
-						<ContextMenuRadioItem value="pedro">
+						<ContextMenuRadioItem
+							value="pedro"
+							className="ps-2 [&>span:first-child]:hidden">
+							<Avatar
+								size="2xs"
+								rounded="circle"
+								className="bg-fill1 border-soft border">
+								<AvatarImage
+									src="https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/1.png"
+									alt="Pedro Duarte"
+								/>
+								<AvatarFallback>PD</AvatarFallback>
+							</Avatar>
 							Pedro Duarte
 						</ContextMenuRadioItem>
-						<ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+						<ContextMenuRadioItem
+							value="colm"
+							className="ps-2 [&>span:first-child]:hidden">
+							<Avatar
+								size="2xs"
+								rounded="circle"
+								className="bg-fill1 border-soft border">
+								<AvatarImage
+									src="https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/2.png"
+									alt="Colm Tuite"
+								/>
+								<AvatarFallback>CT</AvatarFallback>
+							</Avatar>
+							Colm Tuite
+						</ContextMenuRadioItem>
 					</ContextMenuRadioGroup>
 				</ContextMenuGroup>
 			</ContextMenuContent>

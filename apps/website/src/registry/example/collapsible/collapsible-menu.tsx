@@ -106,7 +106,7 @@ const menuTriggerBaseClasses =
 	"hover:bg-fill1 focus-visible:ring-alpha group flex w-full items-center rounded-md p-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2"
 
 const activeClasses = "data-[active=true]:bg-fill1"
-const iconClasses = "text-fg-secondary size-5"
+const iconClasses = "text-fg-secondary size-4"
 
 function MenuItemEntry({ item, activeId, onActivate }: MenuItemEntryProps) {
 	const hasChildren = Boolean(item.subMenuItems?.length)
@@ -143,7 +143,7 @@ function MenuItemEntry({ item, activeId, onActivate }: MenuItemEntryProps) {
 					<item.icon className={iconClasses} />
 					{item.label}
 				</span>
-				<ChevronDown className="text-fg-tertiary size-5 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+				<ChevronDown className="text-fg-tertiary size-4 transition-transform duration-200 group-data-[state=open]:rotate-180" />
 			</CollapsibleTrigger>
 			<CollapsibleContent>
 				<ul className="space-y-0.5">
@@ -174,8 +174,14 @@ export default function CollapsibleMenu() {
 	return (
 		<div className="border-soft bg-bg flex w-full max-w-67.5 flex-col rounded-xl border text-sm shadow-xs">
 			<header className="flex items-center gap-2 px-4 py-3">
-				<Avatar size="lg">
-					<AvatarImage src="/media/female-3.jpg" alt="Amelie Laurent" />
+				<Avatar
+					size="lg"
+					rounded="circle"
+					className="bg-info border-soft border">
+					<AvatarImage
+						src="https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/3.png"
+						alt="Amelie Laurent"
+					/>
 					<AvatarFallback>AL</AvatarFallback>
 					<AvatarStatus variant={"online"} className="right-0 bottom-0" />
 				</Avatar>

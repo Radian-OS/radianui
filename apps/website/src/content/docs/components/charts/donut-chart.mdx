@@ -1,0 +1,201 @@
+---
+title: Donut Chart
+description: Build a React donut chart with Recharts. Highlight a slice or use the center to display a total and label.
+links:
+  github:
+    href: https://github.com/Radian-os/radianui/blob/main/apps/website/src/registry/ui/chart.tsx
+  externalReference:
+    - label: Recharts
+      href: https://recharts.github.io/
+      icon: npm.svg
+---
+
+<ComponentPreview path="donut-chart/donut-chart-preview" />
+
+---
+
+## Installation
+
+<InstallationTabs>
+    <InstallTabsList>
+        <InstallTabsTrigger value="cli">CLI</InstallTabsTrigger>
+        <InstallTabsTrigger value="manual">Manual</InstallTabsTrigger>
+    </InstallTabsList>
+    <InstallTabsContent value="cli">
+        ```bash
+        npx radianui@latest add chart
+        ```
+    </InstallTabsContent>
+    <InstallTabsContent value="manual" className="p-0">
+    <Steps>
+        <Step>Install the following dependencies:</Step>
+        ```bash
+        npm install recharts
+        ```
+        <Step>Copy and paste the following code into your project.</Step>
+        <ComponentSource src="styles/default/ui/chart.tsx" title="components/ui/chart.tsx" collapsible />
+
+        <Step>Update the import paths as per your project structure.</Step>
+    </Steps>
+    </InstallTabsContent>
+
+</InstallationTabs>
+
+---
+
+## Usage
+
+### Imports
+
+```tsx showLineNumbers title=" "
+import { Pie, PieChart } from "recharts"
+import {
+	type ChartConfig,
+	ChartContainer,
+	ChartLegend,
+	ChartLegendContent,
+	ChartTooltip,
+	ChartTooltipContent,
+} from "@/components/ui/chart"
+```
+
+### Code
+
+```tsx showLineNumbers title=" "
+<ChartContainer config={chartConfig}>
+	<PieChart>
+		<ChartTooltip content={<ChartTooltipContent />} />
+		<ChartLegend content={<ChartLegendContent />} />
+		<Pie
+			data={chartData}
+			dataKey="visitors"
+			nameKey="browser"
+			innerRadius={60}
+		/>
+	</PieChart>
+</ChartContainer>
+```
+
+---
+
+## Examples
+
+### Donut Chart with Active Slice
+
+<ComponentPreview path="donut-chart/donut-chart-active" />
+
+### Donut Chart with Center Text
+
+<ComponentPreview path="donut-chart/donut-chart-text" />
+
+---
+
+<ComponentDocContent
+	name={"Donut Chart"}
+	description={
+		"A donut chart, also called a doughnut chart, uses a ring to show how categories contribute to one total. The center leaves room for a summary such as total deals or accounts. The previews show both an active slice and a center label."
+	}
+	features={[
+		{
+			title: "Donut ring",
+			description:
+				"Set an inner radius on Pie to leave an opening for a summary.",
+		},
+		{
+			title: "Center text",
+			description:
+				"Put a total and its unit or label in the hole so readers can understand the slices in context.",
+		},
+		{
+			title: "Active slice",
+			description:
+				"Highlight a segment when you want readers to follow one category around the ring.",
+		},
+		{
+			title: "Slice colors",
+			description:
+				"Give each row a fill. Match the series colors in the tooltip or legend.",
+		},
+		{
+			title: "Exact values on demand",
+			description:
+				"Show a slice count in the tooltip when the ring itself only needs to convey a share.",
+		},
+	]}
+	related={[
+		{
+			title: "Card",
+			description:
+				"Often used as a container to wrap charts, providing a clean boundary and space for titles or descriptions.",
+			href: "/docs/components/card",
+		},
+		{
+			title: "Badge",
+			description:
+				"Can be utilized near chart legends or headers to highlight specific data points or status.",
+			href: "/docs/components/badge",
+		},
+		{
+			title: "Tabs",
+			description:
+				"Switch between chart views, metrics, or time ranges within the same chart container.",
+			href: "/docs/components/tabs",
+		},
+		{
+			title: "Select",
+			description:
+				"Filter chart datasets by time period, category, or series from a compact dropdown.",
+			href: "/docs/components/select",
+		},
+	]}
+	faqs={[
+		{
+			question: "How do I create a donut chart in Recharts?",
+			answer:
+				"Use PieChart and Pie, then set innerRadius above zero. The difference between innerRadius and outerRadius determines the thickness of the ring.",
+		},
+		{
+			question: "How do I put a total in the center of a donut chart?",
+			answer:
+				"Use a custom Label on Pie. Calculate the total from the same rows you pass to the chart so the label stays in sync with the slices.",
+		},
+		{
+			question: "When should I use a donut chart instead of a pie chart?",
+			answer:
+				"Choose a donut chart when you need space for a total or label in the center. Both charts work best with a few categories that form one whole.",
+		},
+		{
+			question: "How do I make small slices easier to identify?",
+			answer:
+				"Use a labeled legend or show values in a tooltip. If several slices are similar, bars make their lengths easier to compare.",
+		},
+	]}
+/>
+
+## API Reference
+
+This is a custom component built on top of [Recharts](https://recharts.github.io/).
+
+### ChartContainer
+
+A structural wrapper that provides styling context and configuration for the chart via CSS variables.
+
+### ChartTooltip
+
+A wrapper for integrating custom, themed tooltips seamlessly into your chart.
+
+### ChartTooltipContent
+
+The internal content component for tooltips, responsible for displaying and formatting hovered data points.
+
+### ChartLegend
+
+A wrapper for embedding a custom, themed legend into your chart.
+
+### ChartLegendContent
+
+The internal content component for legends, mapping data keys to their respective colors and labels.
+
+### ChartStyle
+
+An optional component used to define or inject specific global styles and CSS variables required by the chart configuration.

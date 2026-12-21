@@ -52,7 +52,7 @@ const BannerErrorExample = () => {
 					</BannerDescription>
 				</BannerContent>
 				<div className="hidden sm:flex sm:items-center">
-					<Button size="lg" variant="outline" color="error">
+					<Button variant="outline" color="error">
 						View Settings
 					</Button>
 				</div>

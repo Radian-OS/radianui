@@ -32,7 +32,7 @@ export default function DatePickerWithTimeExample() {
 				<Button
 					type="button"
 					variant="outline"
-					className="text-fg w-[320px] justify-start gap-2"
+					className="text-fg w-[320px] justify-start gap-1.5"
 					color="neutral">
 					{date ? (
 						`${format(date, "LLL dd, y")} ${time && `- ${format(time, "hh:mm a")}`}`

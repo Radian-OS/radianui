@@ -20,6 +20,7 @@ const badgeVariants = cva(
 				soft: "",
 			},
 			size: {
+				xs: "cn-badge-size-xs",
 				sm: "cn-badge-size-sm",
 				md: "cn-badge-size-md",
 				lg: "cn-badge-size-lg",

@@ -109,7 +109,7 @@ export default function DatePickerForm() {
 						</FormItem>
 					)}
 				/>
-				<Button type="submit" className="w-full" size="lg">
+				<Button type="submit" className="w-full">
 					Submit
 				</Button>
 			</form>

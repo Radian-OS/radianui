@@ -23,14 +23,8 @@ function BannerExamplePreview() {
 				<BannerDescription className="truncate">
 					Have questions or need help ?{" "}
 				</BannerDescription>
-				j
 				<div className="pl-1">
-					<Button
-						className="bg-white text-black hover:bg-white"
-						color="neutral"
-						size="lg">
-						Talk to Sales
-					</Button>
+					<Button color="neutral">Talk to Sales</Button>
 				</div>
 			</Banner>
 		</div>

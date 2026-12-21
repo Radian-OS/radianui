@@ -27,12 +27,12 @@ export default function StepperControlled() {
 				{steps.map((step) => (
 					<StepperItem key={step} step={step}>
 						<StepperTrigger>
-							<StepperIndicator className="data-[state=active]:bg-primary data-[state=completed]:bg-success data-[state=inactive]:text-fg-tertiary data-[state=active]:text-white data-[state=completed]:text-white">
+							<StepperIndicator className="data-[state=inactive]:text-fg-tertiary">
 								{step}
 							</StepperIndicator>
 						</StepperTrigger>
 						{steps.length > step && (
-							<StepperSeparator className="group-data-[state=completed]/step:bg-success" />
+							<StepperSeparator className="group-data-[state=completed]/step:bg-primary" />
 						)}
 					</StepperItem>
 				))}

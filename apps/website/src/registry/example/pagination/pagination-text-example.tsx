@@ -1,6 +1,7 @@
-import React from "react"
+"use client"
+
+import React, { useState } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
-import Link from "next/link"
 import { Button, IconButton } from "@/registry/ui/button"
 import {
 	Pagination,
@@ -9,55 +10,68 @@ import {
 	PaginationItem,
 } from "@/registry/ui/pagination"
 
+const TOTAL_PAGES = 8
+
+function getPages(currentPage: number): (number | "ellipsis")[] {
+	if (currentPage <= 3) return [1, 2, 3, "ellipsis", TOTAL_PAGES]
+	if (currentPage >= TOTAL_PAGES - 2)
+		return [1, "ellipsis", TOTAL_PAGES - 2, TOTAL_PAGES - 1, TOTAL_PAGES]
+	return [
+		1,
+		"ellipsis",
+		currentPage - 1,
+		currentPage,
+		currentPage + 1,
+		"ellipsis",
+		TOTAL_PAGES,
+	]
+}
+
 const PaginationTextExample = () => {
+	const [currentPage, setCurrentPage] = useState(2)
+	const pages = getPages(currentPage)
+
 	return (
 		<div className="flex items-center justify-center gap-2">
 			<Pagination>
 				<PaginationContent>
 					<PaginationItem>
-						<Button color="neutral" variant="ghost" asChild>
-							<Link href="#">
-								<ChevronLeft className="text-fg-secondary rtl:rotate-180" />{" "}
-								<span className="hidden sm:inline">Previous</span>
-							</Link>
+						<Button
+							color="neutral"
+							variant="ghost"
+							disabled={currentPage === 1}
+							onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}>
+							<ChevronLeft className="text-fg-secondary rtl:rotate-180" />{" "}
+							<span className="hidden sm:inline">Previous</span>
 						</Button>
 					</PaginationItem>
+					{pages.map((page, index) => (
+						<PaginationItem
+							key={page === "ellipsis" ? `ellipsis-${index}` : page}>
+							{page === "ellipsis" ? (
+								<PaginationEllipsis />
+							) : (
+								<IconButton
+									aria-label={`Page ${page}`}
+									aria-current={currentPage === page ? "page" : undefined}
+									color="neutral"
+									variant={currentPage === page ? "outline" : "ghost"}
+									onClick={() => setCurrentPage(page)}>
+									{page}
+								</IconButton>
+							)}
+						</PaginationItem>
+					))}
 					<PaginationItem>
-						<IconButton
-							aria-label="Page 1"
+						<Button
 							color="neutral"
 							variant="ghost"
-							asChild>
-							<Link href="#">1</Link>
-						</IconButton>
-					</PaginationItem>
-					<PaginationItem>
-						<IconButton
-							aria-label="Page 2"
-							color="neutral"
-							variant="outline"
-							asChild>
-							<Link href="#">2</Link>
-						</IconButton>
-					</PaginationItem>
-					<PaginationItem>
-						<IconButton
-							aria-label="Page 3"
-							color="neutral"
-							variant="ghost"
-							asChild>
-							<Link href="#">3</Link>
-						</IconButton>
-					</PaginationItem>
-					<PaginationItem>
-						<PaginationEllipsis />
-					</PaginationItem>
-					<PaginationItem>
-						<Button color="neutral" variant="ghost" asChild>
-							<Link href="#">
-								<span className="hidden sm:inline">Next</span>{" "}
-								<ChevronRight className="text-fg-secondary rtl:rotate-180" />
-							</Link>
+							disabled={currentPage === TOTAL_PAGES}
+							onClick={() =>
+								setCurrentPage((p) => Math.min(TOTAL_PAGES, p + 1))
+							}>
+							<span className="hidden sm:inline">Next</span>{" "}
+							<ChevronRight className="text-fg-secondary rtl:rotate-180" />
 						</Button>
 					</PaginationItem>
 				</PaginationContent>

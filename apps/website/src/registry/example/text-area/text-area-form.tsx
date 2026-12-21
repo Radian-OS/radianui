@@ -56,7 +56,7 @@ export default function TextAreaForm() {
 							<FormControl>
 								<TextArea
 									placeholder="Write your review here."
-									className="w-full max-w-md"
+									className="max-h-55 min-h-16 w-full max-w-md resize-y"
 									{...field}
 								/>
 							</FormControl>

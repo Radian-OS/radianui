@@ -31,7 +31,8 @@ const contents: {
 		trigger: "Willow Rodriguez",
 		content:
 			"Willow manages file ownership and ensures all documents are properly organized and accessible to the right team members.",
-		avatar: "/media/female-5.jpg",
+		avatar:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/1.png",
 		name: "Willow Rodriguez",
 		badge: { label: "File Owner", color: "neutral" },
 	},
@@ -40,7 +41,8 @@ const contents: {
 		trigger: "Jasper Moreau",
 		content:
 			"Jasper is responsible for managing the infrastructure, network security, and data integrity of the platform.",
-		avatar: "/media/male-3.jpg",
+		avatar:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/2.png",
 		name: "Jasper Moreau",
 		badge: { label: "Admin", color: "error" },
 	},
@@ -49,7 +51,8 @@ const contents: {
 		trigger: "Luna Ramirez",
 		content:
 			"Luna has view-only access to the platform and can browse all shared resources without making any modifications.",
-		avatar: "/media/female-2.jpg",
+		avatar:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/3.png",
 		name: "Luna Ramirez",
 		badge: { label: "Viewer", color: "neutral" },
 	},
@@ -58,7 +61,8 @@ const contents: {
 		trigger: "River Dubois",
 		content:
 			"River can create, edit, and update content across the platform but does not have administrative privileges.",
-		avatar: "/media/female-7.jpg",
+		avatar:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/4.png",
 		name: "River Dubois",
 		badge: { label: "Editor", color: "neutral" },
 	},
@@ -67,7 +71,8 @@ const contents: {
 		trigger: "Skyler Costa",
 		content:
 			"Skyler collaborates on content editing and works closely with the team to maintain up-to-date platform resources.",
-		avatar: "/media/female-8.jpg",
+		avatar:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/5.png",
 		name: "Skyler Costa",
 		badge: { label: "Editor", color: "neutral" },
 	},
@@ -84,8 +89,11 @@ export default function AccordionWithAvatarAndBadge() {
 				<AccordionItem value={item.id.toString()} key={item.id}>
 					<AccordionTrigger>
 						<div className="flex items-center gap-2.5">
-							<Avatar size="xs" rounded="square" className="shrink-0">
-								<AvatarImage src={item.avatar} />
+							<Avatar
+								size="2xs"
+								rounded="square"
+								className="bg-info border-soft shrink-0 border">
+								<AvatarImage src={item.avatar} alt={item.name} />
 								<AvatarFallback>{item.name.charAt(0)}</AvatarFallback>
 							</Avatar>
 							<span>{item.trigger}</span>

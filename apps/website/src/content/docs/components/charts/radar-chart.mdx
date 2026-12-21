@@ -1,0 +1,213 @@
+---
+title: Radar Chart
+description: Build a React radar chart with Recharts. Compare profiles on a spider chart with circular grids, labels, and multiple series.
+links:
+  github:
+    href: https://github.com/Radian-os/radianui/blob/main/apps/website/src/registry/ui/chart.tsx
+  externalReference:
+    - label: Recharts
+      href: https://recharts.github.io/
+      icon: npm.svg
+---
+
+<ComponentPreview path="radar-chart/radar-chart-preview" />
+
+---
+
+## Installation
+
+<InstallationTabs>
+    <InstallTabsList>
+        <InstallTabsTrigger value="cli">CLI</InstallTabsTrigger>
+        <InstallTabsTrigger value="manual">Manual</InstallTabsTrigger>
+    </InstallTabsList>
+    <InstallTabsContent value="cli">
+        ```bash
+        npx radianui@latest add chart
+        ```
+    </InstallTabsContent>
+    <InstallTabsContent value="manual" className="p-0">
+    <Steps>
+        <Step>Install the following dependencies:</Step>
+        ```bash
+        npm install recharts
+        ```
+        <Step>Copy and paste the following code into your project.</Step>
+        <ComponentSource src="styles/default/ui/chart.tsx" title="components/ui/chart.tsx" collapsible />
+
+        <Step>Update the import paths as per your project structure.</Step>
+    </Steps>
+    </InstallTabsContent>
+
+</InstallationTabs>
+
+---
+
+## Usage
+
+### Imports
+
+```tsx showLineNumbers title=" "
+import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts"
+import {
+	type ChartConfig,
+	ChartContainer,
+	ChartLegend,
+	ChartLegendContent,
+	ChartTooltip,
+	ChartTooltipContent,
+} from "@/components/ui/chart"
+```
+
+### Code
+
+```tsx showLineNumbers title=" "
+<ChartContainer config={chartConfig}>
+	<RadarChart data={chartData}>
+		<ChartTooltip content={<ChartTooltipContent />} />
+		<ChartLegend content={<ChartLegendContent />} />
+		<PolarGrid />
+		<PolarAngleAxis dataKey="month" />
+		<Radar dataKey="desktop" />
+	</RadarChart>
+</ChartContainer>
+```
+
+---
+
+## Examples
+
+### Radar Chart with Dots
+
+<ComponentPreview path="radar-chart/radar-chart-dots" />
+
+### Radar Chart with Circular Grid
+
+<ComponentPreview path="radar-chart/radar-chart-grid-circle" />
+
+### Radar Chart with Filled Grid
+
+<ComponentPreview path="radar-chart/radar-chart-grid-filled" />
+
+### Radar Chart with Labels
+
+<ComponentPreview path="radar-chart/radar-chart-label" />
+
+### Radar Chart - Lines Only
+
+<ComponentPreview path="radar-chart/radar-chart-lines" />
+
+### Multiple Radar Chart with Legend
+
+<ComponentPreview path="radar-chart/radar-chart-multiple-legend" />
+
+---
+
+<ComponentDocContent
+	name={"Radar Chart"}
+	description={
+		"A radar chart, also called a spider chart, puts several metrics on spokes around a central point. Compare profiles such as skills, performance scores, or product ratings. The shape makes it easy to spot where two profiles differ when the metrics use a common scale."
+	}
+	features={[
+		{
+			title: "Circular and filled grids",
+			description:
+				"Choose a grid that makes each spoke and its scale easy to read.",
+		},
+		{
+			title: "Point markers",
+			description: "Show the score on each spoke as a dot.",
+		},
+		{
+			title: "Multiple profiles",
+			description:
+				"Plot two or more series on the same axes and identify each one in the legend.",
+		},
+		{
+			title: "Lines-only radar chart",
+			description:
+				"Remove the fill when overlapping polygons obscure the grid or each other.",
+		},
+		{
+			title: "Value labels",
+			description:
+				"Show exact scores next to the points when there are only a few spokes.",
+		},
+	]}
+	related={[
+		{
+			title: "Card",
+			description:
+				"Often used as a container to wrap charts, providing a clean boundary and space for titles or descriptions.",
+			href: "/docs/components/card",
+		},
+		{
+			title: "Badge",
+			description:
+				"Can be utilized near chart legends or headers to highlight specific data points or status.",
+			href: "/docs/components/badge",
+		},
+		{
+			title: "Tabs",
+			description:
+				"Switch between chart views, metrics, or time ranges within the same chart container.",
+			href: "/docs/components/tabs",
+		},
+		{
+			title: "Select",
+			description:
+				"Filter chart datasets by time period, category, or series from a compact dropdown.",
+			href: "/docs/components/select",
+		},
+	]}
+	faqs={[
+		{
+			question: "Is a spider chart the same as a radar chart?",
+			answer:
+				"Yes. Both names describe a chart with axes that radiate from the center and values connected into a polygon.",
+		},
+		{
+			question: "How do I compare two profiles in Recharts?",
+			answer:
+				"Put each metric in one row and give each profile its own numeric field. Render a Radar for each profile with a separate dataKey.",
+		},
+		{
+			question: "Can the spokes use metrics with different units?",
+			answer:
+				"Normalize those metrics to a common scale and explain the conversion. Comparing raw values with different units makes the shape misleading.",
+		},
+		{
+			question: "When should I use grouped bars instead of a radar chart?",
+			answer:
+				"Use grouped bars if readers mainly need to compare exact scores within each metric. A radar chart makes the overall profile easier to see.",
+		},
+	]}
+/>
+
+## API Reference
+
+This is a custom component built on top of [Recharts](https://recharts.github.io/).
+
+### ChartContainer
+
+A structural wrapper that provides styling context and configuration for the chart via CSS variables.
+
+### ChartTooltip
+
+A wrapper for integrating custom, themed tooltips seamlessly into your chart.
+
+### ChartTooltipContent
+
+The internal content component for tooltips, responsible for displaying and formatting hovered data points.
+
+### ChartLegend
+
+A wrapper for embedding a custom, themed legend into your chart.
+
+### ChartLegendContent
+
+The internal content component for legends, mapping data keys to their respective colors and labels.
+
+### ChartStyle
+
+An optional component used to define or inject specific global styles and CSS variables required by the chart configuration.

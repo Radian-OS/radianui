@@ -1,3 +1,4 @@
+import { X } from "lucide-react"
 import * as React from "react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { type VariantProps, cva } from "class-variance-authority"
@@ -164,7 +165,8 @@ function DialogTitle({
 			<span className="self-center">{children}</span>
 			{closeButton === "visible" && (
 				<DialogPrimitive.Close asChild>
-					<CompactButton
+					<button
+						type="button"
 						aria-label="Close Button"
 						size="md"
 						variant="soft"

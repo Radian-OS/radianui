@@ -129,6 +129,14 @@
 	--color-sidebar-border: var(--color-border);
 	--color-sidebar-ring: var(--color-fg-secondary);
 
+	--color-chart-primary: var(--color-primary);
+	--color-chart-primary-fg: var(--color-primary-fg);
+	--color-chart-primary-accent: var(--color-primary-accent);
+	--color-chart-primary-focus: var(--color-primary-focus);
+	--color-chart-primary-border: var(--color-primary-border);
+	--color-chart-primary-hover: var(--color-primary-hover);
+	--color-chart-primary-text: var(--color-primary-text);
+
 	--radius-base: 8px;
 	/* Radius for control category(these components can get fully rounded) - Button/Input/Select/OTP/Badge */
 	--control-radius-base: 8px;
@@ -255,6 +263,14 @@
 	--color-sidebar-accent-fg: var(--color-fg);
 	--color-sidebar-border: var(--color-border);
 	--color-sidebar-ring: var(--color-fg-secondary);
+
+	--color-chart-primary: var(--color-primary);
+	--color-chart-primary-fg: var(--color-primary-fg);
+	--color-chart-primary-accent: var(--color-primary-accent);
+	--color-chart-primary-focus: var(--color-primary-focus);
+	--color-chart-primary-border: var(--color-primary-border);
+	--color-chart-primary-hover: var(--color-primary-hover);
+	--color-chart-primary-text: var(--color-primary-text);
 }
 
 /* Base styles */
