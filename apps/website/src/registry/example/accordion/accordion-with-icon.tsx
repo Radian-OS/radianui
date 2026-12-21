@@ -44,9 +44,9 @@ export default function AccordionWithIcon() {
 			{contents.map((item) => (
 				<AccordionItem value={item.id.toString()} key={item.id}>
 					<AccordionTrigger>
-						<span className="flex items-center gap-3">
+						<span className="flex items-center gap-2.5">
 							<item.icon
-								size={20}
+								size={16}
 								strokeWidth={1.5}
 								className="text-fg-secondary shrink-0"
 								aria-hidden="true"
@@ -54,7 +54,7 @@ export default function AccordionWithIcon() {
 							<span>{item.trigger}</span>
 						</span>
 					</AccordionTrigger>
-					<AccordionContent className="ps-11">{item.content}</AccordionContent>
+					<AccordionContent className="ps-9">{item.content}</AccordionContent>
 				</AccordionItem>
 			))}
 		</Accordion>

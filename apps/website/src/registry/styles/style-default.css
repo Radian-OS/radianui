@@ -407,6 +407,9 @@
 	}
 
 	/* Size variants */
+	.cn-badge-size-xs {
+		@apply h-4 rounded-sm p-0.5 text-[11px] [&_svg]:size-3;
+	}
 	.cn-badge-size-sm {
 		@apply rounded-control-md h-5 px-1.5 text-xs [&_svg]:size-3.5;
 	}
@@ -643,22 +646,22 @@
 	/* MARK: IconButton */
 
 	.cn-icon-btn-size-xs {
-		@apply rounded-md;
+		@apply rounded-control-md;
 	}
 	.cn-icon-btn-size-sm {
-		@apply rounded-md;
+		@apply rounded-control-md;
 	}
 	.cn-icon-btn-size-md {
-		@apply rounded-lg;
+		@apply rounded-control-lg;
 	}
 	.cn-icon-btn-size-lg {
-		@apply rounded-lg;
+		@apply rounded-control-lg;
 	}
 	.cn-icon-btn-size-xl {
-		@apply rounded-lg;
+		@apply rounded-control-lg;
 	}
 	.cn-icon-btn-size-2xl {
-		@apply rounded-lg;
+		@apply rounded-control-lg;
 	}
 
 	/* MARK: Calendar */
@@ -1124,7 +1127,7 @@
 	}
 
 	.cn-input-sm {
-		@apply rounded-control-md px-2 text-sm;
+		@apply rounded-control-md px-1.5 text-sm;
 	}
 
 	.cn-input-md {
@@ -1154,7 +1157,7 @@
 	}
 
 	.cn-input-addon-sm {
-		@apply rounded-md px-2 text-sm;
+		@apply rounded-md px-1.5 text-sm;
 	}
 
 	.cn-input-addon-md {
@@ -1183,15 +1186,15 @@
 	}
 
 	.cn-input-wrapper-sm {
-		@apply gap-2;
+		@apply gap-1.5;
 	}
 
 	.cn-input-wrapper-md {
-		@apply gap-2;
+		@apply gap-1.5;
 	}
 
 	.cn-input-wrapper-lg {
-		@apply gap-2;
+		@apply gap-1.5;
 	}
 
 	.cn-input-wrapper-xl {
@@ -1285,7 +1288,7 @@
 
 	/* MARK: Select */
 	.cn-select-trigger {
-		@apply bg-bg border-border shadow-xs text-fg data-placeholder:text-fg-tertiary focus-visible:ring-primary-focus focus-visible:border-primary aria-invalid:border-error aria-invalid:ring-error [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:ring-error border shadow-black/5 focus-visible:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50;
+		@apply bg-bg border-border shadow-xs text-fg data-placeholder:text-fg-tertiary focus-visible:border-fg-tertiary focus-visible:ring-fg-tertiary/30 aria-invalid:border-error aria-invalid:ring-error [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:ring-error border shadow-black/5 focus-visible:outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50;
 	}
 
 	.cn-select-trigger-xs {
@@ -1293,7 +1296,7 @@
 	}
 
 	.cn-select-trigger-sm {
-		@apply rounded-control-md h-8 px-2 py-1.5 text-sm;
+		@apply rounded-control-md h-8 px-1.5 py-1.5 text-sm;
 	}
 
 	.cn-select-trigger-md {

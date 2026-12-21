@@ -71,10 +71,10 @@ const inputWrapperVariants = cva(
 	{
 		variants: {
 			size: {
-				xs: "gap-2 [&_svg:not([class*=size-])]:size-4",
-				sm: "gap-2.5 [&_svg:not([class*=size-])]:size-4.5",
-				md: "gap-2.5 [&_svg:not([class*=size-])]:size-5",
-				lg: "gap-2.5 [&_svg:not([class*=size-])]:size-5",
+				xs: "gap-1.5 [&_svg:not([class*=size-])]:size-4",
+				sm: "gap-1.5 [&_svg:not([class*=size-])]:size-4.5",
+				md: "gap-1.5 [&_svg:not([class*=size-])]:size-5",
+				lg: "gap-1.5 [&_svg:not([class*=size-])]:size-5",
 				xl: "gap-2.5 [&_svg:not([class*=size-])]:size-5",
 				"2xl": "gap-3 [&_svg:not([class*=size-])]:size-5",
 			},

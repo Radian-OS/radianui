@@ -226,11 +226,10 @@ function FileRow({
 				)}
 			</div>
 
-			<div className="flex shrink-0 items-center gap-0.5">
+			<div className="flex shrink-0 items-center gap-1.5">
 				{isUploading ? (
 					<CompactButton
 						aria-label="Close Button"
-						size="md"
 						variant="soft"
 						color="neutral"
 						onClick={() => onCancel(id)}>
@@ -339,7 +338,6 @@ export default function FileUpload({ onContinue, onCancel }: FileUploadProps) {
 					</div>
 					<Button
 						type="button"
-						size="lg"
 						onClick={(e) => {
 							e.stopPropagation()
 							actions.openFileDialog()

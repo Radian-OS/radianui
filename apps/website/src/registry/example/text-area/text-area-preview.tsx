@@ -10,7 +10,11 @@ const TextAreaPreview = () => {
 	return (
 		<div className="flex w-full max-w-md flex-col gap-1.5">
 			<Label htmlFor={id}>Leave a message</Label>
-			<TextArea id={id} placeholder="Type your message here..." />
+			<TextArea
+				id={id}
+				className="max-h-72 min-h-16 resize-y"
+				placeholder="Type your message here..."
+			/>
 		</div>
 	)
 }

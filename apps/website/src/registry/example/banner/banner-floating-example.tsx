@@ -15,7 +15,7 @@ const BannerFloatingExample = () => {
 			<Banner
 				color="primary"
 				variant="outline"
-				className="border-border rounded-lg border-t-1 border-r-1 border-l-1 shadow-[0_4px_8px_0_var(--color-fill4)]">
+				className="border-border rounded-lg border-t border-r border-l shadow-[0_4px_8px_0_var(--color-fill4)]">
 				<BannerIcon>
 					<Brain size={20} />
 				</BannerIcon>

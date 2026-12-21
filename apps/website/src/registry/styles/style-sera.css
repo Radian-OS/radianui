@@ -409,6 +409,9 @@
 	}
 
 	/* Size variants — rounded-none, bumped padding */
+	.cn-badge-size-xs {
+		@apply h-4 rounded-none p-0.5 text-[11px] [&_svg]:size-3;
+	}
 	.cn-badge-size-sm {
 		@apply h-5 rounded-none px-2 text-xs [&_svg]:size-3.5;
 	}
@@ -1168,19 +1171,19 @@
 
 	/* InputWrapper sizes */
 	.cn-input-wrapper-xs {
-		@apply gap-2;
+		@apply gap-1.5;
 	}
 
 	.cn-input-wrapper-sm {
-		@apply gap-2.5;
+		@apply gap-1.5;
 	}
 
 	.cn-input-wrapper-md {
-		@apply gap-2.5;
+		@apply gap-1.5;
 	}
 
 	.cn-input-wrapper-lg {
-		@apply gap-2.5;
+		@apply gap-1.5;
 	}
 
 	.cn-input-wrapper-xl {
@@ -1274,7 +1277,7 @@
 
 	/* MARK: Select */
 	.cn-select-trigger {
-		@apply border-border text-fg data-placeholder:text-fg-tertiary focus-visible:ring-primary-focus focus-visible:border-primary aria-invalid:border-error aria-invalid:ring-error [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:ring-error border-b bg-transparent shadow-none focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50;
+		@apply border-border text-fg data-placeholder:text-fg-tertiary focus-visible:border-fg-tertiary focus-visible:ring-fg-tertiary/30 aria-invalid:border-error aria-invalid:ring-error [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:ring-error border-b bg-transparent shadow-none focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50;
 	}
 
 	.cn-select-trigger-xs {

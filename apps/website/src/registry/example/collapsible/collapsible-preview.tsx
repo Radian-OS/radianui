@@ -75,17 +75,14 @@ const MOCK_TASKS: Task[] = [
 function TaskItem({ task }: TaskItemProps) {
 	const renderStatusIndicator = () => {
 		if (task.status === "queued") {
-			return <span className="size-5 flex-shrink-0" />
+			return <span className="size-5 shrink-0" />
 		}
 		if (task.status === "in-progress" && task.progress !== undefined) {
 			return (
-				<Spinner
-					variant="activity"
-					className="text-primary size-5 flex-shrink-0"
-				/>
+				<Spinner variant="activity" className="text-primary size-4 shrink-0" />
 			)
 		}
-		return <Check className="size-5 flex-shrink-0" />
+		return <Check className="size-4 shrink-0" />
 	}
 
 	const renderStatusContent = () => {

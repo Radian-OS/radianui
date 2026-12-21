@@ -38,14 +38,6 @@ function EmptyMediaContent(props: SVGProps<SVGSVGElement>) {
 			xmlns="http://www.w3.org/2000/svg"
 			{...props}>
 			<rect
-				x={17}
-				y={25}
-				width={66}
-				height={30}
-				rx={8}
-				className="fill-primary-accent"
-			/>
-			<rect
 				x={0.5}
 				y={43.5}
 				width={101}
@@ -118,7 +110,6 @@ function EmptyMediaContent(props: SVGProps<SVGSVGElement>) {
 				rx={3}
 				className="fill-primary-focus"
 			/>
-			<rect x={35} y={19} width={29} height={6} rx={3} className="bg-fill2" />
 		</svg>
 	)
 }

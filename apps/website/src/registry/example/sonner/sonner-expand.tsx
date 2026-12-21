@@ -1,15 +1,15 @@
 "use client"
 
-import { toast } from "sonner"
-import { useToast } from "@/contexts/toast-context"
+import { useTheme } from "next-themes"
+import { Toaster, type ToasterProps, toast } from "sonner"
 import { Button } from "@/registry/ui/button"
 
 const ToastExpand = () => {
-	const { setIsExpandable } = useToast()
+	const { theme = "system" } = useTheme()
 
-	const showToast = (expand: boolean) => {
-		setIsExpandable(expand)
+	const showToast = () => {
 		toast("Toast Title", {
+			toasterId: "expanded",
 			description: "Toast Description Message",
 			action: {
 				label: "Upgrade",
@@ -21,12 +21,13 @@ const ToastExpand = () => {
 
 	return (
 		<div className="flex flex-col gap-4">
+			<Toaster id="expanded" expand theme={theme as ToasterProps["theme"]} />
 			<div className="flex gap-2">
 				<Button
 					variant="outline"
 					color="neutral"
 					className="flex-1 sm:w-[140px]"
-					onClick={() => showToast(true)}>
+					onClick={showToast}>
 					Expand
 				</Button>
 			</div>

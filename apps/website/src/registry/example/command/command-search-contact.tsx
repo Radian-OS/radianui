@@ -32,49 +32,56 @@ const ALL_CONTACTS: Contact[] = [
 		id: "1",
 		name: "James Will",
 		role: "Human Resource",
-		avatar: "/media/male-1.jpg",
+		avatar:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/1.png",
 		department: "HR",
 	},
 	{
 		id: "2",
 		name: "Jager Brane",
 		role: "Project Manager",
-		avatar: "/media/male-2.jpg",
+		avatar:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/2.png",
 		department: "Sales",
 	},
 	{
 		id: "3",
 		name: "Jane Smith",
 		role: "Software Engineer",
-		avatar: "/media/female-1.jpg",
+		avatar:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/3.png",
 		department: "Design",
 	},
 	{
 		id: "4",
 		name: "Ause Teague",
 		role: "QA",
-		avatar: "/media/male-3.jpg",
+		avatar:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/4.png",
 		department: "Design",
 	},
 	{
 		id: "5",
 		name: "Bory Disher",
 		role: "UX Design Engineer",
-		avatar: "/media/male-4.jpg",
+		avatar:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/5.png",
 		department: "Design",
 	},
 	{
 		id: "6",
 		name: "Bayson Rue",
 		role: "Software Developer",
-		avatar: "/media/male-5.jpg",
+		avatar:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/6.png",
 		department: "Sales",
 	},
 	{
 		id: "7",
 		name: "Cerie Plaskett",
 		role: "Network Engineer",
-		avatar: "/media/female-2.jpg",
+		avatar:
+			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/7.png",
 		department: "HR",
 	},
 ]
@@ -242,8 +249,8 @@ function ContactItem({ contact, query }: { contact: Contact; query: string }) {
 			key={contact.id}
 			value={contact.id}
 			className="flex items-center gap-2.5 rounded-md p-2">
-			<Avatar size="sm" rounded="circle">
-				<AvatarImage src={contact.avatar} />
+			<Avatar size="sm" rounded="circle" className="bg-info border-soft border">
+				<AvatarImage src={contact.avatar} alt={contact.name} />
 				<AvatarFallback>{contact.name.charAt(0)}</AvatarFallback>
 			</Avatar>
 			<div className="flex min-w-0 flex-col">

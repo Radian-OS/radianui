@@ -80,11 +80,9 @@ export default function InputForm() {
 	}
 
 	return (
-		<div className="bg-bg border-border flex w-100 rounded-2xl border px-6 py-8">
-			<div className="flex flex-1 flex-col gap-8">
-				<div>
-					<Logo />
-				</div>
+		<div className="border-border flex w-100 rounded-2xl border px-6 py-8">
+			<div className="flex flex-1 flex-col gap-5">
+				<Logo />
 				<div className="flex flex-col gap-2">
 					<h1 className="heading-5">Sign In</h1>
 					<p className="text-fg-secondary text-sm">
@@ -149,7 +147,7 @@ export default function InputForm() {
 						</div>
 					</form>
 				</Form>
-				<p className="text-fg text-center text-sm">
+				<p className="text-center text-sm">
 					Don&apos;t have an account?{" "}
 					<Button color="primary" asChild variant="link">
 						<Link href="#">Create account</Link>

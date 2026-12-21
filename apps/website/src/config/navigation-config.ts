@@ -93,6 +93,7 @@ export const COMPONENTS_DATA = [
 	"Calendar",
 	"Card",
 	"Carousel",
+	"Chart",
 	"Code Area",
 	"Collapsible",
 	"Combobox",
@@ -138,14 +139,14 @@ export const COMPONENTS_DATA = [
 ]
 
 const NEW_COMPONENTS = new Set([
-	"Changelog",
-	"Context Menu",
-	"Menubar",
-	"Navigation Menu",
-	"Sidebar",
-	"Stepper",
-	"Toggle",
-	"Toggle Group",
+	"Chart",
+	"Area Chart",
+	"Bar Chart",
+	"Donut Chart",
+	"Line Chart",
+	"Pie Chart",
+	"Radar Chart",
+	"Heatmap Chart",
 ])
 
 // Map Components array to NavigationItem
@@ -190,19 +191,16 @@ const GETTING_STARTED_ITEMS: NavigationItem[] = [
 		title: "Resources",
 		url: "/docs/getting-started/resources",
 		icon: ResourcesIcon,
-		isNew: true,
 	},
 	{
 		title: "Skills",
 		url: "/docs/getting-started/skills",
 		icon: Zap,
-		isNew: true,
 	},
 	{
 		title: "llms.txt",
 		url: "/llms.txt",
 		icon: FileText,
-		isNew: true,
 	},
 ]
 
@@ -230,7 +228,6 @@ const MISCELLANEOUS_ITEMS: NavigationItem[] = [
 		description: "Accessible country flags for React",
 		url: "/docs/miscellaneous/flags",
 		icon: FlagIcon,
-		isNew: true,
 	},
 ]
 
@@ -309,6 +306,21 @@ const BLOCKS_ITEMS: NavigationItem[] = BLOCKS_DATA.map(
 	})
 )
 
+// ===== Chart Section =====
+const CHART_ITEMS: NavigationItem[] = [
+	"Area Chart",
+	"Bar Chart",
+	"Donut Chart",
+	"Heatmap Chart",
+	"Line Chart",
+	"Pie Chart",
+	"Radar Chart",
+].map((title) => ({
+	title,
+	url: `/docs/components/charts/${getComponentSlug(title)}`,
+	isNew: NEW_COMPONENTS.has(title),
+}))
+
 // ===== Animations Section =====
 const ANIMATIONS_ITEMS: NavigationItem[] = [
 	"Fade",
@@ -363,15 +375,20 @@ export const navigationItems: NavigationSection[] = [
 		),
 	},
 	{
+		title: "Charts",
+		searchIcon: "/search-icons/search-components.svg",
+		items: CHART_ITEMS.sort((a, b) => a.title.localeCompare(b.title)),
+	},
+	{
 		title: "Blocks",
 		searchIcon: "/search-icons/search-ui-blocks.svg",
 		items: BLOCKS_ITEMS,
 	},
-	{
-		title: "Animations",
-		searchIcon: "/search-icons/search-components.svg",
-		items: ANIMATIONS_ITEMS.sort((a, b) => a.title.localeCompare(b.title)),
-	},
+	// {
+	// 	title: "Animations",
+	// 	searchIcon: "/search-icons/search-components.svg",
+	// 	items: ANIMATIONS_ITEMS.sort((a, b) => a.title.localeCompare(b.title)),
+	// },
 	{
 		title: "Miscellaneous",
 		searchIcon: "/search-icons/search-components.svg",

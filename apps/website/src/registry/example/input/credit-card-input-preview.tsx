@@ -12,8 +12,8 @@ const CreditCardPreview = () => {
 						<Input id="card-number-1" placeholder="0000 0000 0000 0000" />
 						<Image
 							src="/creditcard.png"
-							height={12.88}
-							width={20}
+							height={10.304}
+							width={16}
 							alt="Creditimg1"
 						/>
 					</InputWrapper>
@@ -26,8 +26,8 @@ const CreditCardPreview = () => {
 					<InputWrapper>
 						<Input id="card-number-2" placeholder="0000 0000 0000 0000" />
 						<Image
-							height={12.88}
-							width={20}
+							height={10.304}
+							width={16}
 							alt="Creditimg2"
 							src="/creditcard.png"
 						/>
@@ -43,8 +43,8 @@ const CreditCardPreview = () => {
 						className={`-ms rounded-b-none border-b-0 focus-within:z-30 focus-within:border-b`}>
 						<Input id="credit-card-number" placeholder="Card Number" />
 						<Image
-							height={12.88}
-							width={20}
+							height={10.304}
+							width={16}
 							alt="Creditimg3"
 							src="/creditcard.png"
 						/>
