@@ -1167,7 +1167,7 @@ function VerificationCodeCard() {
 					Enter the 4-digit code sent to your authenticator app.
 				</CardDescription>
 			</CardHeader>
-			<CardContent className="flex flex-1 flex-col justify-center gap-4">
+			<CardContent className="flex flex-1 flex-col gap-4">
 				<Field>
 					<FieldLabel htmlFor="transfer-amount">Transfer Amount</FieldLabel>
 					<CurrencyInput
@@ -1213,7 +1213,7 @@ function DisplayControlsCard() {
 					Customize statement layout and timeframe.
 				</CardDescription>
 			</CardHeader>
-			<CardContent className="space-y-5">
+			<CardContent className="space-y-4">
 				<div className="space-y-2">
 					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
 						Quick Toggles
@@ -1257,6 +1257,57 @@ function DisplayControlsCard() {
 
 				<div className="space-y-2">
 					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Popover &amp; Tooltip
+					</p>
+					<div className="flex flex-wrap items-center gap-2">
+						<Popover>
+							<PopoverTrigger asChild>
+								<Button size="sm" variant="outline" color="neutral">
+									Quick Limits
+								</Button>
+							</PopoverTrigger>
+							<PopoverContent align="start" className="w-64 space-y-2">
+								<p className="text-fg text-sm font-medium">
+									Daily transfer cap
+								</p>
+								<p className="text-fg-secondary text-xs">
+									Standard accounts can transfer up to $25,000 per day without
+									manual review.
+								</p>
+							</PopoverContent>
+						</Popover>
+						<Tooltip>
+							<TooltipTrigger asChild>
+								<Button size="sm" variant="outline" color="neutral">
+									Fee Info
+								</Button>
+							</TooltipTrigger>
+							<TooltipContent>Zero wire fees on Pro accounts</TooltipContent>
+						</Tooltip>
+					</div>
+				</div>
+			</CardContent>
+		</Card>
+	)
+}
+
+// ──────────────────────────────────────────────
+// Navigation & Tabs (Menubar + NavigationMenu + Tabs)
+// ──────────────────────────────────────────────
+function NavigationPreviewCard() {
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle className="text-base font-semibold">
+					Navigation &amp; Tabs
+				</CardTitle>
+				<CardDescription>
+					Menubar, navigation links, and view tabs.
+				</CardDescription>
+			</CardHeader>
+			<CardContent className="space-y-4">
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
 						Menubar
 					</p>
 					<Menubar className="w-fit">
@@ -1294,7 +1345,7 @@ function DisplayControlsCard() {
 										<NavigationMenuLink href="#checking">
 											<span className="font-medium">Checking</span>
 											<span className="text-fg-secondary text-xs">
-												Everyday balance & cards
+												Everyday balance &amp; cards
 											</span>
 										</NavigationMenuLink>
 										<NavigationMenuLink href="#savings">
@@ -1313,7 +1364,7 @@ function DisplayControlsCard() {
 										<NavigationMenuLink href="#wire">
 											<span className="font-medium">Wire Transfer</span>
 											<span className="text-fg-secondary text-xs">
-												Same-day domestic & FX
+												Same-day domestic &amp; FX
 											</span>
 										</NavigationMenuLink>
 									</div>
@@ -1321,28 +1372,6 @@ function DisplayControlsCard() {
 							</NavigationMenuItem>
 						</NavigationMenuList>
 					</NavigationMenu>
-				</div>
-
-				<Divider />
-
-				<div className="space-y-2">
-					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
-						Popover
-					</p>
-					<Popover>
-						<PopoverTrigger asChild>
-							<Button size="sm" variant="outline" color="neutral">
-								Quick Limits
-							</Button>
-						</PopoverTrigger>
-						<PopoverContent align="start" className="w-64 space-y-2">
-							<p className="text-fg text-sm font-medium">Daily transfer cap</p>
-							<p className="text-fg-secondary text-xs">
-								Standard accounts can transfer up to $25,000 per day without
-								manual review.
-							</p>
-						</PopoverContent>
-					</Popover>
 				</div>
 
 				<Divider />
@@ -1368,25 +1397,26 @@ function DisplayControlsCard() {
 						</TabsContent>
 					</Tabs>
 				</div>
+			</CardContent>
+		</Card>
+	)
+}
 
-				<Divider />
-
-				<div className="space-y-2">
-					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
-						Tooltip
-					</p>
-					<Tooltip>
-						<TooltipTrigger asChild>
-							<Button size="sm" variant="outline" color="neutral">
-								Hover for Fee Info
-							</Button>
-						</TooltipTrigger>
-						<TooltipContent>Zero wire fees on Pro accounts</TooltipContent>
-					</Tooltip>
-				</div>
-
-				<Divider />
-
+// ──────────────────────────────────────────────
+// Workspace Panels (Sidebar + Resizable)
+// ──────────────────────────────────────────────
+function WorkspacePanelsCard() {
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle className="text-base font-semibold">
+					Workspace Panels
+				</CardTitle>
+				<CardDescription>
+					Sidebar navigation and resizable split panes.
+				</CardDescription>
+			</CardHeader>
+			<CardContent className="space-y-4">
 				<div className="space-y-2">
 					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
 						Sidebar
@@ -1423,6 +1453,46 @@ function DisplayControlsCard() {
 
 				<div className="space-y-2">
 					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
+						Resizable
+					</p>
+					<ResizableGroup
+						orientation="horizontal"
+						className="border-border h-20 rounded-lg border">
+						<ResizablePanel defaultSize={50}>
+							<div className="flex h-full items-center justify-center p-2 text-xs font-medium">
+								Left
+							</div>
+						</ResizablePanel>
+						<ResizableSeparator />
+						<ResizablePanel defaultSize={50}>
+							<div className="flex h-full items-center justify-center p-2 text-xs font-medium">
+								Right
+							</div>
+						</ResizablePanel>
+					</ResizableGroup>
+				</div>
+			</CardContent>
+		</Card>
+	)
+}
+
+// ──────────────────────────────────────────────
+// Media & Details (Aspect Ratio + Collapsible)
+// ──────────────────────────────────────────────
+function MediaDetailsCard() {
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle className="text-base font-semibold">
+					Media &amp; Details
+				</CardTitle>
+				<CardDescription>
+					Aspect-ratio frames and collapsible notes.
+				</CardDescription>
+			</CardHeader>
+			<CardContent className="space-y-4">
+				<div className="space-y-2">
+					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
 						Aspect Ratio
 					</p>
 					<AspectRatio className="border-border bg-fill1 flex items-center justify-center rounded-lg border">
@@ -1450,29 +1520,6 @@ function DisplayControlsCard() {
 							</p>
 						</CollapsibleContent>
 					</Collapsible>
-				</div>
-
-				<Divider />
-
-				<div className="space-y-2">
-					<p className="text-fg-tertiary text-xs font-medium tracking-widest uppercase">
-						Resizable
-					</p>
-					<ResizableGroup
-						orientation="horizontal"
-						className="border-border h-20 rounded-lg border">
-						<ResizablePanel defaultSize={50}>
-							<div className="flex h-full items-center justify-center p-2 text-xs font-medium">
-								Left
-							</div>
-						</ResizablePanel>
-						<ResizableSeparator />
-						<ResizablePanel defaultSize={50}>
-							<div className="flex h-full items-center justify-center p-2 text-xs font-medium">
-								Right
-							</div>
-						</ResizablePanel>
-					</ResizableGroup>
 				</div>
 			</CardContent>
 		</Card>
@@ -1572,108 +1619,129 @@ function QuickDialogsCard() {
 					Preview Dialog and Alert Dialog overlays.
 				</CardDescription>
 			</CardHeader>
-			<CardContent className="flex flex-1 flex-col justify-center gap-3">
-				<Dialog>
-					<DialogTrigger asChild>
-						<Button variant="outline" color="neutral" className="w-full">
-							Open Profile Dialog
-						</Button>
-					</DialogTrigger>
-					<DialogContent>
-						<DialogHeader>
-							<DialogTitle>Edit account label</DialogTitle>
-							<DialogDescription>
-								Update the display name shown on monthly statements.
-							</DialogDescription>
-						</DialogHeader>
-						<Field>
-							<FieldLabel htmlFor="dialog-account-name">
-								Account Name
-							</FieldLabel>
-							<Input id="dialog-account-name" defaultValue="Primary Treasury" />
-						</Field>
-						<DialogFooter>
-							<DialogClose asChild>
-								<Button variant="outline" color="neutral">
-									Cancel
-								</Button>
-							</DialogClose>
-							<DialogClose asChild>
-								<Button>Save changes</Button>
-							</DialogClose>
-						</DialogFooter>
-					</DialogContent>
-				</Dialog>
+			<CardContent className="flex flex-1 flex-col gap-3">
+				<div className="grid grid-cols-2 gap-2">
+					<Dialog>
+						<DialogTrigger asChild>
+							<Button
+								size="sm"
+								variant="outline"
+								color="neutral"
+								className="w-full">
+								Dialog
+							</Button>
+						</DialogTrigger>
+						<DialogContent>
+							<DialogHeader>
+								<DialogTitle>Edit account label</DialogTitle>
+								<DialogDescription>
+									Update the display name shown on monthly statements.
+								</DialogDescription>
+							</DialogHeader>
+							<Field>
+								<FieldLabel htmlFor="dialog-account-name">
+									Account Name
+								</FieldLabel>
+								<Input
+									id="dialog-account-name"
+									defaultValue="Primary Treasury"
+								/>
+							</Field>
+							<DialogFooter>
+								<DialogClose asChild>
+									<Button variant="outline" color="neutral">
+										Cancel
+									</Button>
+								</DialogClose>
+								<DialogClose asChild>
+									<Button>Save changes</Button>
+								</DialogClose>
+							</DialogFooter>
+						</DialogContent>
+					</Dialog>
 
-				<AlertDialog>
-					<AlertDialogTrigger asChild>
-						<Button variant="outline" color="error" className="w-full">
-							Open Revoke Alert Dialog
-						</Button>
-					</AlertDialogTrigger>
-					<AlertDialogContent>
-						<AlertDialogHeader>
-							<AlertDialogTitle>Revoke API credentials?</AlertDialogTitle>
-							<AlertDialogDescription>
-								Active integrations using this key will stop receiving payout
-								webhooks immediately.
-							</AlertDialogDescription>
-						</AlertDialogHeader>
-						<AlertDialogFooter>
-							<AlertDialogCancel asChild>
-								<Button variant="outline" color="neutral">
-									Cancel
-								</Button>
-							</AlertDialogCancel>
-							<AlertDialogAction asChild>
-								<Button color="error">Revoke key</Button>
-							</AlertDialogAction>
-						</AlertDialogFooter>
-					</AlertDialogContent>
-				</AlertDialog>
+					<AlertDialog>
+						<AlertDialogTrigger asChild>
+							<Button
+								size="sm"
+								variant="outline"
+								color="error"
+								className="w-full">
+								Alert Dialog
+							</Button>
+						</AlertDialogTrigger>
+						<AlertDialogContent>
+							<AlertDialogHeader>
+								<AlertDialogTitle>Revoke API credentials?</AlertDialogTitle>
+								<AlertDialogDescription>
+									Active integrations using this key will stop receiving payout
+									webhooks immediately.
+								</AlertDialogDescription>
+							</AlertDialogHeader>
+							<AlertDialogFooter>
+								<AlertDialogCancel asChild>
+									<Button variant="outline" color="neutral">
+										Cancel
+									</Button>
+								</AlertDialogCancel>
+								<AlertDialogAction asChild>
+									<Button color="error">Revoke key</Button>
+								</AlertDialogAction>
+							</AlertDialogFooter>
+						</AlertDialogContent>
+					</AlertDialog>
 
-				<DropdownMenu>
-					<DropdownMenuTrigger asChild>
-						<Button variant="outline" color="neutral" className="w-full">
-							Open Dropdown Menu
-						</Button>
-					</DropdownMenuTrigger>
-					<DropdownMenuContent>
-						<DropdownMenuItem>Download PDF</DropdownMenuItem>
-						<DropdownMenuItem>Share report</DropdownMenuItem>
-						<DropdownMenuDivider />
-						<DropdownMenuCheckboxItem checked>
-							Include pending items
-						</DropdownMenuCheckboxItem>
-					</DropdownMenuContent>
-				</DropdownMenu>
+					<DropdownMenu>
+						<DropdownMenuTrigger asChild>
+							<Button
+								size="sm"
+								variant="outline"
+								color="neutral"
+								className="w-full">
+								Dropdown
+							</Button>
+						</DropdownMenuTrigger>
+						<DropdownMenuContent>
+							<DropdownMenuItem>Download PDF</DropdownMenuItem>
+							<DropdownMenuItem>Share report</DropdownMenuItem>
+							<DropdownMenuDivider />
+							<DropdownMenuCheckboxItem checked>
+								Include pending items
+							</DropdownMenuCheckboxItem>
+						</DropdownMenuContent>
+					</DropdownMenu>
 
-				<Drawer>
-					<DrawerTrigger asChild>
-						<Button variant="outline" color="neutral" className="w-full">
-							Open Payout Drawer
-						</Button>
-					</DrawerTrigger>
-					<DrawerContent className="w-80">
-						<DrawerHeader>
-							<DrawerTitle>Payout Details</DrawerTitle>
-							<DrawerDescription>
-								Review your upcoming automated settlement.
-							</DrawerDescription>
-						</DrawerHeader>
-						<DrawerBody className="text-fg-secondary text-sm">
-							Scheduled transfer of $2,500.00 to Primary Treasury on Friday at
-							9:00 AM UTC.
-						</DrawerBody>
-						<DrawerFooter>
-							<DrawerClose>
-								<Button variant="outline" color="neutral">
-									Close
-								</Button>
-							</DrawerClose>
-						</DrawerFooter>
-					</DrawerContent>
-				</Drawer>
+					<Drawer>
+						<DrawerTrigger asChild>
+							<Button
+								size="sm"
+								variant="outline"
+								color="neutral"
+								className="w-full">
+								Drawer
+							</Button>
+						</DrawerTrigger>
+						<DrawerContent className="w-80">
+							<DrawerHeader>
+								<DrawerTitle>Payout Details</DrawerTitle>
+								<DrawerDescription>
+									Review your upcoming automated settlement.
+								</DrawerDescription>
+							</DrawerHeader>
+							<DrawerBody className="text-fg-secondary text-sm">
+								Scheduled transfer of $2,500.00 to Primary Treasury on Friday at
+								9:00 AM UTC.
+							</DrawerBody>
+							<DrawerFooter>
+								<DrawerClose>
+									<Button variant="outline" color="neutral">
+										Close
+									</Button>
+								</DrawerClose>
+							</DrawerFooter>
+						</DrawerContent>
+					</Drawer>
+				</div>
 
 				<Divider />
 
@@ -1736,8 +1804,15 @@ export default function DashboardPage() {
 
 				{/* Themed Components Preview Row 2 */}
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+					<NavigationPreviewCard />
 					<AccountFaqCard />
 					<AccountNoticesCard />
+				</div>
+
+				{/* Themed Components Preview Row 3 */}
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+					<WorkspacePanelsCard />
+					<MediaDetailsCard />
 					<QuickDialogsCard />
 				</div>
 
