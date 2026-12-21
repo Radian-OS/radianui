@@ -1,8 +1,9 @@
 import * as React from "react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { type VariantProps, cva } from "class-variance-authority"
-import { IconSlot } from "@/registry/icon/icon-library"
 import { cn } from "@/lib/utils"
+import { IconSlot } from "@/registry/icon/icon-library"
+import { CompactButton } from "./button"
 
 type Backdrop = VariantProps<typeof dialogOverlayVariants>["backdrop"]
 
@@ -100,7 +101,7 @@ function DialogContent({
 						<button
 							type="button"
 							className={cn(
-								"cn-dialog-close-button absolute top-3 right-3 box-border inline-flex h-6 w-6 items-center justify-center font-medium whitespace-nowrap hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none [&>svg]:h-4! [&>svg]:w-4!",
+								"cn-dialog-close-button absolute top-3 right-3 box-border inline-flex h-6 w-6 items-center justify-center font-medium whitespace-nowrap hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none [&>svg]:!h-4 [&>svg]:!w-4",
 								closeButton === "hover" && "cn-dialog-close-button-hover"
 							)}
 							aria-label="Close">
@@ -142,10 +143,7 @@ function DialogFooter({ className, ...props }: DialogFooterProps) {
 	return (
 		<div
 			data-slot="dialog-footer"
-			className={cn(
-				"cn-dialog-footer flex justify-end [&_svg.size-5]:size-4 [&_svg:not([class*=size-])]:size-4",
-				className
-			)}
+			className={cn("cn-dialog-footer flex justify-end", className)}
 			{...props}
 		/>
 	)
@@ -166,12 +164,14 @@ function DialogTitle({
 			<span className="self-center">{children}</span>
 			{closeButton === "visible" && (
 				<DialogPrimitive.Close asChild>
-					<button
+					<CompactButton
 						type="button"
 						aria-label="Close Button"
-						className="focus-visible:ring-offset-bg bg-fill2 text-fg-secondary hover:bg-fill1-alpha focus-visible:bg-bg focus-visible:ring-border box-border inline-flex h-6 w-6 items-center justify-center rounded-md p-1 font-medium whitespace-nowrap hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none [&>svg]:h-4! [&>svg]:w-4!">
+						size="md"
+						variant="soft"
+						color="neutral">
 						<IconSlot slot="cross" />
-					</button>
+					</CompactButton>
 				</DialogPrimitive.Close>
 			)}
 		</DialogPrimitive.Title>

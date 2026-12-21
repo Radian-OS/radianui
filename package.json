@@ -25,7 +25,9 @@
 		"generate-styles-json": "turbo run generate-styles-json",
 		"generate-icon": "turbo run generate-icon",
 		"lint": "turbo run lint",
-		"prepare": "husky"
+		"prepare": "husky",
+		"generate-styles": "turbo run generate-styles",
+		"update-icon-slot": "turbo run update-icon-slot"
 	},
 	"pnpm": {
 		"overrides": {
