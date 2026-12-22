@@ -17,8 +17,8 @@
 		"package.json"
 	],
 	"scripts": {
-		"dev": "tsup --watch && tsup",
-		"build": "tsup",
+		"dev": "tsdown --watch && tsdown",
+		"build": "tsdown",
 		"release": "changeset version",
 		"pre:enter": "changeset pre enter alpha",
 		"pre:exit": "changeset pre exit",
@@ -80,7 +80,7 @@
 		"@types/node": "^26.5.1",
 		"@types/prompts": "^2.4.9",
 		"@vitest/coverage-istanbul": "^5.1.2",
-		"tsup": "^8.5.1",
+		"tsdown": "^0.23.11",
 		"tsx": "^4.23.15",
 		"type-fest": "^5.10.0",
 		"typescript": "^7.0.2",

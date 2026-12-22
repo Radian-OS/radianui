@@ -1,10 +1,13 @@
-import { defineConfig } from "tsup"
+import { defineConfig } from "tsdown"
 
 export default defineConfig({
 	clean: true,
+	deps: {
+		neverBundle: ["react", "react/jsx-runtime"],
+	},
 	dts: true,
 	entry: ["src/index.ts", "src/metadata.ts"],
-	external: ["react", "react/jsx-runtime"],
+	fixedExtension: false,
 	format: ["esm"],
 	minify: true,
 	outDir: "dist",

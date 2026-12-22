@@ -28,9 +28,9 @@
 		"README.md"
 	],
 	"scripts": {
-		"build": "pnpm validate:source && pnpm generate && tsup",
+		"build": "pnpm validate:source && pnpm generate && tsdown",
 		"check-types": "pnpm generate && tsc --noEmit",
-		"dev": "pnpm generate && tsup --watch",
+		"dev": "pnpm generate && tsdown --watch",
 		"generate": "tsx scripts/generate.ts",
 		"sync:manifest": "tsx scripts/sync-manifest.ts",
 		"test": "pnpm generate && tsx scripts/test.tsx",
@@ -79,7 +79,7 @@
 		"@types/react-dom": "^19.3.0",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
-		"tsup": "^8.5.1",
+		"tsdown": "^0.23.11",
 		"tsx": "^4.23.15",
 		"typescript": "^7.0.2"
 	}
