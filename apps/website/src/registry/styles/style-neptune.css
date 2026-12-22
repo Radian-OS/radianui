@@ -19,23 +19,6 @@
     @apply shadow-none;
   }
 
-  /* MARK: Badge */
-  .cn-badge-size-xs {
-    @apply h-4 rounded-full p-0.5 text-[11px] font-semibold [&_svg]:size-3;
-  }
-
-  .cn-badge-size-sm {
-    @apply h-5 rounded-full px-2 text-xs font-semibold [&_svg]:size-3.5;
-  }
-
-  .cn-badge-size-md {
-    @apply h-6 rounded-full px-2.5 text-[13px] font-semibold [&_svg]:size-3.5;
-  }
-
-  .cn-badge-size-lg {
-    @apply h-7 rounded-full px-2.5 text-sm font-semibold [&_svg]:size-4;
-  }
-
   /* MARK: Slider */
   .cn-slider-track {
     @apply bg-fill3 h-2 rounded-full;
@@ -227,5 +210,27 @@
 
   .cn-dialog-description {
     @apply text-fg-secondary text-sm/5 leading-snug;
+  }
+}
+
+/* Sublayer beats style-default (layer(base)) while letting caller utilities (pl-1, h-8, rounded-full) win */
+@layer base {
+  .style-neptune {
+    /* MARK: Badge */
+    .cn-badge-size-xs {
+      @apply h-4 rounded-full p-0.5 text-[11px] font-semibold [&_svg]:size-3;
+    }
+
+    .cn-badge-size-sm {
+      @apply h-5 rounded-full px-2 text-xs font-semibold [&_svg]:size-3.5;
+    }
+
+    .cn-badge-size-md {
+      @apply h-6 rounded-full px-2.5 text-[13px] font-semibold [&_svg]:size-3.5;
+    }
+
+    .cn-badge-size-lg {
+      @apply h-7 rounded-full px-2.5 text-sm font-semibold [&_svg]:size-4;
+    }
   }
 }

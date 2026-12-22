@@ -1,32 +1,32 @@
 .style-material {
-	/* MARK: Button */
-	.cn-btn-size-xs,
-	.cn-btn-size-sm,
-	.cn-btn-size-md,
-	.cn-btn-size-lg,
-	.cn-btn-size-xl,
-	.cn-btn-size-2xl,
-	.cn-icon-btn-size-xs,
-	.cn-icon-btn-size-sm,
-	.cn-icon-btn-size-md,
-	.cn-icon-btn-size-lg,
-	.cn-icon-btn-size-xl,
-	.cn-icon-btn-size-2xl {
-		@apply [&:not([class*=rounded-])]:rounded-full;
-	}
+  /* MARK: Button */
+  .cn-btn-size-xs,
+  .cn-btn-size-sm,
+  .cn-btn-size-md,
+  .cn-btn-size-lg,
+  .cn-btn-size-xl,
+  .cn-btn-size-2xl,
+  .cn-icon-btn-size-xs,
+  .cn-icon-btn-size-sm,
+  .cn-icon-btn-size-md,
+  .cn-icon-btn-size-lg,
+  .cn-icon-btn-size-xl,
+  .cn-icon-btn-size-2xl {
+    @apply [&:not([class*=rounded-])]:rounded-full;
+  }
 
-	/* MARK: Card */
-	.cn-card {
-		@apply bg-card border-transparent dark:border-fg-tertiary/20 rounded-lg border shadow-[0_1px_2px_0_rgba(0,0,0,0.14),0_1px_3px_1px_rgba(0,0,0,0.09)] dark:shadow-[0_1px_2px_0_rgba(0,0,0,0.35),0_2px_6px_2px_rgba(0,0,0,0.2)] [[data-slot=card]_&]:shadow-none [[data-slot=card]_&:not([class*=border-])]:border-fg-tertiary/25 [[data-slot=card]_&:not([class*=bg-])]:bg-transparent;
-	}
+  /* MARK: Card */
+  .cn-card {
+    @apply bg-card border-transparent dark:border-fg-tertiary/20 rounded-lg border shadow-[0_1px_2px_0_rgba(0,0,0,0.14),0_1px_3px_1px_rgba(0,0,0,0.09)] dark:shadow-[0_1px_2px_0_rgba(0,0,0,0.35),0_2px_6px_2px_rgba(0,0,0,0.2)] [[data-slot=card]_&]:shadow-none [[data-slot=card]_&:not([class*=border-])]:border-fg-tertiary/25 [[data-slot=card]_&:not([class*=bg-])]:bg-transparent;
+  }
 
-	.cn-card-title {
-		@apply font-medium tracking-normal;
-	}
+  .cn-card-title {
+    @apply font-medium tracking-normal;
+  }
 
-	/* MARK: Field */
-	.cn-field {
-		@apply data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:relative
+  /* MARK: Field */
+  .cn-field {
+    @apply data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:relative
 			data-[orientation=vertical]:[&_[data-slot=input]]:h-12
 			data-[orientation=vertical]:[&_[data-slot=input]]:px-3.5
 			data-[orientation=vertical]:[&_[data-slot=input]]:text-base
@@ -78,545 +78,550 @@
 			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:data-[invalid=true]:[&>[data-slot=field-label]]:text-error-text
 			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:has-[[aria-invalid=true]]:[&>[data-slot=field-label]]:text-error-text
 			data-[orientation=vertical]:has-[[data-slot=input],[data-slot=textarea],[data-slot=select-trigger]]:has-[:disabled]:[&>[data-slot=field-label]]:text-fg-disabled;
-	}
-
-	/* MARK: Slider */
-	.cn-slider-track {
-		@apply bg-primary/30 h-1 rounded-full data-[orientation=vertical]:w-1;
-	}
-
-	.cn-slider-range {
-		@apply bg-primary;
-	}
-
-	.cn-slider-thumb {
-		@apply bg-primary hover:ring-primary/15 focus-visible:ring-primary/20 active:ring-primary/25 relative size-4.5 rounded-full border-0 shadow-sm drop-shadow-none transition-[box-shadow,transform] duration-150 before:pointer-events-none before:absolute before:bottom-full before:left-1/2 before:mb-1 before:size-0 before:-translate-x-1/2 before:scale-90 before:border-x-4 before:border-t-4 before:border-x-transparent before:border-t-fg-secondary before:opacity-0 before:transition-all before:duration-150 before:content-[''] after:pointer-events-none after:absolute after:bottom-full after:left-1/2 after:mb-2 after:-translate-x-1/2 after:scale-90 after:rounded-sm after:bg-fg-secondary after:px-1.5 after:py-1 after:text-xs after:leading-none after:font-medium after:whitespace-nowrap after:text-white after:opacity-0 after:shadow-xs after:transition-all after:duration-150 after:content-[attr(aria-valuenow)] hover:ring-8 hover:before:scale-100 hover:before:opacity-100 hover:after:scale-100 hover:after:opacity-100 focus-visible:ring-8 focus-visible:before:scale-100 focus-visible:before:opacity-100 focus-visible:after:scale-100 focus-visible:after:opacity-100 active:ring-8 active:before:scale-100 active:before:opacity-100 active:after:scale-100 active:after:opacity-100 dark:before:border-t-fill4 dark:after:bg-fill4 dark:after:text-fg;
-	}
-
-	/* MARK: RadioGroup */
-	.cn-radio-item {
-		@apply border-fg-secondary hover:ring-fg-secondary/15 data-[state=checked]:border-primary data-[state=checked]:hover:ring-primary/15 focus-visible:ring-primary/20 size-[20px] border-2 bg-transparent transition-[border-color,box-shadow] duration-150 hover:ring-6 focus-visible:ring-6 focus-visible:ring-offset-0 data-[state=checked]:border-2 data-[state=checked]:border-solid data-[state=checked]:bg-transparent [&_[data-slot=radio-group-indicator]]:size-[10px] [&_[data-slot=radio-group-indicator]]:bg-primary;
-	}
-
-	/* MARK: Switch */
-	.cn-switch-sm,
-	.cn-switch-md,
-	.cn-switch-lg {
-		@apply bg-fill2 border-fg-secondary border-2 transition-[background-color,border-color] duration-200 ease-[cubic-bezier(0.2,0,0,1)] focus-visible:ring-0 focus-visible:ring-offset-0 disabled:opacity-100 disabled:bg-fill2/60 disabled:border-fg-disabled/40;
-	}
-
-	.cn-switch-sm {
-		@apply h-5 w-9;
-	}
-
-	.cn-switch-md {
-		@apply h-6 w-10.5;
-	}
-
-	.cn-switch-lg {
-		@apply h-7.5 w-12.5;
-	}
-
-	.cn-switch-toggleable {
-		@apply data-[state=checked]:bg-primary data-[state=checked]:border-primary disabled:data-[state=checked]:bg-fg-disabled/25 disabled:data-[state=checked]:border-transparent;
-	}
-
-	.cn-switch-thumb-sm,
-	.cn-switch-thumb-md,
-	.cn-switch-thumb-lg {
-		@apply bg-fg-secondary [[data-slot=switch]:not([data-disabled]):hover_&]:bg-fg data-[state=checked]:bg-primary-fg data-[state=checked]:[[data-slot=switch]:not([data-disabled]):hover_&]:bg-primary-fg [[data-disabled]_&]:bg-fg-disabled/50 [[data-disabled][data-state=checked]_&]:bg-bg shadow-none ring-fg/10 data-[state=checked]:ring-primary/15 transition-[width,height,transform,translate,scale,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.2,0,0,1)] [[data-slot=switch]:not([data-disabled]):hover_&]:ring-4 [[data-slot=switch]:focus-visible_&]:ring-6 [[data-slot=switch]:not([data-disabled]):active_&]:scale-115 [[data-slot=switch]:not([data-disabled]):active_&]:ring-6;
-	}
-
-	.cn-switch-thumb-sm {
-		@apply size-2.5 data-[state=checked]:size-3.5 data-[state=unchecked]:translate-x-1 data-[state=checked]:translate-x-4 rtl:data-[state=unchecked]:-translate-x-1 rtl:data-[state=checked]:-translate-x-4;
-	}
-
-	.cn-switch-thumb-md {
-		@apply size-3 data-[state=checked]:size-4 data-[state=unchecked]:translate-x-1 data-[state=checked]:translate-x-5 rtl:data-[state=unchecked]:-translate-x-1 rtl:data-[state=checked]:-translate-x-5;
-	}
-
-	.cn-switch-thumb-lg {
-		@apply size-3.5 data-[state=checked]:size-5.5 data-[state=unchecked]:translate-x-1.5 data-[state=checked]:translate-x-5.5 rtl:data-[state=unchecked]:-translate-x-1.5 rtl:data-[state=checked]:-translate-x-5.5;
-	}
-
-	/* MARK: Input & TextArea */
-	.cn-input-xs,
-	.cn-input-sm,
-	.cn-input-md,
-	.cn-input-lg,
-	.cn-input-xl,
-	.cn-input-2xl {
-		@apply not-disabled:bg-transparent border-fg-tertiary/45 hover:border-fg focus-visible:border-primary focus-visible:hover:border-primary focus-visible:ring-0 focus-visible:shadow-[inset_0_0_0_1px_var(--color-primary)] aria-invalid:border-error aria-invalid:hover:border-error aria-invalid:ring-0 aria-invalid:focus-visible:shadow-[inset_0_0_0_1px_var(--color-error)] rounded-xs shadow-none transition-[border-color,box-shadow] duration-150 disabled:hover:border-fg-tertiary/45;
-	}
-
-	.cn-input-xs {
-		@apply px-2 text-[13px];
-	}
-
-	.cn-input-sm {
-		@apply px-2 text-sm;
-	}
-
-	.cn-input-md {
-		@apply px-2.5 text-sm;
-	}
-
-	.cn-input-lg {
-		@apply px-3 text-sm;
-	}
-
-	.cn-input-xl {
-		@apply px-3 text-base;
-	}
-
-	.cn-input-2xl {
-		@apply px-3.5 text-base;
-	}
-
-	.cn-input-wrapper-xs,
-	.cn-input-wrapper-sm,
-	.cn-input-wrapper-md,
-	.cn-input-wrapper-lg,
-	.cn-input-wrapper-xl,
-	.cn-input-wrapper-2xl {
-		@apply has-[:focus-visible]:ring-0 has-[:focus-visible]:border-primary has-[:focus-visible]:hover:border-primary has-[:focus-visible]:shadow-[inset_0_0_0_1px_var(--color-primary)] has-[[aria-invalid=true]]:border-error has-[[aria-invalid=true]]:hover:border-error has-[[aria-invalid=true]]:ring-0 has-[[aria-invalid=true]:focus-visible]:shadow-[inset_0_0_0_1px_var(--color-error)] [&_[data-slot=input]]:border-0 [&_[data-slot=input]]:shadow-none [&_[data-slot=input]:focus-visible]:shadow-none;
-	}
-
-	.cn-input-wrapper-xs,
-	.cn-input-wrapper-sm,
-	.cn-input-wrapper-md,
-	.cn-input-wrapper-lg {
-		@apply gap-1.5;
-	}
-
-	.cn-input-wrapper-xl,
-	.cn-input-wrapper-2xl {
-		@apply gap-2;
-	}
-
-	.cn-textarea-rounded {
-		@apply not-disabled:bg-transparent border-fg-tertiary/45 hover:border-fg focus:border-primary focus:hover:border-primary focus:ring-0 focus:shadow-[inset_0_0_0_1px_var(--color-primary)] aria-invalid:border-error aria-invalid:hover:border-error aria-invalid:ring-0 aria-invalid:focus:shadow-[inset_0_0_0_1px_var(--color-error)] rounded-xs drop-shadow-none shadow-none transition-[border-color,box-shadow] duration-150 disabled:hover:border-fg-tertiary/45;
-	}
-
-	/* MARK: Select */
-	.cn-select-trigger-xs,
-	.cn-select-trigger-sm,
-	.cn-select-trigger-md,
-	.cn-select-trigger-lg,
-	.cn-select-trigger-xl,
-	.cn-select-trigger-2xl {
-		@apply not-disabled:bg-transparent border-fg-tertiary/45 hover:border-fg focus-visible:border-primary focus-visible:hover:border-primary data-[state=open]:border-primary data-[state=open]:hover:border-primary aria-invalid:border-error aria-invalid:hover:border-error [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:hover:border-error rounded-xs shadow-none focus-visible:ring-0 focus-visible:shadow-[inset_0_0_0_1px_var(--color-primary)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--color-primary)] aria-invalid:ring-0 aria-invalid:focus-visible:shadow-[inset_0_0_0_1px_var(--color-error)] aria-invalid:data-[state=open]:shadow-[inset_0_0_0_1px_var(--color-error)] [[data-invalid=true]_&]:ring-0 [[data-invalid=true]_&]:focus-visible:shadow-[inset_0_0_0_1px_var(--color-error)] [[data-invalid=true]_&]:data-[state=open]:shadow-[inset_0_0_0_1px_var(--color-error)] disabled:hover:border-fg-tertiary/45 disabled:text-fg-disabled transition-[border-color,box-shadow] duration-150 [&_[data-slot=select-icon]]:hidden after:content-[''] after:ms-auto after:shrink-0 after:size-0 after:border-x-4 after:border-t-5 after:border-x-transparent after:border-t-fg-secondary after:transition-transform after:duration-150 data-[state=open]:after:rotate-180 data-[state=open]:after:border-t-primary aria-invalid:after:border-t-error [[data-invalid=true]_&]:after:border-t-error;
-	}
-
-	.cn-select-trigger-xs {
-		@apply rounded-xs h-7 px-2 py-1.5 text-[13px];
-	}
-
-	.cn-select-trigger-sm {
-		@apply rounded-xs h-8 px-2 py-1.5 text-sm;
-	}
-
-	.cn-select-trigger-md {
-		@apply rounded-xs h-9 px-2.5 py-2 text-sm;
-	}
-
-	.cn-select-trigger-lg {
-		@apply rounded-xs h-10 px-3 py-2.5 text-sm;
-	}
-
-	.cn-select-trigger-xl {
-		@apply rounded-xs h-11 px-3 py-2.5 text-base;
-	}
-
-	.cn-select-trigger-2xl {
-		@apply rounded-xs h-12 px-3.5 py-3 text-base;
-	}
-
-	.cn-select-content {
-		@apply bg-elevation-level2 border-transparent dark:border-fg-tertiary/20 rounded-xl shadow-[0_1px_2px_0_rgba(0,0,0,0.18),0_2px_6px_2px_rgba(0,0,0,0.12)] dark:shadow-[0_2px_4px_0_rgba(0,0,0,0.4),0_4px_10px_2px_rgba(0,0,0,0.28)];
-	}
-
-	.cn-select-viewport {
-		@apply flex flex-col gap-0.5 p-1.5;
-	}
-
-	.cn-select-item {
-		@apply min-h-9 rounded-lg py-1.5 transition-colors focus:bg-fg/8 data-[state=checked]:bg-primary/12 data-[state=checked]:text-primary data-[state=checked]:font-medium data-[state=checked]:focus:bg-primary/16 data-[state=checked]:[&_svg]:text-primary;
-	}
-
-	/* MARK: Dialog */
-	.cn-dialog-overlay-backdrop-overlay {
-		@apply bg-black/32;
-	}
-
-	.cn-dialog-content {
-		@apply bg-elevation-level2 border-transparent dark:border-fg-tertiary/20 gap-4 rounded-2xl border p-6 shadow-[0_4px_8px_3px_rgba(0,0,0,0.12),0_1px_3px_0_rgba(0,0,0,0.2)] dark:shadow-[0_6px_12px_4px_rgba(0,0,0,0.4),0_2px_4px_0_rgba(0,0,0,0.3)];
-	}
-
-	.cn-dialog-close-button {
-		@apply focus-visible:ring-offset-bg text-fg-secondary hover:bg-fg/8 focus-visible:ring-primary rounded-full bg-transparent focus-visible:ring-offset-2;
-	}
-
-	.cn-dialog-header {
-		@apply gap-4 text-left;
-	}
-
-	.cn-dialog-footer {
-		@apply gap-2 pt-2;
-	}
-
-	.cn-dialog-title {
-		@apply text-fg text-2xl leading-8 font-normal;
-	}
-
-	.cn-dialog-description {
-		@apply text-fg-secondary text-sm leading-5;
-	}
-
-	/* MARK: Checkbox */
-	.cn-checkbox-sm,
-	.cn-checkbox-md,
-	.cn-checkbox-lg {
-		@apply border-fg-secondary rounded-xs border-2 bg-transparent transition-[background-color,border-color,box-shadow] duration-150 ring-fg-secondary/15 data-[state=checked]:ring-primary/15 data-[state=indeterminate]:ring-primary/15 hover:ring-6 focus-visible:ring-6 focus-visible:ring-offset-0 data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-fg data-[state=indeterminate]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:text-primary-fg disabled:opacity-100 disabled:border-fg-disabled/65 disabled:hover:ring-0 disabled:data-[state=checked]:bg-fg-disabled disabled:data-[state=checked]:border-transparent disabled:data-[state=checked]:text-bg disabled:data-[state=indeterminate]:bg-fg-disabled disabled:data-[state=indeterminate]:border-transparent disabled:data-[state=indeterminate]:text-bg aria-invalid:border-error aria-invalid:ring-error/15 [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:ring-error/15 [&_svg]:stroke-[2.5];
-	}
-
-	.cn-checkbox-sm {
-		@apply size-4.5 [&_svg]:size-3.5;
-	}
-
-	.cn-checkbox-md {
-		@apply size-5 [&_svg]:size-4;
-	}
-
-	.cn-checkbox-lg {
-		@apply size-6 [&_svg]:size-4.5;
-	}
-
-	/* MARK: Badge */
-	.cn-badge-size-xs {
-		@apply h-4 rounded-sm px-1 text-[11px] [&_svg]:size-3;
-	}
-
-	.cn-badge-size-sm {
-		@apply h-5 rounded-lg px-2 text-xs [&_svg]:size-3.5;
-	}
-
-	.cn-badge-size-md {
-		@apply h-6 rounded-lg px-2.5 text-[13px] [&_svg]:size-3.5;
-	}
-
-	.cn-badge-size-lg {
-		@apply h-7 rounded-lg px-3 text-sm [&_svg]:size-4;
-	}
-
-	/* MARK: OTPField */
-	.cn-otp-input-xs,
-	.cn-otp-input-sm,
-	.cn-otp-input-md,
-	.cn-otp-input-lg,
-	.cn-otp-input-xl,
-	.cn-otp-input-2xl {
-		@apply not-disabled:bg-transparent border-fg-tertiary/45 hover:border-fg focus-visible:border-primary focus-visible:hover:border-primary focus-visible:ring-0 focus-visible:shadow-[inset_0_0_0_1px_var(--color-primary)] group-aria-invalid:border-error group-aria-invalid:ring-0 group-aria-invalid:focus-visible:shadow-[inset_0_0_0_1px_var(--color-error)] [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:ring-0 [[data-invalid=true]_&]:focus-visible:shadow-[inset_0_0_0_1px_var(--color-error)] rounded-xs shadow-none transition-[border-color,box-shadow] duration-150;
-	}
-
-	.cn-otp-input-xs {
-		@apply size-7 text-[13px];
-	}
-
-	.cn-otp-input-sm {
-		@apply size-8 text-sm;
-	}
-
-	.cn-otp-input-md {
-		@apply size-9 text-sm;
-	}
-
-	.cn-otp-input-lg {
-		@apply size-10 text-sm;
-	}
-
-	.cn-otp-input-xl {
-		@apply size-11 text-base;
-	}
-
-	.cn-otp-input-2xl {
-		@apply size-12 text-base;
-	}
-
-	/* MARK: Sidebar */
-	.cn-sidebar-menu-button-size-xs,
-	.cn-sidebar-menu-button-size-sm,
-	.cn-sidebar-menu-button-size-md,
-	.cn-sidebar-menu-button-size-lg,
-	.cn-sidebar-menu-button-size-xl,
-	.cn-sidebar-menu-button-size-2xl {
-		@apply rounded-full hover:bg-fg/8 transition-colors;
-	}
-
-	.cn-sidebar-menu-button-size-sm,
-	.cn-sidebar-menu-button-size-md,
-	.cn-sidebar-menu-button-size-lg {
-		@apply px-3;
-	}
-
-	.cn-sidebar-menu-button-neutral,
-	.cn-sidebar-menu-button-soft {
-		@apply rounded-full data-[active=true]:bg-primary/12! data-[active=true]:text-primary! data-[active=true]:[&>svg]:text-primary! data-[active=true]:[&>svg]:stroke-primary data-[active=true]:font-medium;
-	}
-
-	/* MARK: Tabs */
-	.cn-tabs-list-default {
-		@apply bg-fill2/80 rounded-full p-1;
-	}
-
-	.cn-tabs-list-open {
-		@apply border-border/70 data-[orientation=horizontal]:gap-1;
-	}
-
-	.cn-tabs-list-ghost {
-		@apply gap-1;
-	}
-
-	.cn-tabs-trigger-default {
-		@apply rounded-full border-transparent px-3.5 transition-colors hover:bg-fg/6 data-[state=active]:bg-primary/12 data-[state=active]:text-primary data-[state=active]:border-transparent data-[state=active]:drop-shadow-none data-[state=active]:shadow-none;
-	}
-
-	.cn-tabs-trigger-open {
-		@apply relative rounded-t-lg px-3.5 transition-colors hover:bg-fg/6 data-[state=active]:text-primary data-[state=active]:[&>svg]:text-primary data-[orientation=horizontal]:border-b-0 after:content-[''] after:absolute after:bottom-0 after:inset-x-3 after:h-[3px] after:rounded-t-full after:bg-transparent after:transition-colors data-[state=active]:after:bg-primary data-[orientation=vertical]:after:hidden;
-	}
-
-	.cn-tabs-trigger-ghost {
-		@apply rounded-full px-3.5 transition-colors hover:bg-fg/8 data-[state=active]:rounded-full data-[state=active]:bg-primary/12 data-[state=active]:text-primary;
-	}
-
-	/* MARK: Progress */
-	.cn-progress-track {
-		@apply bg-primary/20 h-1 rounded-full;
-	}
-
-	.cn-progress-bar {
-		@apply bg-primary rounded-full;
-	}
-
-	/* MARK: Tooltip */
-	.cn-tooltip-default {
-		@apply bg-fg text-bg rounded-xs px-2 py-1 text-xs leading-4 font-normal shadow-none;
-	}
-
-	.cn-tooltip-light {
-		@apply bg-elevation-level2 text-fg-secondary border-transparent dark:border-fg-tertiary/20 rounded-xl px-3 py-2 shadow-[0_1px_2px_0_rgba(0,0,0,0.18),0_2px_6px_2px_rgba(0,0,0,0.12)] dark:shadow-[0_2px_4px_0_rgba(0,0,0,0.4),0_4px_10px_2px_rgba(0,0,0,0.28)];
-	}
-
-	/* MARK: Popover & HoverCard */
-	.cn-popover-surface,
-	.cn-hover-card-surface {
-		@apply bg-elevation-level2 border-transparent dark:border-fg-tertiary/20 rounded-xl shadow-[0_1px_2px_0_rgba(0,0,0,0.18),0_2px_6px_2px_rgba(0,0,0,0.12)] dark:shadow-[0_2px_4px_0_rgba(0,0,0,0.4),0_4px_10px_2px_rgba(0,0,0,0.28)];
-	}
-
-	/* MARK: Menus (DropdownMenu, ContextMenu, Menubar) */
-	.cn-dropdown-menu-content,
-	.cn-dropdown-menu-sub-content,
-	.cn-context-menu-content,
-	.cn-context-menu-sub-content,
-	.cn-menubar-content,
-	.cn-menubar-sub-content {
-		@apply bg-elevation-level2 border-transparent dark:border-fg-tertiary/20 gap-0.5 rounded-xl border p-1.5 ring-0 drop-shadow-none shadow-[0_1px_2px_0_rgba(0,0,0,0.18),0_2px_6px_2px_rgba(0,0,0,0.12)] dark:shadow-[0_2px_4px_0_rgba(0,0,0,0.4),0_4px_10px_2px_rgba(0,0,0,0.28)];
-	}
-
-	.cn-dropdown-menu-item,
-	.cn-dropdown-menu-sub-trigger,
-	.cn-context-menu-item,
-	.cn-context-menu-sub-trigger,
-	.cn-menubar-item,
-	.cn-menubar-sub-trigger {
-		@apply min-h-9 gap-2.5 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-fg/8 focus:bg-fg/8 data-[state=open]:bg-primary/12 data-[state=open]:text-primary data-open:bg-primary/12 data-open:text-primary;
-	}
-
-	.cn-dropdown-menu-checkbox-item,
-	.cn-dropdown-menu-radio-item,
-	.cn-context-menu-checkbox-item,
-	.cn-context-menu-radio-item,
-	.cn-menubar-checkbox-item,
-	.cn-menubar-radio-item {
-		@apply min-h-9 gap-2.5 rounded-lg py-1.5 transition-colors hover:bg-fg/8 focus:bg-fg/8 data-[state=checked]:bg-primary/12 data-[state=checked]:text-primary data-[state=checked]:font-medium;
-	}
-
-	.cn-menubar {
-		@apply bg-elevation-level1 border-fg-tertiary/25 rounded-full px-1.5;
-	}
-
-	.cn-menubar-trigger {
-		@apply rounded-full px-3 transition-colors hover:bg-fg/8 aria-expanded:bg-primary/12 aria-expanded:text-primary;
-	}
-
-	/* MARK: AlertDialog */
-	.cn-alert-dialog-overlay {
-		@apply bg-black/32;
-	}
-
-	.cn-alert-dialog-surface {
-		@apply bg-elevation-level2 border-transparent dark:border-fg-tertiary/20 gap-4 rounded-2xl border p-6 shadow-[0_4px_8px_3px_rgba(0,0,0,0.12),0_1px_3px_0_rgba(0,0,0,0.2)] dark:shadow-[0_6px_12px_4px_rgba(0,0,0,0.4),0_2px_4px_0_rgba(0,0,0,0.3)];
-	}
-
-	.cn-alert-dialog-head {
-		@apply space-y-4 p-0 text-left;
-	}
-
-	.cn-alert-dialog-foot {
-		@apply gap-2 border-t-0 p-0 pt-2;
-	}
-
-	.cn-alert-dialog-heading {
-		@apply text-fg text-2xl leading-8 font-normal;
-	}
-
-	.cn-alert-dialog-body {
-		@apply text-fg-secondary text-sm leading-5;
-	}
-
-	/* MARK: Drawer */
-	.cn-drawer-overlay {
-		@apply bg-black/32;
-	}
-
-	.cn-drawer-surface {
-		@apply bg-elevation-level2 outline-none shadow-[0_4px_8px_3px_rgba(0,0,0,0.12),0_1px_3px_0_rgba(0,0,0,0.2)] dark:shadow-[0_6px_12px_4px_rgba(0,0,0,0.4),0_2px_4px_0_rgba(0,0,0,0.3)];
-	}
-
-	.cn-drawer-surface-top {
-		@apply rounded-b-[28px];
-	}
-
-	.cn-drawer-surface-bottom {
-		@apply rounded-t-[28px];
-	}
-
-	.cn-drawer-surface-left {
-		@apply rounded-r-2xl;
-	}
-
-	.cn-drawer-surface-right {
-		@apply rounded-l-2xl;
-	}
-
-	.cn-drawer-pill-handle {
-		@apply bg-fg-tertiary/40!;
-	}
-
-	/* MARK: Accordion */
-	.cn-accordion-table {
-		@apply bg-card border-fg-tertiary/25 rounded-xl;
-	}
-
-	.cn-accordion-item-box {
-		@apply bg-card border-transparent dark:border-fg-tertiary/20 rounded-xl shadow-[0_1px_2px_0_rgba(0,0,0,0.14),0_1px_3px_1px_rgba(0,0,0,0.09)] dark:shadow-[0_1px_2px_0_rgba(0,0,0,0.35),0_2px_6px_2px_rgba(0,0,0,0.2)];
-	}
-
-	.cn-accordion-item-table,
-	.cn-accordion-item-open {
-		@apply border-border/70;
-	}
-
-	.cn-accordion-trigger-box {
-		@apply hover:bg-fg/4 px-4 py-3.5 transition-colors;
-	}
-
-	.cn-accordion-trigger-open {
-		@apply hover:bg-fg/4 py-3.5 transition-colors;
-	}
-
-	/* MARK: Table */
-	.cn-table-head-cell {
-		@apply border-border/80 text-fg-secondary border-b bg-transparent px-4 py-3 text-xs font-medium;
-	}
-
-	.cn-table-row-item {
-		@apply border-border/60 [&:has(td):hover]:bg-fg/4 data-[state=selected]:bg-primary/8;
-	}
-
-	.cn-table-body-cell {
-		@apply px-4 py-3.5;
-	}
-
-	/* MARK: Calendar */
-	.cn-calendar-root {
-		@apply bg-elevation-level2 border-transparent dark:border-fg-tertiary/20 rounded-2xl p-4 shadow-[0_1px_2px_0_rgba(0,0,0,0.16),0_2px_6px_2px_rgba(0,0,0,0.1)] dark:shadow-[0_2px_4px_0_rgba(0,0,0,0.4),0_4px_10px_2px_rgba(0,0,0,0.28)];
-	}
-
-	.cn-calendar-caption {
-		@apply text-fg-secondary text-sm font-medium;
-	}
-
-	.cn-calendar-nav-btn {
-		@apply hover:bg-fg/8 size-8 rounded-full border-0 bg-transparent;
-	}
-
-	.cn-calendar-day-btn {
-		@apply hover:bg-fg/8 rounded-full transition-colors group-data-today:border-primary group-data-today:text-primary group-[.range-middle]:group-data-selected:bg-primary/12 group-[.range-middle]:group-data-selected:text-fg;
-	}
-
-	/* MARK: Toggle & ToggleGroup */
-	.cn-toggle-ghost {
-		@apply hover:bg-fg/8 data-[state=on]:bg-primary/12 data-[state=on]:text-primary;
-	}
-
-	.cn-toggle-outline {
-		@apply border-fg-tertiary/45 hover:bg-fg/8 data-[state=on]:bg-primary/12 data-[state=on]:text-primary data-[state=on]:border-primary/40;
-	}
-
-	.cn-toggle-size {
-		@apply rounded-full;
-	}
-
-	.cn-toggle-group-item-horizontal {
-		@apply first:rounded-l-full last:rounded-r-full;
-	}
-
-	.cn-toggle-group-item-vertical {
-		@apply first:rounded-t-2xl last:rounded-b-2xl;
-	}
-
-	/* MARK: Alert */
-	.cn-alert-root {
-		@apply border-fg-tertiary/25 rounded-xl px-4 py-3;
-	}
-
-	/* MARK: Command */
-	.cn-command-root {
-		@apply bg-elevation-level2 border-transparent dark:border-fg-tertiary/20 rounded-xl shadow-[0_1px_2px_0_rgba(0,0,0,0.18),0_2px_6px_2px_rgba(0,0,0,0.12)] dark:shadow-[0_2px_4px_0_rgba(0,0,0,0.4),0_4px_10px_2px_rgba(0,0,0,0.28)] [[data-slot=popover-content]_&]:border-0 [[data-slot=popover-content]_&]:bg-transparent [[data-slot=popover-content]_&]:shadow-none [[data-slot=dialog-content]_&]:border-0 [[data-slot=dialog-content]_&]:bg-transparent [[data-slot=dialog-content]_&]:shadow-none;
-	}
-
-	.cn-command-search-wrapper {
-		@apply border-border/70 px-4;
-	}
-
-	.cn-command-row {
-		@apply data-[selected=true]:bg-fg/8 min-h-10 rounded-lg px-3 py-2;
-	}
-
-	/* MARK: NavigationMenu */
-	.cn-navigation-menu-trigger {
-		@apply hover:bg-fg/8 focus:bg-fg/8 data-[state=open]:bg-primary/12 data-[state=open]:text-primary data-[state=open]:hover:bg-primary/16 data-[state=open]:focus:bg-primary/16 rounded-full;
-	}
-
-	.cn-navigation-menu-viewport {
-		@apply bg-elevation-level2 border-transparent dark:border-fg-tertiary/20 rounded-xl shadow-[0_1px_2px_0_rgba(0,0,0,0.18),0_2px_6px_2px_rgba(0,0,0,0.12)] dark:shadow-[0_2px_4px_0_rgba(0,0,0,0.4),0_4px_10px_2px_rgba(0,0,0,0.28)];
-	}
-
-	.cn-navigation-menu-content-inline {
-		@apply group-data-[viewport=false]/navigation-menu:bg-elevation-level2 group-data-[viewport=false]/navigation-menu:border-transparent dark:group-data-[viewport=false]/navigation-menu:border-fg-tertiary/20 group-data-[viewport=false]/navigation-menu:rounded-xl group-data-[viewport=false]/navigation-menu:shadow-[0_1px_2px_0_rgba(0,0,0,0.18),0_2px_6px_2px_rgba(0,0,0,0.12)];
-	}
-
-	.cn-navigation-menu-link {
-		@apply hover:bg-fg/8 focus:bg-fg/8 data-[active=true]:bg-primary/12 data-[active=true]:text-primary rounded-lg;
-	}
-
-	/* MARK: Stepper */
-	.cn-stepper-indicator {
-		@apply bg-fill3 text-fg-secondary border-0 font-medium;
-	}
-
-	.cn-stepper-separator {
-		@apply bg-border;
-	}
+  }
+
+  /* MARK: Slider */
+  .cn-slider-track {
+    @apply bg-primary/30 h-1 rounded-full data-[orientation=vertical]:w-1;
+  }
+
+  .cn-slider-range {
+    @apply bg-primary;
+  }
+
+  .cn-slider-thumb {
+    @apply bg-primary hover:ring-primary/15 focus-visible:ring-primary/20 active:ring-primary/25 relative size-4.5 rounded-full border-0 shadow-sm drop-shadow-none transition-[box-shadow,transform] duration-150 before:pointer-events-none before:absolute before:bottom-full before:left-1/2 before:mb-1 before:size-0 before:-translate-x-1/2 before:scale-90 before:border-x-4 before:border-t-4 before:border-x-transparent before:border-t-fg-secondary before:opacity-0 before:transition-all before:duration-150 before:content-[''] after:pointer-events-none after:absolute after:bottom-full after:left-1/2 after:mb-2 after:-translate-x-1/2 after:scale-90 after:rounded-sm after:bg-fg-secondary after:px-1.5 after:py-1 after:text-xs after:leading-none after:font-medium after:whitespace-nowrap after:text-white after:opacity-0 after:shadow-xs after:transition-all after:duration-150 after:content-[attr(aria-valuenow)] hover:ring-8 hover:before:scale-100 hover:before:opacity-100 hover:after:scale-100 hover:after:opacity-100 focus-visible:ring-8 focus-visible:before:scale-100 focus-visible:before:opacity-100 focus-visible:after:scale-100 focus-visible:after:opacity-100 active:ring-8 active:before:scale-100 active:before:opacity-100 active:after:scale-100 active:after:opacity-100 dark:before:border-t-fill4 dark:after:bg-fill4 dark:after:text-fg;
+  }
+
+  /* MARK: RadioGroup */
+  .cn-radio-item {
+    @apply border-fg-secondary hover:ring-fg-secondary/15 data-[state=checked]:border-primary data-[state=checked]:hover:ring-primary/15 focus-visible:ring-primary/20 size-[20px] border-2 bg-transparent transition-[border-color,box-shadow] duration-150 hover:ring-6 focus-visible:ring-6 focus-visible:ring-offset-0 data-[state=checked]:border-2 data-[state=checked]:border-solid data-[state=checked]:bg-transparent [&_[data-slot=radio-group-indicator]]:size-[10px] [&_[data-slot=radio-group-indicator]]:bg-primary;
+  }
+
+  /* MARK: Switch */
+  .cn-switch-sm,
+  .cn-switch-md,
+  .cn-switch-lg {
+    @apply bg-fill2 border-fg-secondary border-2 transition-[background-color,border-color] duration-200 ease-[cubic-bezier(0.2,0,0,1)] focus-visible:ring-0 focus-visible:ring-offset-0 disabled:opacity-100 disabled:bg-fill2/60 disabled:border-fg-disabled/40;
+  }
+
+  .cn-switch-sm {
+    @apply h-5 w-9;
+  }
+
+  .cn-switch-md {
+    @apply h-6 w-10.5;
+  }
+
+  .cn-switch-lg {
+    @apply h-7.5 w-12.5;
+  }
+
+  .cn-switch-toggleable {
+    @apply data-[state=checked]:bg-primary data-[state=checked]:border-primary disabled:data-[state=checked]:bg-fg-disabled/25 disabled:data-[state=checked]:border-transparent;
+  }
+
+  .cn-switch-thumb-sm,
+  .cn-switch-thumb-md,
+  .cn-switch-thumb-lg {
+    @apply bg-fg-secondary [[data-slot=switch]:not([data-disabled]):hover_&]:bg-fg data-[state=checked]:bg-primary-fg data-[state=checked]:[[data-slot=switch]:not([data-disabled]):hover_&]:bg-primary-fg [[data-disabled]_&]:bg-fg-disabled/50 [[data-disabled][data-state=checked]_&]:bg-bg shadow-none ring-fg/10 data-[state=checked]:ring-primary/15 transition-[width,height,transform,translate,scale,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.2,0,0,1)] [[data-slot=switch]:not([data-disabled]):hover_&]:ring-4 [[data-slot=switch]:focus-visible_&]:ring-6 [[data-slot=switch]:not([data-disabled]):active_&]:scale-115 [[data-slot=switch]:not([data-disabled]):active_&]:ring-6;
+  }
+
+  .cn-switch-thumb-sm {
+    @apply size-2.5 data-[state=checked]:size-3.5 data-[state=unchecked]:translate-x-1 data-[state=checked]:translate-x-4 rtl:data-[state=unchecked]:-translate-x-1 rtl:data-[state=checked]:-translate-x-4;
+  }
+
+  .cn-switch-thumb-md {
+    @apply size-3 data-[state=checked]:size-4 data-[state=unchecked]:translate-x-1 data-[state=checked]:translate-x-5 rtl:data-[state=unchecked]:-translate-x-1 rtl:data-[state=checked]:-translate-x-5;
+  }
+
+  .cn-switch-thumb-lg {
+    @apply size-3.5 data-[state=checked]:size-5.5 data-[state=unchecked]:translate-x-1.5 data-[state=checked]:translate-x-5.5 rtl:data-[state=unchecked]:-translate-x-1.5 rtl:data-[state=checked]:-translate-x-5.5;
+  }
+
+  /* MARK: Input & TextArea */
+  .cn-input-xs,
+  .cn-input-sm,
+  .cn-input-md,
+  .cn-input-lg,
+  .cn-input-xl,
+  .cn-input-2xl {
+    @apply not-disabled:bg-transparent border-fg-tertiary/45 hover:border-fg focus-visible:border-primary focus-visible:hover:border-primary focus-visible:ring-0 focus-visible:shadow-[inset_0_0_0_1px_var(--color-primary)] aria-invalid:border-error aria-invalid:hover:border-error aria-invalid:ring-0 aria-invalid:focus-visible:shadow-[inset_0_0_0_1px_var(--color-error)] rounded-xs shadow-none transition-[border-color,box-shadow] duration-150 disabled:hover:border-fg-tertiary/45;
+  }
+
+  .cn-input-xs {
+    @apply px-2 text-[13px];
+  }
+
+  .cn-input-sm {
+    @apply px-2 text-sm;
+  }
+
+  .cn-input-md {
+    @apply px-2.5 text-sm;
+  }
+
+  .cn-input-lg {
+    @apply px-3 text-sm;
+  }
+
+  .cn-input-xl {
+    @apply px-3 text-base;
+  }
+
+  .cn-input-2xl {
+    @apply px-3.5 text-base;
+  }
+
+  .cn-input-wrapper-xs,
+  .cn-input-wrapper-sm,
+  .cn-input-wrapper-md,
+  .cn-input-wrapper-lg,
+  .cn-input-wrapper-xl,
+  .cn-input-wrapper-2xl {
+    @apply has-[:focus-visible]:ring-0 has-[:focus-visible]:border-primary has-[:focus-visible]:hover:border-primary has-[:focus-visible]:shadow-[inset_0_0_0_1px_var(--color-primary)] has-[[aria-invalid=true]]:border-error has-[[aria-invalid=true]]:hover:border-error has-[[aria-invalid=true]]:ring-0 has-[[aria-invalid=true]:focus-visible]:shadow-[inset_0_0_0_1px_var(--color-error)] [&_[data-slot=input]]:border-0 [&_[data-slot=input]]:shadow-none [&_[data-slot=input]:focus-visible]:shadow-none;
+  }
+
+  .cn-input-wrapper-xs,
+  .cn-input-wrapper-sm,
+  .cn-input-wrapper-md,
+  .cn-input-wrapper-lg {
+    @apply gap-1.5;
+  }
+
+  .cn-input-wrapper-xl,
+  .cn-input-wrapper-2xl {
+    @apply gap-2;
+  }
+
+  .cn-textarea-rounded {
+    @apply not-disabled:bg-transparent border-fg-tertiary/45 hover:border-fg focus:border-primary focus:hover:border-primary focus:ring-0 focus:shadow-[inset_0_0_0_1px_var(--color-primary)] aria-invalid:border-error aria-invalid:hover:border-error aria-invalid:ring-0 aria-invalid:focus:shadow-[inset_0_0_0_1px_var(--color-error)] rounded-xs drop-shadow-none shadow-none transition-[border-color,box-shadow] duration-150 disabled:hover:border-fg-tertiary/45;
+  }
+
+  /* MARK: Select */
+  .cn-select-trigger-xs,
+  .cn-select-trigger-sm,
+  .cn-select-trigger-md,
+  .cn-select-trigger-lg,
+  .cn-select-trigger-xl,
+  .cn-select-trigger-2xl {
+    @apply not-disabled:bg-transparent border-fg-tertiary/45 hover:border-fg focus-visible:border-primary focus-visible:hover:border-primary data-[state=open]:border-primary data-[state=open]:hover:border-primary aria-invalid:border-error aria-invalid:hover:border-error [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:hover:border-error rounded-xs shadow-none focus-visible:ring-0 focus-visible:shadow-[inset_0_0_0_1px_var(--color-primary)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--color-primary)] aria-invalid:ring-0 aria-invalid:focus-visible:shadow-[inset_0_0_0_1px_var(--color-error)] aria-invalid:data-[state=open]:shadow-[inset_0_0_0_1px_var(--color-error)] [[data-invalid=true]_&]:ring-0 [[data-invalid=true]_&]:focus-visible:shadow-[inset_0_0_0_1px_var(--color-error)] [[data-invalid=true]_&]:data-[state=open]:shadow-[inset_0_0_0_1px_var(--color-error)] disabled:hover:border-fg-tertiary/45 disabled:text-fg-disabled transition-[border-color,box-shadow] duration-150 [&_[data-slot=select-icon]]:hidden after:content-[''] after:ms-auto after:shrink-0 after:size-0 after:border-x-4 after:border-t-5 after:border-x-transparent after:border-t-fg-secondary after:transition-transform after:duration-150 data-[state=open]:after:rotate-180 data-[state=open]:after:border-t-primary aria-invalid:after:border-t-error [[data-invalid=true]_&]:after:border-t-error;
+  }
+
+  .cn-select-trigger-xs {
+    @apply rounded-xs h-7 px-2 py-1.5 text-[13px];
+  }
+
+  .cn-select-trigger-sm {
+    @apply rounded-xs h-8 px-2 py-1.5 text-sm;
+  }
+
+  .cn-select-trigger-md {
+    @apply rounded-xs h-9 px-2.5 py-2 text-sm;
+  }
+
+  .cn-select-trigger-lg {
+    @apply rounded-xs h-10 px-3 py-2.5 text-sm;
+  }
+
+  .cn-select-trigger-xl {
+    @apply rounded-xs h-11 px-3 py-2.5 text-base;
+  }
+
+  .cn-select-trigger-2xl {
+    @apply rounded-xs h-12 px-3.5 py-3 text-base;
+  }
+
+  .cn-select-content {
+    @apply bg-elevation-level2 border-transparent dark:border-fg-tertiary/20 rounded-xl shadow-[0_1px_2px_0_rgba(0,0,0,0.18),0_2px_6px_2px_rgba(0,0,0,0.12)] dark:shadow-[0_2px_4px_0_rgba(0,0,0,0.4),0_4px_10px_2px_rgba(0,0,0,0.28)];
+  }
+
+  .cn-select-viewport {
+    @apply flex flex-col gap-0.5 p-1.5;
+  }
+
+  .cn-select-item {
+    @apply min-h-9 rounded-lg py-1.5 transition-colors focus:bg-fg/8 data-[state=checked]:bg-primary/12 data-[state=checked]:text-primary data-[state=checked]:font-medium data-[state=checked]:focus:bg-primary/16 data-[state=checked]:[&_svg]:text-primary;
+  }
+
+  /* MARK: Dialog */
+  .cn-dialog-overlay-backdrop-overlay {
+    @apply bg-black/32;
+  }
+
+  .cn-dialog-content {
+    @apply bg-elevation-level2 border-transparent dark:border-fg-tertiary/20 gap-4 rounded-2xl border p-6 shadow-[0_4px_8px_3px_rgba(0,0,0,0.12),0_1px_3px_0_rgba(0,0,0,0.2)] dark:shadow-[0_6px_12px_4px_rgba(0,0,0,0.4),0_2px_4px_0_rgba(0,0,0,0.3)];
+  }
+
+  .cn-dialog-close-button {
+    @apply focus-visible:ring-offset-bg text-fg-secondary hover:bg-fg/8 focus-visible:ring-primary rounded-full bg-transparent focus-visible:ring-offset-2;
+  }
+
+  .cn-dialog-header {
+    @apply gap-4 text-left;
+  }
+
+  .cn-dialog-footer {
+    @apply gap-2 pt-2;
+  }
+
+  .cn-dialog-title {
+    @apply text-fg text-2xl leading-8 font-normal;
+  }
+
+  .cn-dialog-description {
+    @apply text-fg-secondary text-sm leading-5;
+  }
+
+  /* MARK: Checkbox */
+  .cn-checkbox-sm,
+  .cn-checkbox-md,
+  .cn-checkbox-lg {
+    @apply border-fg-secondary rounded-xs border-2 bg-transparent transition-[background-color,border-color,box-shadow] duration-150 ring-fg-secondary/15 data-[state=checked]:ring-primary/15 data-[state=indeterminate]:ring-primary/15 hover:ring-6 focus-visible:ring-6 focus-visible:ring-offset-0 data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-fg data-[state=indeterminate]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:text-primary-fg disabled:opacity-100 disabled:border-fg-disabled/65 disabled:hover:ring-0 disabled:data-[state=checked]:bg-fg-disabled disabled:data-[state=checked]:border-transparent disabled:data-[state=checked]:text-bg disabled:data-[state=indeterminate]:bg-fg-disabled disabled:data-[state=indeterminate]:border-transparent disabled:data-[state=indeterminate]:text-bg aria-invalid:border-error aria-invalid:ring-error/15 [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:ring-error/15 [&_svg]:stroke-[2.5];
+  }
+
+  .cn-checkbox-sm {
+    @apply size-4.5 [&_svg]:size-3.5;
+  }
+
+  .cn-checkbox-md {
+    @apply size-5 [&_svg]:size-4;
+  }
+
+  .cn-checkbox-lg {
+    @apply size-6 [&_svg]:size-4.5;
+  }
+
+  /* MARK: OTPField */
+  .cn-otp-input-xs,
+  .cn-otp-input-sm,
+  .cn-otp-input-md,
+  .cn-otp-input-lg,
+  .cn-otp-input-xl,
+  .cn-otp-input-2xl {
+    @apply not-disabled:bg-transparent border-fg-tertiary/45 hover:border-fg focus-visible:border-primary focus-visible:hover:border-primary focus-visible:ring-0 focus-visible:shadow-[inset_0_0_0_1px_var(--color-primary)] group-aria-invalid:border-error group-aria-invalid:ring-0 group-aria-invalid:focus-visible:shadow-[inset_0_0_0_1px_var(--color-error)] [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:ring-0 [[data-invalid=true]_&]:focus-visible:shadow-[inset_0_0_0_1px_var(--color-error)] rounded-xs shadow-none transition-[border-color,box-shadow] duration-150;
+  }
+
+  .cn-otp-input-xs {
+    @apply size-7 text-[13px];
+  }
+
+  .cn-otp-input-sm {
+    @apply size-8 text-sm;
+  }
+
+  .cn-otp-input-md {
+    @apply size-9 text-sm;
+  }
+
+  .cn-otp-input-lg {
+    @apply size-10 text-sm;
+  }
+
+  .cn-otp-input-xl {
+    @apply size-11 text-base;
+  }
+
+  .cn-otp-input-2xl {
+    @apply size-12 text-base;
+  }
+
+  /* MARK: Sidebar */
+  .cn-sidebar-menu-button-size-xs,
+  .cn-sidebar-menu-button-size-sm,
+  .cn-sidebar-menu-button-size-md,
+  .cn-sidebar-menu-button-size-lg,
+  .cn-sidebar-menu-button-size-xl,
+  .cn-sidebar-menu-button-size-2xl {
+    @apply rounded-full hover:bg-fg/8 transition-colors;
+  }
+
+  .cn-sidebar-menu-button-size-sm,
+  .cn-sidebar-menu-button-size-md,
+  .cn-sidebar-menu-button-size-lg {
+    @apply px-3;
+  }
+
+  .cn-sidebar-menu-button-neutral,
+  .cn-sidebar-menu-button-soft {
+    @apply rounded-full data-[active=true]:bg-primary/12! data-[active=true]:text-primary! data-[active=true]:[&>svg]:text-primary! data-[active=true]:[&>svg]:stroke-primary data-[active=true]:font-medium;
+  }
+
+  /* MARK: Tabs */
+  .cn-tabs-list-default {
+    @apply bg-fill2/80 rounded-full p-1;
+  }
+
+  .cn-tabs-list-open {
+    @apply border-border/70 data-[orientation=horizontal]:gap-1;
+  }
+
+  .cn-tabs-list-ghost {
+    @apply gap-1;
+  }
+
+  .cn-tabs-trigger-default {
+    @apply rounded-full border-transparent px-3.5 transition-colors hover:bg-fg/6 data-[state=active]:bg-primary/12 data-[state=active]:text-primary data-[state=active]:border-transparent data-[state=active]:drop-shadow-none data-[state=active]:shadow-none;
+  }
+
+  .cn-tabs-trigger-open {
+    @apply relative rounded-t-lg px-3.5 transition-colors hover:bg-fg/6 data-[state=active]:text-primary data-[state=active]:[&>svg]:text-primary data-[orientation=horizontal]:border-b-0 after:content-[''] after:absolute after:bottom-0 after:inset-x-3 after:h-[3px] after:rounded-t-full after:bg-transparent after:transition-colors data-[state=active]:after:bg-primary data-[orientation=vertical]:after:hidden;
+  }
+
+  .cn-tabs-trigger-ghost {
+    @apply rounded-full px-3.5 transition-colors hover:bg-fg/8 data-[state=active]:rounded-full data-[state=active]:bg-primary/12 data-[state=active]:text-primary;
+  }
+
+  /* MARK: Progress */
+  .cn-progress-track {
+    @apply bg-primary/20 h-1 rounded-full;
+  }
+
+  .cn-progress-bar {
+    @apply bg-primary rounded-full;
+  }
+
+  /* MARK: Tooltip */
+  .cn-tooltip-default {
+    @apply bg-fg text-bg rounded-xs px-2 py-1 text-xs leading-4 font-normal shadow-none;
+  }
+
+  .cn-tooltip-light {
+    @apply bg-elevation-level2 text-fg-secondary border-transparent dark:border-fg-tertiary/20 rounded-xl px-3 py-2 shadow-[0_1px_2px_0_rgba(0,0,0,0.18),0_2px_6px_2px_rgba(0,0,0,0.12)] dark:shadow-[0_2px_4px_0_rgba(0,0,0,0.4),0_4px_10px_2px_rgba(0,0,0,0.28)];
+  }
+
+  /* MARK: Popover & HoverCard */
+  .cn-popover-surface,
+  .cn-hover-card-surface {
+    @apply bg-elevation-level2 border-transparent dark:border-fg-tertiary/20 rounded-xl shadow-[0_1px_2px_0_rgba(0,0,0,0.18),0_2px_6px_2px_rgba(0,0,0,0.12)] dark:shadow-[0_2px_4px_0_rgba(0,0,0,0.4),0_4px_10px_2px_rgba(0,0,0,0.28)];
+  }
+
+  /* MARK: Menus (DropdownMenu, ContextMenu, Menubar) */
+  .cn-dropdown-menu-content,
+  .cn-dropdown-menu-sub-content,
+  .cn-context-menu-content,
+  .cn-context-menu-sub-content,
+  .cn-menubar-content,
+  .cn-menubar-sub-content {
+    @apply bg-elevation-level2 border-transparent dark:border-fg-tertiary/20 gap-0.5 rounded-xl border p-1.5 ring-0 drop-shadow-none shadow-[0_1px_2px_0_rgba(0,0,0,0.18),0_2px_6px_2px_rgba(0,0,0,0.12)] dark:shadow-[0_2px_4px_0_rgba(0,0,0,0.4),0_4px_10px_2px_rgba(0,0,0,0.28)];
+  }
+
+  .cn-dropdown-menu-item,
+  .cn-dropdown-menu-sub-trigger,
+  .cn-context-menu-item,
+  .cn-context-menu-sub-trigger,
+  .cn-menubar-item,
+  .cn-menubar-sub-trigger {
+    @apply min-h-9 gap-2.5 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-fg/8 focus:bg-fg/8 data-[state=open]:bg-primary/12 data-[state=open]:text-primary data-open:bg-primary/12 data-open:text-primary;
+  }
+
+  .cn-dropdown-menu-checkbox-item,
+  .cn-dropdown-menu-radio-item,
+  .cn-context-menu-checkbox-item,
+  .cn-context-menu-radio-item,
+  .cn-menubar-checkbox-item,
+  .cn-menubar-radio-item {
+    @apply min-h-9 gap-2.5 rounded-lg py-1.5 transition-colors hover:bg-fg/8 focus:bg-fg/8 data-[state=checked]:bg-primary/12 data-[state=checked]:text-primary data-[state=checked]:font-medium;
+  }
+
+  .cn-menubar {
+    @apply bg-elevation-level1 border-fg-tertiary/25 rounded-full px-1.5;
+  }
+
+  .cn-menubar-trigger {
+    @apply rounded-full px-3 transition-colors hover:bg-fg/8 aria-expanded:bg-primary/12 aria-expanded:text-primary;
+  }
+
+  /* MARK: AlertDialog */
+  .cn-alert-dialog-overlay {
+    @apply bg-black/32;
+  }
+
+  .cn-alert-dialog-surface {
+    @apply bg-elevation-level2 border-transparent dark:border-fg-tertiary/20 gap-4 rounded-2xl border p-6 shadow-[0_4px_8px_3px_rgba(0,0,0,0.12),0_1px_3px_0_rgba(0,0,0,0.2)] dark:shadow-[0_6px_12px_4px_rgba(0,0,0,0.4),0_2px_4px_0_rgba(0,0,0,0.3)];
+  }
+
+  .cn-alert-dialog-head {
+    @apply space-y-4 p-0 text-left;
+  }
+
+  .cn-alert-dialog-foot {
+    @apply gap-2 border-t-0 p-0 pt-2;
+  }
+
+  .cn-alert-dialog-heading {
+    @apply text-fg text-2xl leading-8 font-normal;
+  }
+
+  .cn-alert-dialog-body {
+    @apply text-fg-secondary text-sm leading-5;
+  }
+
+  /* MARK: Drawer */
+  .cn-drawer-overlay {
+    @apply bg-black/32;
+  }
+
+  .cn-drawer-surface {
+    @apply bg-elevation-level2 outline-none shadow-[0_4px_8px_3px_rgba(0,0,0,0.12),0_1px_3px_0_rgba(0,0,0,0.2)] dark:shadow-[0_6px_12px_4px_rgba(0,0,0,0.4),0_2px_4px_0_rgba(0,0,0,0.3)];
+  }
+
+  .cn-drawer-surface-top {
+    @apply rounded-b-[28px];
+  }
+
+  .cn-drawer-surface-bottom {
+    @apply rounded-t-[28px];
+  }
+
+  .cn-drawer-surface-left {
+    @apply rounded-r-2xl;
+  }
+
+  .cn-drawer-surface-right {
+    @apply rounded-l-2xl;
+  }
+
+  .cn-drawer-pill-handle {
+    @apply bg-fg-tertiary/40!;
+  }
+
+  /* MARK: Accordion */
+  .cn-accordion-table {
+    @apply bg-card border-fg-tertiary/25 rounded-xl;
+  }
+
+  .cn-accordion-item-box {
+    @apply bg-card border-transparent dark:border-fg-tertiary/20 rounded-xl shadow-[0_1px_2px_0_rgba(0,0,0,0.14),0_1px_3px_1px_rgba(0,0,0,0.09)] dark:shadow-[0_1px_2px_0_rgba(0,0,0,0.35),0_2px_6px_2px_rgba(0,0,0,0.2)];
+  }
+
+  .cn-accordion-item-table,
+  .cn-accordion-item-open {
+    @apply border-border/70;
+  }
+
+  .cn-accordion-trigger-box {
+    @apply hover:bg-fg/4 px-4 py-3.5 transition-colors;
+  }
+
+  .cn-accordion-trigger-open {
+    @apply hover:bg-fg/4 py-3.5 transition-colors;
+  }
+
+  /* MARK: Table */
+  .cn-table-head-cell {
+    @apply border-border/80 text-fg-secondary border-b bg-transparent px-4 py-3 text-xs font-medium;
+  }
+
+  .cn-table-row-item {
+    @apply border-border/60 [&:has(td):hover]:bg-fg/4 data-[state=selected]:bg-primary/8;
+  }
+
+  .cn-table-body-cell {
+    @apply px-4 py-3.5;
+  }
+
+  /* MARK: Calendar */
+  .cn-calendar-root {
+    @apply bg-elevation-level2 border-transparent dark:border-fg-tertiary/20 rounded-2xl p-4 shadow-[0_1px_2px_0_rgba(0,0,0,0.16),0_2px_6px_2px_rgba(0,0,0,0.1)] dark:shadow-[0_2px_4px_0_rgba(0,0,0,0.4),0_4px_10px_2px_rgba(0,0,0,0.28)];
+  }
+
+  .cn-calendar-caption {
+    @apply text-fg-secondary text-sm font-medium;
+  }
+
+  .cn-calendar-nav-btn {
+    @apply hover:bg-fg/8 size-8 rounded-full border-0 bg-transparent;
+  }
+
+  .cn-calendar-day-btn {
+    @apply hover:bg-fg/8 rounded-full transition-colors group-data-today:border-primary group-data-today:text-primary group-[.range-middle]:group-data-selected:bg-primary/12 group-[.range-middle]:group-data-selected:text-fg;
+  }
+
+  /* MARK: Toggle & ToggleGroup */
+  .cn-toggle-ghost {
+    @apply hover:bg-fg/8 data-[state=on]:bg-primary/12 data-[state=on]:text-primary;
+  }
+
+  .cn-toggle-outline {
+    @apply border-fg-tertiary/45 hover:bg-fg/8 data-[state=on]:bg-primary/12 data-[state=on]:text-primary data-[state=on]:border-primary/40;
+  }
+
+  .cn-toggle-size {
+    @apply rounded-full;
+  }
+
+  .cn-toggle-group-item-horizontal {
+    @apply first:rounded-l-full last:rounded-r-full;
+  }
+
+  .cn-toggle-group-item-vertical {
+    @apply first:rounded-t-2xl last:rounded-b-2xl;
+  }
+
+  /* MARK: Alert */
+  .cn-alert-root {
+    @apply border-fg-tertiary/25 rounded-xl px-4 py-3;
+  }
+
+  /* MARK: Command */
+  .cn-command-root {
+    @apply bg-elevation-level2 border-transparent dark:border-fg-tertiary/20 rounded-xl shadow-[0_1px_2px_0_rgba(0,0,0,0.18),0_2px_6px_2px_rgba(0,0,0,0.12)] dark:shadow-[0_2px_4px_0_rgba(0,0,0,0.4),0_4px_10px_2px_rgba(0,0,0,0.28)] [[data-slot=popover-content]_&]:border-0 [[data-slot=popover-content]_&]:bg-transparent [[data-slot=popover-content]_&]:shadow-none [[data-slot=dialog-content]_&]:border-0 [[data-slot=dialog-content]_&]:bg-transparent [[data-slot=dialog-content]_&]:shadow-none;
+  }
+
+  .cn-command-search-wrapper {
+    @apply border-border/70 px-4;
+  }
+
+  .cn-command-row {
+    @apply data-[selected=true]:bg-fg/8 min-h-10 rounded-lg px-3 py-2;
+  }
+
+  /* MARK: NavigationMenu */
+  .cn-navigation-menu-trigger {
+    @apply hover:bg-fg/8 focus:bg-fg/8 data-[state=open]:bg-primary/12 data-[state=open]:text-primary data-[state=open]:hover:bg-primary/16 data-[state=open]:focus:bg-primary/16 rounded-full;
+  }
+
+  .cn-navigation-menu-viewport {
+    @apply bg-elevation-level2 border-transparent dark:border-fg-tertiary/20 rounded-xl shadow-[0_1px_2px_0_rgba(0,0,0,0.18),0_2px_6px_2px_rgba(0,0,0,0.12)] dark:shadow-[0_2px_4px_0_rgba(0,0,0,0.4),0_4px_10px_2px_rgba(0,0,0,0.28)];
+  }
+
+  .cn-navigation-menu-content-inline {
+    @apply group-data-[viewport=false]/navigation-menu:bg-elevation-level2 group-data-[viewport=false]/navigation-menu:border-transparent dark:group-data-[viewport=false]/navigation-menu:border-fg-tertiary/20 group-data-[viewport=false]/navigation-menu:rounded-xl group-data-[viewport=false]/navigation-menu:shadow-[0_1px_2px_0_rgba(0,0,0,0.18),0_2px_6px_2px_rgba(0,0,0,0.12)];
+  }
+
+  .cn-navigation-menu-link {
+    @apply hover:bg-fg/8 focus:bg-fg/8 data-[active=true]:bg-primary/12 data-[active=true]:text-primary rounded-lg;
+  }
+
+  /* MARK: Stepper */
+  .cn-stepper-indicator {
+    @apply bg-fill3 text-fg-secondary border-0 font-medium;
+  }
+
+  .cn-stepper-separator {
+    @apply bg-border;
+  }
+}
+
+/* Sublayer beats style-default (layer(base)) while letting caller utilities (pl-1, h-8, rounded-full) win */
+@layer base {
+  .style-material {
+    /* MARK: Badge */
+    .cn-badge-size-xs {
+      @apply h-4 rounded-sm px-1 text-[11px] [&_svg]:size-3;
+    }
+
+    .cn-badge-size-sm {
+      @apply h-5 rounded-lg px-2 text-xs [&_svg]:size-3.5;
+    }
+
+    .cn-badge-size-md {
+      @apply h-6 rounded-lg px-2 text-[13px] [&_svg]:size-3.5;
+    }
+
+    .cn-badge-size-lg {
+      @apply h-7 rounded-lg px-2 text-sm [&_svg]:size-4;
+    }
+  }
 }
