@@ -1,0 +1,193 @@
+---
+title: Field
+description: Composable form field primitives for grouping labels, controls, helper text, separators, and validation errors with vertical, horizontal, and responsive layouts.
+links:
+  github:
+    href: https://github.com/Radian-os/radianui/blob/main/apps/website/src/registry/ui/field.tsx
+---
+
+<ComponentPreview path="field/field-preview" />
+
+---
+
+## Installation
+
+<InstallationTabs>
+	<InstallTabsList>
+		<InstallTabsTrigger value="cli">CLI</InstallTabsTrigger>
+		<InstallTabsTrigger value="manual">Manual</InstallTabsTrigger>
+	</InstallTabsList>
+	<InstallTabsContent value="cli">
+		```bash npx radianui@latest add field ```
+	</InstallTabsContent>
+	<InstallTabsContent value="manual" className="p-0">
+		<Steps>
+			<Step>Install the required registry components:</Step>
+			```bash npx radianui@latest add label divider ```
+			<Step>Copy and paste the following code into your project.</Step>
+			<ComponentSource
+				src="styles/default/ui/field.tsx"
+				title="components/ui/field.tsx"
+				collapsible
+			/>
+			<Step>Update the import paths as per your project structure.</Step>
+		</Steps>
+	</InstallTabsContent>
+</InstallationTabs>
+
+---
+
+## Usage
+
+### Imports
+
+```tsx showLineNumbers title=" "
+import {
+	Field,
+	FieldContent,
+	FieldDescription,
+	FieldError,
+	FieldGroup,
+	FieldLabel,
+	FieldLegend,
+	FieldSeparator,
+	FieldSet,
+	FieldTitle,
+} from "@/components/ui/field"
+```
+
+### Code
+
+```tsx showLineNumbers title=" "
+<Field>
+	<FieldLabel htmlFor="email">Email</FieldLabel>
+	<Input id="email" type="email" placeholder="you@example.com" />
+	<FieldDescription>We will never share your email.</FieldDescription>
+</Field>
+```
+
+---
+
+## Examples
+
+### Input
+
+<ComponentPreview path="field/field-input" />
+
+### Textarea
+
+<ComponentPreview path="field/field-textarea" />
+
+### Horizontal Layout
+
+<ComponentPreview path="field/field-horizontal" />
+
+---
+
+<ComponentDocContent
+	name={"Field"}
+	description={
+		"Field provides a composable set of form layout primitives—FieldSet, FieldLegend, FieldGroup, Field, FieldContent, FieldLabel, FieldTitle, FieldDescription, FieldSeparator, and FieldError—so you can build accessible, consistent forms with any form library or uncontrolled inputs."
+	}
+	features={[
+		"Supports vertical, horizontal, and container-query responsive orientations via the orientation prop.",
+		"Works seamlessly with any form state manager (React Hook Form, TanStack Form, native HTML forms) without coupling to a specific library.",
+		"Deduplicates and renders single or multi-message validation errors with role='alert' inside FieldError.",
+		"Uses Radian OS semantic design tokens (text-fg, text-fg-secondary, text-error-text, bg-primary-accent, border-primary-border) for automatic light and dark theme support.",
+		"Includes FieldSeparator built on Radian Divider for dividing form sections with optional inline labels.",
+	]}
+	related={[
+		{
+			title: "Label",
+			description:
+				"The underlying accessible label primitive wrapped by FieldLabel.",
+			href: "/docs/components/label",
+		},
+		{
+			title: "Input",
+			description:
+				"Standard text input paired inside Field with FieldLabel, FieldDescription, and FieldError.",
+			href: "/docs/components/input",
+		},
+		{
+			title: "Form",
+			description:
+				"React Hook Form integration when you want automatic controller wiring.",
+			href: "/docs/components/form",
+		},
+	]}
+	faqs={[
+		{
+			question: "When should I use Field instead of Form?",
+			answer:
+				"Use Field whenever you want clean, accessible form layouts without being tied to React Hook Form—such as with server actions, TanStack Form, Zod directly, or standalone settings rows.",
+		},
+		{
+			question: "How does responsive orientation work?",
+			answer:
+				"Wrap your Field components in a FieldGroup (which defines @container/field-group) and set orientation='responsive' on Field. It stacks vertically on narrow containers and switches to a horizontal row at the @md container breakpoint.",
+		},
+		{
+			question: "How does FieldError handle multiple validation messages?",
+			answer:
+				"Pass an array of objects with a message property to the errors prop. FieldError deduplicates repeated messages, renders a single message inline, or renders a bulleted list when multiple unique errors exist.",
+		},
+	]}
+/>
+
+## API Reference
+
+### Field
+
+<PropsTable
+	data={[
+		{
+			name: "orientation",
+			values: ["vertical", "horizontal", "responsive"],
+			defaultValue: "vertical",
+			required: false,
+			description:
+				"Controls the layout direction of the field label and control",
+		},
+		{
+			name: "className",
+			values: ["string"],
+			required: false,
+			description: "Additional CSS classes for custom styling",
+		},
+	]}
+/>
+
+### FieldLegend
+
+<PropsTable
+	data={[
+		{
+			name: "variant",
+			values: ["legend", "label"],
+			defaultValue: "legend",
+			required: false,
+			description: "Typography scale for the fieldset legend",
+		},
+	]}
+/>
+
+### FieldError
+
+<PropsTable
+	data={[
+		{
+			name: "errors",
+			values: ["Array<{ message?: string } | undefined>"],
+			required: false,
+			description:
+				"Validation error objects whose unique messages are rendered",
+		},
+		{
+			name: "children",
+			values: ["ReactNode"],
+			required: false,
+			description: "Custom error content (takes precedence over errors prop)",
+		},
+	]}
+/>
