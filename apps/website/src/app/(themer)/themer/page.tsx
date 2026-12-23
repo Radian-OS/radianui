@@ -10,15 +10,65 @@ import {
 } from "./_components/themer-mobile-settings"
 import { DeviceSize, ThemerTopbar } from "./_components/themer-topbar"
 import { cn } from "@/lib/utils"
-import { Suspense, useCallback, useEffect, useRef, useState } from "react"
-import { isShuffleAllShortcut, useThemerPreset } from "@/lib/themer-preset"
+import {
+	Suspense,
+	useCallback,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react"
+import { useTheme } from "next-themes"
+import {
+	getThemerStyleClasses,
+	isShuffleAllShortcut,
+	useThemerPreset,
+} from "@/lib/themer-preset"
 import { useThemerStore } from "@/lib/themer-store"
+import { buildRegistryConfig } from "@/registry/config"
+import { FONTS } from "@/registry/fonts"
 
 const THEMER_PREVIEW_STORAGE_KEY = "radian-themer-preview"
 const DEFAULT_PREVIEW = "preview-02"
+const SANDBOX_PREFIX = "sandbox:"
+const BLOCKS_APP_URL = (
+	process.env.NEXT_PUBLIC_BLOCKS_URL || "http://localhost:3005"
+).replace(/\/$/, "")
+
+type RegistryThemeCssVars = NonNullable<
+	ReturnType<typeof buildRegistryConfig>["cssVars"]
+>
+
+const buildCssRule = (selector: string, cssVars?: Record<string, string>) => {
+	const declarations = Object.entries(cssVars ?? {})
+		.filter(([, value]) => Boolean(value))
+		.map(([key, value]) => `  ${key}: ${value};`)
+		.join("\n")
+
+	if (!declarations) {
+		return `${selector} {}\n`
+	}
+
+	return `${selector} {\n${declarations}\n}\n`
+}
+
+const buildStyleCssText = (cssVars: RegistryThemeCssVars | undefined) => {
+	if (!cssVars) return ""
+	const lightVars = buildCssRule(":root, :root[data-color], html[data-color]", {
+		...cssVars.light,
+		...cssVars.theme,
+	})
+	const darkVars = buildCssRule(
+		".dark, .dark[data-color], html.dark[data-color]",
+		cssVars.dark
+	)
+
+	return [lightVars, darkVars].join("\n")
+}
 
 function ThemerPage() {
 	const [params] = useThemerPreset()
+	const { resolvedTheme } = useTheme()
 	const [selectedComponent, setSelectedComponent] = useState<string | null>(
 		null
 	)
@@ -65,7 +115,36 @@ function ThemerPage() {
 		} catch {}
 	}, [])
 
-	const iframeSrc = selectedComponent ? `/preview/${selectedComponent}` : null
+	const iframeSrc = selectedComponent
+		? selectedComponent.startsWith(SANDBOX_PREFIX)
+			? `${BLOCKS_APP_URL}/sandbox/${selectedComponent.slice(SANDBOX_PREFIX.length)}`
+			: `/preview/${selectedComponent}`
+		: null
+
+	const themerPayload = useMemo(() => {
+		const config = buildRegistryConfig(params)
+		const headingFont = FONTS.find((f) => f.value === params.headingFont)
+		const bodyFont = FONTS.find((f) => f.value === params.bodyFont)
+
+		return {
+			cssText: buildStyleCssText(config?.cssVars),
+			styleClasses: getThemerStyleClasses(params),
+			resolvedTheme,
+			headingFont: headingFont
+				? {
+						family: headingFont.font.family,
+						googleFontsUrl: headingFont.font.googleFontsUrl,
+					}
+				: undefined,
+			bodyFont: bodyFont
+				? {
+						family: bodyFont.font.family,
+						googleFontsUrl: bodyFont.font.googleFontsUrl,
+					}
+				: undefined,
+			iconLibrary: params.iconLibrary,
+		}
+	}, [params, resolvedTheme])
 
 	const postToIframe = useCallback((message: Record<string, unknown>) => {
 		iframeRef.current?.contentWindow?.postMessage(message, "*")
@@ -75,8 +154,9 @@ function ThemerPage() {
 		postToIframe({
 			type: "all-params-sync",
 			params,
+			themerPayload,
 		})
-	}, [params, postToIframe])
+	}, [params, themerPayload, postToIframe])
 
 	useEffect(() => {
 		const handleMessage = (event: MessageEvent) => {
