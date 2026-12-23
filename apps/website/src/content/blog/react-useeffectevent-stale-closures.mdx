@@ -1,0 +1,43 @@
+---
+title: "React useEffectEvent for Stale Closures"
+description: "Fix an interval that reads stale React state while keeping real effect dependencies. See when to use useEffectEvent and when to keep useEffect."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "React"
+image: "/og/static-og.png"
+lead: "An interval that always reports the initial setting has a stale closure. An interval that restarts on every render has a different problem. Decide which values control the timer and which values the timer should read when it fires."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Separate the timer from what it reports
+
+In this hook, `delayMs` controls how often the interval should fire. The `report` function should run with the most recent committed callback, without resetting the timer when a parent renders. React's useEffectEvent is designed for this split. [React useEffectEvent reference](https://react.dev/reference/react/useEffectEvent)
+
+```tsx
+import { useEffect, useEffectEvent } from "react"
+
+export function useHeartbeat(delayMs: number, report: () => void) {
+	const onHeartbeat = useEffectEvent(report)
+
+	useEffect(() => {
+		const interval = window.setInterval(() => onHeartbeat(), delayMs)
+		return () => window.clearInterval(interval)
+	}, [delayMs])
+}
+```
+
+For example, a caller can report whether a settings panel is open. That change gets picked up on the next heartbeat. Changing the desired interval from ten seconds to thirty seconds reschedules the timer because it changes the synchronization itself.
+
+## Test the change you actually want
+
+Change the reported state midway through a ten-second timer and verify the next report happens on the original schedule with the new value. Then change the delay and verify that the old timer is cleared. Finally, unmount the component and make sure no callbacks arrive after cleanup. Fake timers can make those expectations precise without slowing down a test suite.
+
+## Compare the hook with a ref-based implementation
+
+A ref can store the latest callback when you have to support a React version without Effect Events. It also gives you a mutable value to keep synchronized and inspect in review. On a supported React version, an Effect Event makes the relationship explicit: the timer owns the lifecycle and the callback belongs to that effect. Keep the hooks lint rule enabled so it can catch accidental calls from render or another component.
+
+## Keep true dependencies visible
+
+A websocket effect should depend on the channel ID if selecting another channel means opening a new connection. An Effect Event can help that connection use the latest display preference when a message arrives. It cannot take the place of the dependency that chooses the connection. Keep the event inside the effect logic and use a standard click handler for user interactions. The dependency array should make the lifecycle clear to whoever reviews the code next. [Separating events from effects](https://react.dev/learn/separating-events-from-effects)

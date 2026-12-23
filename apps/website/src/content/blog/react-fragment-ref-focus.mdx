@@ -1,0 +1,49 @@
+---
+title: "React Fragment Refs for Focus Management"
+description: "Use React 19.3 Fragment refs to focus a group of elements. Learn what FragmentInstance targets and when a DOM wrapper still makes sense."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "React"
+image: "/og/static-og.png"
+lead: "A settings form built from grid items can break when a wrapper changes which elements count as grid children. React 19.3 Fragment refs let you focus descendants as a group while leaving that document structure intact."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Focus the first control in a revealed section
+
+Use the explicit Fragment component to pass a ref. The ref points to a FragmentInstance, which has focus methods. A common use is a command that reveals an optional group of fields and moves focus there once they have actually mounted. React's reference describes how focus and observation target different levels of the tree. [React Fragment reference](https://react.dev/reference/react/Fragment)
+
+```tsx
+import { Fragment, useEffect, useRef } from "react"
+import type { FragmentInstance } from "react"
+
+export function OptionalFields({
+	opened,
+	children,
+}: {
+	opened: boolean
+	children: React.ReactNode
+}) {
+	const fields = useRef<FragmentInstance>(null)
+
+	useEffect(() => {
+		if (opened) fields.current?.focus({ preventScroll: true })
+	}, [opened])
+
+	return opened ? <Fragment ref={fields}>{children}</Fragment> : null
+}
+```
+
+Only move focus on open if the user initiated that action and expects to start editing. If the form opens from a saved preference as a page loads, autoscroll or unexpected focus may be disorienting. Use a target ref on the exact field when validation needs to reach a specific error.
+
+## Check the first focusable element in real markup
+
+In a shipping form, a Help link above the street field might be the first focusable element. If the expected target is the street field, use an input ref. If the intent is to enter a group at whichever control comes first, a Fragment is a good fit. Test with hidden fields and disabled controls so the layout you see and the focus behavior agree.
+
+## Know where the browser still needs an element
+
+A Fragment has no box, so it cannot give a group a border, make its children a new grid, or supply a label for a fieldset. Use semantic markup if the group needs a name or native form behavior. For example, related radio buttons can use a fieldset and legend even if you also want a focus helper.
+
+Some FragmentInstance methods operate on its first-level DOM children, while its focus methods can search nested descendants. If you need to observe one exact element, attach a ref to it. Before release, test the optional group with a mouse and keyboard, and close it again to confirm focus has a useful destination. [React 19.3 release notes](https://react.dev/blog/2026/09/09/react-19-3)

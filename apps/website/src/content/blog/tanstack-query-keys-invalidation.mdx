@@ -1,0 +1,43 @@
+---
+title: "TanStack Query Keys and Invalidation"
+description: "Design TanStack Query keys for filtered lists and detail pages, then invalidate the right cache entries after a mutation."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "React"
+image: "/og/static-og.png"
+lead: "A project list can look correct until you switch accounts and see the previous account's results. Before adjusting cache timings, check whether the key completely describes the data being fetched."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Design the key around identity
+
+Put values that change the server response in the query key. For a list, that might include account, filter, sort, and page. A detail query needs the account and item ID. A UI setting belongs in the key only if it materially changes the fetched data. This keeps the same data reusable across screens with different presentation. [TanStack Query key guide](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys)
+
+```ts
+const projects = (accountId: string) => ["projects", accountId] as const
+const projectLists = (accountId: string) =>
+	[...projects(accountId), "list"] as const
+
+export const projectKeys = {
+	list: (accountId: string, page: number, status: "open" | "closed") =>
+		[...projectLists(accountId), { page, status }] as const,
+	detail: (accountId: string, id: string) =>
+		[...projects(accountId), "detail", id] as const,
+}
+```
+
+A detail query and a filtered list have distinct shapes here. They share an account prefix, so a mutation can target one account at a time.
+
+## Invalidate the smallest set that changed
+
+After closing a project, both the open and closed lists may change. Invalidating the list prefix for that account is a reasonable choice. For the detail page, write through a complete response if the server returns it, or invalidate its exact key to fetch it again. Invalidation marks matching queries stale and can refetch active ones. Inactive cached queries can remain available for later use. [TanStack Query invalidation guide](https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation)
+
+## Compare a cache write with a refetch
+
+A response that returns the complete updated project can replace the detail entry immediately. A list may contain derived data such as a server-defined sort or an aggregate count that you can't reconstruct from that response. Revalidate the list rather than editing every cached page by hand. Verify that closing a project while viewing the second page doesn't leave two rows duplicated across page boundaries.
+
+## Test account switching and pagination together
+
+Start with two accounts that both have projects with the same short ID. Visit a filtered list on one account, navigate to the other, then return. Verify results and loading states belong to the right account. After a mutation, open both lists and check that totals and rows agree. Cache key scoping keeps the client cache coherent. Server-side authorization still applies on every request. [Next.js public and request-time data caching](/blog/nextjs-cache-components-use-cache)

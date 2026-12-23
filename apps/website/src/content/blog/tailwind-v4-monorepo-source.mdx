@@ -1,0 +1,33 @@
+---
+title: "Tailwind CSS v4 Monorepo Source Detection"
+description: "Fix missing Tailwind v4 styles in a monorepo by setting a source base path, registering shared packages, and using complete class names."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Tailwind CSS"
+image: "/og/static-og.png"
+lead: "When a shared button works in one app and appears unstyled in another, look at how the receiving app builds its CSS. Tailwind needs to discover the class strings in the shared component's source, even when they never appear in the app itself."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Find the stylesheet that owns the build
+
+Tailwind v4 scans text files for complete utility names. Its default base path uses the current working directory. In a monorepo, a command launched at the root and the same command launched from an app can have different scanning behavior. You can set a base path in the import and explicitly include a shared UI package. Resolve the paths relative to the stylesheet. [Tailwind source detection docs](https://tailwindcss.com/docs/detecting-classes-in-source-files)
+
+For a stylesheet at `apps/web/src/app.css` and a shared package at `packages/ui/src`, the relationship looks like this:
+
+```css
+@import "tailwindcss" source(".");
+@source "../../../packages/ui/src";
+```
+
+Before adding directories, confirm which component file the app really imports. Your package may expose compiled output in production and source during local development. Include the source that contains the complete class names and is available in the build environment.
+
+## Use a mapping for variants
+
+Generating a class by joining a color and variant at runtime gives the scanner no complete string to find. Write an explicit mapping from supported variants to full classes, and select the mapping at runtime. This also gives reviewers a single place to inspect which states a control supports. Use a small, explicit source inclusion for any intentionally generated utilities whose strings live outside the scanned files.
+
+## Verify the built CSS
+
+Pick a utility unique to a shared component. Build the receiving app in a clean CI-like environment and confirm the expected selector appears in the output. Check a second app too if it has a separate CSS entry point. Resist scanning the entire monorepo to fix one button. That can silently add utilities from tools, fixtures, or apps you never ship. [Radian UI color foundations](/docs/fundamentals/colors)

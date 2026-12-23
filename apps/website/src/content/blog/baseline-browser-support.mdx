@@ -1,0 +1,28 @@
+---
+title: "Baseline Browser Support for New CSS"
+description: "Understand Baseline Newly and Widely available, choose a browser support policy, and ship CSS enhancements with feature queries."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Web platform"
+image: "/og/static-og.png"
+lead: "Baseline can tell you when a web feature reaches modern browsers. Your support policy answers a different question: which versions are used by the people who need your product to work?"
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Read the status before reading the version table
+
+Newly available means the feature is supported across the core Baseline browser set. Widely available means it has been interoperable across that set for at least 30 months. Check the particular property, method, or syntax you plan to ship. A feature family can include newer additions that have a different support story. [Baseline on web.dev](https://web.dev/baseline)
+
+Recent browser news is a good source for enhancements you can try. November's updates include CSS random() and parts of the CSS Typed OM API. An older workplace browser or an embedded webview can still lack them. Look up support for those environments if they are part of your product's audience. [November 2026 web platform updates](https://web.dev/blog/web-platform-11-2026)
+
+## Make support a product decision
+
+Start with your browser policy and the versions visible in your own traffic data, if you have them. Include devices you ship to even if they're a small portion of traffic, such as a kiosk or a managed corporate fleet. Separate application requirements from decoration. Losing a decorative border should be harmless. Losing the way to submit a form needs a functional fallback.
+
+For CSS, use the older layout first, then add a feature query for the enhancement. For a DOM method, test for the method before calling it. Test the same journey with the enhancement disabled so you can see what will ship to older browsers.
+
+## Revisit fallbacks when your support floor changes
+
+Record why a fallback exists in the code near the feature, ideally with a link to the relevant compatibility table. Remove it when the support floor changes and the old path is no longer exercised by your audience. That keeps compatibility code reviewable instead of accumulating permanent guesses. [CSS random() with a fallback](/blog/css-random-function)

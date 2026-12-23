@@ -1,0 +1,40 @@
+---
+title: "Next.js Cache Components and use cache"
+description: "Learn when to use Cache Components, Suspense, cacheLife, and cacheTag in the Next.js App Router with a public catalog example."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Next.js"
+image: "/og/static-og.png"
+lead: "A product page can show a public catalog alongside a cart tied to the current session. Give those two kinds of data separate rendering boundaries so a shared cache can serve the catalog without owning the cart."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Draw the boundary around shared data
+
+With Cache Components enabled, Next.js can prerender a shell and stream sections that need request-time work. Use the `use cache` directive around data whose inputs and freshness rules are clear. Keep a request-specific cart in a separate component with a Suspense fallback. That makes the shell useful even if loading the cart takes longer. [Next.js caching guide](https://nextjs.org/docs/app/getting-started/caching)
+
+Here is the public part of the split. `readPublicCatalog` is the app's database function and gets only the locale needed to load public products.
+
+```tsx
+import { cacheLife, cacheTag } from "next/cache"
+import { readPublicCatalog } from "@/data/catalog"
+
+export async function getPublicCatalog(locale: string) {
+	"use cache"
+	cacheLife("hours")
+	cacheTag("public-catalog")
+	return readPublicCatalog(locale)
+}
+```
+
+A locale passed as an argument belongs in the function's cache identity. A session cookie belongs on the request path. If the catalog changes based on a user or organization, revisit what can be shared before applying this example.
+
+## Decide how freshness works after a write
+
+Choose a timed policy that matches how much stale data readers can tolerate. If an editor expects a product change to be visible right after saving, connect the mutation path to the cache tag using the invalidation API appropriate for that write. Verify the public page from a separate session in a production-like build. A successful save in the admin UI only proves the data store accepted the change.
+
+## Test a slow and a fast visit
+
+Start from an empty cache, then repeat the request after the cache warms. Look for the product list in the initial response and check that the cart appears when its request resolves. Simulate a slow cart and ensure the fallback reserves enough space to avoid shifting buttons people are about to click. Keep these checks narrow enough to run during an upgrade. [Cache Components config reference](https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheComponents)

@@ -1,0 +1,47 @@
+---
+title: "Playwright Visual Regression Tests That Stay Stable"
+description: "Use Playwright screenshot assertions for stable visual regression tests. Control fixtures, browser settings, fonts, and screenshot scope."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Testing"
+image: "/og/static-og.png"
+lead: "A screenshot diff should be a reason to review a change. If it fires because a clock ticked or a remote avatar loaded late, the test is measuring the fixture as much as the UI."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Pick one state worth protecting
+
+Test a card, dialog, or responsive layout where the exact alignment matters. Set the viewport and color mode, supply deterministic data, and wait for a meaningful UI state. A screenshot of an element is often easier to review than a full-page diff. Reserve full pages for layout changes that can only be seen across sections. [Playwright visual comparisons](https://playwright.dev/docs/test-snapshots)
+
+```ts
+import { expect, test } from "@playwright/test"
+
+test.use({
+	viewport: { width: 390, height: 844 },
+	colorScheme: "light",
+})
+
+test("invoice summary fits a narrow viewport", async ({ page }) => {
+	await page.goto("/fixtures/invoice-summary")
+	const summary = page.getByRole("region", { name: "Invoice summary" })
+	await expect(summary.getByText("$420.00")).toBeVisible()
+	await page.evaluate(() => document.fonts.ready.then(() => undefined))
+	await expect(summary).toHaveScreenshot("invoice-summary-mobile.png", {
+		animations: "disabled",
+	})
+})
+```
+
+The fixture URL and label belong to the app. Use the same browser build, OS, and fonts where reference screenshots are created and compared. The setting that disables animations is handy when the final layout is the thing under test.
+
+## Control data that looks like a rendering bug
+
+One extra row can shift every pixel underneath it, so pin the count and sort order in the fixture. Render dates with a known locale and time zone, and use local fixture images when the real service isn't what you are testing. If the first run is slow because the page is still loading a font, use the same font files in the baseline and comparison environments before bumping the tolerance.
+
+## Turn diff failures into a reviewable artifact
+
+Store the expected, actual, and diff images from CI. Review the affected area before updating a baseline. If the same harmless patch appears on many tests, isolate the source first. It might be an unpinned font, a varying date, or a remote image. Mask regions only when the changing pixels carry no information relevant to the test.
+
+Keep a separate keyboard or behavior assertion for important actions. A screenshot captures how an open menu looks. It can't prove that Escape closes the menu or that focus returns to its trigger. A small number of clear snapshots paired with behavior checks is more useful than a large collection nobody reviews. [Radian UI Dialog examples](/docs/components/dialog)
