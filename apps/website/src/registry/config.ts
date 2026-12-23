@@ -577,6 +577,7 @@ export function buildRegistryConfig(config: ThemerConfig): RegistryConfig {
 				}),
 			"@import 'tailwindcss'": {},
 			"@import 'tw-animate-css'": {},
+			"@import './utility.css'": {},
 			"@custom-variant dark (&:is(.dark *))": {},
 			"@layer base": {
 				body: "@apply font-body bg-bg text-fg;",

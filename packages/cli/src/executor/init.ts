@@ -16,7 +16,7 @@ import { createUtilsFile } from "@/utils/createUtilsFile"
 import { installDependencies } from "@/utils/dependencyInstaller"
 import { type FrameworkName } from "@/utils/frameworks"
 import { generateThemeCss } from "@/utils/generateCss"
-import { getConfig } from "@/utils/getConfig"
+import { explorer, getConfig } from "@/utils/getConfig"
 import { getGlobalCssV4, getUtilityCssV4 } from "@/utils/getGlobalCss"
 import { getPackageManager } from "@/utils/getPackageManager"
 import { getProjectInfo, getTailwindCssFilePath } from "@/utils/getProjectInfo"
@@ -32,7 +32,10 @@ import { updateDefaultTheme } from "@/utils/updaters/updateDefaultTheme"
  * Executes init with a fully-resolved config.
  * No branching on "how did we get this config" — just acts on what's in it.
  */
-export async function executeInitFromConfig(config: InitConfig) {
+export async function executeInitFromConfig(
+	config: InitConfig,
+	opts: { skipPrompts?: boolean } = {}
+) {
 	let projectPath = config.cwd
 
 	// ── Step 1: Scaffold (if new project) ─────────────────────────────────
@@ -40,7 +43,7 @@ export async function executeInitFromConfig(config: InitConfig) {
 		projectPath = await scaffoldNewProject(config)
 	}
 
-	// ── Step 2: Create components.json (if needed) ────────────────────────
+	// ── Step 2: Create or update components.json ──────────────────────────
 	if (!config.hasComponentsJson) {
 		await createComponentsJson(
 			projectPath,
@@ -49,6 +52,20 @@ export async function executeInitFromConfig(config: InitConfig) {
 			config.iconLibrary,
 			config.preset?.id
 		)
+	} else if (config.preset) {
+		const componentsJsonPath = path.join(projectPath, "components.json")
+		const existing = await fs.readJSON(componentsJsonPath)
+		existing.style = config.style
+		existing.iconLibrary = config.iconLibrary
+		if (config.preset.id) {
+			existing.presetId = config.preset.id
+		}
+		await fs.writeFile(
+			componentsJsonPath,
+			JSON.stringify(existing, null, 2) + "\n",
+			"utf-8"
+		)
+		explorer.clearCaches()
 	}
 
 	// ── Step 2.5: Create utils file (if existing project) ────────────────
@@ -56,9 +73,16 @@ export async function executeInitFromConfig(config: InitConfig) {
 		await createUtilsFile(projectPath, config.useSrcDir)
 	}
 
-	// ── Step 3: Apply CSS ─────────────────────────────────────────────────
+	// ── Step 3: Apply CSS & default theme ─────────────────────────────────
 	const configSpinner = spinner("Setting up project configuration").start()
 	await applyCss(config, projectPath)
+	if (config.preset?.config?.defaultTheme) {
+		await updateDefaultTheme(
+			projectPath,
+			config.useSrcDir,
+			config.preset.config.defaultTheme
+		)
+	}
 	configSpinner.succeed()
 
 	// ── Step 4: Install dependencies ──────────────────────────────────────
@@ -79,7 +103,7 @@ export async function executeInitFromConfig(config: InitConfig) {
 	)
 
 	// ── Step 5: Install components ────────────────────────────────────────
-	await installComponents(config, projectPath)
+	await installComponents(config, projectPath, opts.skipPrompts)
 
 	// ── Step 6: Post-init (git init for new projects) ─────────────────────
 	if (!config.isExistingProject) {
@@ -90,7 +114,10 @@ export async function executeInitFromConfig(config: InitConfig) {
 		await template.postInit({ projectPath })
 	}
 
-	return { projectName: config.projectName, projectPath }
+	return {
+		projectName: config.isExistingProject ? undefined : config.projectName,
+		projectPath,
+	}
 }
 
 // ── Scaffold ──────────────────────────────────────────────────────────────
@@ -150,9 +177,6 @@ async function scaffoldNewProject(config: InitConfig): Promise<string> {
 		}
 	}
 
-	const defaultTheme = config.preset?.config?.defaultTheme ?? DEFAULT_THEME
-	await updateDefaultTheme(projectPath, config.useSrcDir, defaultTheme)
-
 	return projectPath
 }
 
@@ -173,6 +197,15 @@ async function applyCss(config: InitConfig, projectPath: string) {
 			// Full write: generate complete CSS from preset
 			await fs.ensureFile(cssPath)
 			await fs.writeFile(cssPath, generateThemeCss(config.preset), "utf-8")
+
+			const utilityCssPath = path.join(path.dirname(cssPath), "utility.css")
+			if (!fs.existsSync(utilityCssPath)) {
+				const utilityCss = await getUtilityCssV4()
+				if (utilityCss) {
+					await fs.ensureFile(utilityCssPath)
+					await fs.writeFile(utilityCssPath, utilityCss, "utf-8")
+				}
+			}
 		}
 	} else {
 		// Manual: write base CSS then apply color/font overrides
@@ -197,7 +230,11 @@ async function applyCss(config: InitConfig, projectPath: string) {
 
 // ── Components ────────────────────────────────────────────────────────────
 
-async function installComponents(config: InitConfig, projectPath: string) {
+async function installComponents(
+	config: InitConfig,
+	projectPath: string,
+	skipPrompts?: boolean
+) {
 	const addOpts = {
 		overwrite: true,
 		all: true,
@@ -212,7 +249,13 @@ async function installComponents(config: InitConfig, projectPath: string) {
 		if (config.isExistingProject && config.hasComponentsJson) {
 			// Existing project with preset: merge existing ui/ components
 			// with preset's registryDependencies, prompt user to update
-			await updateExistingComponents(config, projectPath, addOpts, projectInfo)
+			await updateExistingComponents(
+				config,
+				projectPath,
+				addOpts,
+				projectInfo,
+				skipPrompts
+			)
 		} else {
 			const allRegistry = (await getRegistryComponents(rawConfig)).filter(
 				(c) => c.type === "ui"
@@ -243,7 +286,8 @@ async function updateExistingComponents(
 	config: InitConfig,
 	projectPath: string,
 	addOpts: { overwrite: boolean; all: boolean; yes: boolean; cwd: string },
-	projectInfo: Awaited<ReturnType<typeof getProjectInfo>>
+	projectInfo: Awaited<ReturnType<typeof getProjectInfo>>,
+	skipPrompts?: boolean
 ) {
 	const uiDir = path.resolve(
 		projectPath,
@@ -274,15 +318,19 @@ async function updateExistingComponents(
 		return name
 	})
 
-	const { updateComponents } = await prompts(
-		{
-			type: "confirm",
-			name: "updateComponents",
-			message: `Update ${txt.bold(String(allComponentNames.length))} UI components (${displayNames.join(", ")})?`,
-			initial: true,
-		},
-		{ onCancel: () => handlePromptCancel() }
-	)
+	const updateComponents = skipPrompts
+		? true
+		: (
+				await prompts(
+					{
+						type: "confirm",
+						name: "updateComponents",
+						message: `Update ${txt.bold(String(allComponentNames.length))} UI components (${displayNames.join(", ")})?`,
+						initial: true,
+					},
+					{ onCancel: () => handlePromptCancel() }
+				)
+			).updateComponents
 
 	if (!updateComponents) return
 

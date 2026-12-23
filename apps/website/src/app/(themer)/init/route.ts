@@ -28,16 +28,15 @@ export async function GET(request: NextRequest) {
 			controlRadius: searchParams.get("controlRadius") ?? undefined,
 			density: searchParams.get("density") ?? undefined,
 			iconLibrary: searchParams.get("iconLibrary") ?? undefined,
-			buttonPaddingPreset: searchParams.get("buttonPaddingPreset") ?? undefined,
-			buttonRadiusPreset: searchParams.get("buttonRadiusPreset") ?? undefined,
-			compactButtonRadiusPreset:
-				searchParams.get("compactButtonRadiusPreset") ?? undefined,
 			style: searchParams.get("style") ?? undefined,
 			useSrcDir:
 				searchParams.get("useSrcDir") === null
 					? undefined
 					: searchParams.get("useSrcDir") === "true",
-			theme: searchParams.get("theme") ?? undefined,
+			defaultTheme:
+				searchParams.get("defaultTheme") ??
+				searchParams.get("theme") ??
+				undefined,
 		}
 
 		const result = themerConfigSchema.safeParse(raw)

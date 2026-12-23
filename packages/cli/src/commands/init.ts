@@ -106,8 +106,10 @@ export const executeInit = async (options: InitOptions) => {
 	const preset = await resolvePreset(options.presetCode)
 	const detected = await resolveDetect(options.cwd, !!options.presetCode)
 
-	// Phase 2: Merge — flags > preset > detected (first defined wins)
-	const merged = mergeConfigs(flags, preset, detected)
+	// Phase 2: Merge — for existing projects, detected disk layout wins over preset defaults
+	const merged = detected.isExistingProject
+		? mergeConfigs(flags, detected, preset)
+		: mergeConfigs(flags, preset, detected)
 
 	// Phase 3: Prompt — fill in whatever is still missing
 	const config = await promptForMissing(merged, {
@@ -116,7 +118,9 @@ export const executeInit = async (options: InitOptions) => {
 	})
 
 	// Phase 4: Execute — act on the fully-resolved config
-	const result = await executeInitFromConfig(config)
+	const result = await executeInitFromConfig(config, {
+		skipPrompts: options.skipPrompts,
+	})
 
 	return { projectName: result.projectName, projectPath: result.projectPath }
 }

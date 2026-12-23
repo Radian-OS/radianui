@@ -3,38 +3,31 @@ import { test } from "node:test"
 import { NextRequest } from "next/server"
 import { GET } from "./route"
 
-test("exports Button and CompactButton overrides selected in the URL", async () => {
+test("exports defaultTheme, style, and utility.css import from URL params", async () => {
 	const response = await GET(
 		new NextRequest(
-			"https://example.com/init?buttonPaddingPreset=lg&buttonRadiusPreset=sm&compactButtonRadiusPreset=md"
+			"https://example.com/init?defaultTheme=dark&style=material&iconLibrary=phosphor"
 		)
 	)
 	assert.equal(response.status, 200)
-	const { cssVars } = await response.json()
-	assert.equal(cssVars.theme["--button-padding-x-md"], "14px")
-	assert.equal(cssVars.theme["--button-radius-md"], "4px")
-	assert.equal(cssVars.theme["--compact-button-radius-sm"], "6px")
-	assert.equal(cssVars.theme["--compact-button-radius-md"], "6px")
+	const { config, css } = await response.json()
+	assert.equal(config.defaultTheme, "dark")
+	assert.equal(config.style, "material")
+	assert.equal(config.iconLibrary, "phosphor")
+	assert.ok("@import './utility.css'" in css)
 })
 
-test("omitted presets preserve the existing component defaults", async () => {
-	const response = await GET(new NextRequest("https://example.com/init"))
-	assert.equal(response.status, 200)
-	const { cssVars } = await response.json()
-	assert.ok(
-		!Object.keys(cssVars.theme).some(
-			(key) =>
-				key.startsWith("--button-") || key.startsWith("--compact-button-")
-		)
+test("accepts legacy theme param as defaultTheme fallback", async () => {
+	const response = await GET(
+		new NextRequest("https://example.com/init?theme=light")
 	)
+	assert.equal(response.status, 200)
+	const { config } = await response.json()
+	assert.equal(config.defaultTheme, "light")
 })
 
-test("rejects invalid component preset names", async () => {
-	for (const name of [
-		"buttonPaddingPreset",
-		"buttonRadiusPreset",
-		"compactButtonRadiusPreset",
-	]) {
+test("rejects invalid defaultTheme and style values", async () => {
+	for (const name of ["defaultTheme", "style", "iconLibrary"]) {
 		const response = await GET(
 			new NextRequest(`https://example.com/init?${name}=invalid`)
 		)
@@ -44,12 +37,9 @@ test("rejects invalid component preset names", async () => {
 	}
 })
 
-test("exports incoming color schemes together with Button settings", async () => {
+test("exports extra color schemes together with baseColor", async () => {
 	const query = new URLSearchParams({
 		extraColorSchemes: JSON.stringify(["orange", "#FF0000"]),
-		buttonPaddingPreset: "lg",
-		buttonRadiusPreset: "sm",
-		compactButtonRadiusPreset: "md",
 		baseColor: "warm-gray",
 	})
 	const response = await GET(
@@ -61,9 +51,6 @@ test("exports incoming color schemes together with Button settings", async () =>
 	assert.ok(cssVars.dark["--color-orange"])
 	assert.ok(cssVars.light["--color-red"])
 	assert.ok(cssVars.dark["--color-red"])
-	assert.equal(cssVars.theme["--button-padding-x-md"], "14px")
-	assert.equal(cssVars.theme["--button-radius-md"], "4px")
-	assert.equal(cssVars.theme["--compact-button-radius-md"], "6px")
 })
 
 test("rejects malformed or incorrectly shaped color-scheme parameters", async () => {

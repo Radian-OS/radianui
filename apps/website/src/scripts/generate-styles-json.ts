@@ -2,7 +2,6 @@ import fs from "fs-extra"
 import path from "path"
 import { format as formatCodeWithOxfmt } from "oxfmt"
 import { Project, type SourceFile } from "ts-morph"
-import { formatCode } from "@/lib/format-code"
 import { createStyleMap, type StyleMap } from "./utils/create-style-map"
 import { transformStyle } from "./utils/transform"
 
@@ -213,8 +212,11 @@ async function writeStylesJSON() {
 				const styledCode = await transformStyle(component.rawCode, {
 					styleMap,
 				})
-				let content = formatCode(styledCode)
-				content = await formatGeneratedSource(content, component.fileName)
+				// Keep <IconSlot> and @/registry/* intact so the CLI can transform icon libraries and aliases.
+				let content = await formatGeneratedSource(
+					styledCode,
+					component.fileName
+				)
 
 				if (isClientComponent && !content.trim().startsWith('"use client"')) {
 					content = content.replace(/^;?\(?["']use client["']\)?;?\s*/m, "")

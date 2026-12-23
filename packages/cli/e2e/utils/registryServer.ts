@@ -28,6 +28,7 @@ export type StubRegistry = {
 	fonts?: Record<string, unknown>
 	presets?: Record<string, unknown>
 	globalCss?: string
+	utilityCss?: string
 }
 
 export type RegistryServerHandle = {
@@ -78,6 +79,17 @@ export const startRegistryServer = async (
 		if (url.pathname === "/api/config") {
 			const id = url.searchParams.get("id") ?? ""
 			const preset = registry.presets?.[id]
+			if (!preset) {
+				res.statusCode = 404
+				res.end()
+				return
+			}
+			return json(res, 200, preset)
+		}
+
+		const presetMatch = url.pathname.match(/^\/api\/presets\/([^/]+)$/)
+		if (presetMatch) {
+			const preset = registry.presets?.[presetMatch[1]]
 			if (!preset) {
 				res.statusCode = 404
 				res.end()
