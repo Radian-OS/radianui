@@ -15,7 +15,7 @@ import { isShuffleAllShortcut, useThemerPreset } from "@/lib/themer-preset"
 import { useThemerStore } from "@/lib/themer-store"
 
 const THEMER_PREVIEW_STORAGE_KEY = "radian-themer-preview"
-const DEFAULT_PREVIEW = "preview-07"
+const DEFAULT_PREVIEW = "preview-02"
 
 function ThemerPage() {
 	const [params] = useThemerPreset()

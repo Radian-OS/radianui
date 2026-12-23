@@ -12,7 +12,7 @@
   .cn-icon-btn-size-lg,
   .cn-icon-btn-size-xl,
   .cn-icon-btn-size-2xl {
-    @apply [&:not([class*=rounded-])]:rounded-full font-semibold;
+    @apply font-semibold;
   }
 
   .cn-btn-strong {
@@ -216,6 +216,22 @@
 /* Sublayer beats style-default (layer(base)) while letting caller utilities (pl-1, h-8, rounded-full) win */
 @layer base {
   .style-neptune {
+    /* MARK: Button */
+    .cn-btn-size-xs,
+    .cn-btn-size-sm,
+    .cn-btn-size-md,
+    .cn-btn-size-lg,
+    .cn-btn-size-xl,
+    .cn-btn-size-2xl,
+    .cn-icon-btn-size-xs,
+    .cn-icon-btn-size-sm,
+    .cn-icon-btn-size-md,
+    .cn-icon-btn-size-lg,
+    .cn-icon-btn-size-xl,
+    .cn-icon-btn-size-2xl {
+      @apply rounded-full;
+    }
+
     /* MARK: Badge */
     .cn-badge-size-xs {
       @apply h-4 rounded-full p-0.5 text-[11px] font-semibold [&_svg]:size-3;
