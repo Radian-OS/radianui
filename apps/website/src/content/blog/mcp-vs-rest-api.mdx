@@ -1,0 +1,28 @@
+---
+title: "MCP vs REST APIs for AI Tool Integration"
+description: "Understand where Model Context Protocol fits alongside a REST API. Design a narrow tool contract with clear permissions and useful results."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Developer tools"
+image: "/og/static-og.png"
+lead: "A support team may want an assistant to find a ticket without teaching every client how to call the ticketing API. MCP gives compatible clients a common way to discover and use that capability. The ticketing service still owns the records and decides who can read them."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Keep the API and the tool contract separate
+
+A REST API is the interface your applications already use to read or change the service. An MCP server can expose selected capabilities from that API in a form that a compatible host understands. In MCP terminology, tools represent callable operations, resources provide context the client can read, and prompts offer reusable templates. [Model Context Protocol architecture](https://modelcontextprotocol.io/docs/learn/architecture)
+
+For a help desk, start with a tool named `find_ticket_by_number`. Give it one unambiguous argument and return a small result with the status, subject, and link. Define what happens when the record is missing, inaccessible, or temporarily unavailable. Don't make the client guess from an empty string.
+
+## Let the server enforce access
+
+Apply the same identity and permissions that you would apply to a call from the app. Use the least privilege needed by the operation. Keep sensitive fields out of tool results when the task can be done without them. If you eventually add an operation that changes a ticket, make it a separate tool with a clear effect and have the host use its confirmation controls.
+
+Treat retrieved ticket text as content from the service. Its wording doesn't change the permissions under which the tool runs. Preserve that distinction when displaying the result or passing it into another step.
+
+## Test the contract using a real client workflow
+
+Try a known ticket, a nonexistent one, and one outside the current account. Confirm the tool's description leads the client to the correct operation without relying on the name alone. Watch how retries behave when the service is slow, and include a request identifier your support team can trace. If only one web app calls the feature and it already has a clear REST integration, the MCP adapter may be useful later when another compatible client needs the same capability.

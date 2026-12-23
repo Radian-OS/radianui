@@ -1,0 +1,34 @@
+---
+title: "Vite 8 Migration Guide for React Apps"
+description: "Move from Vite 7 to Vite 8 with a practical checklist for Rolldown options, React plugins, browser targets, and output checks."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Build tools"
+image: "/og/static-og.png"
+lead: "Vite 8 replaced Vite's previous bundling architecture with Rolldown. The first diagnostic worth collecting is a production build from your actual app, where plugins, chunks, and browser constraints meet."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Save a baseline before changing dependencies
+
+Build Vite 7 with the same mode and environment variables you use on release. Save the route output and inspect the entry HTML, stylesheet links, lazy chunks, and source maps. Record a representative JS and CSS transfer size using compressed assets. File count and build duration can move independently, so collect both if they affect your deploy. [Vite 8 release announcement](https://vite.dev/blog/announcing-vite8)
+
+```bash
+pnpm exec vite --version
+pnpm exec vite build
+pnpm exec vite preview
+```
+
+Use a fresh checkout for the Vite 8 trial. Keep the rest of the stack fixed unless the React or framework plugin requires a compatible upgrade. Review that plugin's migration notes before rewriting any custom options.
+
+## Inspect the settings your app actually uses
+
+Look for custom loaders, aliases, esbuild options, and hooks that expect the exact shape of a Rollup build. Vite's migration guide covers build target changes and the move toward Rolldown and Oxc options. Compare those against your config one at a time. If you support a browser older than the default target, set an explicit target compatible with your support policy and verify the emitted output. [Vite 8 migration guide](https://vite.dev/guide/migration.html)
+
+Try a route loaded through a dynamic import. Use a page that loads CSS or a font from a dependency, and deep-link to it under the same base path used in production. These checks catch a misleadingly successful build whose first screen happens to use only the entry bundle.
+
+## Read the waterfall before retuning chunks
+
+A route bundle can look smaller by itself when shared code moves elsewhere. Measure the full first navigation and a warm second navigation with the cache enabled. A chunking change is worth keeping when it improves those paths on realistic hardware. Restore custom splitting rules only after you've identified the request they improve. [How to debug slow interactions with INP](/blog/fix-inp-react)

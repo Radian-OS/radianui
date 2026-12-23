@@ -1,0 +1,49 @@
+---
+title: "CSS Container Queries for Responsive Cards"
+description: "Build a responsive card based on its parent width. Use inline-size containers, named queries, and a usable stacked layout."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "CSS"
+image: "/og/static-og.png"
+lead: "A card may sit in a narrow sidebar on a desktop screen and in a wide panel on a tablet. A viewport breakpoint sees the browser width in both cases. A container query sees how much space the card actually has."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Establish a container at the placement boundary
+
+Put the container on a wrapper that receives width from its parent. Then style descendants using a named query. The base rules keep the card in a single column, and the wide layout turns on when the wrapper has room for a second column. [MDN container queries guide](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries)
+
+```css
+.card-slot {
+	container: report-card / inline-size;
+	min-inline-size: 0;
+}
+
+.report-card {
+	display: grid;
+	gap: 1rem;
+}
+
+@container report-card (min-width: 32rem) {
+	.report-card {
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: start;
+	}
+}
+```
+
+The named container helps when the card is nested inside a page region that defines another query. Adjust the breakpoint by placing the longest real title alongside the action and finding where they can fit comfortably.
+
+## Set width outside the containment boundary
+
+Inline-size containment changes intrinsic sizing. If the wrapper is in a shrink-to-fit layout whose only source of width is its own contents, it can become narrower than you expect. Give the item a width through its grid track, flex sizing, or parent layout. A size query styles descendants of an eligible container. It can't rely on the card querying its own size to choose the layout that gives it that size.
+
+## Make short controls flexible too
+
+A small badge or action group can determine the card's minimum width even if the text column can shrink. Let the text column wrap, and allow a button group to wrap where the design permits. If a new action makes the wide layout wrap at the threshold, move the threshold based on that content. A second breakpoint may make sense for a card with three genuinely different arrangements.
+
+## Check two placements at once
+
+Open a fixture with the same component in a main column and a sidebar. Resize the sidebar without changing the viewport, then verify that only its card switches layout. Try a long translated label and zoom the page. Preserve reading order as the layout changes. Keep viewport queries for page-level decisions such as when to show the sidebar at all. [Radian UI Card component](/docs/components/card)

@@ -1,0 +1,30 @@
+---
+title: "Node.js 26 LTS Upgrade Checklist"
+description: "Move a JavaScript application to Node.js 26 LTS by checking container images, native modules, install scripts, and production startup."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Node.js"
+image: "/og/static-og.png"
+lead: "A Node upgrade can pass every unit test on a laptop and still fail when a container starts. Treat Node.js 26 LTS as an upgrade to the runtime, the build image, and the dependencies installed for both."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Check the Linux image first
+
+Node.js 26 entered LTS on October 28, 2026. The release notes say official Linux binaries have linked against libatomic since Node.js 25. If production uses a minimal image or installs Node from an archive, check the target image rather than assuming the build machine has the same system libraries. [Node.js 26.13.0 LTS release](https://nodejs.org/en/blog/release/v26.13.0/)
+
+Run `node --version` in the build image and in the final runtime image. They can drift when Docker uses separate stages. A pinned version or digest makes it possible to roll the runtime back during an incident and repeat the exact CI run later.
+
+## Reinstall native dependencies on the target
+
+Restore the package-manager download cache if you use one, then install from the lockfile. Reusing an entire `node_modules` directory from another Node release can hide a native dependency problem. This is especially easy to miss for image processing, database bindings, and tooling with platform-specific binaries.
+
+Once the server boots, exercise something that loads each native dependency. Processing a real test image or opening a temporary database tells you more than an endpoint that always returns a fixed string.
+
+## Prove the deployment starts and stops
+
+Test the production entry command with representative environment settings. Hit a route that reaches a dependency and one that streams or uploads data if your app uses those paths. Then terminate the process while it has work in flight and confirm your service drains or times out as expected. Watch memory, startup latency, and error rates against a prior deploy with the same traffic profile.
+
+Make the runtime bump a separate change from framework and compiler upgrades. If the next deploy fails, you want one rollback choice with a known image and lockfile. [TypeScript 7.1 migration](/blog/typescript-7-1-migration)

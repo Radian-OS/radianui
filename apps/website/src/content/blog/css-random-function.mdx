@@ -1,0 +1,42 @@
+---
+title: "CSS random() With a Browser Fallback"
+description: "Use the CSS random() function for decorative variation. Set a range, share a value within an element, and keep a predictable fallback."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "CSS"
+image: "/og/static-og.png"
+lead: "A row of decorative strips can look mechanical when every strip is the same length. CSS random() adds variation in the stylesheet while leaving the underlying layout usable in older browsers."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Put the fallback before the enhancement
+
+Use the function on a visual detail with a sensible fixed appearance. November's browser roundup identifies CSS random() as newly available across the major browser engines. Feature detection still matters because people may be on older browser releases and embedded webviews. [November 2026 web platform updates](https://web.dev/blog/web-platform-11-2026)
+
+```css
+.preview-stripe {
+	inline-size: 50%;
+	block-size: 4px;
+	background: currentColor;
+}
+
+@supports (width: random(10px, 20px)) {
+	.preview-stripe {
+		inline-size: random(element-scoped, 30%, 70%, 5%);
+	}
+}
+```
+
+The last argument is a step. With the range above, the value is picked in five-point increments. Element scoping gives different elements their own values. The range also makes it possible to design for both extremes before you introduce the variation. [CSS random() syntax and support](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random)
+
+## Keep related properties in sync
+
+If you use the function for two properties and want them to share a sample on one element, give both calls the same named key with element scoping. Two calls with the same key can still use different bounds. For a shape that should stay square, prefer setting its width once and using aspect-ratio. You get the relationship you want without making the result depend on cache keys.
+
+## Keep the random value out of meaningful data
+
+A decorative strip can vary without changing what a page communicates. A bar in a dashboard stands for a number, so its length should continue to come from that number. Likewise, keep a stable DOM and tab order for anything people operate with a keyboard. If you need a precise layout in screenshot tests, give fixtures fixed widths or verify the accessible behavior instead of locking the random result into a golden file.
+
+Test the minimum and maximum widths on a narrow card, where they are most likely to collide with surrounding content. Then disable the enhancement in DevTools. The fallback should still read as the same visual element, even if it has less variety. [How to read Baseline browser support](/blog/baseline-browser-support)

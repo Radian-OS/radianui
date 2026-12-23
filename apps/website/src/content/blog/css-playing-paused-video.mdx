@@ -1,0 +1,41 @@
+---
+title: "CSS :playing and :paused for Video States"
+description: "Style playing, paused, and muted media with CSS selectors. Use feature detection and preserve accessible controls and playback feedback."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "CSS"
+image: "/og/static-og.png"
+lead: "A video card often needs a visual indication that playback is active. The browser already knows that state. With the media pseudo-classes, styles can respond to it while native or accessible custom controls remain responsible for operating the player."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Let the media state drive the outline
+
+A class set by clicking Play can get out of sync when playback is paused with keyboard controls, a browser notification, or after the clip ends. Media selectors read the browser's state instead. Start with a neutral style so the card still works across browser versions. [November 2026 web platform updates](https://web.dev/blog/web-platform-11-2026)
+
+```css
+.lesson-player {
+	outline: 2px solid transparent;
+	outline-offset: 4px;
+}
+
+@supports selector(video:playing) {
+	.lesson-player:has(video:playing) {
+		outline-color: var(--active-media, currentColor);
+	}
+}
+```
+
+Keep this playback outline separate from the focus ring on the control itself. A focused Play button and a currently playing card communicate different things. Check each state as you Tab through the player. For a UI that needs a mute indicator, use the corresponding selector only where it is supported. [MDN resource state selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes#resource_state_pseudo-classes)
+
+## Decide which states deserve a visual indicator
+
+A lessons page might make the active player easier to find when several clips share a screen. A paused clip and a buffering clip need different explanations if you're exposing status text. For a decorative border, one playing state is enough. For a custom player, preserve captions and test with muted playback so the visual change never becomes the only signal.
+
+## Use media events for behavior
+
+If a custom control needs to change its accessible name, update the state from real media events such as `play`, `pause`, and `volumechange`. A selector can decorate the rendered UI. The control still needs to report what action it performs, and you should account for `play()` rejecting when browser policy prevents a call.
+
+Press Play, pause using the browser controls, seek to the end, and try the same sequence with the keyboard. Then disable the enhancement and confirm controls, captions, and state text are still available. A good fallback drops an outline. It preserves the entire playback experience. [Baseline browser support guide](/blog/baseline-browser-support)

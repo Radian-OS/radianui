@@ -1,0 +1,47 @@
+---
+title: "React 19.3 ViewTransition for Screen Changes"
+description: "Use React 19.3 ViewTransition for a screen change, understand why startTransition matters, and test the experience with reduced motion."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "React"
+image: "/og/static-og.png"
+lead: "A dashboard that swaps a compact summary for a full report is a good candidate for a view transition. The useful question is whether the change helps readers follow their place, especially when the incoming screen takes time to render."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Choose a boundary around the content that changes
+
+React 19.3 stabilized ViewTransition. Wrap the part of the tree that should animate and mark the update as a Transition. Keep controls such as the toggle outside the boundary so they remain reachable across the screen change. React chooses an animation based on how the boundary changed, including entering and exiting the tree. [React 19.3 release notes](https://react.dev/blog/2026/09/09/react-19-3)
+
+For an existing report switcher, the essential change is small:
+
+```tsx
+import { startTransition, ViewTransition } from "react"
+
+// Inside a component that already owns the selected view.
+function showReport() {
+	startTransition(() => setView("report"))
+}
+
+return (
+	<ViewTransition>
+		<ReportPanel key={view} view={view} />
+	</ViewTransition>
+)
+```
+
+The key makes the swap explicit. Mount a single shared boundary around the view content before experimenting with components on both sides of the transition.
+
+## Choose what should carry across the change
+
+If the detailed report preserves a summary header, consider keeping that header outside the transition too. That leaves only the replaced content in the snapshot and avoids making the whole page appear to jump. A `key` tied to the selected view remounts that subtree, so put any state readers expect to keep above it, such as the selected date range.
+
+## Keep typing and immediate feedback urgent
+
+Don't turn an input's controlled value into a Transition just to trigger an animation. Update the input normally. If typing changes a large results view, let a suitable deferred or transition update handle that heavier work. If the screen needs a loading state during a fetch, define the loading behavior independently and test the animation on a deliberately slow request.
+
+## Walk through focus and reduced motion
+
+Activate the switch with the keyboard, then press Tab. If focus was inside content that unmounted, decide where it should go. A visually smooth transition can still lose a keyboard user's location. Confirm that people who request reduced motion can navigate without the effect, and check a browser without the underlying API so the state change remains usable. The animation is ready when the underlying navigation still makes sense at every speed. [React ViewTransition reference](https://react.dev/reference/react/ViewTransition)

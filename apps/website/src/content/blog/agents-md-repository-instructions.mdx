@@ -1,0 +1,40 @@
+---
+title: "How to Write a Useful AGENTS.md"
+description: "Create AGENTS.md instructions for a coding agent with the commands, folder boundaries, and verification steps it needs to work in your repository."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Developer tools"
+image: "/og/static-og.png"
+lead: "The most useful instruction in an AGENTS.md file often looks boring. It says where to run tests, which package owns a feature, and which generated files shouldn't be edited by hand."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Start with the information a newcomer needs
+
+Point to the package manager, application directories, and commands needed to verify changes. Give the working directory when commands only make sense in a workspace. Add a specific note when a convention is easy to miss, such as generated types that should come from a schema. Keep normal architecture explanations in the README or documentation and link to them when needed. [AGENTS.md format](https://agents.md/)
+
+```md
+# Repository instructions
+
+- Use pnpm with the checked-in lockfile.
+- The web app lives in apps/web.
+- Run pnpm --filter web typecheck for web changes.
+- Generate API types from the schema using pnpm generate:api.
+- Run pnpm --filter web test before changing form behavior.
+```
+
+Try each command in a clean checkout. If it relies on a service or fixture, say how tests normally obtain it. Concrete instructions like those save more time than asking an assistant to “follow best practices.”
+
+## Add local context where it belongs
+
+A UI package may have its own snapshot commands and a service may need a local database fixture. Put package-specific rules close to those files if your chosen agent supports nested instructions. Check the client documentation for which files it reads and how it applies them. For example, GitHub Copilot documents AGENTS.md alongside repository-wide and path-specific instruction files, with support varying by feature. [GitHub Copilot repository instructions](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide)
+
+## Give agents a safe way to verify a setup
+
+A validation section can distinguish ordinary checks from operations that affect shared systems. For example, a local schema test should be easy to run from a disposable database, while a migration against a shared environment needs a different workflow. Document the local route and the artifact to inspect. A reviewer should be able to tell whether a reported successful check actually exercised the feature.
+
+## Review instructions with the code
+
+When a test command moves or a folder becomes generated, update the instruction in the same PR. Prefer one verifiable sentence over several competing examples. Keep secrets in your normal environment configuration and document variable names or test fixtures. A useful file gives an agent enough information to prove it finished the task and lets a human reviewer repeat those checks. [Making Playwright screenshot checks repeatable](/blog/playwright-visual-regression)
