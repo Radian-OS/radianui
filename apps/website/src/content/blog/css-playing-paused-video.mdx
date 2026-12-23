@@ -39,3 +39,70 @@ A lessons page might make the active player easier to find when several clips sh
 If a custom control needs to change its accessible name, update the state from real media events such as `play`, `pause`, and `volumechange`. A selector can decorate the rendered UI. The control still needs to report what action it performs, and you should account for `play()` rejecting when browser policy prevents a call.
 
 Press Play, pause using the browser controls, seek to the end, and try the same sequence with the keyboard. Then disable the enhancement and confirm controls, captions, and state text are still available. A good fallback drops an outline. It preserves the entire playback experience. [Baseline browser support guide](/blog/baseline-browser-support)
+
+## Build a list of clips with a clear active state
+
+Consider a tutorial page with three short clips. A person can start playback from the native controls, pause one clip, and scroll past it while another is visible. A player outline helps a sighted reader find the active clip. Captions and a descriptive label still identify the content independently of playback state. Arrange the controls and labels in the document before adding selectors.
+
+Use an outline on the card and a focus ring on the actionable control. The two states can occur at the same time: a video may play while someone uses the keyboard to focus its volume control, or the card may be paused while a control remains focused. Keep each style readable in both light and dark themes. An outline outside the element's box can get cut off by an overflow container, so test the real card layout.
+
+For example, a set of styles can keep video cards visually separated while indicating whether the media is playing. The unsupported browser still displays the neutral border and all the same native controls.
+
+```css
+.clip-card {
+	border: 1px solid var(--color-border);
+	padding: 12px;
+	border-radius: 8px;
+}
+
+.clip-card video {
+	display: block;
+	inline-size: 100%;
+}
+
+@supports selector(.clip-card:has(video:playing)) {
+	.clip-card:has(video:playing) {
+		border-color: var(--color-primary);
+	}
+}
+
+@supports selector(.clip-card:has(video:buffering)) {
+	.clip-card:has(video:buffering) {
+		border-style: dashed;
+	}
+}
+```
+
+Use the buffering style only as a secondary cue. A user who cannot see the outline should still have a meaningful player or status label if the application is responsible for explaining what is happening. Native playback indicators are available when the native player remains visible. [MDN resource state pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes#resource_state_pseudo-classes)
+
+## Match states to what they actually mean
+
+A media state is more specific than the state of a control. A button that says “Pause” is offering an action. A card accent is describing what the browser is doing now. Conflating the two can mean someone clicks a button and sees a playback indicator even if browser policy rejects the start. Keep requests and confirmed results separate when adding application logic.
+
+| Situation                  | Visual enhancement                    | Behavior to verify                                          |
+| -------------------------- | ------------------------------------- | ----------------------------------------------------------- |
+| The clip begins playing    | Accent the active card                | Playback really started and the player can be paused        |
+| The user mutes the clip    | Update its muted presentation if used | The accessible control name still makes sense               |
+| The network briefly stalls | Show a loading cue if helpful         | Preserve focus and recover without requiring an extra click |
+| Playback reaches the end   | The playing accent goes away          | Replay remains available and the title remains visible      |
+| Autoplay fails             | Leave the idle state intact           | The user can still start playback through a control         |
+
+Selector rules should narrowly match the state the style describes. Paused and buffering do not mean the same thing. When a video buffers, a user who asked it to play may still expect playback to resume once data arrives. If the interface owns playback operations, use signals from the media element, and observe rejected `play()` promises from the command. CSS alone does not handle those cases.
+
+## Use a minimal enhancement over native controls
+
+Build the first version with native controls and captions. This gives you working playback in older browsers and a reasonable baseline for keyboard and assistive technology. Add a card-level selector and test without it. If you decide to build custom controls, keep the core media operations explicit and add labels, focus styles, and event handling before introducing motion or decoration.
+
+For a custom video card, drive any accessible announcement from a concrete state change and avoid announcing a message on every playback tick. A person navigating by screen reader should be able to start, pause, seek, and determine the current volume state without getting interrupted by ongoing updates. If a card uses an inline status label, check that the language is precise about the state: “Buffering” communicates more than “Loading” when playback is already underway.
+
+## Test the interruption cases
+
+Start a video with a keyboard action, switch to another, and then pause from the browser controls. Try a saved video with captions and a clip served over a slow connection. Use developer tools to simulate an interruption and confirm the styling recovers. Repeat on a mobile viewport, including a browser that plays clips inline and one that may use a native fullscreen player in some circumstances.
+
+Check the page while tabbing past the active video. It should be clear where focus is when the accent is visible on another card. Finally, disable the selector rule. If the page still supports the same tasks and the card is still identifiable by its title, the enhancement can ship to modern browsers with a simple fallback. [Baseline browser availability explained](/blog/baseline-browser-support)
+
+## Handle pages with more than one active player
+
+A visual indicator doesn't decide whether two clips can play at once. If you choose to pause the previous clip when the next one starts, put that policy in the application's playback controller and test it using the actual play events. Browser policy and the user's settings can affect whether a playback request succeeds, so wait for confirmation before showing either clip as active.
+
+Try starting a second clip near the end of the first. Check that the final state accurately reflects both video elements. A card highlight driven by the media selector will adapt to the result without tracking a second boolean for styling. You'll still want an application test that proves the playback policy itself, especially if the player is inside a list whose items are frequently mounted and unmounted.

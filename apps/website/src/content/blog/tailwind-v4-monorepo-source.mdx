@@ -31,3 +31,67 @@ Generating a class by joining a color and variant at runtime gives the scanner n
 ## Verify the built CSS
 
 Pick a utility unique to a shared component. Build the receiving app in a clean CI-like environment and confirm the expected selector appears in the output. Check a second app too if it has a separate CSS entry point. Resist scanning the entire monorepo to fix one button. That can silently add utilities from tools, fixtures, or apps you never ship. [Radian UI color foundations](/docs/fundamentals/colors)
+
+## Reproduce the failure with one class
+
+Choose a component exported by a shared package and a class that's distinctive, such as a specific height or a token tied to that component. In the broken app, inspect the rendered button to check that the class attribute actually includes the complete class name. Then inspect the emitted CSS. These two observations separate a runtime prop or class-merging problem from a missing stylesheet rule.
+
+If the class exists on the element but there is no rule in the built CSS, find where the build reads the styles. If the rule exists and gets crossed out, your issue may be order or specificity. Inspect the computed style and the rule that overrides it. Adding more scan paths won't change which already-present declaration wins.
+
+In a workspace with one CSS entry per app, start with the failing app's stylesheet. Follow imports across packages to identify the exact CSS entry point for that app. If the shared package distributes a compiled stylesheet, confirm that the consuming app imports it and that its token dependencies are present. If it distributes the component source, the consuming build needs to see those source files.
+
+## Inspect the path and the package boundary
+
+Suppose you run a filter command from the repo root locally and run the build directly inside `apps/web` in CI. Explicit source paths keep that decision visible near the stylesheet. Confirm the shared UI directory exists in the deploy checkout. A Docker build context that excludes `packages/ui`, or a workspace prune step that removes its source, can make the same stylesheet configuration succeed locally and fail in CI.
+
+For cases where you want only the app and shared UI package scanned, you can opt out of automatic discovery in this stylesheet and explicitly list the sources. This is useful for separate CSS entry points, where each one should include rules for a particular application. Adjust the paths for the location of the stylesheet.
+
+```css
+@import "tailwindcss" source(none);
+
+@source ".";
+@source "../../../packages/ui/src";
+```
+
+If your own application imports only published build artifacts from the shared package, use the manufacturer's supported consumption model. Check whether the compiled JS contains the full classes, or whether a separately shipped CSS file is the intended entry point. Avoid mixing both models unless you know where each override belongs. [Tailwind CSS source detection](https://tailwindcss.com/docs/detecting-classes-in-source-files)
+
+## Keep the variant logic visible
+
+A design system often allows a small set of tones or sizes. Build the allowed variants as literal strings so the compiler can find every one. Centralizing the type and mapping also helps keep the styling defaults stable when a component gains a new prop.
+
+```ts
+const toneClasses = {
+	neutral: "bg-slate-100 text-slate-900",
+	danger: "bg-red-100 text-red-900",
+	success: "bg-green-100 text-green-900",
+} as const
+
+type Tone = keyof typeof toneClasses
+
+export function getToneClasses(tone: Tone): string {
+	return toneClasses[tone]
+}
+```
+
+This is an example mapping for a stock Tailwind project. If your design system defines semantic tokens, use those complete class names instead. The important part is that each mapping entry holds literal class names. Exposing arbitrary server-provided colors as class names can make the set unbounded. If you accept trusted custom styling values, choose an existing design token, a CSS variable with deliberate validation, or another approach that doesn't require guessing classes during the build.
+
+## Build the same artifact twice
+
+Compare a clean local build with the one CI creates. Use the same working directory, locked package versions, and workspace inputs. Search generated CSS for the known selector and check the browser's computed appearance when the component first loads. Then exercise an interactive variant that might not render until someone opens a menu. Its utility can be missing even though the default button looks correct.
+
+| Match found                                | What it establishes                                | Next diagnostic                               |
+| ------------------------------------------ | -------------------------------------------------- | --------------------------------------------- |
+| Class is absent from the DOM               | The component didn't select or keep the class      | Inspect the variant and merge behavior        |
+| Class exists in DOM but not the CSS bundle | The bundle didn't generate the rule                | Check source paths and complete class strings |
+| Rule exists but isn't loaded               | The correct stylesheet isn't delivered to the page | Check CSS imports and deployment assets       |
+| Rule exists and loads but loses            | Another CSS rule wins                              | Inspect order, layers, and specificity        |
+
+Keep one small verification fixture for shared package changes that need to work across apps. A class used only by that package is useful for diagnosing missing source detection after a build setup changes. Once it passes, remove broad temporary scan paths so other workspaces do not add unused rules to the CSS file.
+
+## Test the production package in a clean install
+
+A shared component can look styled in local development because the workspace links directly to its TypeScript source. A deployment pipeline might install the package tarball with only compiled files and metadata. Pack the package or use the same workspace prune step as CI. Then check whether the path in the stylesheet points to code that is physically present. This is the quickest way to identify a source configuration that works only in a checkout with extra directories.
+
+If you deliberately ship a prebuilt CSS entry alongside the package, verify its order relative to the app's theme and test the expected overrides. If the app scans compiled JavaScript, confirm the build preserves class literals in a form the scanner can see. A package author's implementation details are only safe to depend on if you control the package or its public contract calls them out.
+
+As an acceptance check, install from a clean lockfile in the production layout, run the build, and open one route that uses a neutral variant and another that uses an interactive variant. Inspect both selectors and computed styles. That guards against one app accidentally working because its own files happen to contain the same utility classes as the shared package.

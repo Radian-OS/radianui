@@ -31,3 +31,62 @@ TypeScript 7.1 introduces content mappers for languages and files that need to e
 ## Make the rollout reversible
 
 Try one workspace with real dependencies first. Compare failed checks as well as passing ones. If editors disagree with CI, confirm everyone is using the workspace compiler and the expected extension before touching diagnostics. Then record the command, runner, and before-and-after result in the upgrade PR. A smaller runtime and tooling change is easier to evaluate in its own PR. [Node.js 26 LTS upgrade checklist](/blog/node-js-26-lts-upgrade)
+
+## Run a realistic workspace pilot
+
+Imagine a repo with a Next.js app, a package of shared form components, and a documentation package. The app uses TypeScript project references and the documentation build imports a tool that inspects generated declaration files. Start with the form package. It has real consumers, but you can check its output without activating the whole documentation pipeline.
+
+Run the existing type-check and declaration commands on the baseline branch. Save an inventory of emitted declaration files, then compare the candidate outputs in the same folder layout. Pay special attention to public exports that rely on inferred types. A type check can pass while downstream consumers get a different declaration path or an inaccessible type in the published package. For a package that others install, inspect the packed archive and test it in a small consumer project using the same package import external consumers will use.
+
+Use a known import and a wrong import in that consumer. The correct one should resolve to the declaration you expect. The wrong one should fail with a meaningful diagnostic. This catches a surprising number of migrations where the editor finds a source file from the monorepo but the installed package doesn't ship the matching types.
+
+## Compare one cold build and two warm paths
+
+Use the same checkout layout, node version, lockfile strategy, CPU limits, and cache policy for the comparison. An install is deliberately outside the timer below. The candidate installation happens once, and the runs measure checking the same source and configuration. For a project that normally uses references, run its existing `tsc -b` script in a disposable checkout and record whether any build-info files were reused.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm exec tsc --version
+time pnpm exec tsc --noEmit -p tsconfig.json
+time pnpm exec tsc --noEmit -p tsconfig.json
+```
+
+A useful report distinguishes three cases. A clean check says how long a fresh CI worker takes. An unchanged rerun tests what the project's cache actually retains. A small edit to a leaf module shows whether your typical development case benefits. Change one return type in a component that few files use and repeat with the same edit on each branch. A change to a shared declaration can invalidate a much bigger part of the graph, so measure it separately if those files change often.
+
+Write down median elapsed time across a few comparable runs, any new diagnostics, and whether the same set of packages was checked. A faster result is interesting only when both runs did equivalent work. If one side reports a missing workspace package or skips generated declarations, fix the setup before comparing durations.
+
+## Diagnose editor and CI disagreements
+
+When a template expression has a squiggle in CI but appears fine in the editor, check three things before changing the source.
+
+| Symptom                                     | What to inspect                                                      | What confirms the fix                                         |
+| ------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------- |
+| CI rejects an import the editor accepts     | Workspace compiler versions, module resolution, and package exports  | Both environments resolve the same package entry              |
+| An error points to generated code           | Content mapper registration and mapping back to the original file    | The diagnostic highlights the original expression             |
+| A checked file disappears from CI           | Effective project includes, references, and script working directory | A deliberate error in that file fails the real CI job         |
+| An AST-based tool crashes after the upgrade | The compiler API version the tool loads                              | The tool runs and emits equivalent results on a known fixture |
+
+Use the smallest reproduction. One failing import or one incorrect prop is enough. Keep the failing fixture in a scratch branch so you can check that the updated config catches the intentional error. For single-file component formats, compare a TypeScript file and a template in the same workspace. The latter depends on the mapper, and the former gives you a simpler control case. [TypeScript 7.1 content mapper guidance](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/)
+
+## Split rollout decisions by tool
+
+If the native checker handles the app but a tool still needs another compiler API, follow that tool's compatibility guidance. Keep a separate script or package boundary where needed and record which tool owns it. Avoid silently running a second compiler for every package. That makes the migration harder to measure and usually obscures the one integration that needs work.
+
+Before merging, have someone from the team open a real component, jump to a shared prop type, rename a local symbol, and make an intentional error. Those checks are quick and cover the feedback loop people use every day. If any one fails, record which tool failed so you can decide whether the other tested paths can move forward.
+
+A practical release checklist is small enough to paste into the PR:
+
+- Confirm the expected compiler version is printed in CI.
+- Compare diagnostics and package declarations on one real consumer.
+- Check an intentional template error in both the editor and CI.
+- Exercise any tool that imports the compiler API separately.
+- Capture cold and edited build results on matching runners.
+- Document the lockfile or dependency change that rolls back the pilot.
+
+At that point you have evidence to decide whether to expand the migration, keep it scoped to the tested package, or wait for an integration. The evidence is worth more than the headline speed claim.
+
+## Keep type checking and transpilation separate
+
+A Vite or Next.js build may transform TypeScript without running every type check you run in CI. Confirm the production gate still calls the checker that covers your application and shared packages. Build an intentional type error and verify the type-check job fails independently of bundling. Then revert the error and run both jobs. This also makes before-and-after measurements more useful, because a faster bundle won't accidentally stand in for a skipped type-check step.
+
+One migration note worth keeping is the output of the version command beside each test. An editor can select a workspace compiler while a global shell command resolves another. In CI use the repo package manager to run the project executable. When someone reports a difference later, you can compare the exact commands, versions, and inputs.

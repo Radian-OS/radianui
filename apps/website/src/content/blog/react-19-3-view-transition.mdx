@@ -45,3 +45,89 @@ Don't turn an input's controlled value into a Transition just to trigger an anim
 ## Walk through focus and reduced motion
 
 Activate the switch with the keyboard, then press Tab. If focus was inside content that unmounted, decide where it should go. A visually smooth transition can still lose a keyboard user's location. Confirm that people who request reduced motion can navigate without the effect, and check a browser without the underlying API so the state change remains usable. The animation is ready when the underlying navigation still makes sense at every speed. [React ViewTransition reference](https://react.dev/reference/react/ViewTransition)
+
+## Build the switcher around state you want to keep
+
+Imagine a reports card with Overview and History views. A date range selected in Overview should still apply when somebody switches to History. Put that state above the keyed boundary. Keep the view control beside both panels, outside the region that unmounts. That gives the user a consistent place to return while the old and new content animate.
+
+The example below shows where the state lives. `ReportOverview` and `ReportHistory` stand in for the existing panels in your app. They get the range as an argument so both views always describe the same selection.
+
+```tsx
+"use client"
+
+import { startTransition, useState, ViewTransition } from "react"
+import { ReportOverview, ReportHistory } from "./reports"
+
+type View = "overview" | "history"
+
+export function ReportsSwitcher() {
+	const [view, setView] = useState<View>("overview")
+	const [range, setRange] = useState("30")
+
+	return (
+		<>
+			<label>
+				Date range
+				<select
+					value={range}
+					onChange={(event) => setRange(event.target.value)}>
+					<option value="7">Last 7 days</option>
+					<option value="30">Last 30 days</option>
+				</select>
+			</label>
+			<button
+				type="button"
+				onClick={() => {
+					startTransition(() =>
+						setView(view === "overview" ? "history" : "overview")
+					)
+				}}>
+				{view === "overview" ? "Show history" : "Show overview"}
+			</button>
+			<ViewTransition>
+				{view === "overview" ? (
+					<ReportOverview key="overview" range={range} />
+				) : (
+					<ReportHistory key="history" range={range} />
+				)}
+			</ViewTransition>
+		</>
+	)
+}
+```
+
+Changing the range is an ordinary update. Switching between views is a transition. If the two views contain draft form fields that should survive a switch, move those fields' values up too, or choose a state retention strategy before changing the panel identity. A remount can be an intentional reset, but verify it against the expectation of the person using the form.
+
+## Check what happens when a render suspends
+
+Try the switch on a screen with one preloaded panel and another that has to fetch data. A Transition can help existing content remain visible while React prepares the next render, depending on where Suspense boundaries are placed. A fallback may still be appropriate around parts of a screen that can load independently. Put that boundary around the dependency, then deliberately slow it down to check what a person sees while waiting.
+
+If transparent or nearly empty content animates over the report, inspect which DOM elements are participating. Reduce the boundary until it contains only the replacement you want to show. For a report with common filter controls and a new chart, animating the chart alone is often enough. Whole-page motion is harder to parse when the only semantic change is a different result set.
+
+When using an async callback, check the React reference for which updates after an await still need a Transition wrapper. Verify the component's behavior with your exact framework and React versions. A framework router can schedule its own transition. Check how it wraps the navigation before adding a boundary. [React ViewTransition reference](https://react.dev/reference/react/ViewTransition) · [React startTransition reference](https://react.dev/reference/react/startTransition)
+
+## Troubleshoot the update before styling the animation
+
+| What you see                                        | What to check                                                               |
+| --------------------------------------------------- | --------------------------------------------------------------------------- |
+| The view changes immediately without motion         | React and browser support, then whether the state update is in a Transition |
+| The panel animates but the filter resets            | Which keyed components unmount and where the filter value lives             |
+| The whole card appears to jump                      | Boundary placement and the dimensions of the entering and leaving content   |
+| Focus lands on the page body                        | Whether the focused node unmounted and whether a stable trigger remains     |
+| A slow request leaves the old screen looking frozen | Loading feedback and where the async dependency sits                        |
+
+Run these checks with keyboard input and rapid repeated switching. A pending History view should not stop somebody from going back to Overview. A button should continue to communicate which action it performs as the destination changes. If the new destination contains an error, render the error with an explicit way back.
+
+## Decide how to test the transition
+
+Keep one behavior assertion for the final state and its accessible control. Check that the previously chosen date range still appears when a user switches. A separate visual check can exercise the stable end layout across viewports, where report heights and label wrapping may differ. Use a fixture with variable response time to confirm the same navigation remains usable if the browser skips the animation.
+
+A good result is a clear change of state, with or without the effect. Keep the animation after the navigation, state ownership, loading message, and focus path work independently. [Playwright visual regression tests](/blog/playwright-visual-regression)
+
+## Check concurrent changes in a report router
+
+A filter change and a route change can happen close together. For a report with a shared URL, decide whether the selected tab belongs in route state or local state. If the destination needs to be bookmarkable, a router navigation usually owns that state. Read the selection from the route and use the framework's guidance for transitions. The URL then identifies a single view across reloads and browser navigation. [React ViewTransition usage](https://react.dev/reference/react/ViewTransition)
+
+Open a report, navigate to History, then use the browser Back button. Confirm that the browser, visible tab, and report contents all agree. Try navigating to the same screen again before the first request finishes. The resulting state should still follow the latest intended destination.
+
+Also test a layout with a sticky header and content that starts at a different scroll position. When the screen changes, the animation can look like the page jumped even if the scroll target is valid. Decide where navigation should leave the reader, test that without motion, and then restore the transition. Keep scroll behavior and visual continuity as separate checks so you can tell which part needs adjustment.
