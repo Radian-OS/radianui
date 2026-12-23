@@ -30,3 +30,64 @@ If a third-party webpack plugin generates files that other tools consume, inspec
 ## Compare the same deploy behavior
 
 Use a clean build and launch the production server with the target Node version. Confirm static assets load from the intended base path and check a representative error stack if sourcemaps matter to your team. Keep the previous deploy available while you validate. Once both development and production use the same bundler, remove stale flags and document what replaces each loader. [Turbopack configuration reference](https://nextjs.org/docs/app/api-reference/turbopack)
+
+## Translate a real Next.js config one concern at a time
+
+Take a Next.js application with a custom SVG-to-component rule, a workspace alias, and a plugin that uploads release maps. Those are three different integration points. An alias is resolution. An SVG import is a transformation. Source map upload is a build artifact workflow. Tracking them separately makes it easier to see which change is necessary and where to put it.
+
+Create a test route with an ordinary image, an inline-component SVG import, and a dynamic client import that uses shared workspace styles. Make the route easy to access in local testing without turning it into a production feature. In an existing fixture app, use the same config wrapper as production so the test exercises wrapper behavior too. A plugin can add a webpack option after the rest of the config has been read.
+
+When the SVG loader is genuinely required, register a compatible rule under `turbopack.rules`. The loader must be available to the application workspace and the rule should transform the syntax that particular import expects. For example, a project that imports all local SVGs as React components can use a dedicated file convention to avoid affecting URL imports elsewhere.
+
+```ts
+import type { NextConfig } from "next"
+
+const config: NextConfig = {
+	turbopack: {
+		rules: {
+			"*.component.svg": {
+				loaders: ["@svgr/webpack"],
+				as: "*.js",
+			},
+		},
+	},
+}
+
+export default config
+```
+
+The example assumes that the loader is installed and that only the files with this suffix should become components. If your application also imports SVGs with query strings or uses another asset pipeline, write down those cases and confirm current rule syntax in the reference. [Next.js Turbopack rule configuration](https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack)
+
+## Audit development and production commands in pairs
+
+Use one run for the dev path, one clean production build, and one production start. Keep the explicit webpack fallback available for a limited comparison while the migration is still in development. Check for stale CI wrappers that add extra flags when they detect a particular environment. Run the scripts you actually ship from the application working directory as well as from the monorepo root if CI supports both.
+
+| Check                | Development expectation                  | Production expectation                                |
+| -------------------- | ---------------------------------------- | ----------------------------------------------------- |
+| Shared UI import     | Source edits appear through Fast Refresh | Shared modules resolve in the deployed bundle         |
+| SVG as a component   | Correct JSX appears when mounted         | The same markup survives a clean build                |
+| Static image asset   | The URL loads from the app               | The deployed URL respects path and CDN configuration  |
+| Dynamic chart import | The component loads when requested       | The correct lazy chunk loads after direct entry       |
+| Error reporting      | Source stacks point to editable files    | Release maps are uploaded for the matching deployment |
+
+A difference in file names or the number of chunks is normal when you switch bundlers. A missing feature or an invalid artifact is where you should spend diagnostic time.
+
+## Debug module boundary errors with a small reproduction
+
+Start at the import that fails. Confirm the nearest workspace package actually declares the dependency. In a monorepo, a hoisted development dependency can make a missing declaration seem harmless. Compare how the package is exposed through its exports and how aliases resolve under production conditions. Check casing on Linux even when development runs on a case-insensitive filesystem.
+
+If the import crosses package boundaries into code that the app needs transpiled, verify the framework's supported configuration for that workspace. If a webpack plugin generated a virtual module, look for an equivalent supported integration or produce a real file using a separate prebuild script. A single failing import that runs in CI is a better regression test than a pile of new aliases added to get through the first build.
+
+## Set a release gate around known risk
+
+Validate the few routes that cover the old webpack rules. Check generated HTML, route loading, and an actual asset request under production settings. Test one server route and one client interaction so you exercise both module graphs. If you upload artifacts in your deploy process, inspect the generated release and make sure its identifiers line up. Trigger a known error in a test release to verify the mappings before deployment.
+
+If a particular plugin still blocks the migration, retain the supported flag for that environment while you replace it. Write down what the plugin supplies, which app still depends on it, and what would allow the flag to be removed. The next engineer should be able to understand the temporary branch in the build without rediscovering it from logs. [Next.js version 16 upgrade guide](https://nextjs.org/docs/app/guides/upgrading/version-16)
+
+## Handle custom webpack plugins case by case
+
+Some webpack integrations hook module transformations. Others attach to the bundler's compiler lifecycle or emit auxiliary assets as side effects. List which kind yours is before translating it. A compatible loader can often move into a Turbopack rule, but a plugin that depends on a webpack-specific compilation hook needs its own supported replacement or an explicit build step. Check the vendor documentation and the migration guide for the actual capability. [Turbopack supported features and limitations](https://nextjs.org/docs/app/api-reference/turbopack)
+
+For example, if a plugin writes a localization manifest, separate two checks. First decide whether Next.js can still import and bundle the message files. Then verify that the manifest is generated at the path your deployment expects. It may be clearer to generate the manifest before the build using an existing script than to couple it to a compiler hook that was only convenient under webpack.
+
+Test the generated file in the staging artifact as well as on disk after a local run. The output directory can be filtered by container copy rules or packaging scripts. This keeps the investigation specific: when the file is present before packaging and absent in the final image, the remaining problem is deployment layout and not bundler resolution.

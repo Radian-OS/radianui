@@ -41,3 +41,57 @@ A response that returns the complete updated project can replace the detail entr
 ## Test account switching and pagination together
 
 Start with two accounts that both have projects with the same short ID. Visit a filtered list on one account, navigate to the other, then return. Verify results and loading states belong to the right account. After a mutation, open both lists and check that totals and rows agree. Cache key scoping keeps the client cache coherent. Server-side authorization still applies on every request. [Next.js public and request-time data caching](/blog/nextjs-cache-components-use-cache)
+
+## Trace a mutation through list and detail views
+
+Imagine an account has an open project named “Billing cleanup.” Someone closes it from a detail page while two lists are in use: Open projects and Closed projects. The mutation response may include the updated project but little about how the list sorts closed items. Updating the detail cache from that response is straightforward if it is complete. The filtered lists might need a refetch because their counts, sort position, and cursor can all change.
+
+Query keys are the contract between those views and the update path. Use a prefix for the group of lists you want to invalidate and a separate prefix or exact key for details. In this case, the account ID sharply limits the scope of the operation. Don't invalidate another account's lists just because its filters happen to share names. [TanStack Query query keys](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys)
+
+```ts
+const mutation = useMutation({
+	mutationFn: closeProject,
+	onSuccess: async (project, { accountId }) => {
+		queryClient.setQueryData(projectKeys.detail(accountId, project.id), project)
+
+		await queryClient.invalidateQueries({
+			queryKey: [...projects(accountId), "list"],
+		})
+	},
+})
+```
+
+The example assumes `closeProject` resolves to a complete project and takes the account ID in its mutation variables. Using the account from the original mutation avoids updating whichever account happens to be visible when the request finishes. If the API returns a sparse response, don't replace a complete detail object with that result. Use a verified safe merge or invalidate the exact detail key instead. [TanStack Query invalidation](https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation)
+
+## Compare three effects that are easy to confuse
+
+Changing a key picks a different cache entry. Marking a query stale changes its freshness state. Setting its data writes a value into the cache. You may need all three across a user journey, but each one answers a different question.
+
+| Action                     | Use it for                                     | Example                                      |
+| -------------------------- | ---------------------------------------------- | -------------------------------------------- |
+| Change the query key       | Request a different data identity              | Move from open projects to closed projects   |
+| Invalidate a key or prefix | Mark matching data due for refresh             | Refresh lists after closing a project        |
+| Set query data             | Write a known complete cache result            | Adopt the returned project in a detail query |
+| Remove account-scoped data | Handle a lifecycle transition when appropriate | Clear cached data during a sign-out flow     |
+
+Avoid using a random value in the key to force requests because it prevents expected cache reuse and can create many entries. Prefer stable, serializable inputs. Array order matters. Object key ordering is normalized for query hashing. Reuse works when the object describes equivalent data.
+
+Keep the fetched fields and key parameters aligned. If the query function reads a page cursor, sort mode, and category but the key lists only category, returning to another page can show a mismatched result. An easy place to detect the omission is a key factory that accepts one object that describes the data and passes it to both the key and the fetch function.
+
+## Account for two in-flight changes
+
+If someone closes a project and opens a new filter before the server responds, read account and project identity from the mutation that actually ran. A handler that closes over the latest UI state can accidentally update the wrong details entry. Test switching accounts while the request is pending. The old account can be updated according to your cache lifecycle, but its data must never appear in the new account's visible view.
+
+For optimistic updates, think through failure first. Decide what to snapshot before applying the change and how you'll avoid restoring stale data over another successful mutation. Depending on how many filters and cursors are involved, writing a lot of optimistic list entries can add disproportionate complexity. A local pending state on the row paired with a targeted revalidation may give the reader enough feedback while keeping the data path understandable.
+
+## Inspect the cache before tweaking staleTime
+
+Use query devtools or targeted instrumentation to inspect which keys exist for the two account IDs. Move between the exact same pages with different filters and note whether the keys reflect the variables. Run a mutation that affects the active list and another that only affects an inactive list. Check that the active list refreshes when expected and that revisiting the inactive list shows a coherent state.
+
+Tune freshness after identity and invalidation are correct. A longer freshness window can reduce unnecessary refetches. It cannot fix a key shared by two different responses. A clean test includes a filter switch, an account switch, a successful write, and a failed write that leaves the last known state intact. [Next.js data and cache boundaries](/blog/nextjs-cache-components-use-cache)
+
+## Keep the key factory close to the query options
+
+As the codebase grows, duplicating key arrays in mutation handlers and query hooks creates a risk of changing one without changing the other. Put the key factory and query options in the package or feature that owns those data requests. In each list view, call the factory with the same normalized parameters you send to the fetcher. Handle an omitted status consistently, so a route that means “all projects” doesn't unintentionally create multiple identities for the same data.
+
+A useful regression check logs the active keys in a local test fixture and asserts that a detail mutation hits its exact entry while a list invalidation matches all desired filters under the relevant account. That connects one line of key code to visible behavior without requiring tests to rely on the details of the cache implementation.

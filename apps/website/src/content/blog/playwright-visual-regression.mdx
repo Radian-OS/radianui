@@ -45,3 +45,48 @@ One extra row can shift every pixel underneath it, so pin the count and sort ord
 Store the expected, actual, and diff images from CI. Review the affected area before updating a baseline. If the same harmless patch appears on many tests, isolate the source first. It might be an unpinned font, a varying date, or a remote image. Mask regions only when the changing pixels carry no information relevant to the test.
 
 Keep a separate keyboard or behavior assertion for important actions. A screenshot captures how an open menu looks. It can't prove that Escape closes the menu or that focus returns to its trigger. A small number of clear snapshots paired with behavior checks is more useful than a large collection nobody reviews. [Radian UI Dialog examples](/docs/components/dialog)
+
+## Design a fixture for one useful state
+
+An invoice summary is more revealing when it tests a long invoice number and a currency amount that takes up real space. Use a fixture that gives the layout a reason to fail. Use a 390px viewport to check wrapping and a desktop viewport to check the spacious layout. Pin the dataset and timestamp in both fixtures so the layout comparison stays repeatable.
+
+Pick one screenshot target for a specific review question. “Does the totals row fit with a long amount?” is better than “does the page look the same?” If you need to test focus appearance, focus the control first and use a separate snapshot with a name that tells reviewers what state to inspect. A visual diff should make the reason for a failure clear even when you haven't looked at the feature in weeks.
+
+Include the state in the fixture path or prepare it through a real app action. Either can work. A direct fixture route is quicker and reliable for component styling. A real interaction also exercises event handling, which is valuable when the screenshot depends on opening a dialog or submitting a form. Keep the test deterministic around the state you intend to capture. [Playwright visual comparison guide](https://playwright.dev/docs/test-snapshots)
+
+## Lock down variables that change pixels
+
+Set device parameters centrally for the project if several tests share them. For multi-browser snapshots, maintain separate baselines for each project because fonts and rendering differ. Use the same browser builds and operating system for baseline generation and CI verification. When using containers, pin the Playwright image to a version compatible with the installed package.
+
+A fixture-side environment checklist can look like this:
+
+| Input                  | Stable choice                                                     | Failure it prevents                                  |
+| ---------------------- | ----------------------------------------------------------------- | ---------------------------------------------------- |
+| Clock and date strings | Fixed data or a controlled clock                                  | Time-dependent baseline changes                      |
+| Locale and time zone   | Set both in the project configuration                             | Different digits, date wrapping, or timezone offsets |
+| Fonts                  | Use checked-in or reliably loaded local assets                    | Text shifting between fallback and final fonts       |
+| Theme                  | Explicit project setting or an application preference             | An unexpected dark-mode screenshot                   |
+| Network data           | Stub only the dependency that makes the page nondeterministic     | A slow or flaky remote changing the screenshot       |
+| Pointer and motion     | Keep pointer over a neutral area and finish decorative animations | Hover shadows and intermediate frames                |
+
+Once setup is stable, wait for the data you actually intend to see. Waiting an arbitrary number of milliseconds can still capture a loading state on a slow machine. Assert that a heading, value, or label is visible and that the region has reached the intended state. If multiple independent data sources appear in the screenshot, verify the elements that depend on each one.
+
+## Review the first useful diff
+
+If a screenshot fails, compare expected and actual at the same scale, then look at the generated diff. A line of shifted pixels across everything often means a layout boundary changed near the top. A tiny local difference around text can be a platform font metric or a genuine typography change. Check the parent box and the computed font before increasing the allowable mismatch.
+
+Run the failing test in the same environment and inspect one repetition. If a second run changes the failing region, look for time, data, images, or motion. If a second run changes the same exact pixels, inspect the code or baselines for an intentional change. Resizing the viewport by a pixel or adjusting thresholds can hide a problem that's reproducible for actual users. Fix the source of jitter before tuning sensitivity.
+
+When the layout change is intended, update only the relevant snapshot on the pinned runner. Include the before and after images with the PR if reviewers need to approve the design change. Make the commit describe the behavior, such as preserving room for long totals on mobile, so reviewers know why the baseline moved.
+
+## Cover behavior outside the screenshot
+
+A layout snapshot of a focused button doesn't establish tab order. Add a small behavior test around the state that matters: opening a dialog, moving focus, performing an action, and dismissing it. Use the screenshot to evaluate the visual state after confirming it is the state users can reach.
+
+Before you add a new snapshot, ask what regression current tests would miss. Keep test files small enough to debug and pick representative screens that exercise the layouts you support. The suite is useful when a reviewer recognizes why a highlighted pixel changed and can tell whether to accept the new baseline. [Radian UI Dialog behavior and examples](/docs/components/dialog)
+
+## Track the failure in a small handoff
+
+When a baseline changes, include the one screenshot that tells the story and a short note about how to reproduce the state. “Invoice footer now wraps within the 390px fixture” says more than “updated snapshots.” If the new case is mainly about keyboard focus, note what key sequence reaches it and make sure a behavior test covers that path.
+
+A diff that spans many snapshots may reflect a genuine shared change such as a font update. Review representative narrow, wide, and dark-mode fixtures first, then inspect the affected component states in those environments. Avoid approving a majority of unrelated diffs just because one reference looks correct. Record which pages or components share the change so future reviewers know why their baselines moved together.

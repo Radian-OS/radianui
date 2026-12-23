@@ -26,3 +26,78 @@ For a long CPU-bound calculation, consider whether it can be precomputed, split 
 ## Prove the slow case improved
 
 Repeat the same action with the same data size, browser, and CPU settings. Compare the three parts of the trace and watch for missing feedback. Then check field data after deployment if you have enough traffic. A trace tells you why one run was slow. Field data tells you how often real visitors still encounter the problem. [Related guide to Next.js image LCP](/blog/nextjs-image-lcp)
+
+## Diagnose one interaction through the whole pipeline
+
+Consider a data table with a text filter. The user types a character, the app updates a query value, the table recalculates matching rows, and the browser paints the next frame. A long delay can occur before the event reaches React, while a function filters the data, or after React has committed because the browser is working through a large layout. Each stage has different evidence.
+
+Start with the interaction in field data if you collect it. Use the route, interaction type, viewport, and device category to choose a reproducible case. A fast laptop on localhost can hide the same update that causes a long pause on a loaded phone. Use a sizable data fixture and a representative CPU slowdown in the browser profiler. Keep the route state and dataset constant when you compare changes.
+
+Click the Performance panel's record button, perform just the interaction, and stop recording after the UI settles. Find the interaction marker and inspect the tasks around it. Look backward for existing script execution before the input, then forward through the handler, React updates, layout, and paint. A recurring timer or analytics update may explain why the handler doesn't begin immediately. When the handler starts promptly, inspect the expensive calls within the task before changing component memoization. [Optimize Interaction to Next Paint](https://web.dev/articles/optimize-inp)
+
+## Reproduce the React case without a network call
+
+If the data is already local, keep the text input controlled by urgent state and let the filtering view depend on a deferred value. This example separates the fast update from the slower derived view. It still does the filter on the main thread, which limits what this change can accomplish.
+
+```tsx
+import { useDeferredValue, useMemo, useState } from "react"
+
+export function TableSearch({
+	rows,
+}: {
+	rows: Array<{ id: string; label: string }>
+}) {
+	const [query, setQuery] = useState("")
+	const renderedQuery = useDeferredValue(query)
+
+	const matches = useMemo(() => {
+		const term = renderedQuery.trim().toLowerCase()
+		return rows.filter((row) => row.label.toLowerCase().includes(term))
+	}, [rows, renderedQuery])
+
+	return (
+		<>
+			<label>
+				Search
+				<input
+					value={query}
+					onChange={(event) => setQuery(event.target.value)}
+				/>
+			</label>
+			<ul aria-busy={query !== renderedQuery}>
+				{matches.map((row) => (
+					<li key={row.id}>{row.label}</li>
+				))}
+			</ul>
+		</>
+	)
+}
+```
+
+Try the same example when the dataset is small, when the result list is very large, and when the parent recreates the rows array every render. A stable reference helps `useMemo` avoid repeated work for unchanged inputs. If the largest single filtering pass still blocks a frame, the calculation size itself is the real issue. A web worker, precomputed index, or narrower rendering window may be more appropriate. [React useDeferredValue reference](https://react.dev/reference/react/useDeferredValue)
+
+## Choose a fix that addresses the trace
+
+| Trace pattern                                         | Plausible change                                     | What to measure afterward                      |
+| ----------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------- |
+| Input waits behind a long third-party task            | Defer the script or move its work off the hot path   | Input delay before the event starts            |
+| The click handler performs expensive synchronous work | Reduce, split, or move the computation               | Time spent inside the event's processing       |
+| Many unchanged items render after one change          | Scope state and preserve safe memoization boundaries | Component render work for the affected subtree |
+| Browser spends the frame on layout or paint           | Reduce affected DOM or batch style reads and writes  | Presentation delay after the handler           |
+| A request takes time but the main thread is free      | Paint a clear pending state and handle cancellation  | Responsiveness while waiting for the data      |
+
+A spinner only helps if it can paint. Setting pending state and immediately starting a long synchronous task can still leave a blank pause. Confirm the progress or pressed state appears before the expensive work finishes. Some server latency is unavoidable, but a UI can still acknowledge the click and remain responsive while data loads.
+
+## Define a useful comparison
+
+Record a baseline for one busy interaction across several runs. Then apply one change, keep the scenario fixed, and rerun it. Look for an improvement in the relevant component of delay, plus a good visible outcome. A filter that responds quickly but flashes incorrect results has traded one problem for another. Test fast typing, clearing the filter, and leaving the page while results are pending.
+
+After deployment, use field data for the same route and device cohort when possible. A lower median in the lab does not show whether the worst real interactions improved. Watch the slower end of the distribution and compare equivalent usage over time. Combine that with the trace, so you can tell whether the fix helped the people who were actually waiting. [Core Web Vitals thresholds](https://web.dev/articles/vitals)
+
+## Make field data answer a concrete release question
+
+Once the fix is deployed, compare the same route and input behavior under similar conditions. An increase in desktop visitors can make the site's aggregate number look better while mobile users still wait. If your analytics can group interactions by route and device without collecting unnecessary detail, compare the group that motivated the work. Core Web Vitals uses a percentile view of user experience across visits. Short lab runs can explain issues you find in that field data. [Core Web Vitals methodology](https://web.dev/articles/vitals)
+
+A short release note for the change might describe the route, what the trace showed, the change to the interaction, and the before-and-after conditions. Save the trace alongside your test fixture or performance issue so another engineer can reproduce it later. When a new feature changes the dataset or introduces more synchronous work, that baseline helps distinguish a regression from a wholly different scenario.
+
+Also test rapid successive actions. An improvement when typing one character can disappear when the reader types a whole word or clears input before results load. A useful filter acknowledges the latest input promptly and avoids showing an older result as if it were current.
