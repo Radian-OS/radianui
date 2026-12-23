@@ -1,0 +1,32 @@
+---
+title: "Next.js Turbopack Migration Checklist"
+description: "Move a Next.js app from webpack to Turbopack. Audit loaders, aliases, asset imports, and both development and production build commands."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Next.js"
+image: "/og/static-og.png"
+lead: "A webpack migration often looks finished when the homepage loads in development. The meaningful test is whether a clean production build handles the assets and routes that made you customize the bundler in the first place."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Find the real webpack surface area
+
+Start with your Next.js config, then search package scripts, CI, and small wrappers that call the CLI. Next.js 16 uses Turbopack by default for development and builds. An explicit webpack flag in CI can leave you testing two bundlers without realizing it. Search the config for loaders, aliases, asset transforms, and plugins before removing the webpack function. [Next.js Turbopack migration guide](https://nextjs.org/docs/app/guides/migrating/turbopack)
+
+```bash
+rg -n 'webpack|turbopack|resolveAlias|loader'   package.json next.config.* .github
+```
+
+A config entry can represent one small rule or a custom compilation pipeline. If it only transpiles regular JavaScript or TypeScript, try the framework's defaults. Verify files that use the affected extension before deciding the old rule can go.
+
+## Test the imports people rarely open
+
+An SVG may be an image URL in one route and an imported React component in another. Check both from a production build. Include MDX pages, code-split client components, and modules aliased to another workspace. For each, test a direct reload and a client-side navigation. A rendering error that appears only on one path can be lost in a broad smoke test.
+
+If a third-party webpack plugin generates files that other tools consume, inspect those files in a CI run. A bundler switch can preserve the app UI while silently removing an asset manifest or upload step.
+
+## Compare the same deploy behavior
+
+Use a clean build and launch the production server with the target Node version. Confirm static assets load from the intended base path and check a representative error stack if sourcemaps matter to your team. Keep the previous deploy available while you validate. Once both development and production use the same bundler, remove stale flags and document what replaces each loader. [Turbopack configuration reference](https://nextjs.org/docs/app/api-reference/turbopack)

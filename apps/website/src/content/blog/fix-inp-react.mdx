@@ -1,0 +1,28 @@
+---
+title: "How to Fix Slow INP in a React App"
+description: "Diagnose slow React interactions by separating input delay, event processing, and presentation delay. Apply a fix based on the trace."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Performance"
+image: "/og/static-og.png"
+lead: "A page can load quickly and still hesitate when someone opens a filter. Interaction to Next Paint, or INP, helps you see those pauses across a visit. Start with a specific interaction rather than a generic effort to make the whole app faster."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Find where the interaction spends its time
+
+Use field data to identify a slow route and the kind of device where it occurs, then reproduce the interaction in a performance trace. Look for three parts of the delay. Work already on the main thread can delay the input. Work inside event handlers can make processing slow. React rendering, style, layout, and paint can delay the visible result. Each points to a different fix. [Optimize INP on web.dev](https://web.dev/articles/optimize-inp)
+
+On a table filter, look at whether the keystroke starts late or whether a heavy table update holds up the frame. If the input is fast until a third-party script runs, inspect the script's scheduling first. If the trace shows hundreds of rows rerendering, scope the update to the items that need to change.
+
+## Give immediate feedback while heavier work runs
+
+Keep controlled input state urgent. If large derived results can lag briefly, defer the results or move the result update into a Transition while keeping the typed value responsive. A Transition gives React a way to prioritize rendering work. It doesn't turn a long synchronous sort inside the event callback into background work.
+
+For a long CPU-bound calculation, consider whether it can be precomputed, split into smaller units of work, or moved to a worker. If most time is spent in layout, reduce the DOM involved or stop interleaving geometry reads and writes. Profile again after one change so you're measuring the fix you intended.
+
+## Prove the slow case improved
+
+Repeat the same action with the same data size, browser, and CPU settings. Compare the three parts of the trace and watch for missing feedback. Then check field data after deployment if you have enough traffic. A trace tells you why one run was slow. Field data tells you how often real visitors still encounter the problem. [Related guide to Next.js image LCP](/blog/nextjs-image-lcp)

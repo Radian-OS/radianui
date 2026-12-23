@@ -1,0 +1,46 @@
+---
+title: "CSS Typed OM and computedStyleMap Explained"
+description: "Read CSS values with their units using computedStyleMap and CSSUnitValue. Learn when a string fallback or a layout measurement makes more sense."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "CSS"
+image: "/og/static-og.png"
+lead: "Reading a padding value as a string is fine for a debug panel. Trouble starts when a script calls parseFloat on every CSS value and quietly treats the result as pixels. CSS Typed OM lets the script ask what unit it actually received."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Read a computed value as a typed object
+
+A property may resolve to a CSSUnitValue, a keyword, or another object depending on what was set. Check its type before doing arithmetic. The following helper reads computed letter spacing only when it can extract a pixel value.
+
+```js
+function letterSpacingPx(element) {
+	if ("computedStyleMap" in element && "CSSUnitValue" in window) {
+		const value = element.computedStyleMap().get("letter-spacing")
+		if (value instanceof CSSUnitValue && value.unit === "px") {
+			return value.value
+		}
+	}
+
+	const raw = getComputedStyle(element).letterSpacing
+	return /^-?(?:\d+(?:\.\d+)?|\.\d+)px$/.test(raw)
+		? Number.parseFloat(raw)
+		: null
+}
+```
+
+The null result means the caller should handle cases such as normal spacing instead of inventing a number. Typed OM reached Baseline Newly available in November 2026. Keep the fallback if your supported browsers include older versions. [MDN Typed OM guide](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
+
+## Separate reading from writing
+
+`computedStyleMap()` reads the resolved styles. To set an inline property using a typed value, use `attributeStyleMap` when the browser supports it. For example, setting a known length can use `element.attributeStyleMap.set("padding-left", CSS.px(16))`. For older browsers, `element.style.paddingLeft = "16px"` expresses the same write. Feature-detect the specific API you use for each direction.
+
+## Ask a different question when you need a box
+
+If you want to know whether an overlay fits next to an element, measure its rectangle. Computed style describes a property. The rectangle describes on-screen geometry and accounts for details such as transforms. Use ResizeObserver if you need to react to size changes over time. That keeps a layout tool from depending on how a particular property represents its value.
+
+## Avoid alternating reads and writes in a loop
+
+Switching the API doesn't eliminate style work. If you measure dozens of items, gather the values first, calculate the result, then apply writes together. Profile when the reading happens, particularly if it runs during an interaction. The goal is a script that handles units accurately and also leaves the main thread enough room to paint. [CSS Typed OM specification](https://www.w3.org/TR/css-typed-om-1/)

@@ -1,0 +1,49 @@
+---
+title: "Fix Next.js Image LCP With sizes and Priority"
+description: "Diagnose a slow Next.js hero image by checking LCP discovery, sizes, fetch priority, and whether next/image is sending the right candidate."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Performance"
+image: "/og/static-og.png"
+lead: "A hero image can hurt LCP even when it's already WebP. It might be loading late, arriving at the wrong size, or sitting behind a rendering condition. The network waterfall tells you which case you're in."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Confirm which element counts as LCP
+
+Capture a production build at mobile and desktop widths. The LCP element might be the hero image on desktop and the headline on mobile. If an image is the candidate, check when the browser discovers it, which URL it requests, and what waits between downloading the file and painting it. Compressing the image helps transfer time. It does little when the browser waits on JavaScript before it learns the image exists. [Optimize LCP on web.dev](https://web.dev/articles/optimize-lcp)
+
+## Give the browser an accurate slot width
+
+The `sizes` attribute should describe the image's rendered width. If a layout keeps a screenshot in a 640-pixel column on desktop, telling the browser it spans the whole viewport can cause an unnecessarily large download. Check `currentSrc` in DevTools at different viewport widths and pixel densities.
+
+```tsx
+import Image from "next/image"
+
+export function ReportHero() {
+	return (
+		<Image
+			src="/reports/overview.webp"
+			alt="Revenue report with monthly totals and a comparison chart"
+			width={1280}
+			height={720}
+			sizes="(max-width: 720px) calc(100vw - 32px), 640px"
+			loading="eager"
+			fetchPriority="high"
+			className="h-auto w-full max-w-[640px]"
+		/>
+	)
+}
+```
+
+This example assumes 16px side gutters at small widths. Change the attribute to match your actual layout. Next.js documents preloading as another choice when a known LCP image needs discovery before the browser encounters the element. Avoid preloading several competing hero candidates. [Next.js Image reference](https://nextjs.org/docs/app/api-reference/components/image)
+
+## Check the surrounding CSS and data path
+
+Reserve the image space with intrinsic dimensions or an aspect ratio on the parent when using `fill`. That helps layout stability while the request is in flight. If image selection depends on a client-only data fetch, consider whether you can determine it on the server and let it appear in the first HTML. Preload hints become easier to reason about once the server knows which asset will actually be rendered.
+
+## Measure a cold navigation again
+
+Clear the browser cache and retest the same viewport and network. Confirm the hero starts early, nearby assets still load, and the chosen candidate looks sharp. Check whether the LCP change follows the shorter request. If the image arrives quickly and still paints late, inspect rendering dependencies next. [Diagnose slow interactions with INP](/blog/fix-inp-react)
