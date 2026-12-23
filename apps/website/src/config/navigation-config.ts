@@ -107,6 +107,7 @@ export const COMPONENTS_DATA = [
 	"Dropdown Menu",
 	"Drawer",
 	"Empty",
+	"Field",
 	"Input",
 	"OTP Field",
 	"File Upload",
@@ -139,6 +140,7 @@ export const COMPONENTS_DATA = [
 ]
 
 const NEW_COMPONENTS = new Set([
+	"Field",
 	"Chart",
 	"Area Chart",
 	"Bar Chart",
