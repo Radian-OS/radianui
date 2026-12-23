@@ -536,11 +536,11 @@
   }
 
   .cn-toggle-group-item-horizontal {
-    @apply first:rounded-l-full last:rounded-r-full;
+    @apply rounded-none first:rounded-l-full last:rounded-r-full;
   }
 
   .cn-toggle-group-item-vertical {
-    @apply first:rounded-t-2xl last:rounded-b-2xl;
+    @apply rounded-none first:rounded-t-2xl last:rounded-b-2xl;
   }
 
   /* MARK: Alert */
