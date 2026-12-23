@@ -28,7 +28,7 @@ function Slider({
 		<SliderPrimitive.Root
 			data-slot="slider"
 			className={cn(
-				"relative flex touch-none items-center select-none data-disabled:opacity-50",
+				"cn-slider relative flex touch-none items-center select-none data-disabled:opacity-50",
 				"data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
 				classNames?.sliderRoot,
 				className
@@ -39,14 +39,14 @@ function Slider({
 			<SliderPrimitive.Track
 				data-slot="slider-track"
 				className={cn(
-					"bg-fill2-alpha relative h-2 w-full grow overflow-hidden rounded-full",
+					"cn-slider-track bg-fill2-alpha relative h-2 w-full grow overflow-hidden rounded-full",
 					"data-[orientation=vertical]:w-2",
 					classNames?.sliderTrack
 				)}>
 				<SliderPrimitive.Range
 					data-slot="slider-range"
 					className={cn(
-						"bg-primary absolute h-full",
+						"cn-slider-range bg-primary absolute h-full",
 						"data-[orientation=vertical]:h-auto data-[orientation=vertical]:w-full",
 						classNames?.sliderRange
 					)}
@@ -63,7 +63,7 @@ function SliderThumb({ className, ...props }: SliderThumbProps) {
 		<SliderPrimitive.Thumb
 			data-slot="slider-thumb"
 			className={cn(
-				"border-primary bg-bg block size-4 cursor-pointer rounded-full border-2 drop-shadow-xs transition-colors focus-visible:outline-hidden data-disabled:cursor-not-allowed",
+				"cn-slider-thumb border-primary bg-bg block size-4 cursor-pointer rounded-full border-2 drop-shadow-xs transition-colors focus-visible:outline-hidden data-disabled:cursor-not-allowed",
 				className
 			)}
 			{...props}

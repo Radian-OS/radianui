@@ -3,7 +3,7 @@
 import React from "react"
 import * as AccordionPrimitive from "@radix-ui/react-accordion"
 import { type VariantProps, cva } from "class-variance-authority"
-import { ChevronDownIcon, Plus } from "lucide-react"
+import { IconSlot } from "@/registry/icon/icon-library"
 import { cn as classNames } from "@/lib/utils"
 
 // Defining the types for the accordion
@@ -38,7 +38,7 @@ const accordionVariants = cva("w-full text-sm/6", {
 	variants: {
 		variant: {
 			box: "",
-			table: "border-stroke rounded-xl border",
+			table: "cn-accordion-table border-stroke rounded-xl border",
 			open: "",
 		},
 	},
@@ -50,9 +50,10 @@ const accordionVariants = cva("w-full text-sm/6", {
 const accordionItemVariants = cva("overflow-hidden", {
 	variants: {
 		variant: {
-			box: "border-stroke rounded-lg border shadow-2xs last:mb-0",
-			table: "border-b first:rounded-t-xl last:rounded-b-xl last:border-b-0",
-			open: "border-b last:border-b-0",
+			box: "cn-accordion-item-box border-stroke rounded-lg border shadow-2xs last:mb-0",
+			table:
+				"cn-accordion-item-table border-b first:rounded-t-xl last:rounded-b-xl last:border-b-0",
+			open: "cn-accordion-item-open border-b last:border-b-0",
 		},
 	},
 	compoundVariants: [
@@ -67,7 +68,7 @@ const accordionItemVariants = cva("overflow-hidden", {
 })
 
 const accordionTriggerVariants = cva(
-	"text-fg flex flex-1 cursor-pointer items-center justify-between text-left leading-5 font-medium outline-hidden transition-all data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
+	"text-fg flex flex-1 cursor-pointer items-center justify-between gap-2.5 text-left leading-5 font-medium outline-hidden transition-all data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg:not([class*=size-])]:size-4",
 	{
 		variants: {
 			variant: {
@@ -84,15 +85,15 @@ const accordionTriggerVariants = cva(
 		compoundVariants: [
 			{
 				variant: "open",
-				class: "px-0 py-3",
+				class: "cn-accordion-trigger-open px-0 py-2.5",
 			},
 			{
 				variant: ["box", "table"],
-				class: "p-3",
+				class: "cn-accordion-trigger-box p-2.5",
 			},
 			{
 				indicator: ["chevron", "plus-minus"],
-				class: "[&>.AccordionChevron]:size-5 [&>.AccordionPlus]:size-5",
+				class: "[&>.AccordionChevron]:size-4 [&>.AccordionPlus]:size-4",
 			},
 		],
 		defaultVariants: {
@@ -117,11 +118,11 @@ const accordionContentInnerVariants = cva("pt-0", {
 	compoundVariants: [
 		{
 			variant: "open",
-			class: "px-0 pb-3",
+			class: "px-0 pb-2.5",
 		},
 		{
 			variant: ["box", "table"],
-			class: "px-3 pb-3",
+			class: "px-2.5 pb-2.5",
 		},
 	],
 	defaultVariants: {
@@ -171,7 +172,7 @@ function AccordionItem({ children, className, ...props }: AccordionItemProps) {
 				accordionItemVariants({ variant }),
 				// Dim the entire item when disabled, letting the trigger
 				// handle the cursor and interaction blocking via data-[disabled]
-				"data-[disabled]:opacity-50",
+				"data-disabled:opacity-50",
 				className
 			)}
 			{...props}>
@@ -199,15 +200,15 @@ function AccordionTrigger({
 				{...props}>
 				{children}
 				{indicator === "chevron" && (
-					<ChevronDownIcon
+					<IconSlot
 						className="AccordionChevron text-fg-tertiary shrink-0 transition-transform duration-200"
-						aria-hidden
+						slot="down"
 					/>
 				)}
 				{indicator === "plus-minus" && (
-					<Plus
+					<IconSlot
 						className="AccordionPlus text-fg-tertiary shrink-0 transition-transform duration-200"
-						aria-hidden
+						slot="plus"
 					/>
 				)}
 			</AccordionPrimitive.Trigger>

@@ -160,6 +160,162 @@ export const Index: Record<string, RegistryItem> = {
     ],
     component: React.lazy(() => import("@/registry/blocks-example/preview-06/page"))
   },
+  "preview-07": {
+    name: "preview-07",
+    type: "block",
+    files: [
+          {
+                "path": "registry\\blocks-example\\preview-07\\page.tsx",
+                "name": "page.tsx",
+                "type": "page"
+          }
+    ],
+    component: React.lazy(() => import("@/registry/blocks-example/preview-07/page"))
+  },
+  "preview-08": {
+    name: "preview-08",
+    type: "block",
+    files: [
+          {
+                "path": "registry\\blocks-example\\preview-08\\page.tsx",
+                "name": "page.tsx",
+                "type": "page"
+          }
+    ],
+    component: React.lazy(() => import("@/registry/blocks-example/preview-08/page"))
+  },
+  "preview-09": {
+    name: "preview-09",
+    type: "block",
+    files: [
+          {
+                "path": "registry\\blocks-example\\preview-09\\page.tsx",
+                "name": "page.tsx",
+                "type": "page"
+          }
+    ],
+    component: React.lazy(() => import("@/registry/blocks-example/preview-09/page"))
+  },
+  "preview-10": {
+    name: "preview-10",
+    type: "block",
+    files: [
+          {
+                "path": "registry\\blocks-example\\preview-10\\page.tsx",
+                "name": "page.tsx",
+                "type": "page"
+          }
+    ],
+    component: React.lazy(() => import("@/registry/blocks-example/preview-10/page"))
+  },
+  "preview-11": {
+    name: "preview-11",
+    type: "block",
+    files: [
+          {
+                "path": "registry\\blocks-example\\preview-11\\page.tsx",
+                "name": "page.tsx",
+                "type": "page"
+          }
+    ],
+    component: React.lazy(() => import("@/registry/blocks-example/preview-11/page"))
+  },
+  "preview-13": {
+    name: "preview-13",
+    type: "block",
+    files: [
+          {
+                "path": "registry\\blocks-example\\preview-13\\components\\dashboard-header.tsx",
+                "name": "dashboard-header.tsx",
+                "type": "components",
+                "target": ""
+          },
+          {
+                "path": "registry\\blocks-example\\preview-13\\components\\dashboard-sidebar.tsx",
+                "name": "dashboard-sidebar.tsx",
+                "type": "components",
+                "target": ""
+          },
+          {
+                "path": "registry\\blocks-example\\preview-13\\components\\data.ts",
+                "name": "data.ts",
+                "type": "components",
+                "target": ""
+          },
+          {
+                "path": "registry\\blocks-example\\preview-13\\components\\date-range-popover.tsx",
+                "name": "date-range-popover.tsx",
+                "type": "components",
+                "target": ""
+          },
+          {
+                "path": "registry\\blocks-example\\preview-13\\components\\recent-transactions-table.tsx",
+                "name": "recent-transactions-table.tsx",
+                "type": "components",
+                "target": ""
+          },
+          {
+                "path": "registry\\blocks-example\\preview-13\\components\\revenue-breakdown-card.tsx",
+                "name": "revenue-breakdown-card.tsx",
+                "type": "components",
+                "target": ""
+          },
+          {
+                "path": "registry\\blocks-example\\preview-13\\components\\sales-trend-chart.tsx",
+                "name": "sales-trend-chart.tsx",
+                "type": "components",
+                "target": ""
+          },
+          {
+                "path": "registry\\blocks-example\\preview-13\\components\\stat-metrics.tsx",
+                "name": "stat-metrics.tsx",
+                "type": "components",
+                "target": ""
+          },
+          {
+                "path": "registry\\blocks-example\\preview-13\\components\\types.ts",
+                "name": "types.ts",
+                "type": "components",
+                "target": ""
+          },
+          {
+                "path": "registry\\blocks-example\\preview-13\\components\\welcome-header.tsx",
+                "name": "welcome-header.tsx",
+                "type": "components",
+                "target": ""
+          },
+          {
+                "path": "registry\\blocks-example\\preview-13\\page.tsx",
+                "name": "page.tsx",
+                "type": "page"
+          }
+    ],
+    component: React.lazy(() => import("@/registry/blocks-example/preview-13/page"))
+  },
+  "preview-14": {
+    name: "preview-14",
+    type: "block",
+    files: [
+          {
+                "path": "registry\\blocks-example\\preview-14\\page.tsx",
+                "name": "page.tsx",
+                "type": "page"
+          }
+    ],
+    component: React.lazy(() => import("@/registry/blocks-example/preview-14/page"))
+  },
+  "preview-15": {
+    name: "preview-15",
+    type: "block",
+    files: [
+          {
+                "path": "registry\\blocks-example\\preview-15\\page.tsx",
+                "name": "page.tsx",
+                "type": "page"
+          }
+    ],
+    component: React.lazy(() => import("@/registry/blocks-example/preview-15/page"))
+  },
   "reset-email": {
     name: "reset-email",
     type: "block",

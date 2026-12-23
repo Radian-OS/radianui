@@ -1,7 +1,7 @@
 {
 	"name": "radianui",
 	"description": "CLI to scaffold React projects and add production-ready UI components with Tailwind CSS",
-	"version": "0.4.0",
+	"version": "0.5.0",
 	"main": "index.js",
 	"type": "module",
 	"publishConfig": {
@@ -17,8 +17,8 @@
 		"package.json"
 	],
 	"scripts": {
-		"dev": "tsup --watch && tsup",
-		"build": "tsup",
+		"dev": "tsdown --watch && tsdown",
+		"build": "tsdown",
 		"release": "changeset version",
 		"pre:enter": "changeset pre enter alpha",
 		"pre:exit": "changeset pre exit",
@@ -58,16 +58,16 @@
 	"dependencies": {
 		"adm-zip": "^0.6.1",
 		"chalk": "^6.0.1",
-		"commander": "^15.0.0",
+		"commander": "^15.1.0",
 		"cosmiconfig": "^10.0.1",
 		"dedent": "^1.7.2",
-		"execa": "^10.2.0",
+		"execa": "^10.2.1",
 		"fast-glob": "^3.3.3",
 		"fs-extra": "^11.4.1",
 		"gradient-string": "^3.0.0",
 		"ora": "^9.4.1",
-		"package-manager-detector": "^1.9.0",
-		"postcss": "^8.5.31",
+		"package-manager-detector": "^1.10.0",
+		"postcss": "^8.5.34",
 		"prompts": "^2.4.2",
 		"ts-morph": "^28.0.0",
 		"tsconfig-paths": "^4.2.0",
@@ -79,12 +79,12 @@
 		"@types/fs-extra": "^11.0.4",
 		"@types/node": "^26.5.1",
 		"@types/prompts": "^2.4.9",
-		"@vitest/coverage-istanbul": "^5.0.5",
-		"tsup": "^8.5.1",
+		"@vitest/coverage-istanbul": "^5.1.2",
+		"tsdown": "^0.23.11",
 		"tsx": "^4.23.15",
 		"type-fest": "^5.10.0",
 		"typescript": "^7.0.2",
 		"vite-tsconfig-paths": "^6.1.1",
-		"vitest": "^5.0.5"
+		"vitest": "^5.1.2"
 	}
 }

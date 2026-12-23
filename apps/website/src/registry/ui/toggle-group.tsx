@@ -21,6 +21,18 @@ const ToggleGroupContext = React.createContext<
 	orientation: "horizontal",
 })
 
+export type ToggleGroupProps = React.ComponentProps<
+	typeof ToggleGroupPrimitive
+> &
+	VariantProps<typeof toggleVariants> & {
+		spacing?: number
+		orientation?: "horizontal" | "vertical"
+	}
+
+export type ToggleGroupItemProps = React.ComponentProps<
+	typeof ToggleGroupItemPrimitive
+>
+
 function ToggleGroup({
 	className,
 	variant = "outline",
@@ -29,11 +41,7 @@ function ToggleGroup({
 	orientation = "horizontal",
 	children,
 	...props
-}: React.ComponentProps<typeof ToggleGroupPrimitive> &
-	VariantProps<typeof toggleVariants> & {
-		spacing?: number
-		orientation?: "horizontal" | "vertical"
-	}) {
+}: ToggleGroupProps) {
 	return (
 		<ToggleGroupPrimitive
 			data-slot="toggle-group"
@@ -59,7 +67,7 @@ function ToggleGroupItem({
 	className,
 	children,
 	...props
-}: React.ComponentProps<typeof ToggleGroupItemPrimitive>) {
+}: ToggleGroupItemProps) {
 	const { variant, size, spacing, orientation } =
 		React.useContext(ToggleGroupContext)
 
@@ -76,14 +84,14 @@ function ToggleGroupItem({
 
 					// horizontal rounding for first/last
 					orientation === "horizontal" && [
-						"first:rounded-l-md last:rounded-r-md",
+						"cn-toggle-group-item-horizontal first:rounded-l-md last:rounded-r-md",
 						// outline: collapse duplicate borders
 						variant === "outline" && "border-l-0 first:border-l",
 					],
 
 					// vertical rounding for first/last
 					orientation === "vertical" && [
-						"first:rounded-t-md last:rounded-b-md",
+						"cn-toggle-group-item-vertical first:rounded-t-md last:rounded-b-md",
 						variant === "outline" && "border-t-0 first:border-t",
 					],
 				],

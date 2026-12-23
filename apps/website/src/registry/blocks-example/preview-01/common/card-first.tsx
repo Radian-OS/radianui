@@ -1,8 +1,8 @@
 import React from "react"
-import { Avatar, AvatarFallback } from "@/registry/ui/avatar"
-import { Badge } from "@/registry/ui/badge"
-import { Button } from "@/registry/ui/button"
-import { Card, CardContent, CardHeader } from "@/registry/ui/card"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 
 const CardFirst = () => {
 	return (

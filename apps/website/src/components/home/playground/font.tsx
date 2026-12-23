@@ -3,7 +3,7 @@ import { Type } from "lucide-react"
 import { FEATURED_FONT_NAMES } from "@/constants/featured-fonts"
 import { FontCategory, usePlayground } from "@/contexts/playground"
 import fonts from "@/data/google-fonts.json"
-import { IconButton } from "@/styles/default/ui/button"
+import { IconButton } from "@/registry/ui/button"
 import {
 	Command,
 	CommandDivider,
@@ -12,13 +12,9 @@ import {
 	CommandInput,
 	CommandItem,
 	CommandList,
-} from "@/styles/default/ui/command"
-import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from "@/styles/default/ui/popover"
-import { Spinner } from "@/styles/default/ui/spinner"
+} from "@/registry/ui/command"
+import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
+import { Spinner } from "@/registry/ui/spinner"
 
 const PAGE_SIZE = 15
 

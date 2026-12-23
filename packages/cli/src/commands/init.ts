@@ -2,7 +2,13 @@ import { Command } from "commander"
 import z from "zod"
 import { mergeConfigs } from "@/config/merge"
 import { executeInitFromConfig } from "@/executor/init"
-import { COLORS, FONTS, ICON_LIBRARIES, STYLES } from "@/registry/constants"
+import {
+	COLORS,
+	FONTS,
+	ICON_LIBRARIES,
+	IconLibrary,
+	STYLES,
+} from "@/registry/constants"
 import { resolveDetect } from "@/resolvers/detect"
 import { resolveFlags } from "@/resolvers/flags"
 import { resolvePreset } from "@/resolvers/preset"
@@ -24,7 +30,14 @@ export const initOptionsSchema = z.object({
 	font: z.enum(FONTS.map((font) => font.value)).optional(),
 	presetCode: z.string().optional(),
 	style: z.enum(STYLES).optional(),
-	iconLibrary: z.enum(ICON_LIBRARIES.map((lib) => lib.value)).optional(),
+	iconLibrary: z
+		.enum(
+			ICON_LIBRARIES.map((lib) => lib.value) as [
+				IconLibrary,
+				...IconLibrary[],
+			]
+		)
+		.optional(),
 })
 
 export type InitOptions = z.infer<typeof initOptionsSchema>
@@ -39,7 +52,7 @@ export const init = new Command()
 	.option("--color <color>", "set brand color")
 	.option("--font <font>", "set default font")
 	.option("--preset <code>", "generate project from a generated preset")
-	.option("--style <style>", "set style", "default")
+	.option("--style <style>", "set style")
 	.option("--icon-library <library>", "set icon library")
 	.option("-s, --skipPrompts", "skip confirmation prompts", false)
 	.option("-d, --defaultConfigurations", "use default configurations", false)
@@ -93,8 +106,10 @@ export const executeInit = async (options: InitOptions) => {
 	const preset = await resolvePreset(options.presetCode)
 	const detected = await resolveDetect(options.cwd, !!options.presetCode)
 
-	// Phase 2: Merge — flags > preset > detected (first defined wins)
-	const merged = mergeConfigs(flags, preset, detected)
+	// Phase 2: Merge — for existing projects, detected disk layout wins over preset defaults
+	const merged = detected.isExistingProject
+		? mergeConfigs(flags, detected, preset)
+		: mergeConfigs(flags, preset, detected)
 
 	// Phase 3: Prompt — fill in whatever is still missing
 	const config = await promptForMissing(merged, {
@@ -103,7 +118,9 @@ export const executeInit = async (options: InitOptions) => {
 	})
 
 	// Phase 4: Execute — act on the fully-resolved config
-	const result = await executeInitFromConfig(config)
+	const result = await executeInitFromConfig(config, {
+		skipPrompts: options.skipPrompts,
+	})
 
 	return { projectName: result.projectName, projectPath: result.projectPath }
 }

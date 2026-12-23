@@ -9,7 +9,7 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@/styles/default/ui/select"
+} from "@/registry/ui/select"
 
 const CustomThemePlayground = () => {
 	const [theme, setTheme] = React.useState<"light" | "dark">("light")

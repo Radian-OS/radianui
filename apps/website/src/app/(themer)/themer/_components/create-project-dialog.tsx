@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 import { useThemerPreset } from "@/lib/themer-preset"
 import { buildRegistryConfig } from "@/registry/config"
 import { TEMPLATES, type Template } from "@/registry/templates"
-import { Button } from "@/styles/default/ui/button"
+import { Button } from "@/registry/ui/button"
 import {
 	Dialog,
 	DialogContent,
@@ -16,11 +16,12 @@ import {
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
-} from "@/styles/default/ui/dialog"
-import { Input } from "@/styles/default/ui/input"
-import { Label } from "@/styles/default/ui/label"
-import { Switch } from "@/styles/default/ui/switch"
-import { Tabs, TabsList, TabsTrigger } from "@/styles/default/ui/tabs"
+} from "@/registry/ui/dialog"
+import { Input } from "@/registry/ui/input"
+import { Label } from "@/registry/ui/label"
+import { Switch } from "@/registry/ui/switch"
+import { Tabs, TabsList, TabsTrigger } from "@/registry/ui/tabs"
+import { createProjectAction } from "@/app/actions/themer/create-project"
 
 const PROJECT_NAME_REGEX = /^[a-z0-9][a-z0-9-]*$/
 
@@ -28,10 +29,10 @@ const PACKAGE_MANAGERS = ["pnpm", "npm", "yarn", "bun"] as const
 type PackageManager = (typeof PACKAGE_MANAGERS)[number]
 
 const PM_COMMAND: Record<PackageManager, (id: string) => string> = {
-	pnpm: (id) => `pnpm dlx radianui@latest init --preset ${id}`,
-	npm: (id) => `npx radianui@latest init --preset ${id}`,
-	yarn: (id) => `yarn dlx radianui@latest init --preset ${id}`,
-	bun: (id) => `bunx --bun radianui@latest init --preset ${id}`,
+	pnpm: (id) => `pnpm dlx radianui@alpha init --preset ${id}`,
+	npm: (id) => `npx radianui@alpha init --preset ${id}`,
+	yarn: (id) => `yarn dlx radianui@alpha init --preset ${id}`,
+	bun: (id) => `bunx --bun radianui@alpha init --preset ${id}`,
 }
 
 const TEMPLATES_INFO: Record<Template, { label: string; desc: string }> = {
@@ -46,20 +47,6 @@ function validateProjectName(name: string) {
 		return "Use only lowercase letters, numbers, and hyphens. Must start with a letter or number."
 	if (name.endsWith("-")) return "Name cannot end with a hyphen."
 	return null
-}
-
-async function saveConfig(config: ReturnType<typeof buildRegistryConfig>) {
-	const res = await fetch(`${process.env.NEXT_PUBLIC_BLOCKS_URL}/api/config`, {
-		method: "POST",
-		headers: { "Content-Type": "application/json" },
-		body: JSON.stringify(config),
-	})
-
-	if (!res.ok) {
-		throw new Error(`Failed to save config (${res.status})`)
-	}
-
-	return res.json() as Promise<{ id: string }>
 }
 
 export function CreateProjectDialog({
@@ -87,7 +74,7 @@ export function CreateProjectDialog({
 		error: mutationError,
 		reset,
 	} = useMutation({
-		mutationFn: saveConfig,
+		mutationFn: createProjectAction,
 	})
 
 	const handleOpenChange = (open: boolean) => {
@@ -105,15 +92,14 @@ export function CreateProjectDialog({
 		setTouched(true)
 		if (error) return
 
-		const isVite = selectedTemplate === "vite"
-		const config = buildRegistryConfig({
-			...params,
-			name: projectName,
-			template: selectedTemplate,
-			useSrcDir: isVite ? true : useSrcDir,
+		mutate({
+			params: {
+				...params,
+				name: projectName,
+				template: selectedTemplate,
+				useSrcDir: selectedTemplate === "vite" ? true : useSrcDir,
+			},
 		})
-
-		mutate(config)
 	}
 
 	const command = data?.id ? PM_COMMAND[packageManager](data.id) : ""
@@ -220,20 +206,22 @@ export function CreateProjectDialog({
 						/>
 					</div>
 
-					{mutationError && (
+					{(mutationError || data?.error) && (
 						<p className="text-error text-sm">
-							{mutationError.message || "Failed to save preset"}
+							{data?.error || mutationError?.message || "Failed to save preset"}
 						</p>
 					)}
 
-					<Button
-						type="submit"
-						className="w-full"
-						disabled={!!error || isPending}
-						loading={isPending}>
-						{!isPending && <Rocket className="size-4" />}
-						{isPending ? "Creating Project..." : "Create Project"}
-					</Button>
+					{!command && (
+						<Button
+							type="submit"
+							className="w-full"
+							disabled={!!error || isPending}
+							loading={isPending}>
+							{!isPending && <Rocket className="size-4" />}
+							{isPending ? "Creating Project..." : "Create Project"}
+						</Button>
+					)}
 
 					{data?.id && (
 						<div className="border-border flex flex-col gap-2.5 border-t pt-4">

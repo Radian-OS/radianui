@@ -1,0 +1,93 @@
+import { ThemerMobileLock } from "./themer-mobile-lock"
+import { useState } from "react"
+import { ChevronLeft, ChevronRight, Component } from "lucide-react"
+import {
+	DrawerClose,
+	DrawerDescription,
+	DrawerTitle,
+} from "@/registry/ui/drawer"
+import { Button, IconButton } from "@/registry/ui/button"
+import { ScrollArea } from "@/registry/ui/scroll-area"
+import { useThemerPreset } from "@/lib/themer-preset"
+import { cn } from "@/lib/utils"
+import { THEMER_COMPONENTS } from "./component-settings/themer-components"
+
+export function ThemerMobileComponents() {
+	const [selectedComponent, setSelectedComponent] = useState("Button")
+	const [params] = useThemerPreset()
+
+	return (
+		<div className="flex min-h-0 flex-1 flex-col pb-[env(safe-area-inset-bottom)]">
+			<div className="flex shrink-0 touch-none items-center justify-between px-3 pb-2">
+				<div className="flex items-center gap-2">
+					<DrawerClose>
+						<IconButton
+							size="md"
+							variant="ghost"
+							color="neutral"
+							className="text-fg-secondary"
+							aria-label="Close UI Bits">
+							<ChevronLeft />
+						</IconButton>
+					</DrawerClose>
+					<DrawerTitle className="text-fg text-base font-medium">
+						UI Bits
+					</DrawerTitle>
+					<DrawerDescription className="sr-only">
+						Browse the available Themer components.
+					</DrawerDescription>
+				</div>
+				<ThemerMobileLock />
+			</div>
+			<ScrollArea
+				type="auto"
+				data-vaul-no-drag
+				className="min-h-0 flex-1 [&>[data-slot=scroll-area-viewport]]:absolute [&>[data-slot=scroll-area-viewport]]:inset-0 [&>[data-slot=scroll-area-viewport]]:touch-pan-y [&>[data-slot=scroll-area-viewport]]:overscroll-y-contain">
+				<ul className="flex flex-col gap-0.5 px-3 pb-3">
+					{THEMER_COMPONENTS.map(({ name, configKey, Settings }) => {
+						const hasOverrides = params.components[configKey] !== undefined
+						return (
+							<li key={name}>
+								<Settings mobile>
+									<Button
+										size="lg"
+										variant="ghost"
+										color="neutral"
+										aria-pressed={selectedComponent === name}
+										className={cn(
+											"text-fg w-full justify-start gap-2 px-2.5 font-normal",
+											selectedComponent === name && "bg-fill1-alpha"
+										)}
+										onClick={() => setSelectedComponent(name)}>
+										<Component
+											className="text-fg-secondary"
+											aria-hidden="true"
+										/>
+										<span className="flex items-center gap-1">
+											{name}
+											{hasOverrides && (
+												<>
+													<span
+														aria-hidden="true"
+														className="bg-primary size-[5px] shrink-0 rounded-full"
+													/>
+													<span className="sr-only">
+														Has component overrides
+													</span>
+												</>
+											)}
+										</span>
+										<ChevronRight
+											className="text-fg-secondary ml-auto size-5!"
+											aria-hidden="true"
+										/>
+									</Button>
+								</Settings>
+							</li>
+						)
+					})}
+				</ul>
+			</ScrollArea>
+		</div>
+	)
+}

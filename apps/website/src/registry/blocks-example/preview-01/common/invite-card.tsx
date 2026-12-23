@@ -1,9 +1,9 @@
 import React from "react"
 import { ChevronDown } from "lucide-react"
-import { Avatar, AvatarFallback } from "@/registry/ui/avatar"
-import { Button } from "@/registry/ui/button"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Button } from "@/components/ui/button"
 import { Divider } from "@/registry/ui/divider"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 const data = [
 	{

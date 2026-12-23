@@ -38,8 +38,8 @@ import {
 	Zap,
 } from "lucide-react"
 
-import { Button, IconButton } from "@/styles/default/ui/button"
-import { Badge, BadgeDot } from "@/styles/default/ui/badge"
+import { Button, IconButton } from "@/components/ui/button"
+import { Badge, BadgeDot } from "@/components/ui/badge"
 import {
 	Card,
 	CardHeader,
@@ -47,18 +47,14 @@ import {
 	CardDescription,
 	CardContent,
 	CardFooter,
-} from "@/styles/default/ui/card"
+} from "@/components/ui/card"
 import {
 	Avatar,
 	AvatarFallback,
 	AvatarImage,
 	AvatarIndicator,
-} from "@/styles/default/ui/avatar"
-import {
-	Banner,
-	BannerDescription,
-	BannerIcon,
-} from "@/styles/default/ui/banner"
+} from "@/components/ui/avatar"
+import { Banner, BannerDescription, BannerIcon } from "@/components/ui/banner"
 import {
 	NavigationMenu,
 	NavigationMenuList,
@@ -66,36 +62,31 @@ import {
 	NavigationMenuLink,
 	NavigationMenuTrigger,
 	NavigationMenuContent,
-} from "@/registry/ui/navigation-menu"
-import {
-	Tabs,
-	TabsList,
-	TabsTrigger,
-	TabsContent,
-} from "@/styles/default/ui/tabs"
-import { Input, InputWrapper } from "@/styles/default/ui/input"
-import { TextArea } from "@/styles/default/ui/text-area"
+} from "@/components/ui/navigation-menu"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
+import { Input, InputWrapper } from "@/components/ui/input"
+import { TextArea } from "@/components/ui/text-area"
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@/styles/default/ui/select"
-import { Slider } from "@/styles/default/ui/slider"
-import { Switch } from "@/styles/default/ui/switch"
-import { Progress } from "@/styles/default/ui/progress"
+} from "@/components/ui/select"
+import { Slider } from "@/components/ui/slider"
+import { Switch } from "@/components/ui/switch"
+import { Progress } from "@/registry/ui/progress"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "@/styles/default/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu"
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
-} from "@/styles/default/ui/tooltip"
+} from "@/components/ui/tooltip"
 
 interface AgentItem {
 	id: string
@@ -420,11 +411,11 @@ export default function Preview06Page() {
 					</div>
 
 					<div className="flex flex-wrap items-center gap-3">
-						<Button variant="outline" color="neutral" size="md">
+						<Button variant="outline" color="neutral">
 							<Sliders className="size-4" />
 							Cluster Config
 						</Button>
-						<Button color="primary" size="md">
+						<Button color="primary">
 							<Plus className="size-4" />
 							Deploy New Swarm
 						</Button>

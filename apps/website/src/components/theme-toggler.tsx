@@ -2,7 +2,7 @@
 
 import { MoonIcon, SunIcon } from "lucide-react"
 import { useTheme } from "next-themes"
-import { Button, IconButton } from "@/styles/default/ui/button"
+import { Button, IconButton } from "@/registry/ui/button"
 
 export function DesktopThemeToggler() {
 	const { setTheme } = useTheme()

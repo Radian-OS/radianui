@@ -1,28 +1,67 @@
+import { Button } from "@/registry/ui/button"
+import { useThemerPickerPlacement } from "./themer-picker-placement"
 import {
 	Command,
 	CommandEmpty,
 	CommandGroup,
 	CommandItem,
 	CommandList,
-} from "@/styles/default/ui/command"
+} from "@/registry/ui/command"
 import { CommandInput as CmdkInput } from "cmdk"
+import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
+import { ScrollArea } from "@/registry/ui/scroll-area"
+import { Check, Search } from "lucide-react"
 import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from "@/styles/default/ui/popover"
-import { ScrollArea } from "@/styles/default/ui/scroll-area"
-import { Info, Search } from "lucide-react"
-import { GoogleIcon, NotionIcon, SpotifyIcon, AppleIcon, XIcon } from "./icons"
+	isThemerBrandPreset,
+	useThemerBrandPresets,
+} from "@/lib/themer-brand-presets"
+import {
+	GoogleIcon,
+	NotionIcon,
+	RadianIcon,
+	SpotifyIcon,
+	AppleIcon,
+	XIcon,
+} from "./icons"
 
-const PRESETS = [
+function BrandFavicon({ domain }: { domain: string }) {
+	return (
+		<img
+			src={`https://www.google.com/s2/favicons?sz=32&domain=${domain}`}
+			alt=""
+			width={16}
+			height={16}
+		/>
+	)
+}
+
+export function PrebuiltThemeIcon() {
+	return (
+		<span
+			aria-hidden="true"
+			className="border-soft bg-fill1-alpha grid size-5 shrink-0 grid-cols-2 grid-rows-2 gap-[2.5px] rounded-[4px] border p-[2.5px]">
+			<span className="bg-error rounded-[1.5px]" />
+			<span className="bg-error-text rounded-[1.5px]" />
+			<span className="bg-error-border rounded-[1.5px]" />
+			<span className="bg-fg-secondary rounded-full" />
+		</span>
+	)
+}
+
+export const THEMER_PRESET_GROUPS = [
 	{
 		group: "Popular Brands",
 		presets: [
+			{ icon: <RadianIcon />, title: "Radian Default", value: "radian" },
 			{
 				icon: <GoogleIcon />,
 				title: "Google",
 				value: "google",
+			},
+			{
+				icon: <BrandFavicon domain="wise.com" />,
+				title: "Wise",
+				value: "wise",
 			},
 			{
 				icon: <SpotifyIcon />,
@@ -40,6 +79,16 @@ const PRESETS = [
 				value: "apple",
 			},
 			{
+				icon: <BrandFavicon domain="airbnb.com" />,
+				title: "Airbnb",
+				value: "airbnb",
+			},
+			{
+				icon: <BrandFavicon domain="uber.com" />,
+				title: "Uber",
+				value: "uber",
+			},
+			{
 				icon: <XIcon />,
 				title: "X (Twitter)",
 				value: "x",
@@ -49,18 +98,20 @@ const PRESETS = [
 	{
 		group: "Pre Built Themes",
 		presets: [
-			{ icon: <Info />, title: "Forest", value: "forest" },
-			{ icon: <Info />, title: "Ocean", value: "ocean" },
-			{ icon: <Info />, title: "Sunset", value: "sunset" },
-			{ icon: <Info />, title: "Midnight", value: "midnight" },
-			{ icon: <Info />, title: "Desert", value: "desert" },
-			{ icon: <Info />, title: "Tundra", value: "tundra" },
-			{ icon: <Info />, title: "Galaxy", value: "galaxy" },
-			{ icon: <Info />, title: "Volcanic", value: "volcanic" },
-			{ icon: <Info />, title: "Coral", value: "coral" },
+			{ icon: <PrebuiltThemeIcon />, title: "Sera", value: "sera" },
+			{ icon: <PrebuiltThemeIcon />, title: "Mivona", value: "mivona" },
+			{ icon: <PrebuiltThemeIcon />, title: "Debcon", value: "debcon" },
+			{ icon: <PrebuiltThemeIcon />, title: "Solara", value: "solara" },
+			{ icon: <PrebuiltThemeIcon />, title: "Rivo", value: "rivo" },
+			{ icon: <PrebuiltThemeIcon />, title: "Avexis", value: "avexis" },
+			{ icon: <PrebuiltThemeIcon />, title: "Nexoria", value: "nexoria" },
+			{ icon: <PrebuiltThemeIcon />, title: "Nomi", value: "nomi" },
+			{ icon: <PrebuiltThemeIcon />, title: "Avenzo", value: "avenzo" },
+			{ icon: <PrebuiltThemeIcon />, title: "Xavion", value: "xavion" },
+			{ icon: <PrebuiltThemeIcon />, title: "Qubio", value: "qubio" },
 		],
 	},
-]
+] as const
 
 function CommandInput() {
 	return (
@@ -78,30 +129,48 @@ function CommandInput() {
 }
 
 export default function PresetPicker() {
+	const placement = useThemerPickerPlacement("start", 20)
+	const { activeBrand, applyBrand } = useThemerBrandPresets()
 	return (
 		<Popover>
 			<PopoverTrigger asChild>
-				<div className="bg-fill1-alpha flex cursor-pointer items-center justify-between rounded-[10px] p-3 text-sm select-none">
-					<span className="font-medium">Choose a preset:</span>
-					<span className="text-fg-tertiary">None</span>
-				</div>
+				<Button
+					size="lg"
+					variant="soft"
+					color="neutral"
+					className="bg-fill1-alpha w-full justify-between rounded-[10px] p-3 select-none">
+					<span className="font-medium">Theme</span>
+					<span className="text-fg-tertiary">
+						{THEMER_PRESET_GROUPS.flatMap(({ presets }) => [...presets]).find(
+							({ value }) => value === activeBrand
+						)?.title ?? "Custom"}
+					</span>
+				</Button>
 			</PopoverTrigger>
 			<PopoverContent
-				align="start"
-				side="right"
-				sideOffset={20}
-				className="w-[280px] rounded-lg p-0 shadow-sm">
+				{...placement}
+				className="w-[280px] max-w-[calc(100vw-1.5rem)] rounded-lg p-0 shadow-sm">
 				<Command className="border-0 p-0">
 					<CommandInput />
 					<CommandList className="max-h-none overflow-visible">
 						<CommandEmpty>No preset found.</CommandEmpty>
-						<ScrollArea className="h-120">
-							{PRESETS.map((group) => (
+						<ScrollArea className="h-[min(30rem,max(8rem,calc(var(--radix-popover-content-available-height)-3rem)))]">
+							{THEMER_PRESET_GROUPS.map((group) => (
 								<CommandGroup heading={group.group} key={group.group}>
 									{group.presets.map((preset) => (
-										<CommandItem key={preset.value}>
+										<CommandItem
+											key={preset.value}
+											value={preset.title}
+											disabled={!isThemerBrandPreset(preset.value)}
+											onSelect={() => applyBrand(preset.value)}>
 											{preset.icon}
 											<span>{preset.title}</span>
+											{activeBrand === preset.value && (
+												<Check
+													className="text-fg-tertiary ml-auto"
+													aria-label="Current preset"
+												/>
+											)}
 										</CommandItem>
 									))}
 								</CommandGroup>

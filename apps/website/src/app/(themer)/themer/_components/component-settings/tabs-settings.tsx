@@ -1,0 +1,261 @@
+"use client"
+
+import { type ReactNode, useState } from "react"
+import { CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Button as ControlButton, IconButton } from "@/registry/ui/button"
+import { Card, CardContent } from "@/registry/ui/card"
+import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
+import { ScrollArea } from "@/registry/ui/scroll-area"
+import { useThemerPreset } from "@/lib/themer-preset"
+import { useThemerStore } from "@/lib/themer-store"
+import {
+	DEFAULT_TABS_CONFIG,
+	TABS_PADDING_PRESETS,
+	TABS_RADIUS_PRESETS,
+	TABS_VARIANTS,
+	type TabsConfig,
+	type TabsPaddingPreset,
+	type TabsPresetVariant,
+} from "@/registry/component-presets/tabs-presets"
+import { cn } from "@/lib/utils"
+import { ComponentSettingsPopover } from "../components-settings-popover"
+import { useThemerPickerPlacement } from "../themer-picker-placement"
+import { ComponentPreview, type PreviewDimensions } from "./component-preview"
+import { MobileComponentSettings } from "./mobile-component-settings"
+import { PresetSlider } from "./preset-slider"
+
+const PRESET_NAMES = Object.keys(TABS_PADDING_PRESETS) as TabsPaddingPreset[]
+
+export function updateTabs(updates?: Partial<TabsConfig> | null) {
+	const { params, setParams } = useThemerStore.getState()
+	setParams({
+		components: {
+			...params.components,
+			Tabs: updates
+				? {
+						...DEFAULT_TABS_CONFIG,
+						...params.components.Tabs,
+						...updates,
+					}
+				: undefined,
+		},
+	})
+}
+
+export const setTabsConfig = updateTabs
+
+function TabsPreview({
+	variant,
+	componentConfig,
+	onMeasure,
+}: {
+	variant?: TabsPresetVariant
+	componentConfig?: TabsConfig
+	onMeasure?: (dimensions: PreviewDimensions) => void
+}) {
+	const activeVariant =
+		variant ?? componentConfig?.variant ?? DEFAULT_TABS_CONFIG.variant
+
+	return (
+		<ComponentPreview
+			onMeasure={onMeasure}
+			defaultSample={
+				onMeasure && (
+					<div
+						className={cn(
+							"transition-none",
+							activeVariant === "open"
+								? "px-0 py-2"
+								: activeVariant === "ghost"
+									? "rounded-lg px-2 py-2"
+									: "rounded-lg px-2.5 py-1.5"
+						)}
+					/>
+				)
+			}>
+			<Tabs defaultValue="account">
+				<TabsList variant={variant}>
+					<TabsTrigger value="account">Account</TabsTrigger>
+					<TabsTrigger value="password">Password</TabsTrigger>
+				</TabsList>
+			</Tabs>
+		</ComponentPreview>
+	)
+}
+
+function VariantPicker() {
+	const placement = useThemerPickerPlacement("start", 16)
+	const [params] = useThemerPreset()
+	const [open, setOpen] = useState(false)
+	const currentVariant =
+		params.components.Tabs?.variant ?? DEFAULT_TABS_CONFIG.variant
+
+	return (
+		<Popover open={open} onOpenChange={setOpen}>
+			<PopoverTrigger asChild>
+				<ControlButton
+					variant="ghost"
+					color="neutral"
+					size="xs"
+					className="h-7 w-full justify-between px-1 text-xs"
+					aria-label="Choose default tabs variant">
+					<span>Default variant</span>
+					<span className="flex items-center gap-1">
+						{
+							TABS_VARIANTS.find((entry) => entry.value === currentVariant)
+								?.label
+						}
+						<ChevronRight className="text-fg-tertiary" />
+					</span>
+				</ControlButton>
+			</PopoverTrigger>
+			<PopoverContent
+				{...placement}
+				collisionPadding={12}
+				className="bg-bg w-70 max-w-[calc(100vw-1.5rem)] rounded-xl p-0 shadow-lg"
+				aria-label="Default variant">
+				<div className="border-border flex h-9 items-center gap-1 border-b px-2">
+					<IconButton
+						size="xs"
+						variant="ghost"
+						color="neutral"
+						aria-label="Back to tabs settings"
+						onClick={() => setOpen(false)}>
+						<ChevronLeft />
+					</IconButton>
+					<span className="text-xs">Default variant</span>
+				</div>
+				<ScrollArea
+					type="auto"
+					className="h-[min(430px,60dvh,max(7rem,calc(var(--radix-popover-content-available-height)-2.25rem)))]">
+					<div className="flex flex-col gap-2 p-2">
+						{TABS_VARIANTS.map(({ value, label }) => (
+							<Card
+								key={value}
+								className="bg-fill1 relative gap-1 rounded-xl border-0 p-1 shadow-none">
+								<ControlButton
+									variant="ghost"
+									color="neutral"
+									className="absolute inset-0 z-10 h-full w-full rounded-xl hover:bg-transparent"
+									aria-label={`Use ${label} variant`}
+									aria-pressed={currentVariant === value}
+									onClick={() => updateTabs({ variant: value })}>
+									{null}
+								</ControlButton>
+								<span className="flex items-center justify-between px-1 py-1 text-xs">
+									{label}
+									{currentVariant === value && (
+										<CheckCircle2 className="text-primary size-3.5" />
+									)}
+								</span>
+								<div className="pointer-events-none" inert>
+									<TabsPreview variant={value} />
+								</div>
+							</Card>
+						))}
+					</div>
+				</ScrollArea>
+			</PopoverContent>
+		</Popover>
+	)
+}
+
+export function TabsSettings({
+	children,
+	mobile = false,
+}: {
+	children: ReactNode
+	mobile?: boolean
+}) {
+	const [params] = useThemerPreset()
+	const tabsConfig = params.components.Tabs
+	const variant = tabsConfig?.variant ?? DEFAULT_TABS_CONFIG.variant
+	const [dimensions, setDimensions] = useState<PreviewDimensions>()
+
+	const reset = () => {
+		updateTabs()
+	}
+	const shuffle = () => {
+		const pickPreset = () =>
+			PRESET_NAMES[Math.floor(Math.random() * PRESET_NAMES.length)]
+		updateTabs({
+			padding: pickPreset(),
+			radius: pickPreset(),
+			variant:
+				TABS_VARIANTS[Math.floor(Math.random() * TABS_VARIANTS.length)].value,
+		})
+	}
+
+	const controls = (
+		<div className={cn("flex flex-col", mobile ? "gap-1.5" : "gap-4")}>
+			<PresetSlider
+				className={mobile ? "px-1 py-1.5" : undefined}
+				options={PRESET_NAMES}
+				label="Radius"
+				value={tabsConfig?.radius}
+				defaultLabel={
+					params.style === "default" || params.radius !== "default"
+						? "Themer default"
+						: "Component default"
+				}
+				defaultValue={dimensions?.radius}
+				presetValue={(preset) => TABS_RADIUS_PRESETS[preset]}
+				onValueChange={(radius) => updateTabs({ radius })}
+			/>
+			<PresetSlider
+				className={mobile ? "px-1 py-1.5" : undefined}
+				options={PRESET_NAMES}
+				label="Padding"
+				value={tabsConfig?.padding}
+				defaultLabel="Component default"
+				defaultValue={dimensions?.padding}
+				presetValue={(preset) => TABS_PADDING_PRESETS[preset]}
+				onValueChange={(padding) => updateTabs({ padding })}
+			/>
+		</div>
+	)
+
+	if (mobile) {
+		return (
+			<MobileComponentSettings
+				name="Tabs"
+				variant={variant}
+				variants={TABS_VARIANTS}
+				onSelectVariant={(value) => updateTabs({ variant: value })}
+				renderVariant={(value) => <TabsPreview variant={value} />}
+				preview={
+					<TabsPreview componentConfig={tabsConfig} onMeasure={setDimensions} />
+				}
+				controls={controls}
+				onReset={reset}
+				onShuffle={shuffle}>
+				{children}
+			</MobileComponentSettings>
+		)
+	}
+
+	return (
+		<ComponentSettingsPopover
+			name="Tabs"
+			onReset={reset}
+			onShuffle={shuffle}
+			content={
+				<div className="flex flex-col gap-4 p-2.5">
+					<Card className="bg-fill1 gap-1 rounded-xl border-0 p-1 shadow-none">
+						<VariantPicker />
+						<CardContent className="p-0">
+							<TabsPreview
+								componentConfig={tabsConfig}
+								onMeasure={setDimensions}
+							/>
+						</CardContent>
+					</Card>
+
+					{controls}
+				</div>
+			}>
+			{children}
+		</ComponentSettingsPopover>
+	)
+}

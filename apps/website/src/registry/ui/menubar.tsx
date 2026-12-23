@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as MenubarPrimitive from "@radix-ui/react-menubar"
-import { CheckIcon, ChevronRightIcon } from "lucide-react"
+import { IconSlot } from "@/registry/icon/icon-library"
 import { cn } from "@/lib/utils"
 
 function Menubar({
@@ -13,8 +13,7 @@ function Menubar({
 		<MenubarPrimitive.Root
 			data-slot="menubar"
 			className={cn(
-				"flex h-8 items-center gap-0.5 rounded-lg border p-0.75",
-				"bg-bg border-border",
+				"cn-menubar bg-bg border-border flex h-8 items-center gap-0.5 rounded-lg border p-0.75",
 				className
 			)}
 			{...props}
@@ -56,9 +55,7 @@ function MenubarTrigger({
 		<MenubarPrimitive.Trigger
 			data-slot="menubar-trigger"
 			className={cn(
-				"flex cursor-pointer items-center rounded-sm px-1.5 py-0.5 text-sm font-medium outline-hidden select-none",
-				"text-fg",
-				"hover:bg-fill1-alpha aria-expanded:bg-fill1-alpha",
+				"cn-menubar-trigger text-fg hover:bg-fill1-alpha aria-expanded:bg-fill1-alpha flex cursor-pointer items-center rounded-sm px-1.5 py-0.5 text-sm font-medium outline-hidden select-none",
 				className
 			)}
 			{...props}
@@ -81,8 +78,7 @@ function MenubarContent({
 				alignOffset={alignOffset}
 				sideOffset={sideOffset}
 				className={cn(
-					"z-50 min-w-36 origin-(--radix-menubar-content-transform-origin) overflow-hidden rounded-lg p-1 shadow-md ring-1",
-					"bg-elevation-level1 text-fg ring-alpha",
+					"cn-menubar-content bg-elevation-level1 text-fg ring-alpha z-50 min-w-36 origin-(--radix-menubar-content-transform-origin) overflow-hidden rounded-lg p-1 shadow-md ring-1",
 					"data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 duration-100",
 					className
 				)}
@@ -107,9 +103,7 @@ function MenubarItem({
 			data-inset={inset}
 			data-variant={variant}
 			className={cn(
-				"group/menubar-item relative flex cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none",
-				"text-fg",
-				"hover:bg-fill1-alpha focus:bg-fill1-alpha",
+				"cn-menubar-item group/menubar-item text-fg hover:bg-fill1-alpha focus:bg-fill1-alpha relative flex cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none",
 				"data-inset:pl-7",
 				"data-[variant=destructive]:text-error-text",
 				"data-[variant=destructive]:hover:bg-error-accent",
@@ -138,9 +132,7 @@ function MenubarCheckboxItem({
 			data-slot="menubar-checkbox-item"
 			data-inset={inset}
 			className={cn(
-				"relative flex cursor-pointer items-center gap-1.5 rounded-md py-1 pr-1.5 pl-7 text-sm outline-hidden select-none",
-				"text-fg",
-				"hover:bg-fill1-alpha focus:bg-fill1-alpha",
+				"cn-menubar-checkbox-item text-fg hover:bg-fill1-alpha focus:bg-fill1-alpha relative flex cursor-pointer items-center gap-1.5 rounded-md py-1 pr-1.5 pl-7 text-sm outline-hidden select-none",
 				"data-inset:pl-7",
 				"data-disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
 				className
@@ -149,7 +141,7 @@ function MenubarCheckboxItem({
 			{...props}>
 			<span className="pointer-events-none absolute left-1.5 flex size-4 items-center justify-center [&_svg:not([class*='size-'])]:size-4">
 				<MenubarPrimitive.ItemIndicator>
-					<CheckIcon />
+					<IconSlot slot="check" />
 				</MenubarPrimitive.ItemIndicator>
 			</span>
 			{children}
@@ -170,9 +162,7 @@ function MenubarRadioItem({
 			data-slot="menubar-radio-item"
 			data-inset={inset}
 			className={cn(
-				"relative flex cursor-pointer items-center gap-1.5 rounded-md py-1 pr-1.5 pl-7 text-sm outline-hidden select-none",
-				"text-fg",
-				"hover:bg-fill1-alpha focus:bg-fill1-alpha",
+				"cn-menubar-radio-item text-fg hover:bg-fill1-alpha focus:bg-fill1-alpha relative flex cursor-pointer items-center gap-1.5 rounded-md py-1 pr-1.5 pl-7 text-sm outline-hidden select-none",
 				"data-inset:pl-7",
 				"data-disabled:pointer-events-none data-disabled:opacity-50",
 				"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -181,7 +171,7 @@ function MenubarRadioItem({
 			{...props}>
 			<span className="pointer-events-none absolute left-1.5 flex size-4 items-center justify-center [&_svg:not([class*='size-'])]:size-4">
 				<MenubarPrimitive.ItemIndicator>
-					<CheckIcon />
+					<IconSlot slot="check" />
 				</MenubarPrimitive.ItemIndicator>
 			</span>
 			{children}
@@ -261,16 +251,14 @@ function MenubarSubTrigger({
 			data-slot="menubar-sub-trigger"
 			data-inset={inset}
 			className={cn(
-				"flex cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-none select-none",
-				"text-fg",
-				"hover:bg-fill1-alpha focus:bg-fill1-alpha data-open:bg-fill1-alpha",
+				"cn-menubar-sub-trigger text-fg hover:bg-fill1-alpha focus:bg-fill1-alpha data-open:bg-fill1-alpha flex cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-none select-none",
 				"data-inset:pl-7",
 				"[&_svg:not([class*='size-'])]:size-4",
 				className
 			)}
 			{...props}>
 			{children}
-			<ChevronRightIcon className="cn-rtl-flip ml-auto size-4" />
+			<IconSlot slot="right" className="cn-rtl-flip ml-auto size-4" />
 		</MenubarPrimitive.SubTrigger>
 	)
 }
@@ -283,8 +271,7 @@ function MenubarSubContent({
 		<MenubarPrimitive.SubContent
 			data-slot="menubar-sub-content"
 			className={cn(
-				"z-50 min-w-32 origin-(--radix-menubar-content-transform-origin) overflow-hidden rounded-lg p-1 shadow-lg ring-1",
-				"bg-elevation-level1 text-fg ring-alpha",
+				"cn-menubar-sub-content bg-elevation-level1 text-fg ring-alpha z-50 min-w-32 origin-(--radix-menubar-content-transform-origin) overflow-hidden rounded-lg p-1 shadow-lg ring-1",
 				"data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 duration-100",
 				className
 			)}

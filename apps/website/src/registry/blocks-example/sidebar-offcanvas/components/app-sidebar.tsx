@@ -14,8 +14,8 @@ import {
 	TvMinimal,
 	Users2,
 } from "lucide-react"
-import { Badge } from "@/styles/default/ui/badge"
-import { Input, InputWrapper } from "@/styles/default/ui/input"
+import { Badge } from "@/registry/ui/badge"
+import { Input, InputWrapper } from "@/registry/ui/input"
 import {
 	Sidebar,
 	SidebarCollapsible,
@@ -34,7 +34,7 @@ import {
 	SidebarMenuSub,
 	SidebarMenuSubItem,
 	SidebarSeparator,
-} from "@/styles/default/ui/sidebar"
+} from "@/registry/ui/sidebar"
 import { InfoCardExpanded } from "./info-card-expanded"
 import {
 	AcmeLogo,
@@ -207,11 +207,12 @@ export function AppSidebar() {
 										<SidebarMenuItem key={item.label}>
 											<SidebarMenuButton
 												size="sm"
+												className="[&>svg]:size-4"
 												isActive={item.isActive}
 												tooltip={item.label}
 												asChild>
 												<a href={item.href}>
-													{item.icon && <item.icon className="size-5" />}
+													{item.icon && <item.icon className="size-4" />}
 													<span>{item.label}</span>
 													{item.badge && (
 														<SidebarMenuBadge
@@ -231,7 +232,9 @@ export function AppSidebar() {
 									<SidebarCollapsible key={item.label}>
 										<SidebarMenuItem>
 											<SidebarCollapsibleTrigger className="w-full" asChild>
-												<SidebarMenuButton tooltip={item.label}>
+												<SidebarMenuButton
+													className="[&>svg]:size-4"
+													tooltip={item.label}>
 													{item.icon && <item.icon />}
 													<span>{item.label}</span>
 													<ChevronDown className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-180" />
@@ -241,7 +244,9 @@ export function AppSidebar() {
 												<SidebarMenuSub>
 													{item.subitems.map((subitem) => (
 														<SidebarMenuSubItem key={subitem.label}>
-															<SidebarMenuButton asChild>
+															<SidebarMenuButton
+																className="[&>svg]:size-4"
+																asChild>
 																<a href={subitem.href}>
 																	<subitem.icon />
 																	{subitem.label}
@@ -272,7 +277,9 @@ export function AppSidebar() {
 
 									{section.items.map((item) => (
 										<SidebarMenuItem key={item.label}>
-											<SidebarMenuButton tooltip={item.label}>
+											<SidebarMenuButton
+												className="[&>svg]:size-4"
+												tooltip={item.label}>
 												{item.icon && <item.icon />}
 												<span>{item.label}</span>
 											</SidebarMenuButton>

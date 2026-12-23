@@ -69,7 +69,7 @@ function extractTailwindClasses(rule: postcss.Rule) {
 
 	for (const node of rule.nodes || []) {
 		if (node.type === "atrule" && node.name === "apply") {
-			const value = node.params.trim()
+			const value = node.params.replace(/\s+/g, " ").trim()
 			if (value) {
 				classes.push(value)
 			}

@@ -328,7 +328,7 @@ function StepperIndicator({
 			data-slot="stepper-indicator"
 			data-state={state}
 			className={cn(
-				"border-border bg-fill1-alpha text-fg-secondary data-[state=completed]:bg-primary data-[state=active]:bg-primary relative flex size-6 shrink-0 items-center justify-center overflow-hidden data-[state=active]:text-white data-[state=completed]:text-white",
+				"cn-stepper-indicator border-border bg-fill1-alpha text-fg-secondary data-[state=completed]:bg-primary data-[state=active]:bg-primary data-[state=active]:text-primary-fg data-[state=completed]:text-primary-fg relative flex size-6 shrink-0 items-center justify-center overflow-hidden",
 				"rounded-full text-xs",
 				className
 			)}>
@@ -356,7 +356,7 @@ function StepperSeparator({ className }: React.ComponentProps<"div">) {
 			data-slot="stepper-separator"
 			data-state={state}
 			className={cn(
-				"bg-soft-alpha m-0.5 rounded-sm group-data-[orientation=horizontal]/stepper-nav:h-0.5 group-data-[orientation=horizontal]/stepper-nav:flex-1 group-data-[orientation=vertical]/stepper-nav:h-12 group-data-[orientation=vertical]/stepper-nav:w-0.5",
+				"cn-stepper-separator bg-soft-alpha m-0.5 rounded-sm group-data-[orientation=horizontal]/stepper-nav:h-0.5 group-data-[orientation=horizontal]/stepper-nav:flex-1 group-data-[orientation=vertical]/stepper-nav:h-12 group-data-[orientation=vertical]/stepper-nav:w-0.5",
 				className
 			)}
 		/>

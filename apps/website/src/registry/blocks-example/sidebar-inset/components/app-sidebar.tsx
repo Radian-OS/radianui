@@ -248,6 +248,7 @@ export function AppSidebar() {
 										<SidebarMenuItem key={item.label}>
 											<SidebarMenuButton
 												size="sm"
+												className="[&>svg]:size-4"
 												isActive={item.isActive}
 												tooltip={item.label}
 												asChild>
@@ -260,7 +261,7 @@ export function AppSidebar() {
 																	const C = item.icon as ComponentType<{
 																		className?: string
 																	}>
-																	return <C className="size-5" />
+																	return <C className="size-4" />
 																})())}
 													<span>{item.label}</span>
 													{item.badge && (
@@ -288,6 +289,7 @@ export function AppSidebar() {
 												className="group/trigger w-full"
 												asChild>
 												<SidebarMenuButton
+													className="[&>svg]:size-4"
 													onMouseEnter={() => openMenu(item.label)}
 													onMouseLeave={closeMenu}
 													onPointerDown={(e) => e.preventDefault()}>
@@ -315,7 +317,7 @@ export function AppSidebar() {
 												{item.subitems.map((subitem) => (
 													<DropdownMenuItem
 														key={subitem.label}
-														className="[&_svg]:size-5!"
+														className="[&_svg]:size-4!"
 														asChild>
 														<a href={subitem.href}>
 															<subitem.icon />
@@ -332,7 +334,9 @@ export function AppSidebar() {
 									<SidebarCollapsible key={item.label}>
 										<SidebarMenuItem>
 											<SidebarCollapsibleTrigger className="w-full" asChild>
-												<SidebarMenuButton tooltip={item.label}>
+												<SidebarMenuButton
+													className="[&>svg]:size-4"
+													tooltip={item.label}>
 													{item.icon &&
 														(React.isValidElement(item.icon)
 															? item.icon
@@ -348,7 +352,9 @@ export function AppSidebar() {
 												<SidebarMenuSub>
 													{item.subitems.map((subitem) => (
 														<SidebarMenuSubItem key={subitem.label}>
-															<SidebarMenuButton asChild>
+															<SidebarMenuButton
+																className="[&>svg]:size-4"
+																asChild>
 																<a href={subitem.href}>
 																	<subitem.icon />
 																	{subitem.label}
@@ -409,7 +415,9 @@ export function AppSidebar() {
 
 									{section.items.map((item) => (
 										<SidebarMenuItem key={item.label}>
-											<SidebarMenuButton tooltip={item.label}>
+											<SidebarMenuButton
+												className="[&>svg]:size-4"
+												tooltip={item.label}>
 												{item.icon &&
 													(React.isValidElement(item.icon) ? (
 														item.icon

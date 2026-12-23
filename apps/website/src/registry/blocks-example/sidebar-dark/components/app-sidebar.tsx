@@ -15,21 +15,21 @@ import {
 	TvMinimal,
 	Users2,
 } from "lucide-react"
-import { Badge } from "@/styles/default/ui/badge"
-import { IconButton } from "@/styles/default/ui/button"
+import { Badge } from "@/registry/ui/badge"
+import { IconButton } from "@/registry/ui/button"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuLabel,
 	DropdownMenuTrigger,
-} from "@/styles/default/ui/dropdown-menu"
+} from "@/registry/ui/dropdown-menu"
 import {
 	HoverCard,
 	HoverCardContent,
 	HoverCardTrigger,
-} from "@/styles/default/ui/hover-card"
-import { Input, InputWrapper } from "@/styles/default/ui/input"
+} from "@/registry/ui/hover-card"
+import { Input, InputWrapper } from "@/registry/ui/input"
 import {
 	Sidebar,
 	SidebarCollapsible,
@@ -50,7 +50,7 @@ import {
 	SidebarSeparator,
 	SidebarTrigger,
 	useSidebar,
-} from "@/styles/default/ui/sidebar"
+} from "@/registry/ui/sidebar"
 import { InfoCard } from "./info-card"
 import {
 	AcmeLogo,
@@ -261,11 +261,12 @@ export function AppSidebar() {
 										<SidebarMenuItem key={item.label}>
 											<SidebarMenuButton
 												size="sm"
+												className="[&>svg]:size-4"
 												isActive={item.isActive}
 												tooltip={item.label}
 												asChild>
 												<a href={item.href}>
-													{item.icon && <item.icon className="size-5" />}
+													{item.icon && <item.icon className="size-4" />}
 													<span>{item.label}</span>
 													{item.badge && (
 														<SidebarMenuBadge
@@ -292,6 +293,7 @@ export function AppSidebar() {
 												className="group/trigger w-full"
 												asChild>
 												<SidebarMenuButton
+													className="[&>svg]:size-4"
 													onMouseEnter={() => openMenu(item.label)}
 													onMouseLeave={closeMenu}
 													onPointerDown={(e) => e.preventDefault()}>
@@ -311,7 +313,7 @@ export function AppSidebar() {
 												{item.subitems.map((subitem) => (
 													<DropdownMenuItem
 														key={subitem.label}
-														className="[&_svg]:size-5!"
+														className="[&_svg]:size-4!"
 														asChild>
 														<a href={subitem.href}>
 															<subitem.icon />
@@ -328,7 +330,9 @@ export function AppSidebar() {
 									<SidebarCollapsible key={item.label}>
 										<SidebarMenuItem>
 											<SidebarCollapsibleTrigger className="w-full" asChild>
-												<SidebarMenuButton tooltip={item.label}>
+												<SidebarMenuButton
+													className="[&>svg]:size-4"
+													tooltip={item.label}>
 													{item.icon && <item.icon />}
 													<span>{item.label}</span>
 													<ChevronDown className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-180" />
@@ -338,7 +342,9 @@ export function AppSidebar() {
 												<SidebarMenuSub>
 													{item.subitems.map((subitem) => (
 														<SidebarMenuSubItem key={subitem.label}>
-															<SidebarMenuButton asChild>
+															<SidebarMenuButton
+																className="[&>svg]:size-4"
+																asChild>
 																<a href={subitem.href}>
 																	<subitem.icon />
 																	{subitem.label}
@@ -399,7 +405,9 @@ export function AppSidebar() {
 
 									{section.items.map((item) => (
 										<SidebarMenuItem key={item.label}>
-											<SidebarMenuButton tooltip={item.label}>
+											<SidebarMenuButton
+												className="[&>svg]:size-4"
+												tooltip={item.label}>
 												{item.icon && <item.icon />}
 												<span>{item.label}</span>
 											</SidebarMenuButton>

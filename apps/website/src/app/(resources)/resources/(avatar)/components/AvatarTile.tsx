@@ -12,7 +12,7 @@ import { AVATAR_SHADOW_MAP } from "@/constants/avatar-shadow-map"
 import { useAvatarTileActions } from "@/hooks/avatar/use-avatar-tile-actions"
 import { cn } from "@/lib/utils"
 import { Button } from "@/registry/ui/button"
-import { CompactButton } from "@/styles/default/ui/button"
+import { CompactButton } from "@/registry/ui/button"
 import { AvatarTileMenu } from "./AvatarTileMenu"
 
 export interface AvatarTileProps {
