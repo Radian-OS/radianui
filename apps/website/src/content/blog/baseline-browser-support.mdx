@@ -26,3 +26,67 @@ For CSS, use the older layout first, then add a feature query for the enhancemen
 ## Revisit fallbacks when your support floor changes
 
 Record why a fallback exists in the code near the feature, ideally with a link to the relevant compatibility table. Remove it when the support floor changes and the old path is no longer exercised by your audience. That keeps compatibility code reviewable instead of accumulating permanent guesses. [CSS random() with a fallback](/blog/css-random-function)
+
+## Turn Baseline into a shipping decision
+
+Suppose you want to replace a JavaScript-powered layout with CSS container queries in a dashboard. Web compatibility data tells you whether the primitive exists across supported engines. It can't tell you whether the dashboard ships inside a five-year-old managed webview or whether the card is only used on a landing page visited from current browsers. The user journey and the consequence of failure determine how you deploy it.
+
+Start with an inventory of where the feature appears. A card decoration, a form submission, and access to live video carry different failure costs. Build the accessible version of the essential action, then decide whether the new browser feature can provide a better experience. A subtle visual enhancement can ship with a fixed fallback. A layout that would otherwise cover a checkout action needs a tested alternate layout.
+
+Make the decision inspectable. For a feature you plan to ship, record the relevant syntax, target browser set, fallback, and concrete test. “Supports CSS Grid” is too broad if the implementation needs a newer Grid feature. The support question is about the feature that the code calls. [Baseline overview](https://web.dev/baseline)
+
+## Practice on one design change
+
+Imagine a project card with some toolbar controls beside its heading. The proposal uses a container query to move the controls when the card occupies a narrow grid track. A safe baseline is to stack heading and controls, then opt into the side-by-side layout when the browser supports the relevant containment property.
+
+```css
+.project-card {
+	display: grid;
+	gap: 12px;
+}
+
+@supports (container-type: inline-size) {
+	.project-card-slot {
+		container: project-card / inline-size;
+	}
+
+	@container project-card (min-width: 32rem) {
+		.project-card {
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: start;
+		}
+	}
+}
+```
+
+When a browser lacks containment, the entire card still works in the stacked layout. When it supports the feature, your rule only changes the presentation. Check both scenarios with a long title, a narrow parent, and keyboard interaction. A useful fallback is measured against the action the user needs to take. A side-by-side baseline that overflows some screen sizes is worse than a stacked baseline that looks slightly less compact. [CSS container query examples](/blog/css-container-queries-card-layout)
+
+## Check the tools that produce the deployed code
+
+Many teams run CSS transforms or browser targeting in a bundler. Verify what those tools actually output. A lower browser target can transpile some syntax, but it cannot provide every new browser API. A lint rule can detect unsupported syntax if it knows the target. It still won't tell you whether the fallback is usable in your own layout.
+
+For JavaScript, a compiler settings change can help the generated bundle parse on older browsers. A new DOM API still needs its own availability check, unless the product support policy lets you require it. Read the compatibility data for the specific function or method and check the emitted package alongside the source. A published dependency can raise your effective browser target even if your own application code is conservative.
+
+Document where the target is configured. If the CSS pipeline, E2E browser matrix, and component documentation use different assumptions, the release can behave inconsistently. Keep a few tests on the oldest supported browser when the workflow is crucial.
+
+## Convert support information into an acceptance checklist
+
+| Decision     | What to record                                          | Example                                                           |
+| ------------ | ------------------------------------------------------- | ----------------------------------------------------------------- |
+| Audience     | Browser family, version range, and unusual environments | Managed Chromium webview used on a tablet                         |
+| Capability   | Exact API, selector, or value                           | Size queries using inline-size containment                        |
+| Failure mode | Effect on the core task                                 | Toolbar stays stacked at narrower widths                          |
+| Test         | A repeatable way to verify both paths                   | Open a narrow fixture with the enhancement disabled               |
+| Retirement   | When the fallback can be removed                        | Browser support floor advances and affected devices are refreshed |
+
+After release, revisit the fallback with actual audience information. It's reasonable to keep a few lines of resilient CSS even when the older browser becomes rare. It's also reasonable to delete a sprawling polyfill once the device fleet has moved on and the primary path is verified. Remove it with the tests that prove the new support policy, and update the docs if the team's browser commitment changes.
+
+This workflow gives a new feature a practical route to production. You can take advantage of a fresh browser primitive without requiring everyone to move to a fresh browser at the same time. [November 2026 browser feature roundup](https://web.dev/blog/web-platform-11-2026)
+
+## Read compatibility data for combinations
+
+A feature can be widely supported while one argument, property value, or selector combination is newer. If your CSS uses a feature query, test the actual declaration the browser will parse. Support for a property name alone doesn't establish support for every value. The same principle applies to a JavaScript API that gained a new method or option after it first shipped.
+
+For example, the fallback for a decorative width that uses a new CSS function should test a width declaration with that function. A test for custom properties alone would provide different evidence. For a feature that returns an object, verify that the method you need exists on the object, especially if support is known to arrive in parts.
+
+Share the exact rule or API in a PR, along with its compatibility reference and the fallback behavior that you checked. That makes future reviews much easier: the next person can test the same capability after copying the component to a different app. [MDN browser compatibility and Baseline](https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility)

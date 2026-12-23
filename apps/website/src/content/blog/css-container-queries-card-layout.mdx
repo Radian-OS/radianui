@@ -47,3 +47,65 @@ A small badge or action group can determine the card's minimum width even if the
 ## Check two placements at once
 
 Open a fixture with the same component in a main column and a sidebar. Resize the sidebar without changing the viewport, then verify that only its card switches layout. Try a long translated label and zoom the page. Preserve reading order as the layout changes. Keep viewport queries for page-level decisions such as when to show the sidebar at all. [Radian UI Card component](/docs/components/card)
+
+## Work through the layout in two real placements
+
+Suppose a report summary card appears in a 300px sidebar and in a larger row on an overview screen. On the sidebar, the title, chart preview, and action need a single column. In the overview, the title can sit alongside a compact summary while the chart uses the rest of the available room. Use the same component markup in both places and let the slot control the measurement.
+
+Build a test fixture that shows both placements at once. One viewport breakpoint would change both cards together. A named container query lets the sidebar remain stacked after the main slot switches. To make that difference obvious, change the grid's first track while keeping the viewport unchanged. A devtools ruler or computed width on the slot can make it easy to see when the threshold is crossed.
+
+Set grid tracks with `minmax(0, 1fr)` where needed so long card content doesn't increase the track's minimum size. Keep the card's wrapper capable of shrinking. In flex layouts you may also need a zero minimum inline size on the flex item. Browser sizing bugs often look like a broken query when the container is simply wider than expected because of intrinsic content.
+
+## Add a second layout change only when the contents need it
+
+The first change can move the actions beside the heading. Later, if a chart and a summary can sit side by side at a wider measurement, add a second threshold for those specifically. Split the actions and visuals into stable regions. That keeps each rule focused on the layout change it controls.
+
+```css
+.report-header,
+.report-visuals {
+	display: grid;
+	gap: 12px;
+}
+
+@container report-card (min-width: 32rem) {
+	.report-header {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+}
+
+@container report-card (min-width: 44rem) {
+	.report-visuals {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+	}
+}
+```
+
+Choose these values by testing the content, then change them if copy wraps awkwardly. Thresholds can differ for cards with different content and controls. Shared presets make sense when two components have the same needs. Test the largest text variation so the action doesn't become narrower than its hit area when the card expands.
+
+## Troubleshoot a query that never fires
+
+Inspect the parent wrapper in devtools. Check its computed container name, container type, and inline width. Confirm the card matched by the query is a descendant. A query does not select its own container to adjust its size. If the content is inside a nested layout, check that the named container actually reaches it. Naming is particularly helpful when two different wrappers in the hierarchy can declare size containment.
+
+| Symptom                                         | What to inspect                                                       |
+| ----------------------------------------------- | --------------------------------------------------------------------- |
+| The wide layout never appears                   | Actual slot width and matching container name                         |
+| Both cards change together                      | A viewport rule or a named query that points to a shared ancestor     |
+| The slot collapses to a narrow width            | Intrinsic sizing and whether the parent gives the item explicit space |
+| A long link pushes an action beyond the edge    | Grid minimums, wrap rules, and the width of the auto column           |
+| The keyboard order feels wrong after the change | DOM order and visual reordering                                       |
+
+Avoid fixing the last issue with positive tab indices. Choose document order based on how the information and actions should be understood. Then arrange the layout so the visual order follows that logic at every supported width. [MDN container query behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries)
+
+## Validate with realistic copy and zoom
+
+Use a title that's longer than the design mockup, a region with a currency value that spans many characters, and a chart with captions at its widest. Try 200% page zoom. If an action drops below the heading, check whether it is acceptable there or whether a size threshold should move. A responsive component should handle this without changing the layout of other cards in the same viewport.
+
+Check the fallback separately. Disable the size query and see whether the card still shows every necessary control in a usable order. If the base layout doesn't work at all without a query, an older environment can render an interface that can't complete the task. Keep the base grid compact and readable and treat the named query as the layout improvement.
+
+Finally, try one build where the card is placed inside a resizable pane or a split view. A container query should respond to the resize without a listener that tracks global viewport width. Keep media queries for application shell decisions, such as whether the sidebar is docked, while allowing each placed card to adapt to its allocated space. [Radian UI Card documentation](/docs/components/card)
+
+## Use a gap that survives the threshold
+
+A card crossing its threshold by a pixel should still have enough room for the wide layout. The available width is smaller than the overall CSS container after inner spacing and borders are considered. A control with untranslated copy can seem to fit in the default locale and overflow once translated. Test just above the threshold with the longest plausible labels and the text size users can set.
+
+If your design allows a compact label above the chart, put the descriptive text first in markup before switching its visual placement. A user who reads the card with styles disabled or with an assistive technology should still get the context before the values. Querying the container lets you change which items share a row without changing the logical order of the content.
