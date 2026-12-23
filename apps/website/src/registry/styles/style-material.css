@@ -1,23 +1,7 @@
 .style-material {
-  /* MARK: Button */
-  .cn-btn-size-xs,
-  .cn-btn-size-sm,
-  .cn-btn-size-md,
-  .cn-btn-size-lg,
-  .cn-btn-size-xl,
-  .cn-btn-size-2xl,
-  .cn-icon-btn-size-xs,
-  .cn-icon-btn-size-sm,
-  .cn-icon-btn-size-md,
-  .cn-icon-btn-size-lg,
-  .cn-icon-btn-size-xl,
-  .cn-icon-btn-size-2xl {
-    @apply [&:not([class*=rounded-])]:rounded-full;
-  }
-
   /* MARK: Card */
   .cn-card {
-    @apply bg-card border-transparent dark:border-fg-tertiary/20 rounded-lg border shadow-[0_1px_2px_0_rgba(0,0,0,0.14),0_1px_3px_1px_rgba(0,0,0,0.09)] dark:shadow-[0_1px_2px_0_rgba(0,0,0,0.35),0_2px_6px_2px_rgba(0,0,0,0.2)] [[data-slot=card]_&]:shadow-none [[data-slot=card]_&:not([class*=border-])]:border-fg-tertiary/25 [[data-slot=card]_&:not([class*=bg-])]:bg-transparent;
+    @apply bg-card border-transparent dark:border-fg-tertiary/20 rounded-lg border shadow-[0_1px_2px_0_rgba(0,0,0,0.14),0_1px_3px_1px_rgba(0,0,0,0.09)] dark:shadow-[0_1px_2px_0_rgba(0,0,0,0.35),0_2px_6px_2px_rgba(0,0,0,0.2)] [[data-slot=card]_&]:shadow-none [[data-slot=card]_&]:border-fg-tertiary/25 [[data-slot=card]_&]:bg-transparent;
   }
 
   .cn-card-title {
@@ -607,6 +591,22 @@
 /* Sublayer beats style-default (layer(base)) while letting caller utilities (pl-1, h-8, rounded-full) win */
 @layer base {
   .style-material {
+    /* MARK: Button */
+    .cn-btn-size-xs,
+    .cn-btn-size-sm,
+    .cn-btn-size-md,
+    .cn-btn-size-lg,
+    .cn-btn-size-xl,
+    .cn-btn-size-2xl,
+    .cn-icon-btn-size-xs,
+    .cn-icon-btn-size-sm,
+    .cn-icon-btn-size-md,
+    .cn-icon-btn-size-lg,
+    .cn-icon-btn-size-xl,
+    .cn-icon-btn-size-2xl {
+      @apply rounded-full;
+    }
+
     /* MARK: Badge */
     .cn-badge-size-xs {
       @apply h-4 rounded-sm px-1 text-[11px] [&_svg]:size-3;
