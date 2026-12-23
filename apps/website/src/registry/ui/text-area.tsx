@@ -19,7 +19,7 @@ const textareaStyles = cva(
 	{
 		variants: {
 			rounded: {
-				rounded: "rounded-md",
+				rounded: "cn-textarea-rounded rounded-md",
 				square: "rounded-none",
 			},
 		},
@@ -33,6 +33,7 @@ function TextArea({
 	className,
 	rounded = "rounded",
 	resizable = true,
+	placeholder,
 	...props
 }: TextAreaProps) {
 	return (
@@ -40,6 +41,7 @@ function TextArea({
 			role="textarea"
 			data-slot="textarea"
 			data-disabled={props.disabled ? "" : undefined}
+			placeholder={placeholder || " "}
 			className={cn(
 				textareaStyles({ rounded }),
 				{

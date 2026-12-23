@@ -4,7 +4,7 @@ import * as React from "react"
 import { type ReactNode, isValidElement } from "react"
 import * as SelectPrimitive from "@radix-ui/react-select"
 import { type VariantProps, cva } from "class-variance-authority"
-import { Check, ChevronDown, ChevronUp } from "lucide-react"
+import { IconSlot } from "@/registry/icon/icon-library"
 import { cn } from "@/lib/utils"
 
 export type SelectContextType = {
@@ -58,12 +58,12 @@ export type SelectDividerProps = React.ComponentProps<
 const SelectContext = React.createContext<SelectContextType | null>(null)
 
 const selectTriggerVariants = cva(
-	`bg-bg border-border text-fg data-placeholder:text-fg-tertiary focus-visible:ring-primary-focus focus-visible:border-primary aria-invalid:border-error aria-invalid:ring-error [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:ring-error flex w-full items-center border shadow-xs shadow-black/5 transition-shadow outline-none focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1`,
+	`bg-bg border-border text-fg data-placeholder:text-fg-tertiary focus-visible:border-fg-tertiary focus-visible:ring-fg-tertiary/30 aria-invalid:border-error aria-invalid:ring-error [[data-invalid=true]_&]:border-error [[data-invalid=true]_&]:ring-error flex w-full items-center border shadow-xs shadow-black/5 transition-colors outline-none focus-visible:ring-3 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1`,
 	{
 		variants: {
 			size: {
-				xs: "cn-select-trigger-xs gap-0.5",
-				sm: "cn-select-trigger-sm gap-0.5",
+				xs: "cn-select-trigger-xs gap-1",
+				sm: "cn-select-trigger-sm gap-1",
 				md: "cn-select-trigger-md gap-1",
 				lg: "cn-select-trigger-lg gap-1",
 				xl: "cn-select-trigger-xl gap-1",
@@ -119,7 +119,18 @@ function SelectTrigger({
 			{...props}>
 			{children}
 			<SelectPrimitive.Icon asChild>
-				<ChevronDown className="-me-0.5 ml-auto size-5 opacity-60" />
+				<IconSlot
+					slot="down"
+					data-slot="select-icon"
+					className={cn(
+						"-me-0.5 ml-auto shrink-0 opacity-60",
+						size === "xs"
+							? "size-3"
+							: size === "xl" || size === "2xl"
+								? "size-5"
+								: "size-4"
+					)}
+				/>
 			</SelectPrimitive.Icon>
 		</SelectPrimitive.Trigger>
 	)
@@ -137,7 +148,7 @@ function SelectScrollUpButton({
 				className
 			)}
 			{...props}>
-			<ChevronUp className="h-4 w-4" />
+			<IconSlot slot="up" className="h-4 w-4" />
 		</SelectPrimitive.ScrollUpButton>
 	)
 }
@@ -154,7 +165,7 @@ function SelectScrollDownButton({
 				className
 			)}
 			{...props}>
-			<ChevronDown className="h-4 w-4" />
+			<IconSlot slot="down" className="h-4 w-4" />
 		</SelectPrimitive.ScrollDownButton>
 	)
 }
@@ -170,7 +181,7 @@ function SelectContent({
 			<SelectPrimitive.Content
 				data-slot="select-content"
 				className={cn(
-					"border-border bg-elevation-level2 text-fg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 relative z-50 max-h-(--radix-select-content-available-height) min-w-[8rem] origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-md border shadow-md shadow-black/5",
+					"cn-select-content border-border bg-elevation-level2 text-fg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 relative z-50 max-h-(--radix-select-content-available-height) min-w-[8rem] origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-md border shadow-md shadow-black/5",
 					position === "popper" &&
 						"data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1.5 data-[side=right]:translate-x-1.5 data-[side=top]:-translate-y-1",
 					className
@@ -180,7 +191,7 @@ function SelectContent({
 				<SelectScrollUpButton />
 				<SelectPrimitive.Viewport
 					className={cn(
-						"p-1.5",
+						"cn-select-viewport p-1.5",
 						position === "popper" &&
 							"h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)] scroll-my-1"
 					)}>
@@ -212,7 +223,7 @@ function SelectItem({ className, children, ...props }: SelectItemProps) {
 		<SelectPrimitive.Item
 			data-slot="select-item"
 			className={cn(
-				"text-fg focus:bg-fill1-alpha relative flex w-full cursor-pointer items-center rounded-sm py-1.5 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50",
+				"cn-select-item text-fg focus:bg-fill1-alpha relative flex w-full cursor-pointer items-center rounded-sm py-1.5 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50",
 				indicatorPosition === "left" ? "ps-8 pe-2" : "ps-2 pe-8",
 				className
 			)}
@@ -227,7 +238,7 @@ function SelectItem({ className, children, ...props }: SelectItemProps) {
 							indicatorPosition === "left" ? "start-2" : "end-2"
 						)}>
 						<SelectPrimitive.ItemIndicator>
-							<Check className="text-fg-secondary size-5" />
+							<IconSlot slot="check" className="text-fg-secondary size-4" />
 						</SelectPrimitive.ItemIndicator>
 					</span>
 				))}

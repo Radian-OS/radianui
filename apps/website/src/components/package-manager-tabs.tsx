@@ -5,13 +5,8 @@ import type { JSX } from "react"
 import { Check, Clipboard } from "lucide-react"
 import { usePreferences } from "@/lib/preferences"
 import { cn } from "@/lib/utils"
-import { IconButton } from "@/styles/default/ui/button"
-import {
-	Tabs,
-	TabsContent,
-	TabsList,
-	TabsTrigger,
-} from "@/styles/default/ui/tabs"
+import { IconButton } from "@/registry/ui/button"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs"
 
 export type PackageManager = "pnpm" | "npm" | "yarn" | "bun"
 export type Commands = Record<PackageManager, string>

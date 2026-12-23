@@ -55,7 +55,7 @@ export const buttonVariants = cva(
 	{
 		variants: {
 			variant: {
-				strong: "",
+				strong: "cn-btn-strong",
 				soft: "",
 				outline: "",
 				ghost: "",
@@ -66,12 +66,12 @@ export const buttonVariants = cva(
 				"smooth-inverted": "",
 			},
 			size: {
-				xs: "cn-btn-size-xs px-1 text-[13px] leading-4.5 [&>svg]:size-4",
-				sm: "cn-btn-size-sm px-1 text-sm [&>svg]:size-4.5",
-				md: "cn-btn-size-md px-1 text-sm [&>svg]:size-5",
-				lg: "cn-btn-size-lg px-1 text-sm [&>svg]:size-5",
-				xl: "cn-btn-size-xl px-1 text-base [&>svg]:size-5",
-				"2xl": "cn-btn-size-2xl px-1 text-base [&>svg]:size-6",
+				xs: "cn-btn-size-xs h-7 gap-1.5 px-2 py-1.5 text-[13px] leading-4.5 [&>svg]:size-4",
+				sm: "cn-btn-size-sm h-8 gap-1.5 px-2 py-1.5 text-sm [&>svg]:size-4 [&>svg]:shrink-0",
+				md: "cn-btn-size-md h-9 gap-2 px-3 py-2 text-sm [&>svg]:size-4 [&>svg]:shrink-0",
+				lg: "cn-btn-size-lg h-10 gap-2 px-3 py-2.5 text-sm [&>svg]:size-4 [&>svg]:shrink-0",
+				xl: "cn-btn-size-xl h-11 gap-2 px-3 py-2.5 text-base [&>svg]:size-5",
+				"2xl": "cn-btn-size-2xl h-12 gap-2 px-4 py-3 text-base [&>svg]:size-6",
 			},
 			loading: {
 				true: "",
@@ -93,14 +93,6 @@ export const buttonVariants = cva(
 			loading: false,
 		},
 		compoundVariants: [
-			// Default size styles (for buttons with text)
-			{ size: "xs", className: "h-7 gap-1 px-2 py-1.5" },
-			{ size: "sm", className: "h-8 gap-1.5 px-2 py-1.5" },
-			{ size: "md", className: "h-9 gap-2 px-3 py-2" },
-			{ size: "lg", className: "h-10 gap-2 px-3 py-2.5" },
-			{ size: "xl", className: "h-11 gap-2 px-3 py-2.5" },
-			{ size: "2xl", className: "h-12 gap-2 px-4 py-3" },
-
 			// Strong variant + colors
 			{
 				variant: "strong",
@@ -466,9 +458,9 @@ const buttonSpinnerSizes: Record<string, number> = {
 
 function Button({
 	loading = false,
-	variant = "strong",
-	size = "md",
-	color = "primary",
+	variant,
+	size,
+	color,
 	className,
 	children,
 	disabled,
@@ -591,7 +583,7 @@ export const compactButtonVariants = cva(
 	{
 		variants: {
 			variant: {
-				strong: "",
+				strong: "cn-btn-strong",
 				soft: "",
 				outline: "",
 				ghost: "",
@@ -933,9 +925,9 @@ const compactButtonSpinnerSizes: Record<string, number> = {
 
 function CompactButton({
 	loading = false,
-	variant = "strong",
-	size = "md",
-	color = "primary",
+	variant,
+	size,
+	color,
 	className,
 	children,
 	disabled,
@@ -971,9 +963,9 @@ export const iconButtonSizeVariants = cva("", {
 	variants: {
 		size: {
 			xs: "cn-icon-btn-size-xs size-7 p-1.5 [&>svg]:size-4",
-			sm: "cn-icon-btn-size-sm size-8 p-1.75 [&>svg]:size-4.5",
-			md: "cn-icon-btn-size-md size-9 p-2 [&>svg]:size-5",
-			lg: "cn-icon-btn-size-lg size-10 p-2.5 [&>svg]:size-5",
+			sm: "cn-icon-btn-size-sm size-8 p-2 [&>svg]:size-4 [&>svg]:shrink-0",
+			md: "cn-icon-btn-size-md size-9 p-2.5 [&>svg]:size-4 [&>svg]:shrink-0",
+			lg: "cn-icon-btn-size-lg size-10 p-3 [&>svg]:size-4 [&>svg]:shrink-0",
 			xl: "cn-icon-btn-size-xl size-11 p-3 [&>svg]:size-5",
 			"2xl": "cn-icon-btn-size-2xl size-12 p-3 [&>svg]:size-6",
 		},
@@ -981,6 +973,10 @@ export const iconButtonSizeVariants = cva("", {
 			outline: "",
 			default: "",
 		},
+	},
+	defaultVariants: {
+		size: "md",
+		variant: "default",
 	},
 	compoundVariants: [
 		// Adjusted padding for outline variant (accounting for border)
@@ -995,9 +991,9 @@ export const iconButtonSizeVariants = cva("", {
 
 function IconButton({
 	loading = false,
-	variant = "strong",
-	size = "md",
-	color = "primary",
+	variant,
+	size,
+	color,
 	className,
 	children,
 	disabled,

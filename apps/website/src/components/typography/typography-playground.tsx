@@ -21,22 +21,17 @@ import {
 	AccordionContent,
 	AccordionItem,
 	AccordionTrigger,
-} from "@/styles/default/ui/accordion"
-import { Badge } from "@/styles/default/ui/badge"
-import { Button } from "@/styles/default/ui/button"
+} from "@/registry/ui/accordion"
+import { Badge } from "@/registry/ui/badge"
+import { Button } from "@/registry/ui/button"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
-} from "@/styles/default/ui/dropdown-menu"
-import {
-	Tabs,
-	TabsContent,
-	TabsList,
-	TabsTrigger,
-} from "@/styles/default/ui/tabs"
+} from "@/registry/ui/dropdown-menu"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs"
 
 export const FONTS: Record<string, string> = {
 	Inter: inter.className,

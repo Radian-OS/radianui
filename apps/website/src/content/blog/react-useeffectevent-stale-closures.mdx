@@ -1,0 +1,102 @@
+---
+title: "React useEffectEvent for Stale Closures"
+description: "Fix an interval that reads stale React state while keeping real effect dependencies. See when to use useEffectEvent and when to keep useEffect."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "React"
+image: "/og/static-og.png"
+lead: "An interval that always reports the initial setting has a stale closure. An interval that restarts on every render has a different problem. Decide which values control the timer and which values the timer should read when it fires."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Separate the timer from what it reports
+
+In this hook, `delayMs` controls how often the interval should fire. The `report` function should run with the most recent committed callback, without resetting the timer when a parent renders. React's useEffectEvent is designed for this split. [React useEffectEvent reference](https://react.dev/reference/react/useEffectEvent)
+
+```tsx
+import { useEffect, useEffectEvent } from "react"
+
+export function useHeartbeat(delayMs: number, report: () => void) {
+	const onHeartbeat = useEffectEvent(report)
+
+	useEffect(() => {
+		const interval = window.setInterval(() => onHeartbeat(), delayMs)
+		return () => window.clearInterval(interval)
+	}, [delayMs])
+}
+```
+
+For example, a caller can report whether a settings panel is open. That change gets picked up on the next heartbeat. Changing the desired interval from ten seconds to thirty seconds reschedules the timer because it changes the synchronization itself.
+
+## Test the change you actually want
+
+Change the reported state midway through a ten-second timer and verify the next report happens on the original schedule with the new value. Then change the delay and verify that the old timer is cleared. Finally, unmount the component and make sure no callbacks arrive after cleanup. Fake timers can make those expectations precise without slowing down a test suite.
+
+## Compare the hook with a ref-based implementation
+
+A ref can store the latest callback when you have to support a React version without Effect Events. It also gives you a mutable value to keep synchronized and inspect in review. On a supported React version, an Effect Event makes the relationship explicit: the timer owns the lifecycle and the callback belongs to that effect. Keep the hooks lint rule enabled so it can catch accidental calls from render or another component.
+
+## Keep true dependencies visible
+
+A websocket effect should depend on the channel ID if selecting another channel means opening a new connection. An Effect Event can help that connection use the latest display preference when a message arrives. It cannot take the place of the dependency that chooses the connection. Keep the event inside the effect logic and use a standard click handler for user interactions. The dependency array should make the lifecycle clear to whoever reviews the code next. [Separating events from effects](https://react.dev/learn/separating-events-from-effects)
+
+## Walk through an event subscription
+
+An incident dashboard subscribes to alerts for a particular team. The viewer can change which team to watch and independently change whether the page should announce incoming alerts aloud. Switching team should replace the subscription. Toggling notification behavior should affect the next incoming alert without tearing down that stream.
+
+Here is the dependency split in one hook. The subscription adapter is assumed to return a function that detaches the listener. The subscription is a real side effect, so the lifecycle remains visible in the effect's cleanup.
+
+```tsx
+import { useEffect, useEffectEvent } from "react"
+import { subscribeToAlerts, type Alert } from "./alerts"
+
+export function useTeamAlerts(
+	teamId: string,
+	announce: (alert: Alert) => void,
+	announcementsEnabled: boolean
+) {
+	const onAlert = useEffectEvent((alert: Alert) => {
+		if (announcementsEnabled) announce(alert)
+	})
+
+	useEffect(() => {
+		return subscribeToAlerts(teamId, (alert) => onAlert(alert))
+	}, [teamId])
+}
+```
+
+The callback is defined in the setup for that subscription. A later alert invokes the effect event with the most recent committed values, so an announcement setting can change while the subscription keeps running. If switching settings changes the server's upstream subscription options, the setting becomes configuration for the effect. Include it in the dependency array and exercise the reconnection behavior. [React useEffectEvent rules](https://react.dev/reference/react/useEffectEvent)
+
+## Diagnose a stale read by tracing the value
+
+When an effect is behaving badly, start with the value that looks wrong. Ask where it was read, which render created the callback, and when that callback will run. A stale read can come from a timeout, a subscription, or a memoized function elsewhere. The correct fix depends on the place that owns the callback.
+
+| Situation                                          | Often appropriate                              | Why it works                                                                           |
+| -------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Timer increments the previous count                | Use a functional state update                  | React can supply the current state without consulting a captured count                 |
+| Effect connects to the wrong room after navigation | Include the room in the dependencies           | Changing rooms should resynchronize the connection                                     |
+| Effect listener reads an old preference            | Use an effect event for the event part         | Preference changes should affect notification behavior without restarting the listener |
+| A click handler needs the latest input             | Read normal props and state within the handler | The interaction belongs to a user event, outside the effect lifecycle                  |
+| UI derives a total that can be computed from state | Calculate it during render when appropriate    | There may be no external system to synchronize                                         |
+
+Don't hide a configuration variable inside an effect event just to make a dependency warning go away. Write down the lifecycle in a sentence, such as “connect again if the active team changes.” Then inspect whether the dependencies encode that rule. If the lifecycle is hard to write down, the effect may be doing multiple jobs that deserve separate setup and cleanup.
+
+## Use a test that exposes the timing
+
+The heart of the timer test is one change between ticks. Mount the hook with a ten-second delay. Advance five seconds, change the reporting callback, and then advance another five. Expect the new callback to run once at the original tick. A naive dependency fix can re-create the timer at second five and make the first tick happen at second fifteen. A stale closure can call the old callback at second ten. The test distinguishes them.
+
+For subscriptions, fake the external event source. Record the active listener count and emit an event before and after changing a display preference. The count should stay the same, and the latest preference should control handling. After updating the team ID, send an event to the old team and make sure the listener has been removed. If your adapter can deliver an already queued event after detach, cover that case as part of its cancellation behavior.
+
+## Make the setup and cleanup robust
+
+React development checks can exercise setup and cleanup more than once. A correct subscription pairs each setup with its own cleanup and leaves no listener behind. Verify the adapter removes the exact listener it registered. For a timer, clear the exact ID created during that setup. For a connection, avoid assuming the module-level object always points to the current component's connection.
+
+Keep event logic next to the effect that calls it. Passing that function to another component as a general callback can obscure ownership and violates the documented constraints of effect events. Keep the lint rules current and run them during the migration. If a hook needs a compatibility fallback on an older React branch, isolate that with the existing ref-based solution and verify its behavior against the same test. [Separating events from effects](https://react.dev/learn/separating-events-from-effects)
+
+## Avoid making the callback a second source of state
+
+An effect event makes the current value available when an external event arrives. If you also copy that value to state inside a second effect, you may accidentally introduce a second timeline that is one render behind. Read the committed value directly in the effect event when it is already provided by props or state. Put derived UI output in render if it does not need synchronization with an external system.
+
+When reporting an event, make its arguments distinguish what happened from how you present it. An alert record can carry the team that emitted it, while your latest settings control whether you announce it. The record's own identity still comes from the event payload. This is useful when a quick navigation and an external update overlap, because you can test the event's identity and the display preference independently.

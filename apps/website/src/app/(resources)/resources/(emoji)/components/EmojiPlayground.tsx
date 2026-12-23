@@ -66,6 +66,12 @@ export default function EmojiPlayground({
 	const sentinelRef = useRef<HTMLDivElement>(null)
 	const bottomSentinelRef = useRef<HTMLDivElement>(null)
 
+	// Next.js may preserve this component across emoji and collection routes.
+	useEffect(() => {
+		setSelectedEmoji(initialSelectedEmoji)
+		ownsDrawerHistoryEntryRef.current = false
+	}, [initialSelectedEmoji])
+
 	// Native history updates do not run Next.js metadata generation.
 	useEffect(() => {
 		document.title = selectedEmoji

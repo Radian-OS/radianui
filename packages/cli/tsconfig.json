@@ -4,12 +4,13 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "target": "ES2019",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "sourceMap": true,
     "outDir": "dist",
     "noImplicitAny": false,
     "forceConsistentCasingInFileNames": true,
     "strictNullChecks": true,
+    "types": ["node"],
     "paths": {
       "@/*": [
         "./src/*"

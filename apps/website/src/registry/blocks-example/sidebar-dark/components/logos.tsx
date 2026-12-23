@@ -3,8 +3,8 @@ import React from "react"
 export function DiscordLogo() {
 	return (
 		<svg
-			width="20"
-			height="20"
+			width="16"
+			height="16"
 			viewBox="0 0 20 20"
 			fill="none"
 			xmlns="http://www.w3.org/2000/svg">
@@ -60,8 +60,8 @@ export function CircleLogo() {
 export function DriveLogo() {
 	return (
 		<svg
-			width="20"
-			height="20"
+			width="16"
+			height="16"
 			viewBox="0 0 20 20"
 			fill="none"
 			xmlns="http://www.w3.org/2000/svg">
@@ -96,8 +96,8 @@ export function DriveLogo() {
 export function NotionLogo() {
 	return (
 		<svg
-			width="20"
-			height="20"
+			width="16"
+			height="16"
 			viewBox="0 0 20 20"
 			fill="none"
 			xmlns="http://www.w3.org/2000/svg">
@@ -126,8 +126,8 @@ export function NotionLogo() {
 export function MageLogo() {
 	return (
 		<svg
-			width="20"
-			height="20"
+			width="16"
+			height="16"
 			viewBox="0 0 20 20"
 			fill="none"
 			xmlns="http://www.w3.org/2000/svg">
@@ -308,8 +308,8 @@ export function MageLogo() {
 export function AcmeLogo() {
 	return (
 		<svg
-			width="20"
-			height="20"
+			width="16"
+			height="16"
 			viewBox="0 0 20 20"
 			fill="none"
 			xmlns="http://www.w3.org/2000/svg">
@@ -488,8 +488,8 @@ export function AcmeLogo() {
 export function RadianCoreLogo() {
 	return (
 		<svg
-			width="20"
-			height="20"
+			width="16"
+			height="16"
 			viewBox="0 0 20 20"
 			fill="none"
 			xmlns="http://www.w3.org/2000/svg">

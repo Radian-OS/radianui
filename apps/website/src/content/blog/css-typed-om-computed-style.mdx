@@ -1,0 +1,106 @@
+---
+title: "CSS Typed OM and computedStyleMap Explained"
+description: "Read CSS values with their units using computedStyleMap and CSSUnitValue. Learn when a string fallback or a layout measurement makes more sense."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "CSS"
+image: "/og/static-og.png"
+lead: "Reading a padding value as a string is fine for a debug panel. Trouble starts when a script calls parseFloat on every CSS value and quietly treats the result as pixels. CSS Typed OM lets the script ask what unit it actually received."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Read a computed value as a typed object
+
+A property may resolve to a CSSUnitValue, a keyword, or another object depending on what was set. Check its type before doing arithmetic. The following helper reads computed letter spacing only when it can extract a pixel value.
+
+```js
+function letterSpacingPx(element) {
+	if ("computedStyleMap" in element && "CSSUnitValue" in window) {
+		const value = element.computedStyleMap().get("letter-spacing")
+		if (value instanceof CSSUnitValue && value.unit === "px") {
+			return value.value
+		}
+	}
+
+	const raw = getComputedStyle(element).letterSpacing
+	return /^-?(?:\d+(?:\.\d+)?|\.\d+)px$/.test(raw)
+		? Number.parseFloat(raw)
+		: null
+}
+```
+
+The null result means the caller should handle cases such as normal spacing instead of inventing a number. Typed OM reached Baseline Newly available in November 2026. Keep the fallback if your supported browsers include older versions. [MDN Typed OM guide](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
+
+## Separate reading from writing
+
+`computedStyleMap()` reads the resolved styles. To set an inline property using a typed value, use `attributeStyleMap` when the browser supports it. For example, setting a known length can use `element.attributeStyleMap.set("padding-left", CSS.px(16))`. For older browsers, `element.style.paddingLeft = "16px"` expresses the same write. Feature-detect the specific API you use for each direction.
+
+## Ask a different question when you need a box
+
+If you want to know whether an overlay fits next to an element, measure its rectangle. Computed style describes a property. The rectangle describes on-screen geometry and accounts for details such as transforms. Use ResizeObserver if you need to react to size changes over time. That keeps a layout tool from depending on how a particular property represents its value.
+
+## Avoid alternating reads and writes in a loop
+
+Switching the API doesn't eliminate style work. If you measure dozens of items, gather the values first, calculate the result, then apply writes together. Profile when the reading happens, particularly if it runs during an interaction. The goal is a script that handles units accurately and also leaves the main thread enough room to paint. [CSS Typed OM specification](https://www.w3.org/TR/css-typed-om-1/)
+
+## Choose the CSS layer you want to inspect
+
+A theme editor can ask what the author typed, what the cascade computed, or how large a visible box is. Each question has a different API. Use the element's style for its inline declarations. Use a computed style API for the resolved value after the cascade. Use geometry when the actual rectangle is what matters. If you mix them, a script that appears correct on one screen can mysteriously break once a property uses a percentage, an inherited value, or a transform.
+
+| Question                                       | Where to look                        | Example                                         |
+| ---------------------------------------------- | ------------------------------------ | ----------------------------------------------- |
+| Has this control written an inline override?   | Inline style or attributeStyleMap    | Padding injected by a preview                   |
+| What CSS value won the cascade?                | computedStyleMap or getComputedStyle | The effective letter spacing                    |
+| How much screen space does the element occupy? | getBoundingClientRect                | Position a preview overlay beside a type sample |
+| Did the element's layout size change?          | ResizeObserver                       | Refresh measurements after the card wraps       |
+
+Some properties report different forms across these APIs. CSSOM strings can be resolved values for historical reasons, while Typed OM exposes computed values. The two may be equivalent for one property and differ for another. Use fixtures with explicit pixel lengths, inherited values, and keywords to see which results your application actually receives. [CSS Typed OM specification](https://www.w3.org/TR/css-typed-om-1/)
+
+## Apply units only when the editor understands them
+
+Imagine a typography panel that offers pixel letter spacing when it can represent the value correctly. A keyword such as normal isn't a pixel value and should not show up as a zero slider. Show the token or keyword separately and allow a user to apply an explicit override. If you need to support another unit, make the conversion rules part of the UI and avoid implicitly changing the stylesheet value.
+
+This helper writes a finite pixel value in supported environments and uses the classic inline style fallback elsewhere. It does one thing: it applies a validated override. Restoring the theme is a separate action that removes the override from the inline declarations.
+
+```js
+function setLetterSpacing(element, pixels) {
+	if (!Number.isFinite(pixels)) return
+
+	if (
+		"attributeStyleMap" in element &&
+		typeof globalThis.CSS?.px === "function"
+	) {
+		element.attributeStyleMap.set("letter-spacing", CSS.px(pixels))
+	} else {
+		element.style.letterSpacing = `${pixels}px`
+	}
+}
+
+function restoreLetterSpacing(element) {
+	element.style.removeProperty("letter-spacing")
+}
+```
+
+Try setting an override next to a second element with an identical theme but no override. Change the inherited style and verify that both update in the expected way. Restore the override and confirm the first element follows the stylesheet again. This catches a common mistake where clicking Reset writes another hard-coded value, blocking later theme changes.
+
+## Profile when the value is read
+
+A color or spacing editor may read the same property repeatedly while a slider is moving. Cache values that are truly stable for the duration of the interaction. If an ancestor class or property changes, invalidate the cached measurement that depends on it. Observe actual geometry for layout changes and let the stylesheet represent the style. Avoid rechecking every element in a dashboard because one control changed.
+
+When you must read and write on each interaction, group reads before applying writes. Inspect a browser performance recording to see whether the script forces style or layout work. Typed OM can remove some string parsing overhead, but the expensive part might be the timing of the measurement. If the trace is dominated by layout, prioritize when you measure and how many elements you measure.
+
+## Write tests for types as well as values
+
+A pixel field can represent lots of numbers and still behave incorrectly when the browser supplies a keyword. Test a positive length, a fractional value, a negative value if valid for the property, a keyword, and the fallback path. Decide how null is displayed in your interface, so a reader can distinguish “the theme owns this value” from “the slider is at zero.”
+
+Also test a route where styles arrive after fonts or component code loads, to make sure the editor reads at the right time. If you share the utility across a browser extension, component playground, and app, identify whether each caller wants CSS values or visual geometry before sharing a function for both. A named helper that says what it reads is usually easier to maintain than a generic measure function that guesses the intent. [MDN Typed OM examples](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Typed_OM_API/Guide)
+
+## Store intent separately from computed output
+
+A design editor may let a user type a relative value, then present the resolved preview in pixels. If you save only the computed result, you can lose how it was authored. For instance, an inherited spacing setting may recalculate when surrounding font sizes change. Store the original input or token as the editable value. Treat the computed value as a readout for inspection.
+
+If you write a value using the Typed OM, check the property type before constructing the value. A number-valued property, a keyword, and a length can have different representations. The fact that a CSSUnitValue exists does not mean every input can be converted to px. Keep validation close to the specific property the editor edits. [MDN CSSUnitValue reference](https://developer.mozilla.org/en-US/docs/Web/API/CSSUnitValue)
+
+Verify a theme switch while the preview is open. The same authored token should follow the new theme if it was intended to be contextual. An explicit inline override should remain explicit until removed. This is a useful test for whether the editor has confused the currently computed value with the choice the user actually made.

@@ -1,0 +1,82 @@
+---
+title: "How to Write a Useful AGENTS.md"
+description: "Create AGENTS.md instructions for a coding agent with the commands, folder boundaries, and verification steps it needs to work in your repository."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Developer tools"
+image: "/og/static-og.png"
+lead: "The most useful instruction in an AGENTS.md file often looks boring. It says where to run tests, which package owns a feature, and which generated files shouldn't be edited by hand."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Start with the information a newcomer needs
+
+Point to the package manager, application directories, and commands needed to verify changes. Give the working directory when commands only make sense in a workspace. Add a specific note when a convention is easy to miss, such as generated types that should come from a schema. Keep normal architecture explanations in the README or documentation and link to them when needed. [AGENTS.md format](https://agents.md/)
+
+```md
+# Repository instructions
+
+- Use pnpm with the checked-in lockfile.
+- The web app lives in apps/web.
+- Run pnpm --filter web typecheck for web changes.
+- Generate API types from the schema using pnpm generate:api.
+- Run pnpm --filter web test before changing form behavior.
+```
+
+Try each command in a clean checkout. If it relies on a service or fixture, say how tests normally obtain it. Concrete instructions like those save more time than asking an assistant to “follow best practices.”
+
+## Add local context where it belongs
+
+A UI package may have its own snapshot commands and a service may need a local database fixture. Put package-specific rules close to those files if your chosen agent supports nested instructions. Check the client documentation for which files it reads and how it applies them. For example, GitHub Copilot documents AGENTS.md alongside repository-wide and path-specific instruction files, with support varying by feature. [GitHub Copilot repository instructions](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide)
+
+## Give agents a safe way to verify a setup
+
+A validation section can distinguish ordinary checks from operations that affect shared systems. For example, a local schema test should be easy to run from a disposable database, while a migration against a shared environment needs a different workflow. Document the local route and the artifact to inspect. A reviewer should be able to tell whether a reported successful check actually exercised the feature.
+
+## Review instructions with the code
+
+When a test command moves or a folder becomes generated, update the instruction in the same PR. Prefer one verifiable sentence over several competing examples. Keep secrets in your normal environment configuration and document variable names or test fixtures. A useful file gives an agent enough information to prove it finished the task and lets a human reviewer repeat those checks. [Making Playwright screenshot checks repeatable](/blog/playwright-visual-regression)
+
+## Write it for a real first task
+
+Imagine a contributor asked to fix a small validation message in the web application. They can find the right file from the source tree but still need to discover three things: how the form is tested, where display strings come from, and which workspace command checks the web app. An effective AGENTS.md helps with those things before it explains how the entire company writes code.
+
+Keep instructions that are local to the current repository. For example, document that generated validation messages are derived from a translation catalog, so editing the generated output will vanish during a build. Give the location and command that own generation. A general instruction such as “write maintainable code” is harder to act on and harder to verify than pointing to the source of truth.
+
+A compact guide might include a working-directory note for the app, the targeted validation test, the main coding convention that automation will miss, and a link to examples that already do the same thing. Link to the contributor guide for longer setup instructions, just as you would when onboarding a coworker. [AGENTS.md format](https://agents.md/)
+
+## Separate repository-wide facts from package rules
+
+A root file is a reasonable place for the package manager, a description of the repo layout, and routing to more specific instructions. A package-level file can describe the tests and generated output for the package it owns. Avoid copying the same fact into every directory. Repeated instructions drift as soon as a team changes a script name or moves a package.
+
+| Instruction                    | Where it usually belongs     | Example                                                |
+| ------------------------------ | ---------------------------- | ------------------------------------------------------ |
+| How to install the project     | Root                         | Use the pinned package manager and lockfile            |
+| How to run component snapshots | UI package                   | Run the package's visual check against the fixture app |
+| How to regenerate a schema     | Package that owns the schema | Run generation from the API workspace                  |
+| How to deploy production       | Release runbook              | Follow the PR review and deployment process            |
+| How to format a file           | Formatter config and CI      | Let the tool enforce formatting                        |
+
+Confirm which instruction types your client supports. Clients vary in their support for repository-wide files, scoped instructions, and precedence. Test a task located in the nested package before relying on a local rule to take effect. Use a file layout that contributors can follow across the editors your team supports. [GitHub Copilot custom instruction formats](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide)
+
+## Turn important promises into checks
+
+An instruction can tell an assistant where the typed form schema lives. A test can enforce that an invalid email is rejected. Keep the policy that needs explaining in prose and the behavior that needs enforcement in code or CI. This gives reviewers evidence that an instruction was followed. If generated files must stay in sync, add a verification command or point the assistant to the one already available.
+
+Give precise examples of how commands are expected to run. “Run tests” can send a contributor into an expensive monorepo suite when the requested change only needs a targeted test. “From apps/web, run the billing validation tests, then run the web type check” is easier to repeat and review. Mention what a healthy result looks like, especially if a command can exit successfully after skipping a dependency.
+
+Run the instructions from a fresh checkout without relying on your personal aliases. Check shell assumptions, script names, fixture visibility, and whether the sample command accidentally contacts a shared service. Make local checks easy enough that the shortest path also produces meaningful results.
+
+## Review the file as part of onboarding
+
+Choose one small task and try it with the root file alone. Notice where you still have to ask for context. Then add a scoped instruction and run the same kind of task from its package. If the result changes materially in the direction you expect, you have useful guidance. If not, simplify it or move the rule into the actual code check.
+
+Keep the instruction file under normal review alongside code. When a tool moves or a package gains another test surface, update the relevant command in the same change. Remove an instruction if a script, alias, or linter now handles it automatically. That keeps the file from turning into a backlog of old workarounds. A good test for any paragraph is whether a new contributor can take a different, better action after reading it. [Writing repeatable Playwright checks](/blog/playwright-visual-regression)
+
+## Review instructions for duplication and drift
+
+Use a real example from the current repo when you add a rule. If a package uses design tokens, point to a good component. If there are two similar scripts, explain which one is appropriate for a typical change and when the broader verification is useful. A short file with current paths is easier to trust than a sweeping file that repeats old architecture or lists commands whose names have changed.
+
+When updating the guide, check whether both a root rule and a package rule address the same action. Prefer one general reference and one specific exception where needed. That prevents a tool from receiving two contradictory versions of the same command and lets a human verify the intended behavior quickly.

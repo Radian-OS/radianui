@@ -1,0 +1,104 @@
+---
+title: "Fix Next.js Image LCP With sizes and Priority"
+description: "Diagnose a slow Next.js hero image by checking LCP discovery, sizes, fetch priority, and whether next/image is sending the right candidate."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Performance"
+image: "/og/static-og.png"
+lead: "A hero image can hurt LCP even when it's already WebP. It might be loading late, arriving at the wrong size, or sitting behind a rendering condition. The network waterfall tells you which case you're in."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Confirm which element counts as LCP
+
+Capture a production build at mobile and desktop widths. The LCP element might be the hero image on desktop and the headline on mobile. If an image is the candidate, check when the browser discovers it, which URL it requests, and what waits between downloading the file and painting it. Compressing the image helps transfer time. It does little when the browser waits on JavaScript before it learns the image exists. [Optimize LCP on web.dev](https://web.dev/articles/optimize-lcp)
+
+## Give the browser an accurate slot width
+
+The `sizes` attribute should describe the image's rendered width. If a layout keeps a screenshot in a 640-pixel column on desktop, telling the browser it spans the whole viewport can cause an unnecessarily large download. Check `currentSrc` in DevTools at different viewport widths and pixel densities.
+
+```tsx
+import Image from "next/image"
+
+export function ReportHero() {
+	return (
+		<Image
+			src="/reports/overview.webp"
+			alt="Revenue report with monthly totals and a comparison chart"
+			width={1280}
+			height={720}
+			sizes="(max-width: 720px) calc(100vw - 32px), 640px"
+			loading="eager"
+			fetchPriority="high"
+			className="h-auto w-full max-w-[640px]"
+		/>
+	)
+}
+```
+
+This example assumes 16px side gutters at small widths. Change the attribute to match your actual layout. Next.js documents preloading as another choice when a known LCP image needs discovery before the browser encounters the element. Avoid preloading several competing hero candidates. [Next.js Image reference](https://nextjs.org/docs/app/api-reference/components/image)
+
+## Check the surrounding CSS and data path
+
+Reserve the image space with intrinsic dimensions or an aspect ratio on the parent when using `fill`. That helps layout stability while the request is in flight. If image selection depends on a client-only data fetch, consider whether you can determine it on the server and let it appear in the first HTML. Preload hints become easier to reason about once the server knows which asset will actually be rendered.
+
+## Measure a cold navigation again
+
+Clear the browser cache and retest the same viewport and network. Confirm the hero starts early, nearby assets still load, and the chosen candidate looks sharp. Check whether the LCP change follows the shorter request. If the image arrives quickly and still paints late, inspect rendering dependencies next. [Diagnose slow interactions with INP](/blog/fix-inp-react)
+
+## Read the four parts of an image LCP
+
+When the largest visible element is an image, break its timing into the response for the document, the gap before the image request, the time to load the image, and the gap before the browser actually renders it. This breakdown stops a common debugging loop: shrinking an asset repeatedly when most of the wait happens before its request or after it arrives. [web.dev LCP subparts](https://web.dev/articles/optimize-lcp#lcp-breakdown)
+
+| Slow part              | Evidence in the trace                                   | First change to try                                                       |
+| ---------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Document response      | The browser waits for the first HTML bytes              | Investigate server work, routing, and cache behavior                      |
+| Resource load delay    | HTML arrives but the hero request starts much later     | Discover the image in the first HTML and check loading hints              |
+| Resource load duration | The image request starts promptly but takes a long time | Check candidate dimensions, format, size, and delivery                    |
+| Element render delay   | Bytes finish loading well before the candidate paints   | Find rendering gates, slow main-thread work, fonts, or delayed visibility |
+
+The timing to improve depends on the route. A fast response on a cached homepage doesn't cover a dynamic detail page. Test the actual page users enter from a search result or campaign and capture the element that counts at its viewport.
+
+## Trace the exact candidate the browser chose
+
+At a 390px viewport, an image with 16px gutters occupies roughly 358 CSS pixels. On a device with a pixel ratio of two, a candidate around twice that width can make sense. If `sizes` instead implies a much wider slot, the browser can choose more pixels than the layout needs. On a desktop layout with an image capped at 640 CSS pixels, the same calculation uses the cap. Use these figures as a starting point. Browser selection can also depend on available candidates, the network, and device behavior.
+
+Use the console to inspect one identified hero image after it loads. Read the active candidate from currentSrc. Compare with the network request's transferred size and the element's box in the viewport.
+
+```js
+const hero = document.querySelector("main img")
+if (hero instanceof HTMLImageElement) {
+	console.table({
+		renderedWidth: hero.getBoundingClientRect().width,
+		devicePixelRatio: window.devicePixelRatio,
+		candidate: hero.currentSrc,
+		declaredSizes: hero.sizes,
+	})
+}
+```
+
+On an overview page, replace the broad selector with the specific candidate from the performance trace. Several images may share the header. Use the trace to identify the one that contributes to LCP. If the hero comes from an external image service, confirm the service is configured for the widths requested and your production Next.js settings allow the intended host. [Next.js Image configuration](https://nextjs.org/docs/app/api-reference/components/image)
+
+## Be precise about eagerness, priority, and preload
+
+Eager loading means the image is eligible to load as soon as it is discovered. Fetch priority is a hint to the browser about how to rank the request. A preload hint exposes a resource early, before ordinary discovery in the body. These controls address related but distinct parts of the waterfall. Start with the one that matches the delay you're seeing.
+
+Use preload carefully when a single image is consistently the LCP candidate and discovery is the issue. Pages with different candidates at different widths or a carousel's many slides are especially easy to over-prioritize. On smaller devices, the first image can compete with fonts, blocking CSS, and scripts. If you mark every carousel image high priority, you make it harder for the browser to identify what matters for the first screen.
+
+Confirm with a clean network panel. Check the initiation time and priority of the hero after changing the hint, then see whether neighboring critical resources slowed down. If the hero asset already starts during the first parse, the priority setting may not be what holds back rendering.
+
+## Check how the hero enters the document
+
+An image gated behind a client mount, a loading effect, or an experiment assignment can wait while the app performs unrelated work. Ask whether the server can deliver the first visible state. If personalization is necessary, keep the surrounding type and layout stable and fetch personalized content separately where possible. The earlier the browser knows the one resource it needs, the simpler the rest of the optimization becomes.
+
+If the trace points to element render delay, look for an overlay or animation that keeps the hero hidden even after the request completes. Check main-thread activity and whether another effect puts the element into the layout only after hydration. Change one factor and retest. A faster transfer with the same paint time is evidence that another delay still dominates.
+
+Before release, validate mobile and desktop cold loads and a warm revisit. Confirm the deployed route serves the permitted image URLs and that a slow connection does not leave the space unreserved. Look at real-user data after the change has enough traffic. The goal is better first content for the audience you serve, with a measured improvement along the path that originally delayed it.
+
+## Check what changes after a CDN cache miss
+
+A CDN hit on your own machine can make a hero image look cheap to serve. Test at least one uncached production-like request when you change image widths or formats. Confirm that the image optimizer, cache, and CDN agree on the URL and expected response type. A newly requested size can take longer to generate even if repeated loads are quick.
+
+Record the dimensions and request path so the next person can repeat the measurement. If the first uncached visit remains slow but warm visits are healthy, examine delivery and image generation first. Comparing those two paths is especially useful after switching asset formats or enabling more candidate sizes.

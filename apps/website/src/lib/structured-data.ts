@@ -387,11 +387,16 @@ export function getBlogPostStructuredData({
 				image: images,
 				datePublished,
 				dateModified,
-				author: authors.map((author) => ({
-					"@type": "Person",
-					name: author.name,
-					...(author.url ? { url: author.url } : {}),
-				})),
+				author: authors.map((author) =>
+					author.name === websiteMetadata.name ||
+					author.name === websiteMetadata.organizationName
+						? getPublisherSchema()
+						: {
+								"@type": "Person",
+								name: author.name,
+								...(author.url ? { url: author.url } : {}),
+							}
+				),
 				publisher: getPublisherSchema(),
 				inLanguage: "en",
 			},

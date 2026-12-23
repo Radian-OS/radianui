@@ -45,7 +45,7 @@ export type DrawerCloseProps = {
 }
 
 const drawerVariants = cva(
-	"bg-bg fixed z-50 flex flex-col gap-5 overflow-hidden",
+	"cn-drawer-surface bg-bg fixed z-50 flex flex-col gap-5 overflow-hidden",
 	{
 		variants: {
 			variant: {
@@ -116,22 +116,22 @@ const drawerVariants = cva(
 			{
 				variant: "rounded",
 				direction: "top",
-				className: "rounded-b-xl",
+				className: "cn-drawer-surface-top rounded-b-xl",
 			},
 			{
 				variant: "rounded",
 				direction: "bottom",
-				className: "rounded-t-xl",
+				className: "cn-drawer-surface-bottom rounded-t-xl",
 			},
 			{
 				variant: "rounded",
 				direction: "left",
-				className: "rounded-r-xl",
+				className: "cn-drawer-surface-left rounded-r-xl",
 			},
 			{
 				variant: "rounded",
 				direction: "right",
-				className: "rounded-l-xl",
+				className: "cn-drawer-surface-right rounded-l-xl",
 			},
 		],
 	}
@@ -140,7 +140,7 @@ const drawerVariants = cva(
 const backdropVariants = cva("fixed z-50", {
 	variants: {
 		backdrop: {
-			overlay: "inset-0 bg-black/50",
+			overlay: "cn-drawer-overlay inset-0 bg-black/50",
 			blur: "inset-0 backdrop-blur-sm",
 			transparent: "inset-0 backdrop-blur-none",
 		},
@@ -151,7 +151,7 @@ const backdropVariants = cva("fixed z-50", {
 })
 
 const handleVariants = cva(
-	"bg-border! absolute! z-50! max-h-20! max-w-1.5! rounded-full!",
+	"cn-drawer-pill-handle bg-border! absolute! z-50! max-h-20! max-w-1.5! rounded-full!",
 	{
 		variants: {
 			direction: {

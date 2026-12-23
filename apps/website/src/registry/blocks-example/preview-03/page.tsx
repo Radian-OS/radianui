@@ -2,8 +2,8 @@
 
 import { useState } from "react"
 import { IconSlot } from "@/registry/icon/icon-library"
-import { Badge, BadgeDot } from "@/registry/ui/badge"
-import { Button } from "@/registry/ui/button"
+import { Badge, BadgeDot } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import {
 	Card,
 	CardContent,
@@ -11,8 +11,8 @@ import {
 	CardFooter,
 	CardHeader,
 	CardTitle,
-} from "@/registry/ui/card"
-import { Checkbox } from "@/registry/ui/checkbox"
+} from "@/components/ui/card"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Divider } from "@/registry/ui/divider"
 import {
 	DropdownMenu,
@@ -29,11 +29,11 @@ import {
 	DropdownMenuSubContent,
 	DropdownMenuSubTrigger,
 	DropdownMenuTrigger,
-} from "@/registry/ui/dropdown-menu"
-import { Input, InputWrapper } from "@/registry/ui/input"
+} from "@/components/ui/dropdown-menu"
+import { Input, InputWrapper } from "@/components/ui/input"
 import { Label } from "@/registry/ui/label"
 import { Progress } from "@/registry/ui/progress"
-import { RadioGroup, RadioGroupItem } from "@/registry/ui/radio-group"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { ScrollArea } from "@/registry/ui/scroll-area"
 import {
 	Select,
@@ -43,10 +43,10 @@ import {
 	SelectLabel,
 	SelectTrigger,
 	SelectValue,
-} from "@/registry/ui/select"
-import { Slider, SliderThumb } from "@/registry/ui/slider"
-import { Switch } from "@/registry/ui/switch"
-import { TextArea } from "@/registry/ui/text-area"
+} from "@/components/ui/select"
+import { Slider, SliderThumb } from "@/components/ui/slider"
+import { Switch } from "@/components/ui/switch"
+import { TextArea } from "@/components/ui/text-area"
 
 // ──────────────────────────────────────────────
 // Input Showcase
@@ -505,7 +505,7 @@ export function CheckboxShowcaseCard() {
 			</CardContent>
 
 			<CardFooter>
-				<Button size="lg" disabled={!agreed} className="w-full">
+				<Button disabled={!agreed} className="w-full">
 					Continue
 				</Button>
 			</CardFooter>
@@ -1020,9 +1020,7 @@ export function DividerShowcaseCard() {
 							</span>
 							<Divider className="flex-1" />
 						</div>
-						<Button variant="outline" className="w-full" size="lg">
-							Continue with Google
-						</Button>
+						<Button className="w-full">Continue with Google</Button>
 					</div>
 				</div>
 
@@ -1078,7 +1076,7 @@ export function DropdownShowcaseCard() {
 				<div className="flex justify-center py-6">
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
-							<Button variant="smooth">
+							<Button variant="smooth" size="xs">
 								Open Menu <IconSlot slot="setting" className="ml-2 h-4 w-4" />
 							</Button>
 						</DropdownMenuTrigger>

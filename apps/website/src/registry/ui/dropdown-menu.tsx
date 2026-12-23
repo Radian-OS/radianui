@@ -2,7 +2,7 @@
 
 import React from "react"
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu"
-import { Check, ChevronRight } from "lucide-react"
+import { IconSlot } from "@/registry/icon/icon-library"
 import { cn } from "@/lib/utils"
 
 export type DropdownMenuContextType = {
@@ -128,7 +128,7 @@ function DropdownMenuContent({
 				data-slot="dropdown-menu-content"
 				align="start"
 				className={cn(
-					"no-scrollbar border-border bg-elevation-level2 z-50 flex min-w-[var(--radix-dropdown-menu-trigger-width)] flex-col gap-0.5 overflow-x-visible overflow-y-scroll rounded-lg border p-1.5 drop-shadow-xs",
+					"cn-dropdown-menu-content no-scrollbar border-border bg-elevation-level2 z-50 flex min-w-[var(--radix-dropdown-menu-trigger-width)] flex-col gap-0.5 overflow-x-visible overflow-y-scroll rounded-lg border p-1.5 drop-shadow-xs",
 					"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
 					className
 				)}
@@ -143,6 +143,9 @@ function DropdownMenuPortal({ ...props }: DropdownMenuPortalProps) {
 	return <DropdownMenuPrimitive.Portal {...props} />
 }
 
+const dropdownItemAdornments =
+	"[&_svg]:text-fg-secondary [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4 [&_svg.size-5]:size-4 [&_svg[data-flag]]:size-4 [&_[data-slot=avatar]]:size-4 [&_[data-slot=checkbox]]:size-4 [&_[data-slot=radio-group-item]]:size-4 [&_[data-slot=switch]]:h-4 [&_[data-slot=switch]]:w-7 [&_[data-slot=switch]>span]:size-3 [&_[data-slot=switch]>span[data-state=unchecked]]:translate-x-0.5 rtl:[&_[data-slot=switch]>span[data-state=unchecked]]:-translate-x-0.5 [&_[data-slot=switch]>span[data-state=checked]]:translate-x-3.5 rtl:[&_[data-slot=switch]>span[data-state=checked]]:-translate-x-3.5"
+
 function DropdownMenuItem({
 	className,
 	inset,
@@ -152,8 +155,9 @@ function DropdownMenuItem({
 		<DropdownMenuPrimitive.Item
 			data-slot="dropdown-menu-item"
 			className={cn(
-				"text-fg hover:bg-fill1-alpha focus:bg-fill1-alpha data-disabled:text-fg-disabled data-disabled:[&_*]:text-fg-disabled relative flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-disabled:pointer-events-none",
-				"[&_svg]:text-fg-secondary transition-colors [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+				"cn-dropdown-menu-item text-fg hover:bg-fill1-alpha focus:bg-fill1-alpha data-disabled:text-fg-disabled data-disabled:[&_*]:text-fg-disabled relative flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-disabled:pointer-events-none",
+				"transition-colors",
+				dropdownItemAdornments,
 				inset && "pl-9",
 				className
 			)}
@@ -173,7 +177,8 @@ function DropdownMenuCheckboxItem({
 		<DropdownMenuPrimitive.CheckboxItem
 			data-slot="dropdown-menu-checkbox-item"
 			className={cn(
-				"hover:bg-fill1-alpha focus:bg-fill1-alpha [&_svg]:text-fg-secondary flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+				"cn-dropdown-menu-checkbox-item hover:bg-fill1-alpha focus:bg-fill1-alpha flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+				dropdownItemAdornments,
 				indicatorPosition === "left" ? "ps-9 pe-2" : "ps-2 pe-9",
 				className
 			)}
@@ -185,11 +190,11 @@ function DropdownMenuCheckboxItem({
 			) : (
 				<span
 					className={cn(
-						"absolute flex size-5 items-center justify-center",
+						"absolute flex size-4 items-center justify-center",
 						indicatorPosition === "left" ? "start-3.5" : "end-3.5"
 					)}>
 					<DropdownMenuPrimitive.ItemIndicator>
-						<Check size={20} />
+						<IconSlot slot="check" size={16} />
 					</DropdownMenuPrimitive.ItemIndicator>
 				</span>
 			)}
@@ -217,7 +222,8 @@ function DropdownMenuRadioItem({
 		<DropdownMenuPrimitive.RadioItem
 			data-slot="dropdown-menu-radio-item"
 			className={cn(
-				"hover:bg-fill1-alpha focus:bg-fill1-alpha [&_svg]:text-fg-secondary flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+				"cn-dropdown-menu-radio-item hover:bg-fill1-alpha focus:bg-fill1-alpha flex w-full cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+				dropdownItemAdornments,
 				indicatorPosition === "left" ? "ps-8 pe-2" : "ps-2 pe-8",
 				className
 			)}
@@ -229,11 +235,11 @@ function DropdownMenuRadioItem({
 			) : (
 				<span
 					className={cn(
-						"absolute flex size-5 items-center justify-center",
+						"absolute flex size-4 items-center justify-center",
 						indicatorPosition === "left" ? "start-2" : "end-2"
 					)}>
 					<DropdownMenuPrimitive.ItemIndicator>
-						<Check size={20} />
+						<IconSlot slot="check" size={16} />
 					</DropdownMenuPrimitive.ItemIndicator>
 				</span>
 			)}
@@ -280,13 +286,14 @@ function DropdownMenuSubTrigger({
 		<DropdownMenuPrimitive.SubTrigger
 			data-slot="dropdown-menu-sub-trigger"
 			className={cn(
-				"hover:bg-fill1-alpha focus:bg-fill1-alpha data-[state=open]:bg-fill1-alpha [&_svg]:text-fg-secondary flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden transition-colors select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+				"cn-dropdown-menu-sub-trigger hover:bg-fill1-alpha focus:bg-fill1-alpha data-[state=open]:bg-fill1-alpha flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden transition-colors select-none data-disabled:pointer-events-none data-disabled:opacity-50",
+				dropdownItemAdornments,
 				{ "pl-8": inset },
 				className
 			)}
 			{...props}>
 			{children}
-			<ChevronRight className="ml-auto" />
+			<IconSlot slot="right" className="ml-auto" />
 		</DropdownMenuPrimitive.SubTrigger>
 	)
 }
@@ -300,7 +307,7 @@ function DropdownMenuSubContent({
 			<DropdownMenuPrimitive.SubContent
 				data-slot="dropdown-menu-sub-content"
 				className={cn(
-					"border-border bg-elevation-level2 z-50 flex min-w-36 flex-col items-stretch justify-start rounded-lg border p-1.5 drop-shadow-xs",
+					"cn-dropdown-menu-sub-content border-border bg-elevation-level2 z-50 flex min-w-36 flex-col items-stretch justify-start rounded-lg border p-1.5 drop-shadow-xs",
 					"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
 					className
 				)}

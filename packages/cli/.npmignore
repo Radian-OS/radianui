@@ -9,7 +9,7 @@ src/
 
 pnpm-lock.*
 tsconfig.*
-tsup.config.*
+tsdown.config.*
 
 
 

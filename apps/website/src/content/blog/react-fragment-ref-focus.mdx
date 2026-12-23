@@ -1,0 +1,100 @@
+---
+title: "React Fragment Refs for Focus Management"
+description: "Use React 19.3 Fragment refs to focus a group of elements. Learn what FragmentInstance targets and when a DOM wrapper still makes sense."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "React"
+image: "/og/static-og.png"
+lead: "A settings form built from grid items can break when a wrapper changes which elements count as grid children. React 19.3 Fragment refs let you focus descendants as a group while leaving that document structure intact."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Focus the first control in a revealed section
+
+Use the explicit Fragment component to pass a ref. The ref points to a FragmentInstance, which has focus methods. A common use is a command that reveals an optional group of fields and moves focus there once they have actually mounted. React's reference describes how focus and observation target different levels of the tree. [React Fragment reference](https://react.dev/reference/react/Fragment)
+
+```tsx
+import { Fragment, useEffect, useRef } from "react"
+import type { FragmentInstance } from "react"
+
+export function OptionalFields({
+	opened,
+	children,
+}: {
+	opened: boolean
+	children: React.ReactNode
+}) {
+	const fields = useRef<FragmentInstance>(null)
+
+	useEffect(() => {
+		if (opened) fields.current?.focus({ preventScroll: true })
+	}, [opened])
+
+	return opened ? <Fragment ref={fields}>{children}</Fragment> : null
+}
+```
+
+Only move focus on open if the user initiated that action and expects to start editing. If the form opens from a saved preference as a page loads, autoscroll or unexpected focus may be disorienting. Use a target ref on the exact field when validation needs to reach a specific error.
+
+## Check the first focusable element in real markup
+
+In a shipping form, a Help link above the street field might be the first focusable element. If the expected target is the street field, use an input ref. If the intent is to enter a group at whichever control comes first, a Fragment is a good fit. Test with hidden fields and disabled controls so the layout you see and the focus behavior agree.
+
+## Know where the browser still needs an element
+
+A Fragment has no box, so it cannot give a group a border, make its children a new grid, or supply a label for a fieldset. Use semantic markup if the group needs a name or native form behavior. For example, related radio buttons can use a fieldset and legend even if you also want a focus helper.
+
+Some FragmentInstance methods operate on its first-level DOM children, while its focus methods can search nested descendants. If you need to observe one exact element, attach a ref to it. Before release, test the optional group with a mouse and keyboard, and close it again to confirm focus has a useful destination. [React 19.3 release notes](https://react.dev/blog/2026/09/09/react-19-3)
+
+## Pick a focus strategy for the job
+
+A Fragment ref is helpful when starting a task means entering a small group of controls and the first available one is a good target. Think of optional delivery preferences, where the first available control could change based on the shipping method. If the expected target is the postcode field regardless of what appears above it, use a ref on that field. If the control belongs to a dialog, let the dialog own opening, focus trapping, dismissal, and return focus. A dialog owns the full keyboard lifecycle, including the choice of where to focus.
+
+| User action                                 | Focus target                             | Suitable technique                        |
+| ------------------------------------------- | ---------------------------------------- | ----------------------------------------- |
+| Expand optional fields to continue a form   | First usable control in the new group    | Fragment ref or a known field ref         |
+| Submit and receive a specific field error   | The field named by the validation result | Field ref keyed by form name              |
+| Open a modal editor                         | The dialog's initial focus target        | Accessible dialog primitive               |
+| Open a section that only explains a setting | Usually keep the trigger focused         | Native disclosure behavior                |
+| Navigate to a later step after saving       | A heading or designated first control    | Element ref and a deliberate focus policy |
+
+The distinction matters when an interface grows. A harmless Help link added by a teammate can suddenly become the first focus target inside a fragment. A deliberate target keeps the experience stable when controls have different roles.
+
+## Try a reveal and close sequence in a real form
+
+Take an address form with a toggle labeled “Add delivery notes.” On an explicit open action, the user may expect to start editing the notes. On an explicit close action, leave focus at the trigger or move it there if the focused field is about to unmount. Start by testing the order manually with the keyboard before deciding whether a focus effect is necessary.
+
+The targeted operation below hints at where the trigger ref is useful. For a real implementation, set `fieldsVisible` from the same action that changes the disclosure and apply any focus-on-open behavior after the fields mount.
+
+```jsx
+function closeDeliveryNotes() {
+	toggleRef.current?.focus({ preventScroll: true })
+	setFieldsVisible(false)
+}
+```
+
+A click on the trigger may already put focus there in your browser. The explicit focus is useful if a separate control inside the group can close it. If people use a screen reader, check that the expanded state and the control's relationship to the content are understandable. A fragment cannot carry an ID or an ARIA role because it adds no DOM node. Add a real semantic element when the disclosure needs an addressable panel.
+
+## Account for timing and conditional fields
+
+A fragment ref is populated when its children are mounted. Calling it immediately after changing state can race with rendering. A component effect or a ref callback is a suitable place to coordinate the operation. Keep the effect conditional on the deliberate user action if the same component renders expanded on initial load.
+
+Now simulate the real variations. Disable the first input. Remove one field based on account settings. Put a Help link before the group and then inside it. In each case ask two questions: which control receives focus, and where does the next Tab go? The first answer can be determined by the focus helper. The second comes from the page and browser. A Fragment can direct focus into a region without giving that region its own tab order. [React Fragment API](https://react.dev/reference/react/Fragment)
+
+## Know how observation differs from focusing
+
+The focus methods search for a focusable descendant. Observation and measurement methods generally target the fragment's first-level DOM nodes. A field inside a nested box may be reachable by focus while the box is the object you observe. If you want to observe the input itself, attach a ref where the input renders. That distinction avoids surprising observer counts when a component adds a DOM wrapper in a redesign.
+
+For layout changes, a real wrapper can also provide an ordinary box that tools and CSS can measure. Use it where it carries semantics or where the box is part of the design. Keeping the DOM flat is useful when adding a wrapper would change flex or grid placement. It is less important than giving a group of related fields the correct accessible name.
+
+## Verify the keyboard contract
+
+Try opening the section from the trigger, submitting a form with a field error, dismissing the extra fields while focus is inside them, and returning to the section. Run these sequences at a narrow viewport and with browser zoom, where `preventScroll` can keep an offscreen target from being brought into view. Make sure a field that receives focus is visible when it needs to be edited.
+
+If the group keeps changing its first focusable item, write a test that locates the field by its label. It should describe the task in human terms, such as “opening delivery notes focuses the Notes field” or “closing returns to Add delivery notes.” [Playwright snapshots and behavior checks](/blog/playwright-visual-regression)
+
+## Test when there is no focusable field
+
+A revealed group may render a message instead of editable fields when access is read-only. Calling its focus helper won't create a valid focus destination. Keep the trigger reachable or choose an explicit status or heading target if the workflow needs an announcement. Include this empty case in your keyboard check so a conditional render does not quietly leave focus behind.

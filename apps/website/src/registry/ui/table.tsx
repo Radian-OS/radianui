@@ -73,7 +73,7 @@ function TableRow({ className, ...props }: TableRowProps) {
 		<tr
 			data-slot="table-row"
 			className={cn(
-				"[&:has(td):hover]:bg-fill1 data-[state=selected]:bg-fill1 border-b transition-colors",
+				"cn-table-row-item [&:has(td):hover]:bg-fill1 data-[state=selected]:bg-fill1 border-b transition-colors",
 				className
 			)}
 			{...props}
@@ -87,7 +87,7 @@ function TableHead({ className, ...props }: TableHeadProps) {
 		<th
 			data-slot="table-head"
 			className={cn(
-				"text-fg-secondary bg-fill1 px-3 py-2.5 text-left align-middle font-medium has-[role=checkbox]:w-px [&:has([role=checkbox])]:pr-0",
+				"cn-table-head-cell text-fg-secondary bg-fill1 px-3 py-2.5 text-left align-middle font-medium has-[role=checkbox]:w-px [&:has([role=checkbox])]:pr-0",
 				className
 			)}
 			{...props}
@@ -101,7 +101,7 @@ function TableCell({ className, ...props }: TableCellProps) {
 		<td
 			data-slot="table-cell"
 			className={cn(
-				"p-3 align-middle [&:has([role=checkbox])]:pr-0",
+				"cn-table-body-cell p-3 align-middle [&:has([role=checkbox])]:pr-0",
 				className
 			)}
 			{...props}

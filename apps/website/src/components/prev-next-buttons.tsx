@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { getPrevNext } from "@/lib/get-prev-next"
 import { cn } from "@/lib/utils"
-import { Button } from "@/styles/default/ui/button"
+import { Button } from "@/registry/ui/button"
 
 function PreviousNextButtons({
 	currentPath,

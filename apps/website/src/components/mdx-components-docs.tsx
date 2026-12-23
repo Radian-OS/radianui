@@ -35,7 +35,7 @@ import {
 	type AccordionProps,
 	AccordionTrigger,
 	AccordionTriggerProps,
-} from "@/styles/default/ui/accordion"
+} from "@/registry/ui/accordion"
 import {
 	Alert,
 	AlertContent,
@@ -43,14 +43,9 @@ import {
 	AlertIcon,
 	AlertProps,
 	AlertTitle,
-} from "@/styles/default/ui/alert"
-import { Divider } from "@/styles/default/ui/divider"
-import {
-	Tabs,
-	TabsContent,
-	TabsList,
-	TabsTrigger,
-} from "@/styles/default/ui/tabs"
+} from "@/registry/ui/alert"
+import { Divider } from "@/registry/ui/divider"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs"
 import { CodeBlockCommandServer } from "./code-block-command-server"
 import { CodeCollapsibleFileWrapper } from "./code-collapsible-file-wrapper"
 import { CodeCollapsibleWrapper } from "./code-collapsible-wrapper"

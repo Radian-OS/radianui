@@ -30,21 +30,20 @@ async function ComponentSource({
 	codeAreaClassName,
 }: ComponentSourceProps) {
 	if (!code) {
-		if (name) {
-			// TODO: This can be replaced by reading from the registry-map.ts file
+		const resolvedName =
+			name ?? src?.match(/^styles\/[^/]+\/ui\/(.+)\.tsx$/)?.[1]
 
-			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			const component = components.find((comp: any) => comp.name === name)
+		if (resolvedName) {
+			// TODO: This can be replaced by reading from the registry-map.ts file
+			const component = components.find((comp) => comp.name === resolvedName)
 
 			if (!component) {
-				throw new Error(`Component "${name}" not found in registry`)
+				throw new Error(`Component "${resolvedName}" not found in registry`)
 			}
 
 			// Get the first file's content (most components have one file)
 			code = component.files[0]?.content
-		}
-
-		if (src) {
+		} else if (src) {
 			code = await fs.readFile(path.join(process.cwd(), "src", src), "utf-8")
 		}
 

@@ -1,0 +1,106 @@
+---
+title: "CSS random() With a Browser Fallback"
+description: "Use the CSS random() function for decorative variation. Set a range, share a value within an element, and keep a predictable fallback."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "CSS"
+image: "/og/static-og.png"
+lead: "A row of decorative strips can look mechanical when every strip is the same length. CSS random() adds variation in the stylesheet while leaving the underlying layout usable in older browsers."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Put the fallback before the enhancement
+
+Use the function on a visual detail with a sensible fixed appearance. November's browser roundup identifies CSS random() as newly available across the major browser engines. Feature detection still matters because people may be on older browser releases and embedded webviews. [November 2026 web platform updates](https://web.dev/blog/web-platform-11-2026)
+
+```css
+.preview-stripe {
+	inline-size: 50%;
+	block-size: 4px;
+	background: currentColor;
+}
+
+@supports (width: random(10px, 20px)) {
+	.preview-stripe {
+		inline-size: random(element-scoped, 30%, 70%, 5%);
+	}
+}
+```
+
+The last argument is a step. With the range above, the value is picked in five-point increments. Element scoping gives different elements their own values. The range also makes it possible to design for both extremes before you introduce the variation. [CSS random() syntax and support](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random)
+
+## Keep related properties in sync
+
+If you use the function for two properties and want them to share a sample on one element, give both calls the same named key with element scoping. Two calls with the same key can still use different bounds. For a shape that should stay square, prefer setting its width once and using aspect-ratio. You get the relationship you want without making the result depend on cache keys.
+
+## Keep the random value out of meaningful data
+
+A decorative strip can vary without changing what a page communicates. A bar in a dashboard stands for a number, so its length should continue to come from that number. Likewise, keep a stable DOM and tab order for anything people operate with a keyboard. If you need a precise layout in screenshot tests, give fixtures fixed widths or verify the accessible behavior instead of locking the random result into a golden file.
+
+Test the minimum and maximum widths on a narrow card, where they are most likely to collide with surrounding content. Then disable the enhancement in DevTools. The fallback should still read as the same visual element, even if it has less variety. [How to read Baseline browser support](/blog/baseline-browser-support)
+
+## Make a decorative pattern without changing its layout
+
+A stats placeholder can contain several stripes that hint at rows of text. Their widths may vary without implying that the placeholder is real data. Give every stripe a stable block size, stable spacing, and a reasonable base width. Then add variation where it will only affect the visual length of the line.
+
+```css
+.loading-summary {
+	display: grid;
+	gap: 8px;
+}
+
+.loading-summary .stripe {
+	block-size: 4px;
+	inline-size: 55%;
+	border-radius: 2px;
+	background: currentColor;
+}
+
+.loading-summary .stripe:nth-child(2n) {
+	inline-size: 40%;
+}
+
+@supports (inline-size: random(10%, 20%)) {
+	.loading-summary .stripe {
+		inline-size: random(element-scoped, 35%, 75%, 5%);
+	}
+
+	.loading-summary .stripe:nth-child(2n) {
+		inline-size: random(element-scoped, 25%, 55%, 5%);
+	}
+}
+```
+
+The even lines keep a narrower range in both versions. That makes the result legible as a pattern even without the enhancement. If using the pattern for a loading UI, put the actual loading message or busy state on the container that owns the fetch. Keep the stripes decorative so an assistive technology doesn't have to go through every placeholder.
+
+## Understand how shared values affect the result
+
+A random function can produce the same underlying sample across calls depending on its key and scope. That matters when you want a property to vary independently on each item or when you want two properties to track together. Use an element-specific scope when each decorative item should have its own sample. Use a named key when a pair of calls needs to refer to the same underlying sample within that scope. [MDN random() reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random)
+
+Here is a practical way to decide. If a strip's angle and length can vary independently, you may want separate keys for those properties. If a little dot's width and height must stay the same, set one dimension and use aspect-ratio, as before. If two different properties deliberately correlate, keep their named key local to the feature so a second component doesn't unintentionally reuse it.
+
+Step intervals give you a controlled set of widths that can share a predictable visual rhythm. A range from 30% to 70% with a 5% step makes the available widths easy to inspect. A step doesn't guarantee that every value appears in a short row. Don't interpret the generated results as a distribution or as content randomization you can depend on for user-visible decisions.
+
+## Keep the browser fallback useful
+
+A declaration with syntax the browser does not understand gets ignored in ordinary CSS, which is why an earlier width is a useful fallback. CSS custom properties deserve extra care. Storing a value in a custom property may defer validation until the value is used by another property. Put the assignment and the use of the unsupported function inside a feature query when you route it through a variable, and test the property you plan to set.
+
+Try three cases in a component fixture: the fallback, minimum bounds, and maximum bounds. You can set the latter two explicitly while testing. If a tile touches text or crosses its padding at a limit, constrain the range before enabling the variation. Use real content lengths and the application color tokens so the pattern is also acceptable in contrast and theme changes.
+
+A screenshot test can exercise a fixed fixture or match a region where random decoration is hidden. Keep the rest of the layout deterministic. If a feature is explicitly about the varying decoration, assert that the chosen value falls within the expected bounds.
+
+## Know when another tool is simpler
+
+Some designs need a predictable sequence, such as gradually tapering a set of decorative bars. A short list of explicit widths or index-dependent CSS makes that easier to inspect. Store a variant in application data when it needs to survive a reload or be shared between users. A genuinely decorative detail can use a CSS range because variations between browsers or renders won't change what people see or do elsewhere on the page.
+
+Before merging, open the component on the narrowest supported layout, switch themes, and try the fallback. Check that decoration does not become a missing control, that values are still readable when the pattern changes, and that every valid width fits. That makes the enhancement safe to ship even while users upgrade to browsers that support the function. [Baseline and browser support](/blog/baseline-browser-support)
+
+## Consider the motion and layout implications separately
+
+A random length in a static stripe is usually harmless. A random duration on something that moves can create a slower or more persistent effect than intended. Start by identifying what the number changes. If it affects motion, make the range comfortable at both ends and test reduced-motion behavior independently. Avoid using random values for hit target sizes, margins needed for touch input, or timing that governs a user's task.
+
+Also check print and screenshot behavior when the page is often exported. A report template with decorative random lines may look subtly different between captures. If consistency matters, supply fixed values for the capture workflow or turn decorative variation off there. The production page can keep the enhancement while the capture fixture uses a stable representation.
+
+One useful test is to add a long localized heading beside the decoration at your smallest supported width. The heading should have priority for space. Put the random variation inside a bounded element so the maximum case does not push the label or an action out of the card.

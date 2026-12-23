@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { type VariantProps, cva } from "class-variance-authority"
-import { PanelLeftIcon } from "lucide-react"
+import { IconSlot } from "@/registry/icon/icon-library"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/registry/ui/badge"
 import { IconButton } from "@/registry/ui/button"
@@ -26,7 +26,7 @@ const SIDEBAR_WIDTH_DEFAULT = "16.25rem"
 const SIDEBAR_WIDTH_MIN = "12rem"
 const SIDEBAR_WIDTH_MAX = "28rem"
 const SIDEBAR_WIDTH_MOBILE = "18rem"
-const SIDEBAR_WIDTH_ICON = "3.75rem"
+const SIDEBAR_WIDTH_ICON = "calc(var(--spacing) * 15)"
 
 export type SidebarContextProps = {
 	state: "expanded" | "collapsed"
@@ -124,9 +124,9 @@ export const sidebarMenuButtonVariants = cva(
 			variant: {
 				strong:
 					"text-sidebar-fg focus-visible:ring-primary-focus data-[active=true]:bg-primary! focus-visible:outline-none data-[active=true]:text-white data-[active=true]:[&>svg]:stroke-white",
-				soft: "text-sidebar-fg focus-visible:ring-primary-focus data-[active=true]:bg-primary-accent! data-[active=true]:text-primary-text [&>svg]:text-fg-secondary data-[active=true]:[&>svg]:stroke-primary-text focus-visible:outline-none",
+				soft: "cn-sidebar-menu-button-soft text-sidebar-fg focus-visible:ring-primary-focus data-[active=true]:bg-primary-accent! data-[active=true]:text-primary-text [&>svg]:text-fg-secondary data-[active=true]:[&>svg]:stroke-primary-text focus-visible:outline-none",
 				neutral:
-					"text-sidebar-fg data-[active=true]:bg-sidebar-accent! rounded-md",
+					"cn-sidebar-menu-button-neutral text-sidebar-fg data-[active=true]:bg-sidebar-accent! rounded-md",
 			},
 			size: {
 				xs: "cn-sidebar-menu-button-size-xs h-7 text-xs",
@@ -620,7 +620,7 @@ function SidebarTrigger({
 				children
 			) : (
 				<>
-					<PanelLeftIcon />
+					<IconSlot slot="left-panel" />
 					<span className="sr-only">Toggle Sidebar</span>
 				</>
 			)}

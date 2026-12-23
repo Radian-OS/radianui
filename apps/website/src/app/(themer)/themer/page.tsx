@@ -1,131 +1,137 @@
 "use client"
 
-import { SidebarProvider, SidebarInset } from "@/styles/default/ui/sidebar"
+import { SidebarProvider, SidebarInset } from "@/registry/ui/sidebar"
 import { ThemerSidebar } from "./_components/themer-sidebar"
+import {
+	ThemerMobileDrawer,
+	ThemerMobileShortcuts,
+	type MobileThemerPanel,
+	type MobileThemerShortcut,
+} from "./_components/themer-mobile-settings"
 import { DeviceSize, ThemerTopbar } from "./_components/themer-topbar"
 import { cn } from "@/lib/utils"
-import {
-	Suspense,
-	useCallback,
-	useEffect,
-	useMemo,
-	useRef,
-	useState,
-} from "react"
-import { useThemerPreset } from "@/lib/themer-preset"
+import { Suspense, useCallback, useEffect, useRef, useState } from "react"
+import { isShuffleAllShortcut, useThemerPreset } from "@/lib/themer-preset"
+import { useThemerStore } from "@/lib/themer-store"
+
+const THEMER_PREVIEW_STORAGE_KEY = "radian-themer-preview"
+const DEFAULT_PREVIEW = "preview-07"
 
 function ThemerPage() {
-	const [params, setParams] = useThemerPreset()
-	const [selectedComponent, setSelectedComponent] =
-		useState<string>("preview-03")
+	const [params] = useThemerPreset()
+	const [selectedComponent, setSelectedComponent] = useState<string | null>(
+		null
+	)
 	const [device, setDevice] = useState<DeviceSize>("desktop")
 	const iframeRef = useRef<HTMLIFrameElement>(null)
+	const [mobilePanel, setMobilePanel] = useState<MobileThemerPanel>("settings")
+	const [selectedShortcut, setSelectedShortcut] =
+		useState<MobileThemerShortcut>("preset")
+	const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false)
+	const mobileTriggerRef = useRef<HTMLButtonElement>(null)
 
-	const iframeSrc = useMemo(() => {
-		const searchParams = new URLSearchParams({
-			component: selectedComponent,
-			primaryColor: params.primaryColor,
-			headingFont: params.headingFont,
-			bodyFont: params.bodyFont,
-			radius: params.radius,
-			controlRadius: params.controlRadius,
-			template: params.template,
-			style: params.style,
-			useSrcDir: String(params.useSrcDir),
-			iconLibrary: params.iconLibrary,
-			density: params.density,
-		})
+	const openMobilePanel = (
+		panel: MobileThemerPanel,
+		trigger: HTMLButtonElement
+	) => {
+		mobileTriggerRef.current = trigger
+		if (panel !== "settings") setSelectedShortcut(panel)
+		setMobilePanel(panel)
+		setMobileDrawerOpen(true)
+	}
 
-		if (params.primaryColor) {
-			searchParams.set("primaryColor", params.primaryColor)
+	useEffect(() => {
+		const desktop = window.matchMedia("(min-width: 640px)")
+		const closeOnDesktop = () => {
+			if (desktop.matches) setMobileDrawerOpen(false)
 		}
+		desktop.addEventListener("change", closeOnDesktop)
+		return () => desktop.removeEventListener("change", closeOnDesktop)
+	}, [])
 
-		if (params.baseColor) {
-			searchParams.set("baseColor", params.baseColor)
+	useEffect(() => {
+		try {
+			const saved = localStorage.getItem(THEMER_PREVIEW_STORAGE_KEY)
+			setSelectedComponent(saved || DEFAULT_PREVIEW)
+		} catch {
+			setSelectedComponent(DEFAULT_PREVIEW)
 		}
+	}, [])
 
-		if (params.iconLibrary) {
-			searchParams.set("iconLibrary", params.iconLibrary)
-		}
+	const handleSelectComponent = useCallback((component: string) => {
+		setSelectedComponent(component)
+		try {
+			localStorage.setItem(THEMER_PREVIEW_STORAGE_KEY, component)
+		} catch {}
+	}, [])
 
-		if (params.density) {
-			searchParams.set("density", params.density)
-		}
-
-		return `/preview/${selectedComponent}?${searchParams.toString()}`
-	}, [selectedComponent])
+	const iframeSrc = selectedComponent ? `/preview/${selectedComponent}` : null
 
 	const postToIframe = useCallback((message: Record<string, unknown>) => {
 		iframeRef.current?.contentWindow?.postMessage(message, "*")
 	}, [])
 
-	useEffect(() => {
+	const syncAllToIframe = useCallback(() => {
 		postToIframe({
-			type: "primary-color-change",
-			primaryColor: params.primaryColor,
+			type: "all-params-sync",
+			params,
 		})
-	}, [params.primaryColor, postToIframe])
+	}, [params, postToIframe])
 
 	useEffect(() => {
-		postToIframe({
-			type: "base-color-change",
-			baseColor: params.baseColor,
-		})
-	}, [params.baseColor, postToIframe])
+		const handleMessage = (event: MessageEvent) => {
+			if (event.data?.type === "preview-ready") {
+				syncAllToIframe()
+			} else if (event.data?.type === "shortcut-shuffle-all") {
+				useThemerStore.getState().shuffleFundamentals()
+			}
+		}
+
+		const handleKeyDown = (event: KeyboardEvent) => {
+			if (!isShuffleAllShortcut(event)) return
+			event.preventDefault()
+			useThemerStore.getState().shuffleFundamentals()
+		}
+
+		window.addEventListener("message", handleMessage)
+		window.addEventListener("keydown", handleKeyDown)
+		return () => {
+			window.removeEventListener("message", handleMessage)
+			window.removeEventListener("keydown", handleKeyDown)
+		}
+	}, [syncAllToIframe])
+
+	// Iframe swallows pointer events, so Radix doesn't detect outside clicks through it.
+	// When focus moves to the iframe (window blur), close any open floating elements via Escape.
+	useEffect(() => {
+		const closeOnIframeFocus = () => {
+			document.dispatchEvent(
+				new KeyboardEvent("keydown", { key: "Escape", bubbles: true })
+			)
+		}
+		window.addEventListener("blur", closeOnIframeFocus)
+		return () => window.removeEventListener("blur", closeOnIframeFocus)
+	}, [])
 
 	useEffect(() => {
-		postToIframe({
-			type: "heading-font-change",
-			headingFont: params.headingFont,
-		})
-	}, [params.headingFont, postToIframe])
-
-	useEffect(() => {
-		postToIframe({ type: "body-font-change", bodyFont: params.bodyFont })
-	}, [params.bodyFont, postToIframe])
-
-	useEffect(() => {
-		postToIframe({
-			type: "icon-library-change",
-			iconLibrary: params.iconLibrary,
-		})
-	}, [params.iconLibrary, postToIframe])
-
-	useEffect(() => {
-		postToIframe({
-			type: "density-change",
-			density: params.density,
-		})
-	}, [params.density, postToIframe])
-
-	useEffect(() => {
-		postToIframe({
-			type: "radius-change",
-			radius: params.radius,
-		})
-	}, [params.radius, postToIframe])
-
-	useEffect(() => {
-		postToIframe({
-			type: "control-radius-change",
-			controlRadius: params.controlRadius,
-		})
-	}, [params.controlRadius, postToIframe])
+		syncAllToIframe()
+	}, [syncAllToIframe])
 
 	return (
 		<SidebarProvider
-			style={{ "--sidebar-width": "430px" } as React.CSSProperties}>
+			className="h-dvh min-h-0 overflow-hidden"
+			style={{ "--sidebar-width": "min(50vw, 430px)" } as React.CSSProperties}>
 			<ThemerSidebar />
 
-			<SidebarInset className="bg-fill1">
+			<SidebarInset className="bg-fill1 min-h-0 min-w-0">
 				<ThemerTopbar
-					selectedComponent={selectedComponent}
-					onSelectComponent={setSelectedComponent}
+					selectedComponent={selectedComponent ?? ""}
+					onSelectComponent={handleSelectComponent}
 					device={device}
 					onDeviceChange={setDevice}
 				/>
 				<div
-					className="relative flex flex-1 flex-col overflow-auto p-4 md:p-8"
+					className="relative flex min-h-0 flex-1 flex-col overflow-hidden px-2 pt-3 sm:p-4 lg:p-8"
 					style={{
 						backgroundImage:
 							"radial-gradient(var(--color-fill2-alpha) 1px, transparent 1px)",
@@ -133,27 +139,54 @@ function ThemerPage() {
 					}}>
 					<div
 						className={cn(
-							"border-border bg-bg mx-auto flex flex-1 overflow-hidden rounded-xl border shadow-sm transition-all duration-200",
+							"border-border bg-bg mx-auto flex min-h-0 max-w-full flex-1 overflow-hidden rounded-xl border shadow-sm transition-all duration-200",
 							device === "mobile" && "w-[375px]",
 							device === "tablet" && "w-[768px]",
-							device === "desktop" && "w-full"
+							device === "desktop" && "w-full",
+							"max-sm:w-full max-sm:rounded-b-none"
 						)}>
-						<iframe
-							ref={iframeRef}
-							src={iframeSrc}
-							className="h-full w-full border-0"
-							title="Preview"
-						/>
+						{iframeSrc && (
+							<iframe
+								ref={iframeRef}
+								src={iframeSrc}
+								className="h-full w-full border-0"
+								title="Preview"
+								onLoad={syncAllToIframe}
+							/>
+						)}
 					</div>
 				</div>
+				<ThemerMobileShortcuts
+					selectedShortcut={selectedShortcut}
+					openPanel={mobileDrawerOpen ? mobilePanel : null}
+					onSelect={openMobilePanel}
+				/>
 			</SidebarInset>
+			<ThemerMobileDrawer
+				panel={mobilePanel}
+				open={mobileDrawerOpen}
+				onOpenChange={setMobileDrawerOpen}
+				onOpenAllSettings={() => setMobilePanel("settings")}
+				onSelectShortcut={(panel) => {
+					if (panel === mobilePanel) {
+						setMobileDrawerOpen(false)
+					} else {
+						setSelectedShortcut(panel)
+						setMobilePanel(panel)
+					}
+				}}
+				onCloseAutoFocus={(event) => {
+					event.preventDefault()
+					mobileTriggerRef.current?.focus({ preventScroll: true })
+				}}
+			/>
 		</SidebarProvider>
 	)
 }
 
 export default function ThemerPageWrapper() {
 	return (
-		<Suspense fallback={<div className="bg-fill2 flex h-screen w-full" />}>
+		<Suspense fallback={<div className="bg-fill2 flex h-dvh w-full" />}>
 			<ThemerPage />
 		</Suspense>
 	)

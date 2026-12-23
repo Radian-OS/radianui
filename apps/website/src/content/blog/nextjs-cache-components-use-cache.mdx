@@ -1,0 +1,108 @@
+---
+title: "Next.js Cache Components and use cache"
+description: "Learn when to use Cache Components, Suspense, cacheLife, and cacheTag in the Next.js App Router with a public catalog example."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Next.js"
+image: "/og/static-og.png"
+lead: "A product page can show a public catalog alongside a cart tied to the current session. Give those two kinds of data separate rendering boundaries so a shared cache can serve the catalog without owning the cart."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Draw the boundary around shared data
+
+With Cache Components enabled, Next.js can prerender a shell and stream sections that need request-time work. Use the `use cache` directive around data whose inputs and freshness rules are clear. Keep a request-specific cart in a separate component with a Suspense fallback. That makes the shell useful even if loading the cart takes longer. [Next.js caching guide](https://nextjs.org/docs/app/getting-started/caching)
+
+Here is the public part of the split. `readPublicCatalog` is the app's database function and gets only the locale needed to load public products.
+
+```tsx
+import { cacheLife, cacheTag } from "next/cache"
+import { readPublicCatalog } from "@/data/catalog"
+
+export async function getPublicCatalog(locale: string) {
+	"use cache"
+	cacheLife("hours")
+	cacheTag("public-catalog")
+	return readPublicCatalog(locale)
+}
+```
+
+A locale passed as an argument belongs in the function's cache identity. A session cookie belongs on the request path. If the catalog changes based on a user or organization, revisit what can be shared before applying this example.
+
+## Decide how freshness works after a write
+
+Choose a timed policy that matches how much stale data readers can tolerate. If an editor expects a product change to be visible right after saving, connect the mutation path to the cache tag using the invalidation API appropriate for that write. Verify the public page from a separate session in a production-like build. A successful save in the admin UI only proves the data store accepted the change.
+
+## Test a slow and a fast visit
+
+Start from an empty cache, then repeat the request after the cache warms. Look for the product list in the initial response and check that the cart appears when its request resolves. Simulate a slow cart and ensure the fallback reserves enough space to avoid shifting buttons people are about to click. Keep these checks narrow enough to run during an upgrade. [Cache Components config reference](https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheComponents)
+
+## Design cache keys around who can see the result
+
+A public catalog can depend on a locale and currency without depending on the account that loaded it. Include the dimensions that change the returned content in the function's inputs. Keep the displayed currency, the query's filter, and the actual returned data aligned. If your application has account-specific pricing, it needs a different boundary from a public product name and image.
+
+Imagine a catalog page with three regions:
+
+| Region                               | Inputs that change the response                | Typical treatment                                    |
+| ------------------------------------ | ---------------------------------------------- | ---------------------------------------------------- |
+| Product cards                        | Locale, category, public pricing configuration | Cache shared output with a clear freshness policy    |
+| Signed-in cart                       | Session and current inventory check            | Render the request-specific block behind Suspense    |
+| Stock check for a just-selected item | Product, quantity, and current availability    | Fetch at the point where the person needs the answer |
+
+You can use this table in a code review. For each cached component, ask what two anonymous requests would have to share to receive the same output. Then ask what one logged-in request adds. If the data loader consults a request cookie implicitly, move that dependency to a request-specific portion or pass only an input that makes sense for the new scope. Keep server-side authorization at the boundary that owns the private data.
+
+## Build a small, observable route
+
+Start with a public catalog and a cart that reads session data. Wrap the cart in a boundary where the fallback can reserve the same space. The page can display its headline and products even while the personalized region loads. The snippets below refer to the example's existing catalog and cart components.
+
+```tsx
+import { Suspense } from "react"
+import { PublicCatalog } from "./public-catalog"
+import { SessionCart } from "./session-cart"
+
+export default function CatalogPage() {
+	return (
+		<main>
+			<h1>Catalog</h1>
+			<PublicCatalog locale="en" />
+			<Suspense fallback={<p>Loading your cart…</p>}>
+				<SessionCart />
+			</Suspense>
+		</main>
+	)
+}
+```
+
+Try this from a production-mode server with a slow session dependency. Compare the initial response with the completed response. If everything waits for the cart, inspect where the request-level read happens. A layout or parent component waiting for it can make the lower boundary irrelevant. If the cart is fast and the catalog waits, measure the cache miss and check that the catalog's inputs are stable between requests. [Cache Components rendering model](https://nextjs.org/docs/app/getting-started/caching)
+
+## Pick an invalidation strategy for each write
+
+Consider a staff member renaming a product. Public readers may tolerate seeing the previous name for a short interval. The editor who just pressed Save probably expects the updated name on the next visit. That difference can determine whether the write needs read-your-own-writes or a background revalidation policy.
+
+For a catalog that can show stale data while refreshing, use the documented tag revalidation pattern with the recommended profile. When an editor must immediately read the result of a Server Action, Next.js documents a distinct updateTag path for that case. Keep the tags small enough to reflect where the same data actually appears. Changing one seasonal promotion should not require clearing independent product collections if their data never overlaps. [Next.js revalidation guide](https://nextjs.org/docs/app/getting-started/revalidating) · [revalidateTag reference](https://nextjs.org/docs/app/api-reference/functions/revalidateTag)
+
+Try the following sequence with a second browser session:
+
+1. Load an uncached category and note the returned title and time.
+2. Repeat from another session to see evidence of reuse for public data.
+3. Change a title through the existing publishing flow.
+4. Refresh as the editor and as an anonymous reader, watching for the freshness behavior you chose.
+5. Sign in as two test accounts and confirm each cart remains private.
+
+If development requests are too forgiving, repeat on a production build with separate requests. Revalidation bugs often hide behind a development server's behavior and the browser's own navigation cache.
+
+## Troubleshoot a cache that never warms
+
+Check whether you pass a new value on every render, such as an unrounded timestamp or a unique request ID. That can make equivalent requests produce independent entries. On the other hand, dropping a meaningful parameter to increase hit rate can accidentally reuse the wrong product list. Normalize inputs only when two values genuinely describe the same response, for example two equivalent spellings of the default category.
+
+Measure latency for the shell and each dynamic block separately. A hit can reduce catalog work while a slow cart still dominates the experience for signed-in readers. Make it clear which metric improved. If your hosting setup creates isolated runtime instances, find out whether runtime cache entries survive across instances before counting on a hit after deployment or scale-out.
+
+Record the expected freshness and cache scope alongside each data loader. The best evidence of a sound cache is reproducible behavior on a cold visit, a warm visit, a real write, and two independent sessions.
+
+## Tag entries according to what changes together
+
+A single catalog tag is a good fit for the example because it makes the first write path easy to understand. If your product data grows into several independently updated groups, consider assigning a tag for the resource that actually changes. A category list and a product detail might share one product-related tag where both are derived from the same cached entry, while an unrelated featured collection can have a separate tag.
+
+Before splitting tags, list which views need to reflect a change. A product rename may affect a detail page, a search card, and an editor preview. Invalidating only the detail view can create a confusing mismatch across those places. In a test, open the category and detail pages from separate sessions before writing the product. Compare both afterward under your chosen policy. This demonstrates whether your tag layout matches the behavior readers expect across both routes.

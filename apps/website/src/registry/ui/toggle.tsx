@@ -18,19 +18,18 @@ const toggleVariants = cva(
 		variants: {
 			variant: {
 				ghost:
-					"text-fg hover:bg-fill1 focus-visible:ring-border bg-transparent" +
-					" data-[state=on]:bg-fill1 data-[state=on]:text-fg data-[state=on]:border-transparent",
+					"cn-toggle-ghost text-fg hover:bg-fill1 focus-visible:ring-border data-[state=on]:bg-fill1 data-[state=on]:text-fg bg-transparent data-[state=on]:border-transparent",
 				outline:
-					"border-border text-fg hover:bg-fill1-alpha focus-visible:ring-border border bg-transparent" +
-					" data-[state=on]:bg-fill1 data-[state=on]:text-fg data-[state=on]:border-fill4",
+					"cn-toggle-outline border-border text-fg hover:bg-fill1-alpha focus-visible:ring-border data-[state=on]:bg-fill1 data-[state=on]:text-fg data-[state=on]:border-fill4 border bg-transparent",
 			},
 			size: {
-				xs: "h-7 gap-1 rounded-md px-2 py-1.5 text-[13px] [&>svg]:size-4",
-				sm: "h-8 gap-1.5 rounded-md px-2.5 py-1.5 text-sm [&>svg]:size-4.5",
-				md: "h-9 gap-2 rounded-lg px-3 py-2 text-sm [&>svg]:size-5",
-				lg: "h-10 gap-2 rounded-lg px-3 py-2.5 text-sm [&>svg]:size-5",
-				xl: "h-11 gap-2 rounded-lg px-3 py-2.5 text-base [&>svg]:size-5",
-				"2xl": "h-12 gap-2 rounded-lg px-4 py-3 text-base [&>svg]:size-6",
+				xs: "cn-toggle-size h-7 gap-1 rounded-md px-2 py-1.5 text-[13px] [&>svg]:size-4",
+				sm: "cn-toggle-size h-8 gap-1.5 rounded-md px-2.5 py-1.5 text-sm [&>svg]:size-4.5",
+				md: "cn-toggle-size h-9 gap-2 rounded-lg px-3 py-2 text-sm [&>svg]:size-5",
+				lg: "cn-toggle-size h-10 gap-2 rounded-lg px-3 py-2.5 text-sm [&>svg]:size-5",
+				xl: "cn-toggle-size h-11 gap-2 rounded-lg px-3 py-2.5 text-base [&>svg]:size-5",
+				"2xl":
+					"cn-toggle-size h-12 gap-2 rounded-lg px-4 py-3 text-base [&>svg]:size-6",
 			},
 		},
 		defaultVariants: {
@@ -40,13 +39,15 @@ const toggleVariants = cva(
 	}
 )
 
+export type ToggleProps = React.ComponentProps<typeof TogglePrimitive.Root> &
+	VariantProps<typeof toggleVariants>
+
 function Toggle({
 	className,
 	variant = "outline",
 	size = "md",
 	...props
-}: React.ComponentProps<typeof TogglePrimitive.Root> &
-	VariantProps<typeof toggleVariants>) {
+}: ToggleProps) {
 	return (
 		<TogglePrimitive.Root
 			data-slot="toggle"

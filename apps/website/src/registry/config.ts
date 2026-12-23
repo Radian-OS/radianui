@@ -8,6 +8,42 @@ import { RADIUS } from "./radius"
 import { STYLES } from "./styles"
 import { TEMPLATES } from "./templates"
 import { generateCustomColorShades } from "@/lib/shade-generator"
+import ntc from "ntcjs"
+import { buttonConfigSchema } from "./component-presets/button-presets"
+import { badgeConfigSchema } from "./component-presets/badge-presets"
+import { checkboxConfigSchema } from "./component-presets/checkbox-presets"
+import { collapsibleConfigSchema } from "./component-presets/collapsible-presets"
+import { commandConfigSchema } from "./component-presets/command-presets"
+import { contextMenuConfigSchema } from "./component-presets/context-menu-presets"
+import { avatarConfigSchema } from "./component-presets/avatar-presets"
+import { inputConfigSchema } from "./component-presets/input-presets"
+import { otpFieldConfigSchema } from "./component-presets/otp-field-presets"
+import { popoverConfigSchema } from "./component-presets/popover-presets"
+import { radioGroupConfigSchema } from "./component-presets/radio-group-presets"
+import { resizableConfigSchema } from "./component-presets/resizable-presets"
+import { selectConfigSchema } from "./component-presets/select-presets"
+import { sidebarConfigSchema } from "./component-presets/sidebar-presets"
+import { sliderConfigSchema } from "./component-presets/slider-presets"
+import { switchConfigSchema } from "./component-presets/switch-presets"
+import { tabsConfigSchema } from "./component-presets/tabs-presets"
+import { textAreaConfigSchema } from "./component-presets/text-area-presets"
+import { spinnerConfigSchema } from "./component-presets/spinner-presets"
+import { toggleConfigSchema } from "./component-presets/toggle-presets"
+import { tooltipConfigSchema } from "./component-presets/tooltip-presets"
+import { accordionConfigSchema } from "./component-presets/accordion-presets"
+import { alertDialogConfigSchema } from "./component-presets/alert-dialog-presets"
+import { alertConfigSchema } from "./component-presets/alert-presets"
+import { aspectRatioConfigSchema } from "./component-presets/aspect-ratio-presets"
+import { bannerConfigSchema } from "./component-presets/banner-presets"
+import { calendarConfigSchema } from "./component-presets/calendar-presets"
+import { cardConfigSchema } from "./component-presets/card-presets"
+import { dialogConfigSchema } from "./component-presets/dialog-presets"
+import { drawerConfigSchema } from "./component-presets/drawer-presets"
+import { dropdownMenuConfigSchema } from "./component-presets/dropdown-menu-presets"
+import { hoverCardConfigSchema } from "./component-presets/hover-card-presets"
+import { menubarConfigSchema } from "./component-presets/menubar-presets"
+import { navigationMenuConfigSchema } from "./component-presets/navigation-menu-presets"
+import { DEFAULT_THEME, THEMES } from "./themes"
 
 const fontValues = FONTS.map((font) => font.value)
 const radiusValues = RADIUS.map((radius) => radius.value)
@@ -39,6 +75,7 @@ export const registryConfigSchema = z.object({
 		template: z.enum(TEMPLATES),
 		useSrcDir: z.boolean().default(true),
 		style: z.enum(styleValues).default("default"),
+		defaultTheme: z.enum(THEMES).default(DEFAULT_THEME),
 	}),
 })
 
@@ -46,6 +83,7 @@ export type RegistryConfig = z.infer<typeof registryConfigSchema>
 
 export const themerConfigSchema = z.object({
 	name: z.string().optional(),
+	// TODO: using a object might be better than string for primaryColor
 	primaryColor: z.string().default("violet-blue"),
 	baseColor: z.enum(BASE_COLORS.map((color) => color.value)).default("default"),
 	headingFont: z
@@ -67,7 +105,7 @@ export const themerConfigSchema = z.object({
 	density: z.enum(densityValues).default("default"),
 	useSrcDir: z.boolean().default(true),
 	iconLibrary: z.enum(ICON_LIBRARIES).default("lucide"),
-	customColors: z.record(z.string(), z.string()).default({}),
+	extraColorSchemes: z.array(z.string()).default([]),
 	componentOverrides: z
 		.array(
 			z.object({
@@ -78,6 +116,48 @@ export const themerConfigSchema = z.object({
 			})
 		)
 		.default([]),
+	defaultTheme: z.enum(THEMES).default(DEFAULT_THEME),
+	// Compnentwise customizations
+	components: z
+		.object({
+			Button: buttonConfigSchema.optional(),
+			Badge: badgeConfigSchema.optional(),
+			Banner: bannerConfigSchema.optional(),
+			Calendar: calendarConfigSchema.optional(),
+			Card: cardConfigSchema.optional(),
+			Checkbox: checkboxConfigSchema.optional(),
+			Collapsible: collapsibleConfigSchema.optional(),
+			Command: commandConfigSchema.optional(),
+			ContextMenu: contextMenuConfigSchema.optional(),
+			CurrencyInput: inputConfigSchema.optional(),
+			Dialog: dialogConfigSchema.optional(),
+			Drawer: drawerConfigSchema.optional(),
+			DropdownMenu: dropdownMenuConfigSchema.optional(),
+			HoverCard: hoverCardConfigSchema.optional(),
+			Avatar: avatarConfigSchema.optional(),
+			Input: inputConfigSchema.optional(),
+			Menubar: menubarConfigSchema.optional(),
+			NavigationMenu: navigationMenuConfigSchema.optional(),
+			OTPField: otpFieldConfigSchema.optional(),
+			Popover: popoverConfigSchema.optional(),
+			RadioGroup: radioGroupConfigSchema.optional(),
+			Resizable: resizableConfigSchema.optional(),
+			Select: selectConfigSchema.optional(),
+			Sidebar: sidebarConfigSchema.optional(),
+			Slider: sliderConfigSchema.optional(),
+			Switch: switchConfigSchema.optional(),
+			Spinner: spinnerConfigSchema.optional(),
+			Tabs: tabsConfigSchema.optional(),
+			TextArea: textAreaConfigSchema.optional(),
+			Toggle: toggleConfigSchema.optional(),
+			ToggleGroup: toggleConfigSchema.optional(),
+			Tooltip: tooltipConfigSchema.optional(),
+			Accordion: accordionConfigSchema.optional(),
+			Alert: alertConfigSchema.optional(),
+			AlertDialog: alertDialogConfigSchema.optional(),
+			AspectRatio: aspectRatioConfigSchema.optional(),
+		})
+		.default({}),
 })
 
 export type ThemerConfig = z.infer<typeof themerConfigSchema>
@@ -95,8 +175,10 @@ export const DEFAULT_CONFIG: ThemerConfig = {
 	useSrcDir: true,
 	iconLibrary: "lucide",
 	baseColor: "default",
-	customColors: {},
+	defaultTheme: DEFAULT_THEME,
+	extraColorSchemes: [],
 	componentOverrides: [],
+	components: {},
 }
 
 export type Preset = ThemerConfig & {
@@ -121,8 +203,10 @@ export const PRESETS: Preset[] = [
 		useSrcDir: true,
 		iconLibrary: "lucide",
 		baseColor: "default",
-		customColors: {},
+		defaultTheme: "system",
+		extraColorSchemes: [],
 		componentOverrides: [],
+		components: {},
 	},
 	{
 		name: "sera",
@@ -139,8 +223,10 @@ export const PRESETS: Preset[] = [
 		useSrcDir: true,
 		iconLibrary: "lucide",
 		baseColor: "default",
-		customColors: {},
+		defaultTheme: "system",
+		extraColorSchemes: [],
 		componentOverrides: [],
+		components: {},
 	},
 ]
 
@@ -308,6 +394,29 @@ function normalizePrimaryColorVars(
 	return result
 }
 
+function resolveColorPrefix(colorValue: string, fallbackIndex: number): string {
+	const preset = PRIMARY_COLORS.find(
+		(c) =>
+			c.value === colorValue ||
+			c.cssVars.light["--color-primary"]?.toLowerCase() ===
+				colorValue.toLowerCase()
+	)
+	if (preset) {
+		return preset.value === "neutral" ? "black" : preset.value
+	}
+	if (colorValue.startsWith("#")) {
+		const name = ntc.name(colorValue)[1]
+		if (name) {
+			const slug = name
+				.toLowerCase()
+				.replace(/[^a-z0-9]+/g, "-")
+				.replace(/^-|-$/g, "")
+			if (slug) return slug
+		}
+	}
+	return `color-${fallbackIndex}`
+}
+
 export function buildRegistryConfig(config: ThemerConfig): RegistryConfig {
 	const primaryColor = config.primaryColor ?? DEFAULT_CONFIG.primaryColor
 
@@ -330,6 +439,58 @@ export function buildRegistryConfig(config: ThemerConfig): RegistryConfig {
 	const baseColorEntry = BASE_COLORS.find((c) => c.value === config.baseColor)
 	const baseLightVars = baseColorEntry?.cssVars.light
 	const baseDarkVars = baseColorEntry?.cssVars.dark
+
+	// Extra color schemes named on their color (e.g. orange, fuchsia, teal)
+	const extraLightVars: Record<string, string> = {}
+	const extraDarkVars: Record<string, string> = {}
+	const usedPrefixes = new Set<string>(["primary"])
+
+	for (const [i, colorValue] of (config.extraColorSchemes ?? []).entries()) {
+		let prefix = resolveColorPrefix(colorValue, i + 2)
+		if (usedPrefixes.has(prefix)) {
+			prefix = `${prefix}-${i + 2}`
+		}
+		usedPrefixes.add(prefix)
+
+		if (colorValue.startsWith("#")) {
+			Object.assign(
+				extraLightVars,
+				normalizePrimaryColorVars(
+					generateCustomColorShades(colorValue, prefix, "light")
+				)
+			)
+			Object.assign(
+				extraDarkVars,
+				normalizePrimaryColorVars(
+					generateCustomColorShades(colorValue, prefix, "dark")
+				)
+			)
+		} else {
+			const entry = PRIMARY_COLORS.find((c) => c.value === colorValue)
+			if (entry) {
+				// Re-key the preset vars from "primary" prefix to the target color prefix
+				const remap = (vars: Record<string, string>) =>
+					Object.fromEntries(
+						Object.entries(vars).map(([k, v]) => [
+							k.replace(/--color-primary/, `--color-${prefix}`),
+							v,
+						])
+					)
+				Object.assign(
+					extraLightVars,
+					normalizePrimaryColorVars(
+						remap(entry.cssVars.light as Record<string, string>)
+					)
+				)
+				Object.assign(
+					extraDarkVars,
+					normalizePrimaryColorVars(
+						remap(entry.cssVars.dark as Record<string, string>)
+					)
+				)
+			}
+		}
+	}
 
 	const theme: Record<string, string> = {}
 
@@ -358,6 +519,21 @@ export function buildRegistryConfig(config: ThemerConfig): RegistryConfig {
 			"control-radius-base"
 		)
 
+	// These radius variables should always be present
+	theme["--radius-control-md"] =
+		"round(down, calc(var(--control-radius-base) * 0.8), 1px)"
+	theme["--radius-control-lg"] = "var(--control-radius-base)"
+	theme["--radius-control-xl"] =
+		"round(down, calc(var(--control-radius-base) * 1.5), 1px)"
+	theme["--radius-xs"] = "round(down, calc(var(--radius-base) * 0.3), 1px)"
+	theme["--radius-sm"] = "round(down, calc(var(--radius-base) * 0.6), 1px)"
+	theme["--radius-md"] = "round(down, calc(var(--radius-base) * 0.8), 1px)"
+	theme["--radius-lg"] = "var(--radius-base)"
+	theme["--radius-xl"] = "round(down, calc(var(--radius-base) * 1.5), 1px)"
+	theme["--radius-2xl"] = "calc(var(--radius-base) * 2)"
+	theme["--radius-3xl"] = "calc(var(--radius-base) * 3)"
+	theme["--radius-4xl"] = "calc(var(--radius-base) * 4)"
+
 	const density = DENSITIES.find((d) => d.value === config.density)
 	if (density) {
 		theme["--spacing"] = density.density.spacing
@@ -370,7 +546,7 @@ export function buildRegistryConfig(config: ThemerConfig): RegistryConfig {
 		...ICON_DEPENDENCIES[config.iconLibrary],
 	]
 
-	const registryDependencies = ["button"]
+	const registryDependencies: string[] = []
 
 	const projectConfig = {
 		name: config.name ?? DEFAULT_CONFIG.name!,
@@ -379,11 +555,13 @@ export function buildRegistryConfig(config: ThemerConfig): RegistryConfig {
 				...BASE_THEME.light,
 				...(lightVars || {}),
 				...baseLightVars,
+				...extraLightVars,
 			},
 			dark: {
 				...BASE_THEME.dark,
 				...(darkVars || {}),
 				...baseDarkVars,
+				...extraDarkVars,
 			},
 			theme: {
 				...theme,
@@ -399,6 +577,7 @@ export function buildRegistryConfig(config: ThemerConfig): RegistryConfig {
 				}),
 			"@import 'tailwindcss'": {},
 			"@import 'tw-animate-css'": {},
+			"@import './utility.css'": {},
 			"@custom-variant dark (&:is(.dark *))": {},
 			"@layer base": {
 				body: "@apply font-body bg-bg text-fg;",
@@ -433,6 +612,7 @@ export function buildRegistryConfig(config: ThemerConfig): RegistryConfig {
 			template: config.template,
 			useSrcDir: config.useSrcDir,
 			style: config.style,
+			defaultTheme: config.defaultTheme,
 		},
 	}
 

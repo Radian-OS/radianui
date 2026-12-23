@@ -8,6 +8,10 @@ const CSS_CONSTANTS = {
 	GOOGLE_FONTS_DOMAIN: "fonts.googleapis.com",
 } as const
 
+function normalizeColorProp(key: string): string {
+	return key.startsWith("--") ? key : `${CSS_CONSTANTS.COLOR_PREFIX}${key}`
+}
+
 /**
  * Updates existing CSS variable values in a node and appends missing ones.
  */
@@ -15,23 +19,23 @@ function updateColorVars(
 	node: AtRule | Rule,
 	vars: Record<string, string>
 ): void {
-	const remaining = { ...vars }
+	const remaining: Record<string, string> = {}
+	for (const [key, value] of Object.entries(vars)) {
+		remaining[normalizeColorProp(key)] = value
+	}
 
 	node.walkDecls((decl: Declaration) => {
 		if (!decl.prop.startsWith(CSS_CONSTANTS.COLOR_PREFIX)) return
 
-		const key = decl.prop.replace(CSS_CONSTANTS.COLOR_PREFIX, "")
-		if (remaining[key]) {
-			decl.value = remaining[key]
-			delete remaining[key]
+		if (remaining[decl.prop] !== undefined) {
+			decl.value = remaining[decl.prop]
+			delete remaining[decl.prop]
 		}
 	})
 
 	// Append any vars not already in the node
-	for (const [key, value] of Object.entries(remaining)) {
-		node.append(
-			postcss.decl({ prop: `${CSS_CONSTANTS.COLOR_PREFIX}${key}`, value })
-		)
+	for (const [prop, value] of Object.entries(remaining)) {
+		node.append(postcss.decl({ prop, value }))
 	}
 }
 
@@ -104,7 +108,10 @@ const presetUpdatePlugin: PluginCreator<{ preset: Preset }> = (
 	options
 ) => {
 	const preset = options!.preset
-	const { cssVars, css } = preset.config
+	const cssVars =
+		preset.cssVars ??
+		(preset as any).config?.cssVars ?? { light: {}, dark: {}, theme: {} }
+	const css = preset.css ?? (preset as any).config?.css ?? {}
 
 	return {
 		postcssPlugin: "preset-update",

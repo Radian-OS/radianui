@@ -22,7 +22,7 @@ export const RADIAN_DOCS_URL = "https://radianui.com/docs/getting-started/introd
 export const getRegistryComponentUrl = (style: Style) =>
 	`${WEBSITE_URL}/r/styles/${style}.json`
 export const REGISTRY_BLOCK_URL = `${BLOCKS_URL}/api/blocks`
-export const PRESET_API_URL = `${BLOCKS_URL}/api/config`
+export const PRESET_API_URL = `${BLOCKS_URL}/api/presets`
 
 export type AssetRegistryType = 'flag'
 
@@ -254,16 +254,17 @@ export const getFont = async (font: Font): Promise<FontData> => {
 }
 
 /**
- * Resolves components and their registry dependencies recursively from the registry.
- * @param registryComponents
- * @param componentNames
- * @param visited
- * @returns flat list of the components with their dependencies also
+ * Resolves components and their registry dependencies recursively.
+ *
+ * Lookup strategy:
+ * 1. Preset Override: If presetId is present, check the preset API for a customized version.
+ * 2. Base Registry: Fall back to standard styled components from radianui.com.
  */
 export async function resolveComponents(
 	registryComponents: RegistryComponents,
 	componentNames: string[],
-	visited = new Set<string>()
+	visited = new Set<string>(),
+	presetId?: string
 ): Promise<RegistryComponents> {
 	const flattenedComponents: RegistryComponents = []
 
@@ -271,28 +272,42 @@ export async function resolveComponents(
 		if (visited.has(name)) continue
 		visited.add(name)
 
-		const componentEntry = registryComponents.find(
-			(entry) => entry.name === name
-		)
+		let componentEntry: RegistryComponent | undefined
+
+		// Check preset first for customized component
+		if (presetId) {
+			try {
+				const response = await fetch(`${PRESET_API_URL}/${presetId}/${name}.json`)
+				if (response.ok) {
+					componentEntry = (await response.json()) as RegistryComponent
+				}
+			} catch { }
+		}
+
+		// Fall back to standard base registry
+		if (!componentEntry) {
+			componentEntry = registryComponents.find(
+				(entry) => entry.name === name
+			)
+		}
+
 		if (!componentEntry) continue
 
 		flattenedComponents.push(componentEntry)
 
+		// Recursively resolve sub-dependencies
 		if (componentEntry.registryDependencies?.length) {
 			const dependencies = await resolveComponents(
 				registryComponents,
 				componentEntry.registryDependencies,
-				visited
+				visited,
+				presetId
 			)
 			flattenedComponents.push(...dependencies)
 		}
 	}
 
-	// Ensure unique components by name
-	return flattenedComponents.filter(
-		(component, index, self) =>
-			self.findIndex((c) => c.name === component.name) === index
-	)
+	return flattenedComponents
 }
 
 export async function fetchIconMappings(): Promise<IconMapping[]> {

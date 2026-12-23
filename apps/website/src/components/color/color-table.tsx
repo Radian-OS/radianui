@@ -3,7 +3,7 @@
 import React from "react"
 import { Palette } from "lucide-react"
 import { useThemeForColorTable } from "@/contexts/theme-context"
-import { Badge } from "@/styles/default/ui/badge"
+import { Badge } from "@/registry/ui/badge"
 import {
 	Table,
 	TableBody,
@@ -11,7 +11,7 @@ import {
 	TableHead,
 	TableHeader,
 	TableRow,
-} from "@/styles/default/ui/table"
+} from "@/registry/ui/table"
 
 export type ColorData = {
 	token: string

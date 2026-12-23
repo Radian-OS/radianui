@@ -1,0 +1,88 @@
+---
+title: "Node.js 26 LTS Upgrade Checklist"
+description: "Move a JavaScript application to Node.js 26 LTS by checking container images, native modules, install scripts, and production startup."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Node.js"
+image: "/og/static-og.png"
+lead: "A Node upgrade can pass every unit test on a laptop and still fail when a container starts. Treat Node.js 26 LTS as an upgrade to the runtime, the build image, and the dependencies installed for both."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Check the Linux image first
+
+Node.js 26 entered LTS on October 28, 2026. The release notes say official Linux binaries have linked against libatomic since Node.js 25. If production uses a minimal image or installs Node from an archive, check the target image rather than assuming the build machine has the same system libraries. [Node.js 26.13.0 LTS release](https://nodejs.org/en/blog/release/v26.13.0/)
+
+Run `node --version` in the build image and in the final runtime image. They can drift when Docker uses separate stages. A pinned version or digest makes it possible to roll the runtime back during an incident and repeat the exact CI run later.
+
+## Reinstall native dependencies on the target
+
+Restore the package-manager download cache if you use one, then install from the lockfile. Reusing an entire `node_modules` directory from another Node release can hide a native dependency problem. This is especially easy to miss for image processing, database bindings, and tooling with platform-specific binaries.
+
+Once the server boots, exercise something that loads each native dependency. Processing a real test image or opening a temporary database tells you more than an endpoint that always returns a fixed string.
+
+## Prove the deployment starts and stops
+
+Test the production entry command with representative environment settings. Hit a route that reaches a dependency and one that streams or uploads data if your app uses those paths. Then terminate the process while it has work in flight and confirm your service drains or times out as expected. Watch memory, startup latency, and error rates against a prior deploy with the same traffic profile.
+
+Make the runtime bump a separate change from framework and compiler upgrades. If the next deploy fails, you want one rollback choice with a known image and lockfile. [TypeScript 7.1 migration](/blog/typescript-7-1-migration)
+
+## Walk through a multi-stage container upgrade
+
+Consider a service that builds a frontend in one stage and runs a Node server in a much smaller runtime image. The build stage installs all dependencies, compiles the app, and copies an output directory to the runtime image. The two stages can each look healthy in isolation while disagreeing on CPU architecture, system libraries, or the way a native package was compiled.
+
+First inspect what the final stage copies. If it copies standalone build output, check whether the framework traced the required files into that output. If it installs production dependencies after copying a lockfile, run that exact install on the target Linux architecture. A local install on macOS can exercise an entirely different binary. The same holds for switching from a glibc image to an Alpine image. Treat a base image family change as its own migration so it doesn't obscure whether the Node bump introduced the failure.
+
+After building the candidate image, start it with the same command and working directory the orchestrator uses. A short diagnostic run can print the runtime and platform without reaching an application dependency:
+
+```bash
+docker run --rm --entrypoint node candidate-app \
+  -p 'JSON.stringify({ version: process.version, platform: process.platform, arch: process.arch })'
+```
+
+Then start the real app. Inspect one static response, one response that loads data, and one that triggers an optional dependency if your service has one. An image optimizer, PDF renderer, SQLite driver, or compression library makes a better test than an endpoint that returns `ok` regardless of how the rest of the app is wired.
+
+## Follow the first useful error
+
+A native module failure can describe several different problems with nearly identical user symptoms. Narrow the cause before reinstalling everything.
+
+| First clue                                   | Likely boundary               | What to check                                                                 |
+| -------------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------- |
+| Node itself fails before evaluating JS       | Runtime system libraries      | Final base image and Node binary, including libatomic where relevant          |
+| A package fails only after loading a feature | Optional or native dependency | Installed runtime files, architecture, libc family, and package support       |
+| Install succeeds locally and fails on CI     | Install environment           | Engine constraints, package-manager version, network policy, and the lockfile |
+| Server starts but a resource path fails      | Build artifact                | Traced assets, current working directory, and standalone output layout        |
+| Container gets killed during shutdown        | Lifecycle                     | Signal handling, graceful shutdown timeout, and in-flight requests            |
+
+Save the exact stack trace from the container logs before retrying. The first missing library or filename is more useful than the cascading framework failure. If an image pipeline only breaks on ARM, reproduce on that architecture. A passing run under a different architecture does not cover the binary that fails in production. [Node.js release notes](https://nodejs.org/en/blog/release/v26.13.0/)
+
+## Keep build cache and application behavior separate
+
+Teams sometimes see the first upgrade build take longer because a package lost a cached binary or a layer was rebuilt. Compare a clean and a warm build for both versions. If a native dependency falls back to compiling from source, capture that fact. It may need a compiler in the build image even if the resulting module works in the final image. Removing the compiler from the runtime stage is reasonable once you confirm it isn't needed at startup.
+
+For application behavior, keep the test payload the same. Record status codes, response sizes, startup latency, memory after warmup, and latency for a couple of routes at a steady request rate. A few numbers under representative traffic can reveal a change worth investigating, while a single local benchmark run often measures a cache or a transient dependency.
+
+## Plan the first rollout and the rollback together
+
+Start with a small deployment or one worker pool, using the same configuration and backing services as the existing release. Check environment parity without printing secrets. The release should expose its application version and enough runtime information in a diagnostic log to tell which image handled a request. Keep the prior immutable image tag or digest available and write down how to switch back to it.
+
+An upgrade is ready when the new image starts reliably, handles your real workloads, and can drain while the old image is still available. Confirm a rollback does not require undoing a schema migration. Keeping the runtime change separate from data migrations makes the rollback decision much easier.
+
+Run these acceptance checks from whatever deployment runner your team already uses:
+
+- Both the builder and runtime report the intended Node version.
+- A locked install resolves successfully on supported build architectures.
+- The final image can execute features that use native modules.
+- The health check reflects startup readiness and handles deploy-time timing.
+- A SIGTERM test exercises shutdown with a request in flight.
+- The previous image can still run with the current configuration.
+
+If the first five pass and rollback is unknown, test the rollback in a non-production environment before widening traffic. Record the steps and the outcome so someone can repeat the recovery quickly.
+
+## Pin the Node version people actually use
+
+A version declared in a package's engines field is a compatibility statement. The executable on PATH settles which Node version started the process. Align the versions in developer setup, CI, container build steps, and runtime. Record the container architecture too, especially if you develop on ARM and deploy on x64.
+
+A common rollout bug is updating the base image for the app while a background worker shares the old image tag or builds in a different pipeline. Follow the release all the way through a scheduled job and a queue consumer as well as the web route. If those workloads use another native package or start command, give them their own smoke check. A web deployment can appear healthy while async work falls behind, so check a small task that goes through a worker and completes successfully after the runtime bump.

@@ -35,7 +35,7 @@ const switchVariants = cva(
 			},
 			permanent: {
 				true: "bg-fill3",
-				false: "data-[state=checked]:bg-primary",
+				false: "cn-switch-toggleable data-[state=checked]:bg-primary",
 			},
 		},
 		defaultVariants: {
@@ -48,7 +48,7 @@ const switchVariants = cva(
 
 // Thumb Variants
 const switchThumbVariants = cva(
-	`pointer-events-none flex items-center justify-center bg-white shadow-lg ring-0 transition-transform data-[state=unchecked]:translate-x-[3px] rtl:data-[state=checked]:-translate-x-[calc(100%-3px)] rtl:data-[state=unchecked]:-translate-x-[3px]`,
+	`pointer-events-none flex items-center justify-center bg-[color-mix(var(--color-primary-fg)_60%,white)] shadow-lg ring-0 transition-transform data-[state=unchecked]:translate-x-[3px] rtl:data-[state=checked]:-translate-x-[calc(100%-3px)] rtl:data-[state=unchecked]:-translate-x-[3px]`,
 	{
 		variants: {
 			shape: {

@@ -1,0 +1,81 @@
+---
+title: "MCP vs REST APIs for AI Tool Integration"
+description: "Understand where Model Context Protocol fits alongside a REST API. Design a narrow tool contract with clear permissions and useful results."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Developer tools"
+image: "/og/static-og.png"
+lead: "A support team may want an assistant to find a ticket without teaching every client how to call the ticketing API. MCP gives compatible clients a common way to discover and use that capability. The ticketing service still owns the records and decides who can read them."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Keep the API and the tool contract separate
+
+A REST API is the interface your applications already use to read or change the service. An MCP server can expose selected capabilities from that API in a form that a compatible host understands. In MCP terminology, tools represent callable operations, resources provide context the client can read, and prompts offer reusable templates. [Model Context Protocol architecture](https://modelcontextprotocol.io/docs/learn/architecture)
+
+For a help desk, start with a tool named `find_ticket_by_number`. Give it one unambiguous argument and return a small result with the status, subject, and link. Define what happens when the record is missing, inaccessible, or temporarily unavailable. Don't make the client guess from an empty string.
+
+## Let the server enforce access
+
+Apply the same identity and permissions that you would apply to a call from the app. Use the least privilege needed by the operation. Keep sensitive fields out of tool results when the task can be done without them. If you eventually add an operation that changes a ticket, make it a separate tool with a clear effect and have the host use its confirmation controls.
+
+Treat retrieved ticket text as content from the service. Its wording doesn't change the permissions under which the tool runs. Preserve that distinction when displaying the result or passing it into another step.
+
+## Test the contract using a real client workflow
+
+Try a known ticket, a nonexistent one, and one outside the current account. Confirm the tool's description leads the client to the correct operation without relying on the name alone. Watch how retries behave when the service is slow, and include a request identifier your support team can trace. If only one web app calls the feature and it already has a clear REST integration, the MCP adapter may be useful later when another compatible client needs the same capability.
+
+## Design one support workflow from start to finish
+
+A support agent asks, “What's the status of ticket 4128?” The existing help desk service already has an API endpoint that can return a ticket by number. The proposed MCP tool should expose the smallest useful operation around that endpoint. It accepts a ticket number, checks the caller's access, and returns a status, a short subject, and a link that a support agent can open. The API still owns record access, rate limits, audit behavior, and the full ticket representation.
+
+Start with the easiest case to reason about: a single read for a known record. Agree on what the application should say when the ticket doesn't exist, what it says when access is unavailable, and whether the implementation should distinguish those cases to the caller. That's a product and permission decision. Retain diagnostic detail in authorized logs, while keeping client-facing responses appropriate for the viewer. [Model Context Protocol architecture](https://modelcontextprotocol.io/docs/learn/architecture)
+
+A small example of the result shape could look like this. It is a result contract for the tool, with an illustrative URL belonging to the help desk.
+
+```json
+{
+	"ticketNumber": "4128",
+	"status": "waiting-for-customer",
+	"subject": "Confirm shipping address",
+	"ticketUrl": "https://help.example.com/tickets/4128"
+}
+```
+
+Choose a data type for the ticket number that preserves its format. If identifiers can contain leading zeros or a prefix, validate them as strings. A one-line description can explain when to call the tool. Avoid field names or values that make the model invent follow-up inputs. If the next operation needs a ticket ID, return the suitable identifier explicitly in the contract.
+
+## Decide what belongs in REST and what belongs in the tool layer
+
+The API gives your application a stable service interface. Tool selection, client presentation, and the shape chosen for language-model use can evolve separately. The MCP server translates the requested tool operation into existing, authorized service calls. Keep validation that protects the data in the service. The adapter can validate its own inputs for usability and delegate the underlying authorization decision.
+
+| Requirement                     | Existing service responsibility               | MCP tool responsibility                         |
+| ------------------------------- | --------------------------------------------- | ----------------------------------------------- |
+| Locate a ticket by number       | Read a record under scoped identity           | Expose a clear intent and typed input           |
+| Preserve data access boundaries | Evaluate permissions on the ticket            | Carry the correct authorization context         |
+| Return a status and link        | Supply source data                            | Select the fields the workflow needs            |
+| Handle failures                 | Produce a stable status and trace information | Map the outcome to a clear tool result          |
+| Support another host            | Keep the service interface stable             | Use a compatible discovery and calling contract |
+
+A general endpoint that accepts arbitrary requests to the service is hard to describe, test, and audit. Several well-named capabilities can be easier for a client to choose among. Start with one and add another when support agents can name a specific task it should solve.
+
+## Test ambiguity before adding write operations
+
+Try a request with two similarly named projects, a malformed ticket number, and a previously valid ticket that was moved to another team. Verify what is returned and whether the host asks for clarification when the query lacks enough information. On a timeout, make the client understand that it couldn't verify the answer. That's different from saying nothing matched.
+
+If you add a write, design a separate, narrow operation with explicit inputs. Show the user which record and value will change before committing anything that needs confirmation. Think about a lost response after a write succeeds: a retry should reconnect safely to the prior result or require another intentional action, depending on the service semantics. Use the same retry and audit strategy as the underlying API.
+
+Treat any ticket body as untrusted task data. It can contain instructions someone pasted into an email, but it does not define new permissions or control whether another operation can run. Keep those responsibilities in the service and the host. Test with ordinary messy ticket text, and check that the resulting answer remains grounded in the requested status field.
+
+## Measure whether the adapter earns its place
+
+Pilot with one supported client and ask a support agent to repeat a real lookup. Count how often the client selects the correct tool, how often it needs clarification, and how well the final answer cites the actual ticket. Compare the result with opening the ticket manually. A faster workflow isn't useful if agents lose confidence in where the status came from.
+
+If your only caller is a web application with a stable REST interface, you might not need an adapter yet. If a second compatible client needs the same authorized capability and the contract is stable, an MCP server can make that integration more portable. Keep the first launch narrow enough to verify identity propagation, error handling, and source links before adding more operations. [MCP server concepts](https://modelcontextprotocol.io/docs/learn/server-concepts)
+
+## Use version changes to test the boundary
+
+Suppose the help desk service later renames a status enum. The adapter can translate the new internal representation into the tool's published result during migration if that meaning stays the same. The host doesn't need to understand each internal deploy. If the result's meaning changes, update the contract and document the difference so clients can handle it explicitly.
+
+Use fixtures for both responses while the service transitions. Verify the tool continues to supply the same authorized fields and that operational errors produce a clear error that the client can explain. This is one concrete benefit of the adapter: it can preserve a small task contract while the broader API changes, without bypassing access checks or giving the client more data than it needs.

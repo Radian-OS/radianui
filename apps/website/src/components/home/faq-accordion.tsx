@@ -6,7 +6,7 @@ import {
 	AccordionContent,
 	AccordionItem,
 	AccordionTrigger,
-} from "@/styles/default/ui/accordion"
+} from "@/registry/ui/accordion"
 
 export interface FAQItem {
 	title: string

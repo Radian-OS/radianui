@@ -1,8 +1,8 @@
 import React from "react"
-import { Button } from "@/registry/ui/button"
-import { Input } from "@/registry/ui/input"
-import { Label } from "@/registry/ui/label"
-import { TextArea } from "@/registry/ui/text-area"
+import { Button } from "@/components/ui/button"
+import { Field, FieldGroup, FieldLabel } from "@/registry/ui/field"
+import { Input } from "@/components/ui/input"
+import { TextArea } from "@/components/ui/text-area"
 
 const ReportCard = () => {
 	return (
@@ -13,23 +13,26 @@ const ReportCard = () => {
 					What area are you having problems with?
 				</p>
 			</span>
-			<span className="flex gap-3">
-				<span className="flex flex-col gap-1.5">
-					<Label>Area</Label>
-					<Input placeholder="Billing" />
-				</span>
-				<span className="flex flex-col gap-1.5">
-					<Label>Security Level</Label>
-					<Input placeholder="Severity 2" />
-				</span>
-			</span>
-			<span className="flex flex-col gap-1.5">
-				<Label>Description</Label>
-				<TextArea
-					rows={4}
-					placeholder="Please include all information relevant to your issue."
-				/>
-			</span>
+			<FieldGroup>
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+					<Field>
+						<FieldLabel htmlFor="report-area">Area</FieldLabel>
+						<Input id="report-area" placeholder="Billing" />
+					</Field>
+					<Field>
+						<FieldLabel htmlFor="report-security">Security Level</FieldLabel>
+						<Input id="report-security" placeholder="Severity 2" />
+					</Field>
+				</div>
+				<Field>
+					<FieldLabel htmlFor="report-description">Description</FieldLabel>
+					<TextArea
+						id="report-description"
+						rows={4}
+						placeholder="Please include all information relevant to your issue."
+					/>
+				</Field>
+			</FieldGroup>
 			<span className="flex justify-end gap-2">
 				<Button variant="outline" color="neutral">
 					Cancel

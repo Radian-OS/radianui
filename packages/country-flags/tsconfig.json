@@ -10,8 +10,9 @@
 		"noEmit": true,
 		"skipLibCheck": true,
 		"strict": true,
-		"target": "ES2021"
+		"target": "ES2021",
+		"types": ["node"]
 	},
-	"include": ["src", "scripts", "tsup.config.ts"],
+	"include": ["src", "scripts", "tsdown.config.ts"],
 	"exclude": ["dist", "node_modules"]
 }

@@ -6,21 +6,21 @@ import {
 	navigationItems,
 	RESOURCE_NAVIGATION_SECTION,
 } from "@/config/navigation-config"
-import { Badge } from "@/styles/default/ui/badge"
-import { Button, IconButton } from "@/styles/default/ui/button"
+import { Badge } from "@/registry/ui/badge"
+import { Button, IconButton } from "@/registry/ui/button"
 import {
 	Dialog,
 	DialogContent,
 	DialogTitle,
 	DialogTrigger,
-} from "@/styles/default/ui/dialog"
+} from "@/registry/ui/dialog"
 import {
 	Drawer,
 	DrawerContent,
 	DrawerHeader,
 	DrawerTitle,
 	DrawerTrigger,
-} from "@/styles/default/ui/drawer"
+} from "@/registry/ui/drawer"
 import SearchCommand from "../search-command"
 
 export function SearchDocs() {

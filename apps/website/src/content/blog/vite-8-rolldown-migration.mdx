@@ -1,0 +1,84 @@
+---
+title: "Vite 8 Migration Guide for React Apps"
+description: "Move from Vite 7 to Vite 8 with a practical checklist for Rolldown options, React plugins, browser targets, and output checks."
+date: "2026-12-23"
+dateModified: "2026-12-23"
+card: "Build tools"
+image: "/og/static-og.png"
+lead: "Vite 8 replaced Vite's previous bundling architecture with Rolldown. The first diagnostic worth collecting is a production build from your actual app, where plugins, chunks, and browser constraints meet."
+author:
+  - name: Radian UI
+    link: https://radianui.com/blog
+---
+
+## Save a baseline before changing dependencies
+
+Build Vite 7 with the same mode and environment variables you use on release. Save the route output and inspect the entry HTML, stylesheet links, lazy chunks, and source maps. Record a representative JS and CSS transfer size using compressed assets. File count and build duration can move independently, so collect both if they affect your deploy. [Vite 8 release announcement](https://vite.dev/blog/announcing-vite8)
+
+```bash
+pnpm exec vite --version
+pnpm exec vite build
+pnpm exec vite preview
+```
+
+Use a fresh checkout for the Vite 8 trial. Keep the rest of the stack fixed unless the React or framework plugin requires a compatible upgrade. Review that plugin's migration notes before rewriting any custom options.
+
+## Inspect the settings your app actually uses
+
+Look for custom loaders, aliases, esbuild options, and hooks that expect the exact shape of a Rollup build. Vite's migration guide covers build target changes and the move toward Rolldown and Oxc options. Compare those against your config one at a time. If you support a browser older than the default target, set an explicit target compatible with your support policy and verify the emitted output. [Vite 8 migration guide](https://vite.dev/guide/migration.html)
+
+Try a route loaded through a dynamic import. Use a page that loads CSS or a font from a dependency, and deep-link to it under the same base path used in production. These checks catch a misleadingly successful build whose first screen happens to use only the entry bundle.
+
+## Read the waterfall before retuning chunks
+
+A route bundle can look smaller by itself when shared code moves elsewhere. Measure the full first navigation and a warm second navigation with the cache enabled. A chunking change is worth keeping when it improves those paths on realistic hardware. Restore custom splitting rules only after you've identified the request they improve. [How to debug slow interactions with INP](/blog/fix-inp-react)
+
+## Walk a monorepo through the upgrade
+
+Suppose your storefront lives under `apps/shop` and imports shared components from `packages/ui`. It uses React, a custom SVG import, and a reports page that loads a chart package lazily. That small combination gives you four independent checks: development transforms for workspace code, SVG behavior, CSS resolution, and the generated route chunks.
+
+Create an inventory before you change packages. Include each Vite config, plugin, shared config, and integration test that runs a Vite-based server. Check what your framework consumes as a build dependency. A test runner or a Storybook integration might use Vite indirectly and have its own supported range. Testing the app alone won't uncover a plugin mismatch in those commands.
+
+```bash
+rg -n 'vite|rollupOptions|rolldownOptions|esbuild|transformWithEsbuild' \
+  --glob 'package.json' --glob '*config.*' --glob '*.ts' \
+  apps packages
+```
+
+Keep a migration note with one row per custom option. Include the reason it exists, the target path in the new configuration, and one way to exercise it. For an alias, use a nontrivial import into the shared UI package and an import that should fail. For a provider that injects environment data, run the production build with an explicit mode and confirm that the browser sees only the expected public settings.
+
+## Test plugin order where the code actually changes
+
+An SVG used as an image file and an SVG used as a React component travel through different conversion paths. Take a small fixture that exercises each. Compare the loaded image URL and the rendered element, and check that either still works when imported from the shared package. If a plugin fails during a route build, inspect which module came in and what its output was intended to be before adding a workaround.
+
+Run an edit of a shared React component during development. Verify the updated text appears, and check that a small local state such as an open panel stays intact when Fast Refresh is supposed to preserve it. Then stop the development server, run the production build from a clean checkout, and load the same screen with `vite preview`. That separates hot-update problems from problems in the emitted application.
+
+| Symptom after moving to Vite 8                                  | First place to look                                             |
+| --------------------------------------------------------------- | --------------------------------------------------------------- |
+| App boots but a route fails on direct navigation                | App base path, server rewrites, and the requested dynamic chunk |
+| SVG renders as a string or object                               | Import form, transformed module, and plugin compatibility       |
+| CSS shows up only after a hot update                            | CSS import order and entry CSS links in the production HTML     |
+| A package works only when linked locally                        | Package exports, declared dependencies, and alias resolution    |
+| Build succeeds but deployed scripts fail in a supported browser | Browser target and syntax in the emitted assets                 |
+
+The migration guide explains the options that changed with the new backend. Use the current configuration name for each change you actually need. [Vite 8 migration guide](https://vite.dev/guide/migration.html)
+
+## Test a deployed route under its real base path
+
+An index page copied to a static host may look right before any navigations. Open a deep link under the normal deployment prefix and reload it without a service worker. Load the chart route after that and check network status for its scripts, CSS, and fonts. Finally, repeat those actions on a cached visit. Each exercise targets a different mode of failure.
+
+Compare deployed output by route, including the number of blocking requests, compressed bytes before the first useful screen, and total bytes for a second route. Check whether the source maps still land in your error reporting pipeline if you use one. Source maps are easy to overlook because they aren't necessary for users to render a screen.
+
+A smaller entry can be good even if total deployed size grows. The same applies in reverse. A smaller whole build with a bigger blocking entry can still make the first visit worse. Vite's build-analysis tooling can show which modules moved when you need to trace a difference. [DevTools for Rolldown](https://devtools.vite.dev/rolldown/)
+
+## Leave the migration easy to review
+
+Change the Vite version, related plugins, and only the configuration needed to run them. Put a bundle splitter or large dependency upgrade in a follow-up once you have a stable baseline. Review the lockfile for unexpected shifts in versions, especially when several packages in the repo independently depend on Vite.
+
+Try the same steps on CI with a clean dependency install. Locally cached modules can hide a package that is missing from the lockfile or from published exports. Save the output that matters to your app alongside the upgrade PR: a clean test run, one successful deep link, and the before-and-after build output for a representative route. If those checks pass on the new and existing supported browsers, the migration can ship with a clear rollback point.
+
+## Recover from a slow first build without guessing
+
+If Vite 8 feels slow on a first run, time dependency installation, startup until the first route loads, and a production build as separate operations. A slow lockfile install isn't a bundler regression, and a route that imports a large package for the first time can skew development startup. Record those numbers both with a cold cache and after the normal repeat workflow.
+
+If CI relies on restoring a cache, verify that it isn't accidentally reusing build output produced by another Vite major or another lockfile. Base the cache on inputs that actually change your build and rerun one job with a freshly populated cache. Compare product behavior before changing build options to recover a benchmark. The goal is to find whether the time came from a different installation path, a change in module transforms, or something specific to your app.
