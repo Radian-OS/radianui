@@ -31,7 +31,6 @@ import { FONTS } from "@/registry/fonts"
 const THEMER_PREVIEW_STORAGE_KEY = "radian-themer-preview"
 const DEFAULT_PREVIEW = "preview-03"
 const VALID_LOCAL_PREVIEWS = new Set([
-	"preview-01",
 	"preview-02",
 	"preview-03",
 	"preview-04",

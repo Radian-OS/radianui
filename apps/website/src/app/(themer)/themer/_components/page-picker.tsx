@@ -61,7 +61,6 @@ const BLOCKS_APP_URL = (
 ).replace(/\/$/, "")
 
 const PREVIEW_PAGES = [
-	{ id: "preview-01", label: "Preview 01: Alert & Banner Showcase" },
 	{ id: "preview-02", label: "Preview 02: AgentLab Landing" },
 	{ id: "preview-03", label: "Preview 03: Brand & Themer Showcase" },
 	{ id: "preview-04", label: "Preview 04: AI Chat Interface" },
