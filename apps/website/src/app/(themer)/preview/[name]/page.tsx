@@ -1,12 +1,24 @@
+import type { Metadata } from "next"
 import { Suspense } from "react"
 import { Index } from "@/registry/blocks-example"
 import { PreviewClient } from "./preview-client"
 
-// const humanizeName = (name: string) =>
-// 	name
-// 		.split("-")
-// 		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-// 		.join(" ")
+const humanizeName = (name: string) =>
+	name
+		.split("-")
+		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+		.join(" ")
+
+export async function generateMetadata({
+	params: pageParams,
+}: {
+	params: Promise<{ name: string }>
+}): Promise<Metadata> {
+	const { name } = await pageParams
+	return {
+		title: humanizeName(name),
+	}
+}
 
 export default async function Page({
 	params: pageParams,

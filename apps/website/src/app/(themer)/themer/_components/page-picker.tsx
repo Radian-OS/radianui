@@ -30,23 +30,17 @@ const BLOCKS_APP_URL = (
 ).replace(/\/$/, "")
 
 const PREVIEW_PAGES = [
-	{ id: "preview-15", label: "Preview 15: Ondrel Product Planning Landing" },
-	{ id: "preview-14", label: "Preview 14: BoardUI Coding Agent Chat" },
-	{ id: "preview-13", label: "Preview 13: Spark Pixel Analytics Dashboard" },
-	{ id: "preview-11", label: "Preview 11: Compliance & SLA Dashboard" },
-	{ id: "preview-07", label: "Preview 07: Brand & Themer Showcase" },
-	{ id: "preview-10", label: "Preview 10: AI Chat Interface" },
-	{ id: "preview-09", label: "Preview 09: E-Commerce Analytics Dashboard" },
-	{ id: "preview-08", label: "Preview 08: SaaS Analytics Dashboard" },
-	{ id: "preview-06", label: "Preview 06: AI Swarm & Intelligence" },
-	{ id: "preview-05", label: "Preview 05: AgentLab Landing" },
-	{ id: "preview-03", label: "Preview 03: Component Showcase" },
-	{ id: "preview-02", label: "Preview 02: Analytics Dashboard" },
-	{ id: "preview-01", label: "Preview 01: Simple Card" },
+	{ id: "preview-01", label: "Preview 01: Alert & Banner Showcase" },
+	{ id: "preview-02", label: "Preview 02: AgentLab Landing" },
+	{ id: "preview-03", label: "Preview 03: Brand & Themer Showcase" },
+	{ id: "preview-04", label: "Preview 04: AI Chat Interface" },
+	{ id: "preview-05", label: "Preview 05: Spark Pixel Analytics Dashboard" },
+	{ id: "preview-06", label: "Preview 06: BoardUI Coding Agent Chat" },
+	{ id: "preview-07", label: "Preview 07: Ondrel Product Planning Landing" },
 ]
 
 export default function PagePicker({
-	selectedComponent = "preview-09",
+	selectedComponent = "preview-03",
 	onSelect,
 }: PagePickerProps) {
 	const [sandboxBlocks, setSandboxBlocks] = useState<SandboxBlockItem[]>([])
