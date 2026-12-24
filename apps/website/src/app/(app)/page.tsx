@@ -7,6 +7,7 @@ import DeferredHomeSection from "@/components/home/deferred-home-section"
 import FAQSection from "@/components/home/faq-section"
 import Footer from "@/components/home/footer"
 import HeroActionButtons from "@/components/home/hero-action-buttons"
+import HeroComponentShowcase from "@/components/home/hero-showcase"
 import BrandSection from "@/components/home/new/brand-section"
 import { RotatingWords } from "@/components/home/rotating-words"
 import VideoDialogPreview from "@/components/home/video/video-dialog-preview"
@@ -73,7 +74,7 @@ export default function Page() {
 							</div>
 						</div>
 
-						<VideoPreviewWithBeams />
+						<HeroShowcaseWithBeams />
 					</Background>
 				</section>
 
@@ -84,6 +85,29 @@ export default function Page() {
 				<DeferredHomeSection section="carousel" minHeight={1800} />
 
 				<DeferredHomeSection section="playground" minHeight={1300} />
+
+				<div className="mx-auto w-full max-w-360" aria-hidden="true">
+					<div className="border-soft w-full overflow-clip border-t border-b lg:border-r lg:border-l">
+						<DiagonalDivider />
+					</div>
+				</div>
+
+				<section
+					aria-labelledby="home-video-demo-caption"
+					className="bg-bg relative z-30 mx-auto w-full max-w-[1440px]">
+					<div className="border-soft mx-auto flex w-full max-w-360 justify-center border border-y-0 px-5 py-16 sm:px-10 lg:px-15 lg:py-24">
+						<figure className="relative flex w-full justify-center">
+							<figcaption id="home-video-demo-caption" className="sr-only">
+								Watch the Radian UI component library and design system demo
+								video.
+							</figcaption>
+							<div className="bg-primary/45 dark:bg-primary/60 pointer-events-none absolute top-1/2 left-1/2 z-0 hidden aspect-video w-[85%] max-w-[1200px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[80px] lg:blur-[120px] dark:block" />
+							<div className="relative z-10 flex w-full justify-center">
+								<VideoDialogPreview />
+							</div>
+						</figure>
+					</div>
+				</section>
 
 				<div className="mx-auto w-full max-w-360" aria-hidden="true">
 					<div className="border-soft w-full overflow-clip border-t border-b lg:border-r lg:border-l">
@@ -108,19 +132,17 @@ export default function Page() {
 	)
 }
 
-function VideoPreviewWithBeams() {
+function HeroShowcaseWithBeams() {
 	return (
 		<figure
 			aria-labelledby="home-demo-caption"
 			className="relative -mx-4 mt-[40px] flex w-[calc(100%+2rem)] justify-center md:-mx-5 md:w-[calc(100%+2.5rem)] lg:mt-[80px]">
 			<figcaption id="home-demo-caption" className="sr-only">
-				Interactive preview of the Radian UI component library and design
-				system.
+				Interactive showcase of Radian UI components and design system widgets.
 			</figcaption>
-			<div className="bg-primary/45 dark:bg-primary/60 absolute top-1/2 left-1/2 z-25 mx-auto hidden aspect-video w-[90%] max-w-[1300px] -translate-x-1/2 -translate-y-1/2 rounded-full rounded-b-none blur-[50px] md:blur-[100px] lg:w-[85%] lg:blur-[130px] 2xl:w-[70%] dark:block"></div>
-			<div className="relative z-35 w-full max-w-368 px-4 md:px-5">
+			<div className="relative z-35 w-full max-w-360">
 				<div className="relative z-20 flex justify-center">
-					<VideoDialogPreview />
+					<HeroComponentShowcase />
 				</div>
 
 				<HeroBeamPath
