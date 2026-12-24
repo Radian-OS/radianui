@@ -6,8 +6,8 @@ import Link from "next/link"
 import { usePlayground } from "@/contexts/playground"
 import { Button } from "@/registry/ui/button"
 import { Divider } from "@/registry/ui/divider"
+import { Field, FieldGroup, FieldLabel } from "@/registry/ui/field"
 import { Input, InputAddon, InputGroup } from "@/registry/ui/input"
-import { Label } from "@/registry/ui/label"
 import PlaygroundLogo from "../playground-logo"
 import { ImagePreview } from "../playground/upload"
 import { GithubIcon } from "./components/github-icon"
@@ -91,10 +91,11 @@ export default function Signup2() {
 					<form>
 						<div
 							className={`flex flex-col ${spaceMap.gap8[spacing ?? "default"]}`}>
-							<div
-								className={`flex flex-col ${spaceMap.gap4[spacing ?? "default"]}`}>
-								<div data-slot="form-item" className="flex flex-col gap-1.5">
-									{label && <Label htmlFor={firstNameId}>First Name</Label>}
+							<FieldGroup className={spaceMap.gap4[spacing ?? "default"]}>
+								<Field>
+									{label && (
+										<FieldLabel htmlFor={firstNameId}>First Name</FieldLabel>
+									)}
 									<InputGroup>
 										{icon && (
 											<InputAddon
@@ -111,9 +112,11 @@ export default function Signup2() {
 											type="text"
 										/>
 									</InputGroup>
-								</div>
-								<div data-slot="form-item" className="flex flex-col gap-1.5">
-									{label && <Label htmlFor={emailId}>Email Address</Label>}
+								</Field>
+								<Field>
+									{label && (
+										<FieldLabel htmlFor={emailId}>Email Address</FieldLabel>
+									)}
 									<InputGroup>
 										{icon && (
 											<InputAddon
@@ -130,9 +133,11 @@ export default function Signup2() {
 											type="email"
 										/>
 									</InputGroup>
-								</div>
-								<div data-slot="form-item" className="flex flex-col gap-1.5">
-									{label && <Label htmlFor={passwordId}>Password</Label>}
+								</Field>
+								<Field>
+									{label && (
+										<FieldLabel htmlFor={passwordId}>Password</FieldLabel>
+									)}
 									<InputGroup className={`${radiusMap[radius]} w-full`}>
 										{icon && (
 											<InputAddon
@@ -157,8 +162,8 @@ export default function Signup2() {
 											/>
 										</InputAddon>
 									</InputGroup>
-								</div>
-							</div>
+								</Field>
+							</FieldGroup>
 							<div
 								className={`flex flex-col ${spaceMap.gap4[spacing ?? "default"]}`}>
 								<Button

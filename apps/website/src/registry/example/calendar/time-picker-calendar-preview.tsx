@@ -65,7 +65,7 @@ function TimePickerCalendarPreview() {
 						setTime(null)
 					}
 				}}
-				className="rounded-none border-0 border-r"
+				className="border-border rounded-none border-0 border-r bg-transparent p-3 shadow-none"
 			/>
 			<div className="relative w-full max-sm:h-48 sm:w-40">
 				<div className="absolute inset-0 px-1 py-2">

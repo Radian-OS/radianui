@@ -23,8 +23,8 @@ import {
 	X,
 } from "lucide-react"
 import { Button, CompactButton } from "@/components/ui/button"
-import { useForm } from "react-hook-form"
-import { Form, FormControl, FormField, FormItem } from "@/registry/ui/form"
+import { Controller, useForm } from "react-hook-form"
+import { Field } from "@/registry/ui/field"
 import { TextArea } from "@/components/ui/text-area"
 import { cn } from "@/lib/utils"
 import {
@@ -502,48 +502,41 @@ export function AgentlabHeroSection() {
 							</p>
 
 							{/* Interactive Prompt Form */}
-							<Form {...form} data-themer-id="auto-form-76">
-								<form
-									onSubmit={form.handleSubmit(onSubmit)}
-									className="relative mt-3"
-									data-themer-id="auto-form-77">
-									<FormField
-										control={form.control}
-										name="prompt"
-										render={({ field }) => (
-											<FormItem data-themer-id="auto-formitem-79">
-												<FormControl data-themer-id="auto-formcontrol-80">
-													<div
-														className="relative"
-														data-themer-id="auto-div-81">
-														<TextArea
-															{...field}
-															rows={3}
-															placeholder="How can I help you today?"
-															data-themer-id="auto-textarea-82"
-														/>
-														<CompactButton
-															type="submit"
-															variant="strong"
-															color="neutral"
-															size="sm"
-															className="absolute right-1.5 bottom-2.5"
-															data-themer-id="auto-button-83">
-															<Send data-themer-id="auto-send-84" />
-															<span
-																className="sr-only"
-																data-themer-id="auto-span-85">
-																Send prompt
-															</span>
-														</CompactButton>
-													</div>
-												</FormControl>
-											</FormItem>
-										)}
-										data-themer-id="auto-formfield-78"
-									/>
-								</form>
-							</Form>
+							<form
+								onSubmit={form.handleSubmit(onSubmit)}
+								className="relative mt-3"
+								data-themer-id="auto-form-77">
+								<Controller
+									control={form.control}
+									name="prompt"
+									render={({ field }) => (
+										<Field data-themer-id="auto-formitem-79">
+											<div className="relative" data-themer-id="auto-div-81">
+												<TextArea
+													{...field}
+													rows={3}
+													placeholder="How can I help you today?"
+													data-themer-id="auto-textarea-82"
+												/>
+												<CompactButton
+													type="submit"
+													variant="strong"
+													color="neutral"
+													size="sm"
+													className="absolute right-1.5 bottom-2.5"
+													data-themer-id="auto-button-83">
+													<Send data-themer-id="auto-send-84" />
+													<span
+														className="sr-only"
+														data-themer-id="auto-span-85">
+														Send prompt
+													</span>
+												</CompactButton>
+											</div>
+										</Field>
+									)}
+								/>
+							</form>
 
 							{submittedPrompt && (
 								<p

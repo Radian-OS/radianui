@@ -3,19 +3,12 @@
 import React, { useRef, useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import Link from "next/link"
-import { useForm } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
 import { IconSlot } from "@/registry/icon/icon-library"
 import { Button } from "@/registry/ui/button"
 import { Divider } from "@/registry/ui/divider"
-import {
-	Form,
-	FormControl,
-	FormField,
-	FormItem,
-	FormLabel,
-	FormMessage,
-} from "@/registry/ui/form"
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/registry/ui/field"
 import { Input, InputWrapper } from "@/registry/ui/input"
 import { Spinner } from "@/registry/ui/spinner"
 import { GithubIcon } from "./github-icon"
@@ -157,100 +150,123 @@ export default function SignUpForm() {
 					</div>
 				</div>
 
-				<Form {...form}>
-					<form onSubmit={form.handleSubmit(onSubmit)}>
-						<div className="flex flex-col gap-5">
-							<div className="flex flex-col gap-4">
-								<div className="flex gap-4">
-									<FormField
-										control={form.control}
-										name="firstName"
-										render={({ field }) => (
-											<FormItem className="flex-1">
-												<FormLabel>First Name</FormLabel>
-												<FormControl>
-													<Input size="md" type="text" {...field} />
-												</FormControl>
-												<FormMessage />
-											</FormItem>
-										)}
-									/>
-									<FormField
-										control={form.control}
-										name="lastName"
-										render={({ field }) => (
-											<FormItem className="flex-1">
-												<FormLabel>Last Name</FormLabel>
-												<FormControl>
-													<Input size="md" type="text" {...field} />
-												</FormControl>
-												<FormMessage />
-											</FormItem>
-										)}
-									/>
-								</div>
-								<FormField
+				<form onSubmit={form.handleSubmit(onSubmit)}>
+					<div className="flex flex-col gap-5">
+						<FieldGroup className="gap-4">
+							<div className="flex gap-4">
+								<Controller
 									control={form.control}
-									name="email"
-									render={({ field }) => (
-										<FormItem>
-											<FormLabel>Email Address</FormLabel>
-											<FormControl>
-												<Input size="md" type="email" {...field} />
-											</FormControl>
-											<FormMessage />
-										</FormItem>
+									name="firstName"
+									render={({ field, fieldState }) => (
+										<Field className="flex-1" data-invalid={fieldState.invalid}>
+											<FieldLabel htmlFor="signup-first-name">
+												First Name
+											</FieldLabel>
+											<Input
+												id="signup-first-name"
+												size="md"
+												type="text"
+												aria-invalid={fieldState.invalid}
+												{...field}
+											/>
+											{fieldState.invalid && (
+												<FieldError errors={[fieldState.error]} />
+											)}
+										</Field>
 									)}
 								/>
-								<FormField
+								<Controller
 									control={form.control}
-									name="password"
-									render={({ field }) => (
-										<FormItem>
-											<FormLabel>Password</FormLabel>
-											<FormControl>
-												<InputWrapper>
-													<Input
-														{...field}
-														id="toggle-visible-password"
-														ref={inputRef}
-														className="peer"
-														type={showPassword ? "text" : "password"}
-													/>
-													{React.cloneElement(IconComponent, {
-														className:
-															"hover:text-fg peer-disabled:text-fg-disabled cursor-pointer peer-disabled:pointer-events-none",
-														onMouseDown: togglePasswordVisibility,
-													})}
-												</InputWrapper>
-											</FormControl>
-											<FormMessage />
-										</FormItem>
+									name="lastName"
+									render={({ field, fieldState }) => (
+										<Field className="flex-1" data-invalid={fieldState.invalid}>
+											<FieldLabel htmlFor="signup-last-name">
+												Last Name
+											</FieldLabel>
+											<Input
+												id="signup-last-name"
+												size="md"
+												type="text"
+												aria-invalid={fieldState.invalid}
+												{...field}
+											/>
+											{fieldState.invalid && (
+												<FieldError errors={[fieldState.error]} />
+											)}
+										</Field>
 									)}
 								/>
 							</div>
-							<div className="flex flex-col gap-4">
-								<Button className="w-full" type="submit" disabled={isLoading}>
-									{isLoading ? <Spinner variant="default" /> : "Create account"}
+							<Controller
+								control={form.control}
+								name="email"
+								render={({ field, fieldState }) => (
+									<Field data-invalid={fieldState.invalid}>
+										<FieldLabel htmlFor="signup-email">
+											Email Address
+										</FieldLabel>
+										<Input
+											id="signup-email"
+											size="md"
+											type="email"
+											aria-invalid={fieldState.invalid}
+											{...field}
+										/>
+										{fieldState.invalid && (
+											<FieldError errors={[fieldState.error]} />
+										)}
+									</Field>
+								)}
+							/>
+							<Controller
+								control={form.control}
+								name="password"
+								render={({ field, fieldState }) => (
+									<Field data-invalid={fieldState.invalid}>
+										<FieldLabel htmlFor="signup-password">Password</FieldLabel>
+										<InputWrapper>
+											<Input
+												{...field}
+												id="signup-password"
+												ref={inputRef}
+												aria-invalid={fieldState.invalid}
+												className="peer"
+												type={showPassword ? "text" : "password"}
+											/>
+											{React.cloneElement(IconComponent, {
+												className:
+													"hover:text-fg peer-disabled:text-fg-disabled cursor-pointer peer-disabled:pointer-events-none",
+												onMouseDown: togglePasswordVisibility,
+											})}
+										</InputWrapper>
+										{fieldState.invalid && (
+											<FieldError errors={[fieldState.error]} />
+										)}
+									</Field>
+								)}
+							/>
+						</FieldGroup>
+						<div className="flex flex-col gap-4">
+							<Button className="w-full" type="submit" disabled={isLoading}>
+								{isLoading ? <Spinner variant="default" /> : "Create account"}
+							</Button>
+							<p className="text-fg-secondary text-[13px]">
+								By signing up, you agree to Radian&apos;s{" "}
+								<Button variant="link" asChild color="primary">
+									<Link href="#" className="text-[13px]">
+										Terms of Service
+									</Link>
+								</Button>{" "}
+								and{" "}
+								<Button variant="link" asChild color="primary">
+									<Link href="#" className="text-[13px]">
+										Privacy Policy
+									</Link>
 								</Button>
-								<p className="text-fg-secondary text-[13px]">
-									By signing up, you agree to Radian&apos;s{" "}
-									<Button variant="link" asChild color="primary">
-										<Link href="#" className="text-[13px]">
-											Terms of Service
-										</Link>
-									</Button>{" "}
-									and{" "}
-									<Button variant="link" asChild color="primary">
-										<Link href="#" className="text-[13px]">
-											Privacy Policy
-										</Link>
-									</Button>
-								</p>
-							</div>
+							</p>
 						</div>
-					</form>
-				</Form>
+					</div>
+				</form>
 				<div className="flex flex-1 flex-col gap-6">
 					<div className="flex items-center gap-2">
 						<Divider className="flex-1" />

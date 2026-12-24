@@ -55,10 +55,10 @@ export default function CalendarScrollableTime() {
 	const [time, setTime] = React.useState<string | null>(null)
 
 	return (
-		<div className="border-border w-fit overflow-clip rounded-xl border">
+		<div className="border-border bg-elevation-level1 w-fit overflow-clip rounded-xl border">
 			<div className="flex flex-col sm:flex-row">
 				<Calendar
-					className="rounded-none border-0 border-b sm:border-r sm:border-b-0"
+					className="border-border rounded-none border-0 border-b bg-transparent p-3 shadow-none sm:border-r sm:border-b-0"
 					mode="single"
 					selected={date}
 					onSelect={(newDate) => {

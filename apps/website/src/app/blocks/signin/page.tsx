@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/registry/ui/button"
 import { Checkbox } from "@/registry/ui/checkbox"
 import { Divider } from "@/registry/ui/divider"
+import { Field, FieldGroup, FieldLabel } from "@/registry/ui/field"
 import { Input } from "@/registry/ui/input"
-import { Label } from "@/registry/ui/label"
 import Logo from "@/components/home/playground-logo"
 
 interface SigninProps {
@@ -55,38 +55,30 @@ export default function Page({ fullScreen = true }: SigninProps) {
 						</div>
 						<form>
 							<div className="flex flex-col gap-5">
-								<div className="flex flex-col gap-4">
-									<div className="flex flex-col gap-1.5">
-										<Label
-											htmlFor="email"
-											className="text-fg text-sm font-medium">
-											Email Address
-										</Label>
+								<FieldGroup className="gap-4">
+									<Field>
+										<FieldLabel htmlFor="email">Email Address</FieldLabel>
 										<Input id="email" name="email" size="md" type="email" />
-									</div>
-									<div className="flex flex-col gap-1.5">
-										<Label
-											htmlFor="password"
-											className="text-fg text-sm font-medium">
-											Password
-										</Label>
+									</Field>
+									<Field>
+										<FieldLabel htmlFor="password">Password</FieldLabel>
 										<Input
 											id="password"
 											name="password"
 											size="md"
 											type="password"
 										/>
-									</div>
-								</div>
+									</Field>
+								</FieldGroup>
 								<div className="flex items-center justify-between">
-									<div className="flex items-center gap-2">
+									<Field orientation="horizontal" className="w-auto">
 										<Checkbox id="remember-me" name="rememberMe" />
-										<Label
+										<FieldLabel
 											htmlFor="remember-me"
-											className="text-fg-secondary font-normal">
+											className="text-fg-secondary cursor-pointer font-normal">
 											Remember me
-										</Label>
-									</div>
+										</FieldLabel>
+									</Field>
 									<Button variant="link" asChild color="primary">
 										<Link href="#">Forgot Password?</Link>
 									</Button>

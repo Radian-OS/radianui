@@ -1,19 +1,16 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useForm } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import * as z from "zod"
 import { Button } from "@/registry/ui/button"
 import {
-	Form,
-	FormControl,
-	FormDescription,
-	FormField,
-	FormItem,
-	FormLabel,
-	FormMessage,
-} from "@/registry/ui/form"
+	Field,
+	FieldDescription,
+	FieldError,
+	FieldLabel,
+} from "@/registry/ui/field"
 import {
 	Select,
 	SelectContent,
@@ -43,37 +40,38 @@ export default function SelectForm() {
 	}
 
 	return (
-		<Form {...form}>
-			<form
-				onSubmit={form.handleSubmit(onSubmit)}
-				className="w-full max-w-80 space-y-6">
-				<FormField
-					control={form.control}
-					name="role"
-					render={({ field }) => (
-						<FormItem className="w-full">
-							<FormLabel>Role</FormLabel>
-							<FormControl>
-								<Select
-									onValueChange={field.onChange}
-									defaultValue={field.value}>
-									<SelectTrigger>
-										<SelectValue placeholder="Select a role" />
-									</SelectTrigger>
-									<SelectContent>
-										<SelectItem value="admin">Admin</SelectItem>
-										<SelectItem value="editor">Editor</SelectItem>
-										<SelectItem value="viewer">Viewer</SelectItem>
-									</SelectContent>
-								</Select>
-							</FormControl>
-							<FormDescription>Choose your role in the system.</FormDescription>
-							<FormMessage />
-						</FormItem>
-					)}
-				/>
-				<Button type="submit">Submit</Button>
-			</form>
-		</Form>
+		<form
+			onSubmit={form.handleSubmit(onSubmit)}
+			className="w-full max-w-80 space-y-6">
+			<Controller
+				control={form.control}
+				name="role"
+				render={({ field, fieldState }) => (
+					<Field data-invalid={fieldState.invalid} className="w-full">
+						<FieldLabel htmlFor="select-form-role">Role</FieldLabel>
+						<Select value={field.value} onValueChange={field.onChange}>
+							<SelectTrigger
+								id="select-form-role"
+								aria-invalid={fieldState.invalid}>
+								<SelectValue placeholder="Select a role" />
+							</SelectTrigger>
+							<SelectContent>
+								<SelectItem value="admin">Admin</SelectItem>
+								<SelectItem value="editor">Editor</SelectItem>
+								<SelectItem value="viewer">Viewer</SelectItem>
+							</SelectContent>
+						</Select>
+						{fieldState.invalid ? (
+							<FieldError errors={[fieldState.error]} />
+						) : (
+							<FieldDescription>
+								Choose your role in the system.
+							</FieldDescription>
+						)}
+					</Field>
+				)}
+			/>
+			<Button type="submit">Submit</Button>
+		</form>
 	)
 }

@@ -11,7 +11,7 @@ import {
 	Trash2,
 } from "lucide-react"
 import Image from "next/image"
-import { useForm } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import z from "zod"
 import { Alert, AlertIcon, AlertTitle } from "@/registry/ui/alert"
@@ -27,16 +27,8 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/registry/ui/dialog"
-import {
-	Form,
-	FormControl,
-	FormField,
-	FormItem,
-	FormLabel,
-	FormMessage,
-} from "@/registry/ui/form"
-import { Input } from "@/registry/ui/input"
-import { InputAddon, InputGroup } from "@/registry/ui/input"
+import { Field, FieldError, FieldLabel } from "@/registry/ui/field"
+import { Input, InputAddon, InputGroup } from "@/registry/ui/input"
 import { TextArea } from "@/registry/ui/text-area"
 
 const FormSchema = z.object({
@@ -87,157 +79,176 @@ export default function DialogWithForm() {
 					<DialogTitle>Edit Profile</DialogTitle>
 				</DialogHeader>
 
-				<Form {...form}>
-					<form onSubmit={form.handleSubmit(onSubmit)}>
-						{/* Banner */}
-						<div className="relative h-27 w-full">
-							<Image
-								src="/dialog-bg.png"
-								alt="Profile banner"
-								fill
-								sizes="(max-width: 532px) calc(100vw - 32px), 500px"
-								className="absolute inset-0 object-cover"
-							/>
-							<div className="absolute inset-0 flex items-center justify-center gap-2">
-								<IconButton className="bg-fill4-alpha hover:bg-fill4-alpha rounded-full">
+				<form onSubmit={form.handleSubmit(onSubmit)}>
+					{/* Banner */}
+					<div className="relative h-27 w-full">
+						<Image
+							src="/dialog-bg.png"
+							alt="Profile banner"
+							fill
+							sizes="(max-width: 532px) calc(100vw - 32px), 500px"
+							className="absolute inset-0 object-cover"
+						/>
+						<div className="absolute inset-0 flex items-center justify-center gap-2">
+							<IconButton className="bg-fill4-alpha hover:bg-fill4-alpha rounded-full">
+								<ImagePlus className="text-white" />
+							</IconButton>
+							<IconButton className="bg-fill4-alpha hover:bg-fill4-alpha rounded-full">
+								<Trash2 className="text-white" />
+							</IconButton>
+						</div>
+
+						{/* Avatar */}
+						<div className="absolute bottom-0 left-5 translate-y-1/2">
+							<Avatar
+								rounded="square"
+								size="3xl"
+								className="ring-bg ring-offset-bg z-10 rounded-2xl ring-2 ring-offset-2">
+								<AvatarImage src="/media/female-3.jpg" />
+								<AvatarFallback>CH</AvatarFallback>
+							</Avatar>
+							<div className="absolute inset-0 z-20 flex items-center justify-center rounded-2xl transition-opacity">
+								<IconButton className="bg-fill4-alpha hover:bg-fill4-alpha rounded-full opacity-0 hover:opacity-100">
 									<ImagePlus className="text-white" />
 								</IconButton>
-								<IconButton className="bg-fill4-alpha hover:bg-fill4-alpha rounded-full">
-									<Trash2 className="text-white" />
+							</div>
+						</div>
+					</div>
+					<DialogBody className="flex flex-col gap-5 pt-14">
+						{/* Profile info */}
+						<div className="flex flex-col gap-4">
+							<div className="flex items-center justify-between">
+								<div className="flex flex-col gap-0.5">
+									<div className="flex items-center gap-2">
+										<span className="text-fg text-base font-medium">
+											Alexa Rivas
+										</span>
+										<Image src="/gb.png" alt="UK" width={24} height={16} />
+									</div>
+									<span className="text-fg-secondary text-sm">
+										alexa@radian.com
+									</span>
+								</div>
+								<IconButton type="button" variant="ghost" color="neutral">
+									<MoreVertical />
 								</IconButton>
 							</div>
 
-							{/* Avatar */}
-							<div className="absolute bottom-0 left-5 translate-y-1/2">
-								<Avatar
-									rounded="square"
-									size="3xl"
-									className="ring-bg ring-offset-bg z-10 rounded-2xl ring-2 ring-offset-2">
-									<AvatarImage src="/media/female-3.jpg" />
-									<AvatarFallback>CH</AvatarFallback>
-								</Avatar>
-								<div className="absolute inset-0 z-20 flex items-center justify-center rounded-2xl transition-opacity">
-									<IconButton className="bg-fill4-alpha hover:bg-fill4-alpha rounded-full opacity-0 hover:opacity-100">
-										<ImagePlus className="text-white" />
-									</IconButton>
-								</div>
+							{/* Action buttons */}
+							<div className="flex gap-2">
+								<Button type="button" variant="outline" color="neutral">
+									<Link className="size-3.5" />
+									Copy link
+								</Button>
+								<Button type="button" variant="outline" color="neutral">
+									View profile
+								</Button>
 							</div>
 						</div>
-						<DialogBody className="flex flex-col gap-5 pt-14">
-							{/* Profile info */}
-							<div className="flex flex-col gap-4">
-								<div className="flex items-center justify-between">
-									<div className="flex flex-col gap-0.5">
-										<div className="flex items-center gap-2">
-											<span className="text-fg text-base font-medium">
-												Alexa Rivas
-											</span>
-											<Image src="/gb.png" alt="UK" width={24} height={16} />
-										</div>
-										<span className="text-fg-secondary text-sm">
-											alexa@radian.com
-										</span>
-									</div>
-									<IconButton type="button" variant="ghost" color="neutral">
-										<MoreVertical />
-									</IconButton>
-								</div>
 
-								{/* Action buttons */}
-								<div className="flex gap-2">
-									<Button type="button" variant="outline" color="neutral">
-										<Link className="size-3.5" />
-										Copy link
-									</Button>
-									<Button type="button" variant="outline" color="neutral">
-										View profile
-									</Button>
-								</div>
-							</div>
-
-							{/* Full name + Username row */}
-							<div className="grid grid-cols-2 gap-4">
-								<FormField
-									control={form.control}
-									name="fullName"
-									render={({ field }) => (
-										<FormItem>
-											<FormLabel>Full name</FormLabel>
-											<FormControl>
-												<Input placeholder="Full name" {...field} />
-											</FormControl>
-											<FormMessage />
-										</FormItem>
-									)}
-								/>
-								<FormField
-									control={form.control}
-									name="username"
-									render={({ field }) => (
-										<FormItem>
-											<FormLabel>Username</FormLabel>
-											<FormControl>
-												<Input placeholder="Username" {...field} />
-											</FormControl>
-											<FormMessage />
-										</FormItem>
-									)}
-								/>
-							</div>
-
-							{/* Website */}
-							<FormField
+						{/* Full name + Username row */}
+						<div className="grid grid-cols-2 gap-4">
+							<Controller
 								control={form.control}
-								name="website"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>Website</FormLabel>
-										<FormControl>
-											<InputGroup className="w-full">
-												<InputAddon>radian.com//</InputAddon>
-												<Input placeholder="yourhandle" {...field} />
-												<InputAddon mode="icon">
-													<Check className="size-4" />
-												</InputAddon>
-											</InputGroup>
-										</FormControl>
-										<FormMessage />
-									</FormItem>
+								name="fullName"
+								render={({ field, fieldState }) => (
+									<Field data-invalid={fieldState.invalid}>
+										<FieldLabel htmlFor="profile-full-name">
+											Full name
+										</FieldLabel>
+										<Input
+											id="profile-full-name"
+											aria-invalid={fieldState.invalid}
+											placeholder="Full name"
+											{...field}
+										/>
+										{fieldState.invalid && (
+											<FieldError errors={[fieldState.error]} />
+										)}
+									</Field>
 								)}
 							/>
-
-							{/* Description */}
-							<FormField
+							<Controller
 								control={form.control}
-								name="description"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>Description</FormLabel>
-										<FormControl>
-											<TextArea
-												placeholder="Tell us about yourself"
-												rows={3}
-												{...field}
-											/>
-										</FormControl>
-										<FormMessage />
-									</FormItem>
+								name="username"
+								render={({ field, fieldState }) => (
+									<Field data-invalid={fieldState.invalid}>
+										<FieldLabel htmlFor="profile-username">Username</FieldLabel>
+										<Input
+											id="profile-username"
+											aria-invalid={fieldState.invalid}
+											placeholder="Username"
+											{...field}
+										/>
+										{fieldState.invalid && (
+											<FieldError errors={[fieldState.error]} />
+										)}
+									</Field>
 								)}
 							/>
-						</DialogBody>
+						</div>
 
-						<DialogFooter className="mt-3">
-							<DialogClose asChild>
-								<Button type="button" color="neutral" variant="outline">
-									Cancel
-								</Button>
-							</DialogClose>
-							<Button type="submit" variant="strong">
-								Update profile
+						{/* Website */}
+						<Controller
+							control={form.control}
+							name="website"
+							render={({ field, fieldState }) => (
+								<Field data-invalid={fieldState.invalid}>
+									<FieldLabel htmlFor="profile-website">Website</FieldLabel>
+									<InputGroup className="w-full">
+										<InputAddon>radian.com//</InputAddon>
+										<Input
+											id="profile-website"
+											aria-invalid={fieldState.invalid}
+											placeholder="yourhandle"
+											{...field}
+										/>
+										<InputAddon mode="icon">
+											<Check className="size-4" />
+										</InputAddon>
+									</InputGroup>
+									{fieldState.invalid && (
+										<FieldError errors={[fieldState.error]} />
+									)}
+								</Field>
+							)}
+						/>
+
+						{/* Description */}
+						<Controller
+							control={form.control}
+							name="description"
+							render={({ field, fieldState }) => (
+								<Field data-invalid={fieldState.invalid}>
+									<FieldLabel htmlFor="profile-description">
+										Description
+									</FieldLabel>
+									<TextArea
+										id="profile-description"
+										aria-invalid={fieldState.invalid}
+										placeholder="Tell us about yourself"
+										rows={3}
+										{...field}
+									/>
+									{fieldState.invalid && (
+										<FieldError errors={[fieldState.error]} />
+									)}
+								</Field>
+							)}
+						/>
+					</DialogBody>
+
+					<DialogFooter className="mt-3">
+						<DialogClose asChild>
+							<Button type="button" color="neutral" variant="outline">
+								Cancel
 							</Button>
-						</DialogFooter>
-					</form>
-				</Form>
+						</DialogClose>
+						<Button type="submit" variant="strong">
+							Update profile
+						</Button>
+					</DialogFooter>
+				</form>
 			</DialogContent>
 		</Dialog>
 	)

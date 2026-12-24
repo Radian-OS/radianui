@@ -1,19 +1,16 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useForm } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import z from "zod"
 import { Button } from "@/registry/ui/button"
 import {
-	Form,
-	FormControl,
-	FormDescription,
-	FormField,
-	FormItem,
-	FormLabel,
-	FormMessage,
-} from "@/registry/ui/form"
+	Field,
+	FieldDescription,
+	FieldError,
+	FieldLabel,
+} from "@/registry/ui/field"
 import { TextArea } from "@/registry/ui/text-area"
 
 const FormSchema = z.object({
@@ -42,35 +39,36 @@ export default function TextAreaForm() {
 	}
 
 	return (
-		<Form {...form}>
-			<form
-				onSubmit={form.handleSubmit(onSubmit)}
-				className="w-full max-w-md space-y-6">
-				<FormField
-					control={form.control}
-					name="review"
-					render={({ field }) => (
-						<FormItem>
-							<FormLabel>Leave a review</FormLabel>
+		<form
+			onSubmit={form.handleSubmit(onSubmit)}
+			className="w-full max-w-md space-y-6">
+			<Controller
+				control={form.control}
+				name="review"
+				render={({ field, fieldState }) => (
+					<Field data-invalid={fieldState.invalid}>
+						<FieldLabel htmlFor="textarea-review">Leave a review</FieldLabel>
 
-							<FormControl>
-								<TextArea
-									placeholder="Write your review here."
-									className="max-h-55 min-h-16 w-full max-w-md resize-y"
-									{...field}
-								/>
-							</FormControl>
+						<TextArea
+							id="textarea-review"
+							aria-invalid={fieldState.invalid}
+							placeholder="Write your review here."
+							className="max-h-55 min-h-16 w-full max-w-md resize-y"
+							{...field}
+						/>
 
-							<FormDescription>
+						{fieldState.invalid ? (
+							<FieldError errors={[fieldState.error]} />
+						) : (
+							<FieldDescription>
 								Leave a review between 12 to 500 characters long.
-							</FormDescription>
-							<FormMessage />
-						</FormItem>
-					)}
-				/>
+							</FieldDescription>
+						)}
+					</Field>
+				)}
+			/>
 
-				<Button type="submit">Submit</Button>
-			</form>
-		</Form>
+			<Button type="submit">Submit</Button>
+		</form>
 	)
 }

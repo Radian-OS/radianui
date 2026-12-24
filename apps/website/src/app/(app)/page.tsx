@@ -36,7 +36,7 @@ export default function Page() {
 								<Link
 									href="/docs/getting-started/changelog"
 									prefetch={false}
-									className="relative h-[32px] rounded-full focus:outline-none">
+									className="relative inline-flex rounded-full focus:outline-none">
 									<Badge
 										color="primary"
 										className="h-8 gap-1.5 rounded-full py-1 pl-1"
