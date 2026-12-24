@@ -68,7 +68,7 @@ function RadianLogo({ inverse = false }: { inverse?: boolean }) {
 		<span
 			className={cn(
 				"inline-flex items-center gap-2",
-				inverse ? "text-white-inverse" : "text-fg"
+				inverse ? "text-white" : "text-fg"
 			)}>
 			<svg
 				width="24"
@@ -111,7 +111,7 @@ function Eyebrow({
 			className={cn(
 				"inline-flex items-center gap-2 text-sm font-semibold tracking-wider uppercase",
 				centered && "justify-center",
-				inverse ? "text-white-inverse" : "text-fg-secondary"
+				inverse ? "text-white" : "text-fg-secondary"
 			)}>
 			<span
 				aria-hidden="true"
@@ -175,7 +175,7 @@ function BrandMarqueeTrack({
 								className={cn(
 									"px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shadow-none",
 									inverse
-										? "border-alpha text-white-inverse bg-[#111318]"
+										? "border-alpha bg-[#111318] text-white"
 										: "border-soft bg-fill1 text-fg-secondary"
 								)}>
 								{label}
@@ -222,24 +222,47 @@ const navLinks = [
 
 const companyLinks = [
 	{
-		label: "About Us",
+		label: "About",
 		href: "#problem-section",
-		description: "Learn more about our mission and the team behind Radian.",
+		description: "Company overview",
 	},
 	{
-		label: "Security & Compliance",
-		href: "#security-section",
-		description: "SOC 2, PCI DSS, and ISO 27001 bank-grade security standards.",
+		label: "Blog",
+		href: "#testimonials-section",
+		description: "Latest insights",
 	},
 	{
-		label: "Solutions",
+		label: "Careers",
 		href: "#industry-section",
-		description: "Explore treasury and close solutions for your finance team.",
+		description: "Join our team",
 	},
 	{
-		label: "FAQ",
-		href: "#faq",
-		description: "Answers to common platform and deployment questions.",
+		label: "Contact",
+		href: "#cta-banner",
+		description: "Get in touch",
+	},
+]
+
+const usefulLinks = [
+	{
+		label: "Changelog",
+		href: "#product",
+		description: "Latest updates",
+	},
+	{
+		label: "Waitlist",
+		href: "#cta-banner",
+		description: "Join early",
+	},
+	{
+		label: "Terms & Conditions",
+		href: "#security-section",
+		description: "Legal terms of use",
+	},
+	{
+		label: "Privacy Policy",
+		href: "#security-section",
+		description: "How we handle data",
 	},
 ]
 
@@ -268,26 +291,82 @@ export function AgentlabNavbar() {
 											{item.label}
 										</NavigationMenuTrigger>
 										<NavigationMenuContent
-											align="left"
-											className="border-soft bg-elevation-level1 min-w-64 rounded-lg border p-2 shadow-lg">
-											<ul className="flex flex-col gap-1">
-												{companyLinks.map((sub) => (
-													<li key={sub.label}>
-														<NavigationMenuLink
-															asChild
-															className="hover:bg-fill1-alpha flex flex-col gap-0.5 rounded-md p-2.5 text-sm transition-colors">
-															<a href={sub.href}>
-																<span className="text-fg font-medium">
-																	{sub.label}
-																</span>
-																<span className="text-fg-secondary text-xs">
-																	{sub.description}
-																</span>
-															</a>
-														</NavigationMenuLink>
-													</li>
-												))}
-											</ul>
+											align="center"
+											className="border-soft bg-elevation-level1 mt-2 w-[640px] max-w-[calc(100vw-2rem)] rounded-2xl border p-5 shadow-xl">
+											<div className="grid grid-cols-[1fr_1fr_220px] gap-6">
+												<div>
+													<p className="text-fg-tertiary mb-3 px-2.5 text-[11px] font-semibold tracking-wider uppercase">
+														Company
+													</p>
+													<ul className="flex flex-col gap-0.5">
+														{companyLinks.map((sub) => (
+															<li key={sub.label}>
+																<NavigationMenuLink
+																	asChild
+																	className="hover:bg-fill1 block rounded-lg px-2.5 py-2 transition-colors">
+																	<a href={sub.href}>
+																		<span className="text-fg block text-sm font-medium whitespace-nowrap">
+																			{sub.label}
+																		</span>
+																		<span className="text-fg-secondary mt-0.5 block text-xs whitespace-nowrap">
+																			{sub.description}
+																		</span>
+																	</a>
+																</NavigationMenuLink>
+															</li>
+														))}
+													</ul>
+												</div>
+
+												<div>
+													<p className="text-fg-tertiary mb-3 px-2.5 text-[11px] font-semibold tracking-wider uppercase">
+														Useful
+													</p>
+													<ul className="flex flex-col gap-0.5">
+														{usefulLinks.map((sub) => (
+															<li key={sub.label}>
+																<NavigationMenuLink
+																	asChild
+																	className="hover:bg-fill1 block rounded-lg px-2.5 py-2 transition-colors">
+																	<a href={sub.href}>
+																		<span className="text-fg block text-sm font-medium whitespace-nowrap">
+																			{sub.label}
+																		</span>
+																		<span className="text-fg-secondary mt-0.5 block text-xs whitespace-nowrap">
+																			{sub.description}
+																		</span>
+																	</a>
+																</NavigationMenuLink>
+															</li>
+														))}
+													</ul>
+												</div>
+
+												<a
+													href="#product"
+													className="relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#090A0D] p-5 text-white transition-opacity hover:opacity-95">
+													<span
+														aria-hidden="true"
+														className="bg-primary/25 pointer-events-none absolute -top-8 -right-8 size-32 rounded-full blur-2xl"
+													/>
+													<div className="relative z-10">
+														<span className="border-primary/30 bg-primary/15 text-primary inline-block w-fit rounded-full border px-2 py-0.5 text-[10px] font-medium tracking-wider uppercase">
+															What&apos;s New
+														</span>
+														<p className="mt-3 text-sm font-semibold text-white">
+															Radian 3.0 Treasury
+														</p>
+														<p className="text-fg-tertiary mt-1.5 text-xs leading-relaxed">
+															Automate multi-entity close and live FX
+															consolidation.
+														</p>
+													</div>
+													<span className="text-primary relative z-10 mt-4 inline-flex items-center gap-1 text-xs font-medium">
+														<span>Read announcement</span>
+														<IconSlot slot="arrow-right" className="size-3.5" />
+													</span>
+												</a>
+											</div>
 										</NavigationMenuContent>
 									</NavigationMenuItem>
 								) : (
@@ -471,7 +550,7 @@ export function AgentlabHeroSection() {
 				{/* Asymmetric 2-Column Hero Visuals (833x571.75 & 411x571.75) */}
 				<div className="mt-12 grid grid-cols-1 gap-6 lg:mt-14 lg:grid-cols-[minmax(0,833fr)_minmax(0,411fr)] lg:gap-4">
 					{/* Left: Minimalist Dark Gradient + Floating Multi-Entity Treasury Card */}
-					<div className="bg-black-inverse relative flex min-h-80 items-center justify-center overflow-hidden p-4 sm:min-h-96 sm:p-10 lg:h-[571.75px]">
+					<div className="relative flex min-h-80 items-center justify-center overflow-hidden bg-[#090A0D] p-4 sm:min-h-96 sm:p-10 lg:h-[571.75px]">
 						<div
 							aria-hidden="true"
 							className="pointer-events-none absolute inset-0"
@@ -856,11 +935,11 @@ export function AgentlabProblemSection() {
 	return (
 		<section
 			id="problem-section"
-			className="bg-black-inverse text-white-inverse relative overflow-hidden">
+			className="relative overflow-hidden bg-[#090A0D] text-white">
 			<div className="border-soft-alpha mx-4 max-w-7xl border-x border-dashed px-5 py-14 min-[1312px]:mx-auto sm:px-6 sm:py-20 lg:px-10 lg:py-28">
 				<div className="mx-auto max-w-3xl text-center">
 					<Eyebrow label="The Problem" inverse centered />
-					<h2 className="font-heading text-white-inverse mt-5 text-2xl leading-[1.15] font-medium tracking-tight sm:text-3xl lg:text-[2.5rem]">
+					<h2 className="font-heading mt-5 text-2xl leading-[1.15] font-medium tracking-tight text-white sm:text-3xl lg:text-[2.5rem]">
 						Most Finance Teams Operate with Fragmented Ledgers, Manual
 						Spreadsheets, and Delayed Cash Visibility.
 					</h2>
@@ -873,7 +952,7 @@ export function AgentlabProblemSection() {
 							className="flex min-h-72 flex-col justify-between p-6 sm:p-8 lg:p-10">
 							<ProblemMicroUi id={item.id} />
 
-							<h3 className="font-heading text-white-inverse mt-10 text-xl leading-snug font-medium tracking-tight">
+							<h3 className="font-heading mt-10 text-xl leading-snug font-medium tracking-tight text-white">
 								{item.title}
 							</h3>
 						</div>
@@ -1231,7 +1310,7 @@ export function AgentlabSolutionSection() {
 							</ul>
 						</div>
 
-						<div className="bg-black-inverse flex min-h-80 items-center justify-center overflow-hidden rounded-lg p-4 sm:min-h-96 sm:p-10 lg:col-span-7">
+						<div className="flex min-h-80 items-center justify-center overflow-hidden rounded-lg bg-[#090A0D] p-4 sm:min-h-96 sm:p-10 lg:col-span-7">
 							<Card className="border-soft w-full max-w-lg shadow-2xl">
 								<CardHeader className="flex flex-wrap items-center justify-between gap-3 pb-0">
 									<span className="text-fg text-xs font-semibold">
@@ -1543,14 +1622,14 @@ function BentoStepMicroUi({
 									className="bg-success size-1.5 shrink-0 rounded-full"
 									title="Synced"
 								/>
-								<span className="text-white-inverse truncate font-medium">
+								<span className="truncate font-medium text-white">
 									{tx.label}
 								</span>
 							</div>
 							<span
 								className={cn(
 									"shrink-0 font-mono text-xs font-medium tabular-nums",
-									tx.positive ? "text-success" : "text-white-inverse"
+									tx.positive ? "text-success" : "text-white"
 								)}>
 								{tx.amount}
 							</span>
@@ -1572,12 +1651,12 @@ function BentoStepMicroUi({
 						checked={ruleActive}
 						onCheckedChange={setRuleActive}
 						aria-label="Toggle spend control rule"
-						className="data-[state=checked]:bg-primary data-[state=unchecked]:bg-fill3 [&>span]:bg-white-inverse"
+						className="data-[state=checked]:bg-primary data-[state=unchecked]:bg-fill3 [&>span]:bg-white"
 					/>
 				</div>
 
 				<div className="border-alpha flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-[#16181F] px-3 py-2.5 text-xs">
-					<span className="text-white-inverse font-medium tabular-nums">
+					<span className="font-medium text-white tabular-nums">
 						If Payout &gt; $10,000
 					</span>
 					<IconSlot slot="arrow-right" className="text-primary size-3.5" />
@@ -1621,7 +1700,7 @@ function BentoStepMicroUi({
 					/>
 				</svg>
 				<div className="absolute text-center leading-tight">
-					<div className="text-white-inverse text-xs font-semibold tabular-nums">
+					<div className="text-xs font-semibold text-white tabular-nums">
 						92%
 					</div>
 					<div className="text-fg-tertiary text-[10px] font-medium">Closed</div>
@@ -1636,7 +1715,7 @@ function BentoStepMicroUi({
 						<span className="bg-primary text-primary-fg flex size-3.5 shrink-0 items-center justify-center rounded-full">
 							<IconSlot slot="check" className="size-2.5" />
 						</span>
-						<span className="text-white-inverse font-medium">{item}</span>
+						<span className="font-medium text-white">{item}</span>
 					</div>
 				))}
 			</div>
@@ -1675,11 +1754,11 @@ export function AgentlabMultiModelSection() {
 	return (
 		<section
 			id="multi-model-section"
-			className="bg-black-inverse text-white-inverse relative overflow-hidden">
+			className="relative overflow-hidden bg-[#090A0D] text-white">
 			<div className="border-soft-alpha mx-4 max-w-7xl border-x border-dashed px-5 py-14 min-[1312px]:mx-auto sm:px-6 sm:py-20 lg:px-10 lg:py-28">
 				<div className="max-w-3xl">
 					<Eyebrow label="How It Works" inverse />
-					<h2 className="font-heading text-white-inverse mt-5 text-2xl leading-[1.15] font-medium tracking-tight sm:text-3xl lg:text-[2.5rem]">
+					<h2 className="font-heading mt-5 text-2xl leading-[1.15] font-medium tracking-tight text-white sm:text-3xl lg:text-[2.5rem]">
 						Discover How Radian Automates Core Finance Operations and Delivers
 						Measurable Results
 					</h2>
@@ -1695,7 +1774,7 @@ export function AgentlabMultiModelSection() {
 								className="flex flex-col justify-between bg-[#0B0C0F] p-5 sm:p-8">
 								<BentoStepMicroUi id={item.id} />
 								<div>
-									<h3 className="font-heading text-white-inverse text-lg font-medium tracking-tight">
+									<h3 className="font-heading text-lg font-medium tracking-tight text-white">
 										{item.step}
 									</h3>
 									<p className="text-fg-tertiary mt-2 text-sm leading-relaxed">
@@ -1726,18 +1805,18 @@ export function AgentlabMultiModelSection() {
 											<div className="text-fg-tertiary text-[11px] font-semibold tracking-wider uppercase">
 												{curr.code}
 											</div>
-											<div className="text-white-inverse mt-1 font-mono text-sm font-semibold tabular-nums">
+											<div className="mt-1 font-mono text-sm font-semibold text-white tabular-nums">
 												{curr.amount}
 											</div>
 										</div>
 									))}
 								</div>
-								<span className="border-alpha text-white-inverse rounded-full border bg-white/5 px-3 py-1 text-xs tabular-nums">
+								<span className="border-alpha rounded-full border bg-white/5 px-3 py-1 text-xs text-white tabular-nums">
 									1 EUR = 1.08 USD
 								</span>
 							</div>
 							<div>
-								<h3 className="font-heading text-white-inverse text-lg font-medium tracking-tight">
+								<h3 className="font-heading text-lg font-medium tracking-tight text-white">
 									Multi-Entity &amp; Currency
 								</h3>
 								<p className="text-fg-tertiary mt-2 text-sm leading-relaxed">
@@ -1756,7 +1835,7 @@ export function AgentlabMultiModelSection() {
 										<Tooltip key={name}>
 											<TooltipTrigger asChild>
 												<div className="border-alpha flex cursor-default items-center justify-between gap-2 rounded-lg border bg-[#16181F] px-3 py-2.5 text-xs">
-													<span className="text-white-inverse truncate font-medium">
+													<span className="truncate font-medium text-white">
 														{name}
 													</span>
 													<span
@@ -1771,7 +1850,7 @@ export function AgentlabMultiModelSection() {
 								</div>
 							</div>
 							<div>
-								<h3 className="font-heading text-white-inverse text-lg font-medium tracking-tight">
+								<h3 className="font-heading text-lg font-medium tracking-tight text-white">
 									Native Accounting Integrations
 								</h3>
 								<p className="text-fg-tertiary mt-2 text-sm leading-relaxed">
@@ -1946,32 +2025,35 @@ export function AgentlabTestimonialsSection() {
 	return (
 		<section
 			id="testimonials-section"
-			className="bg-black-inverse text-white-inverse relative overflow-hidden">
+			className="relative overflow-hidden bg-[#090A0D] text-white">
 			<div className="border-soft-alpha mx-4 max-w-7xl border-x border-dashed px-5 py-14 min-[1312px]:mx-auto sm:px-6 sm:py-20 lg:px-10 lg:py-28">
 				<div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
 					<div>
 						<Eyebrow label="Testimonials" inverse />
-						<h2 className="font-heading text-white-inverse mt-4 text-2xl leading-[1.15] font-medium tracking-tight sm:text-3xl lg:text-[2.5rem]">
+						<h2 className="font-heading mt-4 text-2xl leading-[1.15] font-medium tracking-tight text-white sm:text-3xl lg:text-[2.5rem]">
 							What Finance Teams Are Saying
 						</h2>
 					</div>
 					<Button
 						variant="outline"
 						color="neutral"
-						className="border-alpha text-white-inverse hover:text-white-inverse bg-white/5 px-4 py-2 text-xs font-medium hover:bg-white/10">
+						className="border-alpha bg-white/5 px-4 py-2 text-xs font-medium text-white hover:bg-white/10 hover:text-white">
 						<IconSlot slot="arrow-up-right" />
 						<span>See All Case Studies</span>
 					</Button>
 				</div>
 
-				<div className="border-alpha mt-12 overflow-hidden rounded-2xl border bg-[#0B0C0F]">
+				<div className="mt-12 overflow-hidden rounded-2xl border border-white/10 bg-[#0B0C0F]">
 					<Tabs defaultValue="zenzap">
-						<TabsList className="border-alpha sm:divide-alpha [&>*:nth-child(even)]:border-alpha [&>*:nth-child(n+3)]:border-alpha grid h-auto w-full grid-cols-2 rounded-none border-b bg-transparent p-0 sm:grid-cols-4 sm:divide-x [&>*:nth-child(even)]:border-l [&>*:nth-child(n+3)]:border-t sm:[&>*:nth-child(n+3)]:border-t-0">
+						<TabsList
+							variant="ghost"
+							width="full"
+							className="grid h-auto! w-full grid-cols-2 rounded-none border-b border-white/10 bg-transparent p-0 data-[orientation=horizontal]:h-auto! sm:grid-cols-4 sm:divide-x sm:divide-white/10 [&>*:nth-child(even)]:border-l [&>*:nth-child(even)]:border-white/10 [&>*:nth-child(n+3)]:border-t [&>*:nth-child(n+3)]:border-white/10 sm:[&>*:nth-child(n+3)]:border-t-0">
 							{testimonials.map((item) => (
 								<TabsTrigger
 									key={item.id}
 									value={item.id}
-									className="text-fg-tertiary hover:text-white-inverse data-[state=active]:border-b-primary data-[state=active]:text-white-inverse h-13 justify-center rounded-none border-b-2 border-b-transparent text-sm font-medium transition-colors data-[state=active]:bg-white/[0.04] data-[state=active]:shadow-none">
+									className="text-fg-tertiary data-[state=active]:border-b-primary! flex h-auto! w-full items-center justify-center rounded-none! border-0! border-b-2! border-b-transparent! px-4! py-3.5! text-sm font-medium transition-colors hover:text-white data-[state=active]:rounded-none! data-[state=active]:bg-white/[0.04] data-[state=active]:text-white data-[state=active]:shadow-none">
 									{item.companyName}
 								</TabsTrigger>
 							))}
@@ -1991,7 +2073,7 @@ export function AgentlabTestimonialsSection() {
 										/>
 										<div
 											aria-hidden="true"
-											className="bg-black-inverse/55 absolute inset-0"
+											className="absolute inset-0 bg-[#090A0D]/55"
 										/>
 										<span className="font-heading relative z-10 text-3xl font-semibold tracking-tight text-white">
 											{item.companyName}
@@ -2000,7 +2082,7 @@ export function AgentlabTestimonialsSection() {
 
 									<div className="flex flex-col justify-between lg:col-span-7">
 										<div>
-											<h3 className="font-heading text-white-inverse text-2xl leading-snug font-medium tracking-tight">
+											<h3 className="font-heading text-2xl leading-snug font-medium tracking-tight text-white">
 												&ldquo;{item.headline}&rdquo;
 											</h3>
 											<p className="text-fg-tertiary mt-3 text-sm leading-relaxed">
@@ -2020,7 +2102,7 @@ export function AgentlabTestimonialsSection() {
 													</AvatarFallback>
 												</Avatar>
 												<div>
-													<div className="text-white-inverse text-sm font-semibold">
+													<div className="text-sm font-semibold text-white">
 														{item.authorName}
 													</div>
 													<div className="text-fg-tertiary text-xs">
@@ -2030,7 +2112,7 @@ export function AgentlabTestimonialsSection() {
 											</div>
 
 											<div className="text-left sm:text-right">
-												<div className="font-heading text-white-inverse text-2xl font-medium tabular-nums">
+												<div className="font-heading text-2xl font-medium text-white tabular-nums">
 													{item.statValue}
 												</div>
 												<div className="text-fg-tertiary text-xs">
@@ -2213,7 +2295,7 @@ export function AgentlabCtaBanner() {
 	return (
 		<section
 			id="cta-banner"
-			className="bg-black-inverse text-white-inverse relative overflow-hidden">
+			className="relative overflow-hidden bg-[#090A0D] text-white">
 			<div
 				aria-hidden="true"
 				className="bg-primary/20 pointer-events-none absolute top-1/2 left-1/2 h-96 w-full max-w-4xl -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
@@ -2221,7 +2303,7 @@ export function AgentlabCtaBanner() {
 			<div className="border-soft-alpha relative z-10 mx-4 max-w-7xl border-x border-dashed px-5 py-14 min-[1312px]:mx-auto sm:px-6 sm:py-20 lg:px-10 lg:py-28">
 				<div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
 					<div className="lg:col-span-6">
-						<h2 className="font-heading text-white-inverse text-2xl leading-[1.15] font-medium tracking-tight sm:text-3xl lg:text-[2.5rem]">
+						<h2 className="font-heading text-2xl leading-[1.15] font-medium tracking-tight text-white sm:text-3xl lg:text-[2.5rem]">
 							Ready to Automate your Workflow?
 						</h2>
 					</div>
@@ -2298,7 +2380,7 @@ export function AgentlabFooter() {
 	return (
 		<footer
 			id="footer"
-			className="bg-black-inverse text-white-inverse border-soft-alpha border-t">
+			className="border-soft-alpha border-t bg-[#090A0D] text-white">
 			<div className="border-soft-alpha mx-4 max-w-7xl border-x border-dashed px-5 pt-12 pb-8 min-[1312px]:mx-auto sm:px-6 sm:pt-16 sm:pb-12 lg:px-16 lg:pt-20 lg:pb-16">
 				<div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-12">
 					<div className="flex flex-col justify-between lg:w-[400px] lg:shrink-0">
@@ -2321,7 +2403,7 @@ export function AgentlabFooter() {
 					<div className="grid grid-cols-2 gap-8 sm:grid-cols-4 sm:gap-10 lg:flex-1">
 						{footerColumns.map((col) => (
 							<div key={col.title}>
-								<p className="font-heading text-white-inverse text-xs font-medium">
+								<p className="font-heading text-xs font-medium text-white">
 									{col.title}
 								</p>
 								<ul className="mt-3.5 space-y-2 text-sm md:space-y-2.5">
@@ -2329,7 +2411,7 @@ export function AgentlabFooter() {
 										<li key={link.label}>
 											<a
 												href={link.href}
-												className="text-fg-tertiary hover:text-white-inverse -mx-2 inline-flex h-8 items-center p-2 transition-colors md:mx-0 md:inline md:h-auto md:p-0">
+												className="text-fg-tertiary -mx-2 inline-flex h-8 items-center p-2 transition-colors hover:text-white md:mx-0 md:inline md:h-auto md:p-0">
 												{link.label}
 											</a>
 										</li>
