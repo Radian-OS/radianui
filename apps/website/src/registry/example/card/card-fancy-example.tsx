@@ -1,4 +1,4 @@
-import { Download, Github, Leaf } from "lucide-react"
+import { Download, GitBranch, Leaf } from "lucide-react"
 import { Badge } from "@/registry/ui/badge"
 import { Button } from "@/registry/ui/button"
 import {
@@ -43,7 +43,7 @@ export default function CardFancyExample() {
 				</CardContent>
 				<CardFooter className="gap-3">
 					<Button className="w-full">
-						<Github />
+						<GitBranch />
 						Github
 					</Button>
 					<Button className="w-full" color="neutral" variant="outline">
