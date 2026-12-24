@@ -29,7 +29,15 @@ import { buildRegistryConfig } from "@/registry/config"
 import { FONTS } from "@/registry/fonts"
 
 const THEMER_PREVIEW_STORAGE_KEY = "radian-themer-preview"
-const DEFAULT_PREVIEW = "preview-02"
+const DEFAULT_PREVIEW = "preview-03"
+const VALID_LOCAL_PREVIEWS = new Set([
+	"preview-02",
+	"preview-03",
+	"preview-04",
+	"preview-05",
+	"preview-06",
+	"preview-07",
+])
 const SANDBOX_PREFIX = "sandbox:"
 const BLOCKS_APP_URL = (
 	process.env.NEXT_PUBLIC_BLOCKS_URL || "http://localhost:3005"
@@ -102,7 +110,10 @@ function ThemerPage() {
 	useEffect(() => {
 		try {
 			const saved = localStorage.getItem(THEMER_PREVIEW_STORAGE_KEY)
-			setSelectedComponent(saved || DEFAULT_PREVIEW)
+			const isValid =
+				saved &&
+				(saved.startsWith(SANDBOX_PREFIX) || VALID_LOCAL_PREVIEWS.has(saved))
+			setSelectedComponent(isValid ? saved : DEFAULT_PREVIEW)
 		} catch {
 			setSelectedComponent(DEFAULT_PREVIEW)
 		}
@@ -209,6 +220,7 @@ function ThemerPage() {
 					onSelectComponent={handleSelectComponent}
 					device={device}
 					onDeviceChange={setDevice}
+					previewUrl={iframeSrc}
 				/>
 				<div
 					className="relative flex min-h-0 flex-1 flex-col overflow-hidden px-2 pt-3 sm:p-4 lg:p-8"
