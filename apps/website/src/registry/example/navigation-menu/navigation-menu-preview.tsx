@@ -12,7 +12,6 @@ import {
 	Compass,
 	Component,
 	CreditCard,
-	Figma,
 	FileStack,
 	Flag,
 	History,
@@ -153,7 +152,7 @@ const USE_CASE_SECTIONS: MenuSection[] = [
 				title: "Figma UI Kit",
 				description: "Build UI faster with production-ready Figma components.",
 				href: "#",
-				icon: Figma,
+				icon: LayoutDashboard,
 			},
 			{
 				title: "React Components",
