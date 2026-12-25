@@ -97,7 +97,7 @@
 		"emoji-mart": "^5.6.0",
 		"frimousse": "^0.4.0",
 		"fs-extra": "^11.4.1",
-		"fumadocs-core": "^16.19.11",
+		"fumadocs-core": "^17.0.3",
 		"fumadocs-mdx": "^16.1.6",
 		"github-slugger": "^2.0.0",
 		"harfbuzzjs": "1.6.4",
