@@ -38,7 +38,7 @@ const VALID_LOCAL_PREVIEWS = new Set([
 	"preview-06",
 	"preview-07",
 ])
-const SANDBOX_PREFIX = "sandbox:"
+const REGISTRY_PREFIX = "registry:"
 const BLOCKS_APP_URL = (
 	process.env.NEXT_PUBLIC_BLOCKS_URL || "http://localhost:3005"
 ).replace(/\/$/, "")
@@ -112,7 +112,7 @@ function ThemerPage() {
 			const saved = localStorage.getItem(THEMER_PREVIEW_STORAGE_KEY)
 			const isValid =
 				saved &&
-				(saved.startsWith(SANDBOX_PREFIX) || VALID_LOCAL_PREVIEWS.has(saved))
+				(saved.startsWith(REGISTRY_PREFIX) || VALID_LOCAL_PREVIEWS.has(saved))
 			setSelectedComponent(isValid ? saved : DEFAULT_PREVIEW)
 		} catch {
 			setSelectedComponent(DEFAULT_PREVIEW)
@@ -127,8 +127,8 @@ function ThemerPage() {
 	}, [])
 
 	const iframeSrc = selectedComponent
-		? selectedComponent.startsWith(SANDBOX_PREFIX)
-			? `${BLOCKS_APP_URL}/sandbox/${selectedComponent.slice(SANDBOX_PREFIX.length)}`
+		? selectedComponent.startsWith(REGISTRY_PREFIX)
+			? `${BLOCKS_APP_URL}${selectedComponent.slice(REGISTRY_PREFIX.length)}`
 			: `/preview/${selectedComponent}`
 		: null
 
