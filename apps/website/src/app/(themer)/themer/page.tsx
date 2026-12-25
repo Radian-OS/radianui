@@ -8,7 +8,12 @@ import {
 	type MobileThemerPanel,
 	type MobileThemerShortcut,
 } from "./_components/themer-mobile-settings"
-import { DeviceSize, ThemerTopbar } from "./_components/themer-topbar"
+import {
+	DeviceSize,
+	PreviewMode,
+	ThemerTopbar,
+} from "./_components/themer-topbar"
+import { ThemerCodeView } from "./_components/themer-code-view"
 import { cn } from "@/lib/utils"
 import {
 	Suspense,
@@ -81,6 +86,7 @@ function ThemerPage() {
 		null
 	)
 	const [device, setDevice] = useState<DeviceSize>("desktop")
+	const [viewMode, setViewMode] = useState<PreviewMode>("preview")
 	const iframeRef = useRef<HTMLIFrameElement>(null)
 	const [mobilePanel, setMobilePanel] = useState<MobileThemerPanel>("settings")
 	const [selectedShortcut, setSelectedShortcut] =
@@ -220,6 +226,8 @@ function ThemerPage() {
 					onSelectComponent={handleSelectComponent}
 					device={device}
 					onDeviceChange={setDevice}
+					viewMode={viewMode}
+					onViewModeChange={setViewMode}
 					previewUrl={iframeSrc}
 				/>
 				<div
@@ -232,19 +240,29 @@ function ThemerPage() {
 					<div
 						className={cn(
 							"border-border bg-bg mx-auto flex min-h-0 max-w-full flex-1 overflow-hidden rounded-xl border shadow-sm transition-all duration-200",
-							device === "mobile" && "w-[375px]",
-							device === "tablet" && "w-[768px]",
-							device === "desktop" && "w-full",
+							viewMode === "code"
+								? "w-full"
+								: cn(
+										device === "mobile" && "w-[375px]",
+										device === "tablet" && "w-[768px]",
+										device === "desktop" && "w-full"
+									),
 							"max-sm:w-full max-sm:rounded-b-none"
 						)}>
 						{iframeSrc && (
 							<iframe
 								ref={iframeRef}
 								src={iframeSrc}
-								className="h-full w-full border-0"
+								className={cn(
+									"h-full w-full border-0",
+									viewMode === "code" && "hidden"
+								)}
 								title="Preview"
 								onLoad={syncAllToIframe}
 							/>
+						)}
+						{viewMode === "code" && (
+							<ThemerCodeView selectedComponent={selectedComponent} />
 						)}
 					</div>
 				</div>
