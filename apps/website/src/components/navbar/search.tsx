@@ -6,8 +6,7 @@ import {
 	navigationItems,
 	RESOURCE_NAVIGATION_SECTION,
 } from "@/config/navigation-config"
-import { Badge } from "@/registry/ui/badge"
-import { Button, IconButton } from "@/registry/ui/button"
+import { IconButton } from "@/registry/ui/button"
 import {
 	Dialog,
 	DialogContent,
@@ -147,22 +146,13 @@ export function SearchDocs() {
 			{/* Desktop Search */}
 			<Dialog open={isOpen} onOpenChange={setIsOpen}>
 				<DialogTrigger asChild>
-					<Button
-						className="gap-1 not-md:hidden"
-						variant={"outline"}
-						color={"neutral"}>
-						<Search className="text-fg-tertiary" />
-						<span className="text-fg-tertiary w-43 flex-1 px-1 text-start">
-							Search
-						</span>
-						<Badge
-							className="text-fg-secondary"
-							size="sm"
-							variant="outline"
-							color="neutral">
-							⌘K
-						</Badge>
-					</Button>
+					<IconButton
+						aria-label="Search documentation (⌘K)"
+						variant="soft"
+						color="neutral"
+						className="bg-fill1 border-soft hover:bg-fill2 text-fg-secondary hover:text-fg size-9 rounded-full border not-md:hidden">
+						<Search className="size-4" />
+					</IconButton>
 				</DialogTrigger>
 				<DialogContent className="bg-fill3 border-alpha h-150 w-125 gap-0 rounded-2xl border p-1">
 					<DialogTitle className="hidden">Command Search</DialogTitle>

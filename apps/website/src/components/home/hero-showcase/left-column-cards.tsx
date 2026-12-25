@@ -2,26 +2,7 @@
 
 import * as React from "react"
 import Image from "next/image"
-import {
-	BadgeCheck,
-	CheckCircle2,
-	ChevronDown,
-	FolderCog,
-	FolderOpen,
-	Home,
-	LifeBuoy,
-	LogOut,
-	MoreHorizontal,
-	Plus,
-	Search,
-	Settings,
-	Sparkles,
-	Star,
-	Trash2,
-	TriangleAlert,
-	Upload,
-	UserCog,
-} from "lucide-react"
+import { createIconSlot } from "@/registry/icon/icon-library"
 import {
 	Alert,
 	AlertContent,
@@ -30,6 +11,24 @@ import {
 	AlertTitle,
 	AlertToolbar,
 } from "@/registry/ui/alert"
+
+const BadgeCheck = createIconSlot("badge-check")
+const CheckCircle2 = createIconSlot("check-square")
+const ChevronDown = createIconSlot("down")
+const FolderCog = createIconSlot("cog")
+const FolderOpen = createIconSlot("folder-open")
+const Home = createIconSlot("home")
+const LifeBuoy = createIconSlot("lifebuoy")
+const LogOut = createIconSlot("logout")
+const MoreHorizontal = createIconSlot("threeDot")
+const Plus = createIconSlot("plus")
+const Search = createIconSlot("search")
+const Settings = createIconSlot("setting")
+const Sparkles = createIconSlot("sparkles")
+const Star = createIconSlot("star")
+const Trash2 = createIconSlot("trash")
+const Upload = createIconSlot("upload")
+const UserCog = createIconSlot("user")
 import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar"
 import { Badge } from "@/registry/ui/badge"
 import { Button, CompactButton } from "@/registry/ui/button"
@@ -378,42 +377,13 @@ export function VerificationCodeRow() {
 	)
 }
 
-export function SyncingDelayedAlertCard() {
-	return (
-		<Alert
-			color="warning"
-			variant="outline"
-			className="bg-elevation-level1 border-soft rounded-xl p-4">
-			<AlertIcon className="text-warning">
-				<TriangleAlert className="size-4" />
-			</AlertIcon>
-			<AlertContent className="gap-1">
-				<AlertTitle className="text-fg mt-0 text-sm font-medium">
-					Syncing delayed
-				</AlertTitle>
-				<AlertDescription className="text-fg-tertiary text-xs">
-					Network response is slow. Retrying later.
-				</AlertDescription>
-				<div className="flex items-center gap-2 pt-2">
-					<Button variant="outline" color="neutral" size="xs">
-						Cancel
-					</Button>
-					<Button variant="strong" color="primary" size="xs">
-						Confirm
-					</Button>
-				</div>
-			</AlertContent>
-		</Alert>
-	)
-}
-
 export function AcmeCloudSidebarCard() {
 	const [activeNav, setActiveNav] = React.useState("Home")
 	const [activeFile, setActiveFile] = React.useState("Arrow up and down")
 	const [guidelinesOpen, setGuidelinesOpen] = React.useState(true)
 
 	return (
-		<Card className="border-soft h-[912px] w-[280px] shrink-0 gap-0 overflow-hidden p-0 shadow-none">
+		<Card className="border-soft h-full min-h-0 w-[280px] shrink-0 gap-0 overflow-hidden p-0 shadow-none">
 			<SidebarProvider
 				defaultWidth="280px"
 				className="h-full min-h-0 w-full bg-transparent">

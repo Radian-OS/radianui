@@ -1,7 +1,11 @@
+"use client"
+
 import React from "react"
 import Link from "next/link"
-import { navLinks } from "@/components/navbar/nav-links"
-import { RESOURCE_ITEMS } from "@/config/navigation-config"
+import { usePathname } from "next/navigation"
+import { ArrowUpRight } from "lucide-react"
+import { BLOCKS_ITEMS, RESOURCE_ITEMS } from "@/config/navigation-config"
+import { cn } from "@/lib/utils"
 import { Badge } from "@/registry/ui/badge"
 import { Button } from "@/registry/ui/button"
 import {
@@ -37,23 +41,99 @@ export const additionalLinks = [
 	{ title: "Change Log", href: "/docs/getting-started/changelog" },
 ]
 
+const BLOCKS_HOME_URL =
+	process.env.NEXT_PUBLIC_BLOCKS_URL || "https://blocks.radianui.com"
+
 export function DesktopNavigation() {
+	const pathname = usePathname()
+
+	const isComponents = pathname.startsWith("/docs/components")
+	const isDocs = pathname.startsWith("/docs") && !isComponents
+	const isBlog = pathname.startsWith("/blog")
+
 	return (
-		<section className="hidden flex-1 items-center xl:flex">
+		<section className="hidden items-center xl:flex">
 			<NavigationMenu viewport={false}>
-				<NavigationMenuList className="text-fg1 flex items-center gap-1 text-sm font-medium">
-					{navLinks.map((item) => (
-						<NavigationMenuItem key={item.name}>
-							<Button variant={"ghost"} color={"neutral"} asChild>
-								<Link
-									href={item.link}
-									prefetch={false}
-									target={item.isExternal ? "_blank" : "_self"}>
-									{item.name}
-								</Link>
-							</Button>
-						</NavigationMenuItem>
-					))}
+				<NavigationMenuList className="text-fg flex items-center gap-1 text-sm font-medium">
+					<NavigationMenuItem>
+						<Button
+							variant="ghost"
+							color="neutral"
+							asChild
+							className={cn(isComponents && "bg-fill1 text-fg")}>
+							<Link href="/docs/components/accordion" prefetch={false}>
+								Components
+							</Link>
+						</Button>
+					</NavigationMenuItem>
+
+					<NavigationMenuItem>
+						<Button
+							variant="ghost"
+							color="neutral"
+							asChild
+							className={cn(isDocs && "bg-fill1 text-fg")}>
+							<Link href="/docs/getting-started/introduction" prefetch={false}>
+								Documentation
+							</Link>
+						</Button>
+					</NavigationMenuItem>
+
+					<NavigationMenuItem>
+						<NavigationMenuTrigger className="bg-transparent">
+							UI Blocks
+						</NavigationMenuTrigger>
+						<NavigationMenuContent className="w-[340px] p-3">
+							<div className="flex flex-col gap-1">
+								<span className="text-fg-tertiary px-2 py-1 text-xs font-medium uppercase">
+									UI Blocks
+								</span>
+								<div className="grid grid-cols-2 gap-1">
+									{BLOCKS_ITEMS.map((block) => (
+										<NavigationMenuLink
+											key={block.title}
+											asChild
+											className="rounded-md px-2 py-1.5 text-sm font-normal">
+											<Link
+												href={block.url}
+												prefetch={false}
+												target="_blank"
+												rel="noopener noreferrer">
+												{block.title}
+											</Link>
+										</NavigationMenuLink>
+									))}
+								</div>
+								<div className="border-soft mt-1 border-t pt-2">
+									<NavigationMenuLink
+										asChild
+										className="flex flex-row items-center justify-between rounded-md px-2 py-1.5 text-sm font-medium">
+										<Link
+											href={BLOCKS_HOME_URL}
+											prefetch={false}
+											target="_blank"
+											rel="noopener noreferrer">
+											<span>Browse all blocks</span>
+											<ArrowUpRight className="text-fg-tertiary size-4" />
+										</Link>
+									</NavigationMenuLink>
+								</div>
+							</div>
+						</NavigationMenuContent>
+					</NavigationMenuItem>
+
+					<NavigationMenuItem>
+						<Button
+							variant="ghost"
+							color="neutral"
+							asChild
+							className={cn(isBlog && "bg-fill1 text-fg")}>
+							<Link href="/blog" prefetch={false}>
+								Blog
+							</Link>
+						</Button>
+					</NavigationMenuItem>
+
 					<NavigationMenuItem>
 						<NavigationMenuTrigger className="bg-transparent">
 							Resources

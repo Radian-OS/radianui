@@ -1,46 +1,26 @@
 "use client"
 
 import * as React from "react"
-import {
-	ArrowLeftRight,
-	ArrowRight,
-	ArrowUpRight,
-	Bell,
-	Calendar as CalendarIcon,
-	DollarSign,
-	FileText,
-	Heart,
-	HelpCircle,
-	LogOut,
-	MessageCircle,
-	Minus,
-	MoreHorizontal,
-	Pipette,
-	Plus,
-	Repeat,
-	Settings,
-	Share2,
-	Sparkles,
-	X,
-} from "lucide-react"
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { cn } from "@/lib/utils"
-import {
-	Avatar,
-	AvatarFallback,
-	AvatarIndicator,
-	AvatarStatus,
-} from "@/registry/ui/avatar"
-import { Badge } from "@/registry/ui/badge"
+import { createIconSlot } from "@/registry/icon/icon-library"
 import { Button, CompactButton } from "@/registry/ui/button"
+
+const ArrowRight = createIconSlot("arrow-right")
+const CalendarIcon = createIconSlot("calendar")
+const DollarSign = createIconSlot("bar-chart")
+const Heart = createIconSlot("heart")
+const MessageCircle = createIconSlot("messages-square")
+const MoreHorizontal = createIconSlot("threeDot")
+const Pipette = createIconSlot("palette")
+const Share2 = createIconSlot("send")
+const X = createIconSlot("cross")
 import { Card } from "@/registry/ui/card"
 import {
 	type ChartConfig,
 	ChartContainer,
 	ChartTooltip,
 } from "@/registry/ui/chart"
-import { Divider } from "@/registry/ui/divider"
-import { Input } from "@/registry/ui/input"
 import {
 	Select,
 	SelectContent,
@@ -101,8 +81,8 @@ function rgbToHex(r: number, g: number, b: number) {
 export function ColorFillPickerCard() {
 	const [mode, setMode] = React.useState<"HSL" | "RGB" | "HEX">("HSL")
 	const [hue, setHue] = React.useState(20)
-	const [sat, setSat] = React.useState(0.9)
-	const [val, setVal] = React.useState(0.9)
+	const [sat, setSat] = React.useState(0.5)
+	const [val, setVal] = React.useState(0.75)
 	const [alpha, setAlpha] = React.useState(100)
 	const [hueTouched, setHueTouched] = React.useState(false)
 	const [canvasTouched, setCanvasTouched] = React.useState(false)
@@ -114,7 +94,6 @@ export function ColorFillPickerCard() {
 	const [r, g, b] = React.useMemo(() => {
 		if (!hueTouched && !canvasTouched) return [255, 255, 255] as const
 		if (!hueTouched) {
-			// Monochrome canvas: top-left white -> right/bottom dark
 			const lum = Math.round(clamp01((1 - sat * 0.85) * val) * 255)
 			return [lum, lum, lum] as const
 		}
@@ -149,8 +128,8 @@ export function ColorFillPickerCard() {
 
 	const handleReset = () => {
 		setHue(20)
-		setSat(0.9)
-		setVal(0.9)
+		setSat(0.5)
+		setVal(0.75)
 		setAlpha(100)
 		setHueTouched(false)
 		setCanvasTouched(false)
@@ -191,9 +170,8 @@ export function ColorFillPickerCard() {
 	const selectedRgb = `rgb(${r}, ${g}, ${b})`
 
 	return (
-		<Card className="border-soft w-[280px] shrink-0 gap-0 p-0 shadow-none">
-			{/* Header */}
-			<div className="flex items-center justify-between px-3 pt-3 pb-2.5">
+		<Card className="border-soft flex h-[352px] w-[280px] shrink-0 flex-col justify-between gap-0 p-0 shadow-none">
+			<div className="flex items-center justify-between px-3 pt-3 pb-2">
 				<span className="text-fg text-sm leading-5 font-medium">Fill</span>
 				<CompactButton
 					variant="ghost"
@@ -206,8 +184,7 @@ export function ColorFillPickerCard() {
 				</CompactButton>
 			</div>
 
-			{/* 266x266 Interactive Saturation / Brightness Canvas */}
-			<div className="px-1.5">
+			<div className="flex-1 px-1.5">
 				<div
 					ref={canvasRef}
 					onPointerDown={(e) => {
@@ -217,7 +194,7 @@ export function ColorFillPickerCard() {
 					onPointerMove={(e) => {
 						if (e.buttons === 1) updateCanvas(e)
 					}}
-					className="border-border relative aspect-square w-full cursor-crosshair touch-none overflow-hidden rounded-lg border select-none"
+					className="border-border relative h-full min-h-[176px] w-full cursor-crosshair touch-none overflow-hidden rounded-lg border select-none"
 					style={{
 						background: hueTouched
 							? `linear-gradient(to top, #000000, transparent), linear-gradient(to right, #ffffff, hsl(${hue}, 100%, 50%))`
@@ -233,8 +210,7 @@ export function ColorFillPickerCard() {
 				</div>
 			</div>
 
-			{/* Eyedropper + Interactive 16px Hue & Alpha Sliders */}
-			<div className="mt-4 flex items-center gap-3 px-2">
+			<div className="mt-3 flex items-center gap-3 px-2">
 				<Button
 					variant="soft"
 					color="neutral"
@@ -246,7 +222,6 @@ export function ColorFillPickerCard() {
 				</Button>
 
 				<div className="flex flex-1 flex-col gap-2">
-					{/* Hue bar */}
 					<div
 						ref={hueRef}
 						onPointerDown={(e) => {
@@ -269,7 +244,6 @@ export function ColorFillPickerCard() {
 						/>
 					</div>
 
-					{/* Alpha bar */}
 					<div
 						ref={alphaRef}
 						onPointerDown={(e) => {
@@ -297,8 +271,7 @@ export function ColorFillPickerCard() {
 				</div>
 			</div>
 
-			{/* Color Format & Channels */}
-			<div className="mt-4 flex items-center gap-2 px-3 pb-4">
+			<div className="mt-3 flex items-center gap-2 px-3 pb-3.5">
 				<Select
 					value={mode}
 					onValueChange={(v) => setMode(v as "HSL" | "RGB" | "HEX")}>
@@ -345,136 +318,7 @@ export function ColorFillPickerCard() {
 	)
 }
 
-export function AnnaProfileMenuCard() {
-	const [themeTab, setThemeTab] = React.useState("light")
-
-	return (
-		<Card className="border-soft w-[280px] shrink-0 gap-0 p-1.5 shadow-none">
-			<div className="flex items-center gap-2.5 p-2">
-				<Avatar size="sm" rounded="square" className="bg-fill2">
-					<AvatarFallback className="bg-fill2 text-fg text-xs font-semibold">
-						AB
-					</AvatarFallback>
-					<AvatarIndicator className="right-0.5 bottom-0.5">
-						<AvatarStatus variant="online" />
-					</AvatarIndicator>
-				</Avatar>
-				<div className="min-w-0 flex-1">
-					<p className="text-fg truncate text-xs font-semibold">Anna Mureum</p>
-					<p className="text-fg-tertiary truncate text-[11px]">
-						anna@radian.com
-					</p>
-				</div>
-				<Badge
-					variant="outline"
-					color="neutral"
-					size="sm"
-					className="bg-fill1 border-soft text-fg-secondary shrink-0 text-[10px]">
-					Free Trial
-				</Badge>
-			</div>
-
-			<div className="px-2 py-1.5">
-				<Tabs value={themeTab} onValueChange={setThemeTab}>
-					<TabsList width="full" className="h-8">
-						<TabsTrigger value="light" className="text-xs">
-							Light
-						</TabsTrigger>
-						<TabsTrigger value="dark" className="text-xs">
-							Dark
-						</TabsTrigger>
-					</TabsList>
-				</Tabs>
-			</div>
-
-			<Divider className="my-1" />
-
-			<div className="space-y-0.5 py-1">
-				<Button
-					variant="ghost"
-					color="neutral"
-					size="xs"
-					className="text-fg-secondary hover:text-fg w-full justify-start font-normal">
-					<Bell className="size-3.5" />
-					<span>Notifications</span>
-				</Button>
-				<Button
-					variant="ghost"
-					color="neutral"
-					size="xs"
-					className="text-fg-secondary hover:text-fg w-full justify-between font-normal">
-					<span className="flex items-center gap-1.5">
-						<Settings className="size-3.5" />
-						<span>Settings</span>
-					</span>
-					<span className="text-fg-tertiary text-[11px]">⌘K</span>
-				</Button>
-				<Button
-					variant="ghost"
-					color="neutral"
-					size="xs"
-					className="text-fg-secondary hover:text-fg w-full justify-start font-normal">
-					<FileText className="size-3.5" />
-					<span>Documentation</span>
-				</Button>
-				<Button
-					variant="ghost"
-					color="neutral"
-					size="xs"
-					className="text-fg-secondary hover:text-fg w-full justify-between font-normal">
-					<span className="flex items-center gap-1.5">
-						<HelpCircle className="size-3.5" />
-						<span>Help Center</span>
-					</span>
-					<ArrowUpRight className="text-fg-tertiary size-3.5" />
-				</Button>
-			</div>
-
-			<Divider className="my-1" />
-
-			<div className="flex items-center justify-between gap-2 p-2">
-				<div className="min-w-0">
-					<p className="text-fg text-xs font-medium">Free Plan</p>
-					<p className="text-fg-tertiary truncate text-[11px]">
-						82k Tokens left / Month
-					</p>
-				</div>
-				<Button
-					variant="outline"
-					color="neutral"
-					size="xs"
-					className="shrink-0 gap-1 text-[11px]">
-					<Sparkles className="text-success size-3" />
-					Upgrade
-				</Button>
-			</div>
-
-			<Divider className="my-1" />
-
-			<div className="pt-0.5">
-				<Button
-					variant="ghost"
-					color="neutral"
-					size="xs"
-					className="text-fg-secondary hover:text-fg w-full justify-between font-normal">
-					<span className="flex items-center gap-1.5">
-						<LogOut className="size-3.5" />
-						<span>Logout</span>
-					</span>
-					<span className="text-fg-tertiary text-[11px]">⌥Q</span>
-				</Button>
-			</div>
-		</Card>
-	)
-}
-
 const CITY_TEMP_ROWS = [
-	{
-		city: "Atlanta",
-		levels: [
-			1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 4, 4, 2, 2, 1, 1, 1, 1, 0, 0, 0, 1,
-		],
-	},
 	{
 		city: "Austin",
 		levels: [
@@ -548,7 +392,7 @@ export function MajorCitiesTempCard() {
 	const readoutRef = React.useRef<HTMLParagraphElement>(null)
 
 	return (
-		<Card className="border-soft relative flex h-[352px] w-[756px] shrink-0 flex-col justify-between gap-0 p-5 shadow-none">
+		<Card className="border-soft relative flex h-[352px] min-w-0 flex-1 flex-col justify-between gap-0 p-5 shadow-none">
 			<div className="flex items-start justify-between gap-4">
 				<div>
 					<p className="text-fg-secondary text-sm leading-5">
@@ -575,7 +419,7 @@ export function MajorCitiesTempCard() {
 			</div>
 
 			<div
-				className="mt-5 space-y-2.5"
+				className="mt-4 space-y-2.5"
 				onMouseLeave={() => {
 					if (readoutRef.current) readoutRef.current.textContent = "22°C"
 				}}>
@@ -612,7 +456,7 @@ export function MajorCitiesTempCard() {
 
 				<div className="flex items-center gap-3 pt-0.5">
 					<span className="w-[76px] shrink-0" />
-					<div className="text-fg-secondary grid flex-1 grid-cols-12 text-xs leading-4 tabular-nums">
+					<div className="text-fg-secondary grid flex-1 grid-cols-12 text-[11px] leading-4 tabular-nums">
 						{CITY_TEMP_HOURS.map((hour) => (
 							<span key={hour} className="whitespace-nowrap">
 								{hour}
@@ -622,7 +466,7 @@ export function MajorCitiesTempCard() {
 				</div>
 			</div>
 
-			<div className="text-fg-secondary mt-5 flex items-center justify-center gap-2.5 text-xs leading-4 tabular-nums">
+			<div className="text-fg-secondary mt-3 flex items-center justify-center gap-2.5 text-xs leading-4 tabular-nums">
 				<span>10°C</span>
 				<div className="flex items-center gap-2">
 					{TEMP_SWATCHES.map((swatch, idx) => (
@@ -635,294 +479,9 @@ export function MajorCitiesTempCard() {
 	)
 }
 
-type GradientStop = {
-	id: string
-	offset: number
-	color: string
-	opacity: number
-}
-
-const INITIAL_GRADIENT_STOPS: GradientStop[] = [
-	{ id: "stop-1", offset: 0, color: "#27272A", opacity: 100 },
-	{ id: "stop-2", offset: 100, color: "#94979E", opacity: 100 },
-]
-
-function hexWithOpacity(hex: string, opacity: number) {
-	const clean = hex.replace("#", "")
-	if (clean.length !== 6) return hex
-	const r = parseInt(clean.slice(0, 2), 16)
-	const g = parseInt(clean.slice(2, 4), 16)
-	const b = parseInt(clean.slice(4, 6), 16)
-	return `rgba(${r}, ${g}, ${b}, ${(opacity / 100).toFixed(2)})`
-}
-
-export function GradientFillCard() {
-	const [fillType, setFillType] = React.useState<
-		"linear" | "radial" | "angular"
-	>("linear")
-	const [stops, setStops] = React.useState<GradientStop[]>(
-		INITIAL_GRADIENT_STOPS
-	)
-	const [activeStopId, setActiveStopId] = React.useState<string>("stop-1")
-	const barRef = React.useRef<HTMLDivElement>(null)
-
-	const sortedStops = React.useMemo(
-		() => [...stops].sort((a, b) => a.offset - b.offset),
-		[stops]
-	)
-
-	const gradientCss = React.useMemo(() => {
-		const stopList = sortedStops
-			.map((s) => `${hexWithOpacity(s.color, s.opacity)} ${s.offset}%`)
-			.join(", ")
-		// Stop track always maps 0%->100% left-to-right so each pin sits directly over its own color
-		return `linear-gradient(to right, ${stopList})`
-	}, [sortedStops])
-
-	const updateStop = (id: string, patch: Partial<Omit<GradientStop, "id">>) => {
-		setStops((prev) =>
-			prev.map((stop) => (stop.id === id ? { ...stop, ...patch } : stop))
-		)
-	}
-
-	const dragStop = (id: string, e: React.PointerEvent<HTMLElement>) => {
-		const rect = barRef.current?.getBoundingClientRect()
-		if (!rect) return
-		const pct = Math.round(clamp01((e.clientX - rect.left) / rect.width) * 100)
-		updateStop(id, { offset: pct })
-	}
-
-	const handleSwap = () => {
-		setStops((prev) =>
-			prev.map((stop) => ({ ...stop, offset: 100 - stop.offset }))
-		)
-	}
-
-	const handleRotate = () => {
-		setStops((prev) => {
-			if (prev.length < 2) return prev
-			const colors = prev.map((s) => s.color)
-			return prev.map((stop, idx) => ({
-				...stop,
-				color: colors[(idx + 1) % colors.length],
-			}))
-		})
-	}
-
-	const handleAddStop = () => {
-		if (stops.length >= 4) return
-		const id = `stop-${Date.now()}`
-		setStops((prev) => [
-			...prev,
-			{ id, offset: 50, color: "#64748B", opacity: 100 },
-		])
-		setActiveStopId(id)
-	}
-
-	const handleRemoveStop = (id: string) => {
-		if (stops.length <= 2) return
-		setStops((prev) => prev.filter((s) => s.id !== id))
-	}
-
-	const handleReset = () => {
-		setFillType("linear")
-		setStops(INITIAL_GRADIENT_STOPS)
-		setActiveStopId("stop-1")
-	}
-
-	return (
-		<Card className="border-soft w-[280px] shrink-0 gap-0 overflow-visible p-0 shadow-none">
-			<div className="flex items-center justify-between px-3 pt-3 pb-2.5">
-				<span className="text-fg text-sm leading-5 font-medium">Fill</span>
-				<CompactButton
-					variant="ghost"
-					color="neutral"
-					size="sm"
-					aria-label="Reset gradient fill"
-					onClick={handleReset}
-					className="text-fg-tertiary">
-					<X />
-				</CompactButton>
-			</div>
-
-			<div className="flex items-center justify-between gap-2 px-3">
-				<Select
-					value={fillType}
-					onValueChange={(val) =>
-						setFillType(val as "linear" | "radial" | "angular")
-					}>
-					<SelectTrigger
-						size="xs"
-						aria-label="Gradient type"
-						className="text-fg-secondary h-7 w-[108px] rounded-md px-2.5 text-xs">
-						<SelectValue />
-					</SelectTrigger>
-					<SelectContent>
-						<SelectItem value="linear">Linear</SelectItem>
-						<SelectItem value="radial">Radial</SelectItem>
-						<SelectItem value="angular">Angular</SelectItem>
-					</SelectContent>
-				</Select>
-
-				<div className="flex items-center gap-1.5">
-					<CompactButton
-						variant="ghost"
-						color="neutral"
-						size="sm"
-						aria-label="Swap gradient stops"
-						onClick={handleSwap}
-						className="text-fg-secondary">
-						<ArrowLeftRight />
-					</CompactButton>
-					<CompactButton
-						variant="ghost"
-						color="neutral"
-						size="sm"
-						aria-label="Rotate gradient"
-						onClick={handleRotate}
-						className="text-fg-secondary">
-						<Repeat />
-					</CompactButton>
-				</div>
-			</div>
-
-			{/* Interactive gradient preview bar with pin stop handles */}
-			<div className="mt-4 px-3">
-				<div ref={barRef} className="relative select-none">
-					<div
-						className="border-soft h-9 w-full rounded-md border"
-						style={{
-							backgroundImage: `${gradientCss}, repeating-conic-gradient(var(--color-fill3) 0% 25%, var(--color-bg) 0% 50%)`,
-							backgroundSize: "100% 100%, 10px 10px",
-						}}
-					/>
-					{stops.map((stop) => (
-						<span
-							key={stop.id}
-							role="slider"
-							tabIndex={0}
-							aria-label={`Gradient stop at ${stop.offset}%`}
-							aria-valuemin={0}
-							aria-valuemax={100}
-							aria-valuenow={stop.offset}
-							onPointerDown={(e) => {
-								e.currentTarget.setPointerCapture(e.pointerId)
-								setActiveStopId(stop.id)
-								dragStop(stop.id, e)
-							}}
-							onPointerMove={(e) => {
-								if (e.buttons === 1) dragStop(stop.id, e)
-							}}
-							onKeyDown={(e) => {
-								if (e.key === "ArrowLeft") {
-									updateStop(stop.id, { offset: Math.max(0, stop.offset - 5) })
-								} else if (e.key === "ArrowRight") {
-									updateStop(stop.id, {
-										offset: Math.min(100, stop.offset + 5),
-									})
-								}
-							}}
-							className={cn(
-								"bg-fill2 border-border focus-visible:ring-primary absolute -top-2 flex size-[22px] -translate-x-1/2 cursor-ew-resize touch-none items-center justify-center rounded-[6px] border p-[2.5px] shadow-xs outline-none focus-visible:ring-2",
-								activeStopId === stop.id && "z-20"
-							)}
-							style={{
-								left: `${stop.offset}%`,
-							}}>
-							<span
-								className="pointer-events-none size-full rounded-[4px]"
-								style={{ backgroundColor: stop.color }}
-							/>
-							<span className="bg-fill2 border-border pointer-events-none absolute -bottom-[4px] left-1/2 size-[6px] -translate-x-1/2 rotate-45 border-r border-b" />
-						</span>
-					))}
-				</div>
-			</div>
-
-			<div className="mt-3.5 space-y-2 px-3 pb-3.5">
-				<div className="flex items-center justify-between">
-					<span className="text-fg text-sm leading-5 font-medium">Stops</span>
-					<CompactButton
-						variant="ghost"
-						color="neutral"
-						size="sm"
-						aria-label="Add gradient stop"
-						onClick={handleAddStop}
-						disabled={stops.length >= 4}
-						className="text-fg-secondary">
-						<Plus />
-					</CompactButton>
-				</div>
-
-				{stops.map((stop) => (
-					<div key={stop.id} className="flex items-center gap-2">
-						<Input
-							size="xs"
-							aria-label={`Stop offset for ${stop.color}`}
-							value={`${stop.offset}%`}
-							onChange={(e) => {
-								const n = Number(e.target.value.replace(/[^0-9]/g, ""))
-								if (!Number.isNaN(n)) {
-									updateStop(stop.id, { offset: Math.min(100, Math.max(0, n)) })
-								}
-							}}
-							className="bg-bg text-fg-secondary h-7 w-[58px] shrink-0 rounded-md px-2.5 text-left text-xs tabular-nums"
-						/>
-						<div className="border-alpha bg-bg flex h-7 min-w-0 flex-1 items-center justify-between gap-1.5 rounded-md border px-2 text-xs shadow-xs shadow-black/5">
-							<label className="flex min-w-0 cursor-pointer items-center gap-2">
-								<span
-									className="border-soft relative size-4 shrink-0 overflow-hidden rounded-[4px] border"
-									style={{ backgroundColor: stop.color }}>
-									<input
-										type="color"
-										aria-label="Pick stop color"
-										value={stop.color}
-										onChange={(e) =>
-											updateStop(stop.id, {
-												color: e.target.value.toUpperCase(),
-											})
-										}
-										className="absolute inset-0 cursor-pointer opacity-0"
-									/>
-								</span>
-								<span className="text-fg-secondary truncate text-xs">
-									{stop.color.replace("#", "")}
-								</span>
-							</label>
-							<input
-								aria-label="Stop opacity"
-								value={`${stop.opacity}%`}
-								onChange={(e) => {
-									const n = Number(e.target.value.replace(/[^0-9]/g, ""))
-									if (!Number.isNaN(n)) {
-										updateStop(stop.id, {
-											opacity: Math.min(100, Math.max(0, n)),
-										})
-									}
-								}}
-								className="text-fg-secondary w-9 bg-transparent text-right text-xs tabular-nums outline-none"
-							/>
-						</div>
-						<CompactButton
-							variant="ghost"
-							color="neutral"
-							size="sm"
-							aria-label="Remove stop"
-							onClick={() => handleRemoveStop(stop.id)}
-							disabled={stops.length <= 2}
-							className="text-fg-tertiary shrink-0">
-							<Minus />
-						</CompactButton>
-					</div>
-				))}
-			</div>
-		</Card>
-	)
-}
-
 export function SocialActionBar() {
 	return (
-		<div className="flex w-[280px] shrink-0 items-center justify-between px-1 py-1">
+		<div className="flex w-full shrink-0 items-center justify-between px-1 py-1">
 			<Button
 				variant="ghost"
 				color="neutral"
@@ -948,37 +507,6 @@ export function SocialActionBar() {
 				<span>Share</span>
 			</Button>
 		</div>
-	)
-}
-
-export function UnlockGiftCard() {
-	return (
-		<Card className="border-soft w-[280px] shrink-0 gap-3 p-4 shadow-none">
-			<div>
-				<p className="text-fg text-sm font-semibold">Unlock gift</p>
-				<p className="text-fg-secondary mt-0.5 text-xs">
-					Invite 5 friends and get 1 month free.
-				</p>
-			</div>
-
-			<div className="space-y-1.5">
-				<div className="grid grid-cols-5 gap-1.5">
-					<span className="bg-primary h-1.5 rounded-full" />
-					<span className="bg-primary h-1.5 rounded-full" />
-					<span className="bg-fill3 h-1.5 rounded-full" />
-					<span className="bg-fill3 h-1.5 rounded-full" />
-					<span className="bg-fill3 h-1.5 rounded-full" />
-				</div>
-				<div className="flex items-center justify-between text-xs">
-					<span className="text-fg font-medium">Friends invited</span>
-					<span className="text-fg-tertiary tabular-nums">2/5</span>
-				</div>
-			</div>
-
-			<Button variant="strong" color="primary" size="sm" className="w-full">
-				Invite friends
-			</Button>
-		</Card>
 	)
 }
 
@@ -1154,8 +682,7 @@ export function USMarketsOverviewCard() {
 	const gradientId = React.useId().replace(/[^a-zA-Z0-9_-]/g, "")
 
 	return (
-		<Card className="border-soft flex h-[460px] w-[460px] shrink-0 flex-col justify-between gap-0 p-5 shadow-none">
-			{/* Header */}
+		<Card className="border-soft flex h-[440px] w-[460px] shrink-0 flex-col justify-between gap-0 p-5 shadow-none">
 			<div className="flex items-center justify-between gap-2">
 				<div className="flex items-center gap-3">
 					<span className="bg-fill2 text-fg-secondary flex size-7 shrink-0 items-center justify-center rounded-lg">
@@ -1190,28 +717,26 @@ export function USMarketsOverviewCard() {
 				</div>
 			</div>
 
-			{/* Underline Tabs */}
-			<Tabs value={marketTab} onValueChange={setMarketTab} className="mt-4">
+			<Tabs value={marketTab} onValueChange={setMarketTab} className="mt-3">
 				<TabsList
 					variant="open"
 					width="full"
-					className="border-soft h-10 justify-between gap-2">
+					className="border-soft h-9 justify-between gap-2">
 					{US_MARKET_TABS.map((item) => (
 						<TabsTrigger
 							key={item}
 							value={item}
-							className="h-10 px-2 text-sm font-medium">
+							className="h-9 px-2 text-sm font-medium">
 							{item}
 						</TabsTrigger>
 					))}
 				</TabsList>
 			</Tabs>
 
-			{/* Real Recharts Intraday Market Area Chart */}
 			<ChartContainer
 				config={US_MARKET_CHART_CONFIG}
-				initialDimension={{ width: 420, height: 124 }}
-				className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-secondary mt-5 aspect-auto h-[124px] w-full">
+				initialDimension={{ width: 420, height: 116 }}
+				className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-secondary mt-4 aspect-auto h-[116px] w-full">
 				<AreaChart
 					accessibilityLayer
 					data={US_MARKET_SERIES}
@@ -1283,8 +808,7 @@ export function USMarketsOverviewCard() {
 				</AreaChart>
 			</ChartContainer>
 
-			{/* Left-Aligned Indices Table */}
-			<div className="mt-5 text-sm">
+			<div className="mt-4 text-sm">
 				<div className="bg-fill1 border-soft text-fg grid grid-cols-[1.35fr_1fr_0.95fr_0.75fr] border-y py-2 font-medium">
 					<span>Index</span>
 					<span>Price</span>
@@ -1296,7 +820,7 @@ export function USMarketsOverviewCard() {
 						<div
 							key={row.index}
 							className={cn(
-								"grid grid-cols-[1.35fr_1fr_0.95fr_0.75fr] items-center py-2.5 tabular-nums",
+								"grid grid-cols-[1.35fr_1fr_0.95fr_0.75fr] items-center py-2 tabular-nums",
 								idx < US_MARKET_ROWS.length - 1 &&
 									"border-soft border-b border-dashed"
 							)}>
@@ -1319,8 +843,7 @@ export function USMarketsOverviewCard() {
 				</div>
 			</div>
 
-			{/* Footer Actions */}
-			<div className="mt-4 flex items-center justify-between">
+			<div className="mt-3 flex items-center justify-between">
 				<Button
 					variant="ghost"
 					color="info"

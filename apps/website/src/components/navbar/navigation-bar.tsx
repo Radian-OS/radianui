@@ -1,17 +1,18 @@
 "use client"
 
 import React, { useState } from "react"
+import Link from "next/link"
 import { HamburgerMenuIcon } from "@radix-ui/react-icons"
+import { Plus } from "lucide-react"
 import dynamic from "next/dynamic"
 import { SearchDocs } from "@/components/navbar/search"
 import { DesktopThemeToggler } from "@/components/theme-toggler"
-import { ColorThemeDropdown } from "./color-theme-dropdown"
-import { ThemePresetDropdown } from "./theme-preset-dropdown"
 import { cn } from "@/lib/utils"
-import { IconButton } from "@/registry/ui/button"
+import { Button, IconButton } from "@/registry/ui/button"
 import { DesktopNavigation } from "./desktop-navigation"
 import EarlyAccessButton from "./early-access-button"
 import FigmaPreviewButton from "./figma-preview-button"
+import { ThemePresetDropdown } from "./theme-preset-dropdown"
 import { WebsiteLogo } from "./website-logo"
 
 const MobileNavigation = dynamic(
@@ -42,29 +43,35 @@ export function NavigationBar({
 					sticky ? "sticky top-0" : "relative",
 					className
 				)}>
-				<div className="mx-auto flex w-full max-w-368 items-center justify-between px-4 py-4 md:px-5 lg:gap-4">
-					<div>
+				<div className="mx-auto flex w-full max-w-368 items-center justify-between gap-4 px-4 py-3 md:px-5">
+					<div className="flex items-center gap-6">
 						<WebsiteLogo />
+						<DesktopNavigation />
 					</div>
 
-					{/* Central navigation items */}
-					<DesktopNavigation />
-
 					<div className="flex items-center gap-2">
-						{/* Search Components */}
 						<SearchDocs />
 
-						<FigmaPreviewButton className="not-xl:hidden" />
+						<FigmaPreviewButton iconOnly className="not-xl:hidden" />
 
-						<EarlyAccessButton className="gap-1.5 not-xl:hidden" />
+						<EarlyAccessButton compact className="not-xl:hidden" />
 
 						<ThemePresetDropdown />
 
-						<ColorThemeDropdown />
+						<Button
+							variant="strong"
+							color="primary"
+							size="md"
+							className="h-9 gap-1.5 rounded-full px-3.5 text-sm font-medium not-xl:hidden"
+							asChild>
+							<Link href="/themer" prefetch={false}>
+								<Plus className="size-4" />
+								New Project
+							</Link>
+						</Button>
 
 						<DesktopThemeToggler />
 
-						{/* Mobile Navigation */}
 						<IconButton
 							aria-label="Open mobile navigation"
 							color="neutral"

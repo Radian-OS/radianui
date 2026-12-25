@@ -56,20 +56,17 @@ function syncWebsiteThemeFonts(urls: readonly string[]) {
 	}
 }
 
-export function applyWebsiteTheme(presetId: BrandPreset): IconLibrary {
-	const fullConfig: ThemerConfig = {
-		...DEFAULT_CONFIG,
-		style: "default",
-		...THEMER_BRAND_PRESETS[presetId],
-	}
-
+export function applyWebsiteThemeConfig(fullConfig: ThemerConfig): IconLibrary {
 	const config = buildRegistryConfig(fullConfig)
 	const cssText = [
-		buildCssRule(":root", {
+		buildCssRule(":root, :root[data-color], html[data-color]", {
 			...config.cssVars.light,
 			...config.cssVars.theme,
 		}),
-		buildCssRule(".dark", config.cssVars.dark),
+		buildCssRule(
+			".dark, .dark[data-color], html.dark[data-color]",
+			config.cssVars.dark
+		),
 	].join("\n")
 
 	let style = document.getElementById(
@@ -103,4 +100,12 @@ export function applyWebsiteTheme(presetId: BrandPreset): IconLibrary {
 	document.body.classList.add(...getThemerStyleClasses(fullConfig))
 
 	return fullConfig.iconLibrary
+}
+
+export function applyWebsiteTheme(presetId: BrandPreset): IconLibrary {
+	return applyWebsiteThemeConfig({
+		...DEFAULT_CONFIG,
+		style: "default",
+		...THEMER_BRAND_PRESETS[presetId],
+	})
 }

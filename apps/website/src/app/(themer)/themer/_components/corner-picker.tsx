@@ -111,9 +111,21 @@ function RadiusSlider({
 	)
 }
 
-export default function CornerPicker({ onBack }: { onBack?: () => void }) {
+export default function CornerPicker({
+	onBack,
+	trigger,
+	onChange,
+}: {
+	onBack?: () => void
+	trigger?: React.ReactNode
+	onChange?: () => void
+}) {
 	const placement = useThemerPickerPlacement("start", 12)
-	const [params, setParams] = useThemerPreset()
+	const [params, setStoreParams] = useThemerPreset()
+	const setParams: typeof setStoreParams = (updates) => {
+		onChange?.()
+		setStoreParams(updates)
+	}
 	const [advancedSelected, setIsAdvanced] = useState(false)
 	const isAdvanced =
 		advancedSelected ||
@@ -261,15 +273,17 @@ export default function CornerPicker({ onBack }: { onBack?: () => void }) {
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger asChild>
-				<Button
-					className="bg-fill1-alpha w-full justify-between p-3 text-[13px] select-none"
-					variant="soft"
-					color="neutral">
-					<span>Radius</span>{" "}
-					<span className="text-fg-tertiary font-medium">
-						{isAdvanced ? "Advanced" : selectedPreset?.name || "Default"}
-					</span>
-				</Button>
+				{trigger ?? (
+					<Button
+						className="bg-fill1-alpha w-full justify-between p-3 text-[13px] select-none"
+						variant="soft"
+						color="neutral">
+						<span>Radius</span>{" "}
+						<span className="text-fg-tertiary font-medium">
+							{isAdvanced ? "Advanced" : selectedPreset?.name || "Default"}
+						</span>
+					</Button>
+				)}
 			</DropdownMenuTrigger>
 
 			<DropdownMenuContent

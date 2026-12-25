@@ -177,7 +177,7 @@ const POPULAR_FONTS = [
 	"playfair-display",
 ]
 
-function FontList({
+export function FontList({
 	value,
 	onValueChange,
 	label,

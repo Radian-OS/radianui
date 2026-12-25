@@ -2,22 +2,10 @@
 
 import * as React from "react"
 import { subDays, subMonths } from "date-fns"
-import {
-	BadgeCheck,
-	Bookmark,
-	Building2,
-	Check,
-	Clock,
-	CloudUpload,
-	Hourglass,
-	MoreHorizontal,
-	RotateCw,
-	Share2,
-	X,
-} from "lucide-react"
 import type { DateRange } from "react-day-picker"
 import { Scatter, ScatterChart, XAxis, YAxis, usePlotArea } from "recharts"
 import { cn } from "@/lib/utils"
+import { createIconSlot } from "@/registry/icon/icon-library"
 import {
 	Avatar,
 	AvatarFallback,
@@ -25,6 +13,18 @@ import {
 	AvatarIndicator,
 	AvatarStatus,
 } from "@/registry/ui/avatar"
+
+const BadgeCheck = createIconSlot("badge-check")
+const Bookmark = createIconSlot("pin")
+const Building2 = createIconSlot("building")
+const Check = createIconSlot("check")
+const Clock = createIconSlot("clock")
+const CloudUpload = createIconSlot("upload")
+const Hourglass = createIconSlot("timer")
+const MoreHorizontal = createIconSlot("threeDot")
+const RotateCw = createIconSlot("repeat")
+const Share2 = createIconSlot("send")
+const X = createIconSlot("cross")
 import { Badge } from "@/registry/ui/badge"
 import { Button, CompactButton } from "@/registry/ui/button"
 import { Calendar } from "@/registry/ui/calendar"
@@ -168,6 +168,349 @@ const TEAM_MEMBERS = [
 			"https://cdn.jsdelivr.net/gh/Radian-os/radian-resources@v1.0.2/packages/uncompressed-avatars/src/14.png",
 	},
 ] as const
+
+export function DateTimePickerCard() {
+	const [shortcut, setShortcut] = React.useState("custom")
+	const [selectedRange, setSelectedRange] = React.useState<
+		DateRange | undefined
+	>({
+		from: new Date(2027, 0, 8),
+		to: new Date(2027, 0, 20),
+	})
+	const [selectedTime, setSelectedTime] = React.useState("8:15 am")
+
+	return (
+		<Card className="border-soft w-full shrink-0 gap-0 overflow-hidden p-0 shadow-none">
+			<div className="flex">
+				<div className="border-soft flex w-[144px] shrink-0 flex-col gap-0.5 border-r p-2.5">
+					<span className="text-fg-tertiary px-2 py-1.5 text-[11px] font-medium tracking-wide uppercase">
+						Select Date
+					</span>
+					{DATE_SHORTCUTS.map((item) => (
+						<Button
+							key={item.id}
+							variant="ghost"
+							color="neutral"
+							size="xs"
+							onClick={() => {
+								setShortcut(item.id)
+								setSelectedRange(item.range)
+							}}
+							className={cn(
+								"w-full justify-start font-normal",
+								shortcut === item.id
+									? "bg-fill2 text-fg font-medium"
+									: "text-fg-secondary"
+							)}>
+							{item.label}
+						</Button>
+					))}
+				</div>
+
+				<div className="flex min-w-0 flex-1 flex-col">
+					<div className="flex flex-1">
+						<div className="border-soft flex flex-1 items-center justify-center border-r p-3">
+							<Calendar
+								mode="range"
+								defaultMonth={new Date(2027, 0, 1)}
+								selected={selectedRange}
+								onSelect={(next) => {
+									setSelectedRange(next)
+									setShortcut("custom")
+								}}
+								className="rounded-none border-0 bg-transparent p-0 shadow-none"
+							/>
+						</div>
+
+						<div className="flex w-[164px] shrink-0 flex-col">
+							<span className="text-fg-tertiary px-3 pt-3 pb-1.5 text-[11px] font-medium tracking-wide uppercase">
+								Select Time
+							</span>
+							<ScrollArea className="h-[268px] px-1.5 pb-2">
+								<div className="flex flex-col gap-0.5">
+									{TIME_SLOTS.map((slot) => {
+										const active = selectedTime === slot
+										return (
+											<Button
+												key={slot}
+												variant="ghost"
+												color="neutral"
+												size="xs"
+												onClick={() => setSelectedTime(slot)}
+												className={cn(
+													"w-full justify-between font-normal tabular-nums",
+													active
+														? "bg-fill2 text-fg font-medium"
+														: "text-fg-secondary"
+												)}>
+												<span>{slot}</span>
+												{active && <Check />}
+											</Button>
+										)
+									})}
+								</div>
+							</ScrollArea>
+						</div>
+					</div>
+
+					<div className="border-soft flex items-center justify-end gap-2 border-t px-3 py-2.5">
+						<Button variant="outline" color="neutral" size="xs">
+							Cancel
+						</Button>
+						<Button variant="strong" color="primary" size="xs">
+							Apply
+						</Button>
+					</div>
+				</div>
+			</div>
+		</Card>
+	)
+}
+
+export function StatusFilterCard() {
+	const [statuses, setStatuses] = React.useState<Record<string, boolean>>(() =>
+		Object.fromEntries(STATUS_FILTERS.map((s) => [s.id, s.checked]))
+	)
+	const [activities, setActivities] = React.useState<Record<string, boolean>>(
+		() => Object.fromEntries(ACTIVITY_FILTERS.map((a) => [a.id, a.checked]))
+	)
+	const [members, setMembers] = React.useState<Record<string, boolean>>({})
+
+	const resetStatuses = () =>
+		setStatuses(
+			Object.fromEntries(STATUS_FILTERS.map((s) => [s.id, s.checked]))
+		)
+	const resetActivities = () =>
+		setActivities(
+			Object.fromEntries(ACTIVITY_FILTERS.map((a) => [a.id, a.checked]))
+		)
+	const resetMembers = () => setMembers({})
+
+	return (
+		<Card className="border-soft h-full w-full shrink-0 gap-0 overflow-hidden p-0 shadow-none">
+			<div className="space-y-3 p-4">
+				<div className="flex items-center justify-between">
+					<span className="text-fg-tertiary text-[11px] font-medium tracking-wide uppercase">
+						Status
+					</span>
+					<CompactButton
+						variant="ghost"
+						color="neutral"
+						size="sm"
+						aria-label="Reset status filters"
+						onClick={resetStatuses}
+						className="text-fg-tertiary">
+						<RotateCw />
+					</CompactButton>
+				</div>
+				<div className="space-y-2.5">
+					{STATUS_FILTERS.map((item) => (
+						<Label
+							key={item.id}
+							htmlFor={`hero-status-${item.id}`}
+							className="text-fg-secondary flex cursor-pointer items-center gap-2.5 text-xs font-normal">
+							<Checkbox
+								id={`hero-status-${item.id}`}
+								checked={!!statuses[item.id]}
+								onCheckedChange={(checked) =>
+									setStatuses((prev) => ({
+										...prev,
+										[item.id]: checked === true,
+									}))
+								}
+							/>
+							<span
+								className={cn("size-1.5 shrink-0 rounded-full", item.dot)}
+							/>
+							<span className="text-fg flex-1 truncate">{item.label}</span>
+							<Badge
+								variant="outline"
+								color="neutral"
+								size="sm"
+								className="bg-fill1 border-soft text-fg-secondary h-5 min-w-6 justify-center px-1.5 text-[10px] tabular-nums">
+								{item.count}
+							</Badge>
+						</Label>
+					))}
+				</div>
+			</div>
+
+			<Divider />
+
+			<div className="space-y-3 p-4">
+				<div className="flex items-center justify-between">
+					<span className="text-fg-tertiary text-[11px] font-medium tracking-wide uppercase">
+						Activity
+					</span>
+					<CompactButton
+						variant="ghost"
+						color="neutral"
+						size="sm"
+						aria-label="Reset activity filters"
+						onClick={resetActivities}
+						className="text-fg-tertiary">
+						<RotateCw />
+					</CompactButton>
+				</div>
+				<div className="space-y-2.5">
+					{ACTIVITY_FILTERS.map((item) => (
+						<Label
+							key={item.id}
+							htmlFor={`hero-activity-${item.id}`}
+							className="text-fg-secondary flex cursor-pointer items-center gap-2.5 text-xs font-normal">
+							<Checkbox
+								id={`hero-activity-${item.id}`}
+								checked={!!activities[item.id]}
+								onCheckedChange={(checked) =>
+									setActivities((prev) => ({
+										...prev,
+										[item.id]: checked === true,
+									}))
+								}
+							/>
+							<span className="text-fg truncate">{item.label}</span>
+						</Label>
+					))}
+				</div>
+			</div>
+
+			<Divider />
+
+			<div className="space-y-3 p-4">
+				<div className="flex items-center justify-between">
+					<span className="text-fg-tertiary text-[11px] font-medium tracking-wide uppercase">
+						Team Members
+					</span>
+					<CompactButton
+						variant="ghost"
+						color="neutral"
+						size="sm"
+						aria-label="Reset team member filters"
+						onClick={resetMembers}
+						className="text-fg-tertiary">
+						<RotateCw />
+					</CompactButton>
+				</div>
+				<div className="space-y-2.5">
+					{TEAM_MEMBERS.map((member) => (
+						<Label
+							key={member.id}
+							htmlFor={`hero-member-${member.id}`}
+							className="text-fg-secondary flex cursor-pointer items-center gap-2.5 text-xs font-normal">
+							<Checkbox
+								id={`hero-member-${member.id}`}
+								checked={!!members[member.id]}
+								onCheckedChange={(checked) =>
+									setMembers((prev) => ({
+										...prev,
+										[member.id]: checked === true,
+									}))
+								}
+							/>
+							<Avatar size="2xs" rounded="circle" className={member.bg}>
+								<AvatarImage src={member.avatar} alt={member.name} />
+								<AvatarFallback className="text-[9px]">
+									{member.initials}
+								</AvatarFallback>
+							</Avatar>
+							<span className="text-fg flex-1 truncate">{member.name}</span>
+							<Badge
+								variant="outline"
+								color="neutral"
+								size="sm"
+								className="bg-fill1 border-soft text-fg-secondary h-5 min-w-6 justify-center px-1.5 text-[10px] tabular-nums">
+								{member.count}
+							</Badge>
+						</Label>
+					))}
+				</div>
+			</div>
+		</Card>
+	)
+}
+
+export function WorkingHoursCard() {
+	return (
+		<Card className="border-soft w-full shrink-0 gap-0 p-0 shadow-none">
+			<div className="flex items-center justify-between px-4 py-3">
+				<div className="flex items-center gap-2.5">
+					<span className="border-soft bg-fill1 text-fg-secondary flex size-7 items-center justify-center rounded-md border">
+						<Clock className="size-3.5" />
+					</span>
+					<span className="text-fg text-sm font-medium">Working Hours</span>
+				</div>
+				<Button variant="outline" color="neutral" size="xs">
+					Details
+				</Button>
+			</div>
+
+			<Divider />
+
+			<div className="space-y-3.5 p-4">
+				<p className="text-fg-secondary text-sm">
+					<span className="text-fg font-semibold tabular-nums">09</span> hours{" "}
+					<span className="text-fg font-semibold tabular-nums">15</span> minutes
+					in total{" "}
+					<Hourglass className="text-warning ml-0.5 inline size-3.5 align-text-bottom" />
+				</p>
+
+				<div className="flex h-3 w-full gap-1.5">
+					<span className="bg-primary h-full w-[14%] rounded-[4px]" />
+					<span className="bg-fg-secondary h-full w-[32%] rounded-[4px]" />
+					<span className="bg-fill3 h-full flex-1 rounded-[4px]" />
+				</div>
+
+				<div className="text-fg-tertiary flex items-center justify-between text-[11px]">
+					<span className="flex items-center gap-1.5">
+						<span className="bg-primary size-2 rounded-full" />
+						Work: 1h
+					</span>
+					<span className="flex items-center gap-1.5">
+						<span className="bg-fg-secondary size-2 rounded-full" />
+						Food: 1.5h
+					</span>
+					<span className="flex items-center gap-1.5">
+						<span className="bg-fill3 size-2 rounded-full" />
+						Meetings: 5h
+					</span>
+				</div>
+			</div>
+		</Card>
+	)
+}
+
+export function DraftProposalUploadCard() {
+	return (
+		<Card className="border-soft w-full shrink-0 gap-2.5 p-3 shadow-none">
+			<div className="flex items-center gap-2.5">
+				<PdfIcon className="size-8 shrink-0" />
+
+				<div className="min-w-0 flex-1">
+					<p className="text-fg truncate text-xs font-medium">
+						Draft_Proposal.pdf
+					</p>
+					<div className="text-fg-tertiary mt-0.5 flex items-center gap-1.5 text-[11px]">
+						<span className="tabular-nums">5 MB / 25 MB</span>
+						<span>|</span>
+						<CloudUpload className="size-3 shrink-0" />
+						<span className="truncate">Uploading...</span>
+					</div>
+				</div>
+
+				<CompactButton
+					variant="ghost"
+					color="neutral"
+					size="sm"
+					aria-label="Cancel upload"
+					className="self-start">
+					<X />
+				</CompactButton>
+			</div>
+
+			<Progress value={42} className="bg-fill2 h-1" />
+		</Card>
+	)
+}
 
 const HEATMAP_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const
 const HEATMAP_MONTHS = [
@@ -316,321 +659,9 @@ const ORDER_STEPS = [
 	{ title: "Delivered", description: "Dropped at your door" },
 ] as const
 
-export function DateTimePickerCard() {
-	const [shortcut, setShortcut] = React.useState("custom")
-	const [selectedRange, setSelectedRange] = React.useState<
-		DateRange | undefined
-	>({
-		from: new Date(2027, 0, 8),
-		to: new Date(2027, 0, 20),
-	})
-	const [selectedTime, setSelectedTime] = React.useState("8:15 am")
-
-	return (
-		<Card className="border-soft w-[620px] shrink-0 gap-0 overflow-hidden p-0 shadow-none">
-			<div className="flex">
-				{/* Left Date Shortcuts */}
-				<div className="border-soft flex w-[144px] shrink-0 flex-col gap-0.5 border-r p-2.5">
-					<span className="text-fg-tertiary px-2 py-1.5 text-[11px] font-medium tracking-wide uppercase">
-						Select Date
-					</span>
-					{DATE_SHORTCUTS.map((item) => (
-						<Button
-							key={item.id}
-							variant="ghost"
-							color="neutral"
-							size="xs"
-							onClick={() => {
-								setShortcut(item.id)
-								setSelectedRange(item.range)
-							}}
-							className={cn(
-								"w-full justify-start font-normal",
-								shortcut === item.id
-									? "bg-fill2 text-fg font-medium"
-									: "text-fg-secondary"
-							)}>
-							{item.label}
-						</Button>
-					))}
-				</div>
-
-				{/* Middle Calendar + Right Time + Bottom Footer */}
-				<div className="flex min-w-0 flex-1 flex-col">
-					<div className="flex flex-1">
-						<div className="border-soft flex flex-1 items-center justify-center border-r p-3">
-							<Calendar
-								mode="range"
-								defaultMonth={new Date(2027, 0, 1)}
-								selected={selectedRange}
-								onSelect={(next) => {
-									setSelectedRange(next)
-									setShortcut("custom")
-								}}
-								className="rounded-none border-0 bg-transparent p-0 shadow-none"
-							/>
-						</div>
-
-						<div className="flex w-[164px] shrink-0 flex-col">
-							<span className="text-fg-tertiary px-3 pt-3 pb-1.5 text-[11px] font-medium tracking-wide uppercase">
-								Select Time
-							</span>
-							<ScrollArea className="h-[268px] px-1.5 pb-2">
-								<div className="flex flex-col gap-0.5">
-									{TIME_SLOTS.map((slot) => {
-										const active = selectedTime === slot
-										return (
-											<Button
-												key={slot}
-												variant="ghost"
-												color="neutral"
-												size="xs"
-												onClick={() => setSelectedTime(slot)}
-												className={cn(
-													"w-full justify-between font-normal tabular-nums",
-													active
-														? "bg-fill2 text-fg font-medium"
-														: "text-fg-secondary"
-												)}>
-												<span>{slot}</span>
-												{active && <Check />}
-											</Button>
-										)
-									})}
-								</div>
-							</ScrollArea>
-						</div>
-					</div>
-
-					<div className="border-soft flex items-center justify-end gap-2 border-t px-3 py-2.5">
-						<Button variant="outline" color="neutral" size="xs">
-							Cancel
-						</Button>
-						<Button variant="strong" color="primary" size="xs">
-							Apply
-						</Button>
-					</div>
-				</div>
-			</div>
-		</Card>
-	)
-}
-
-export function StatusFilterCard() {
-	const [statuses, setStatuses] = React.useState<Record<string, boolean>>(() =>
-		Object.fromEntries(STATUS_FILTERS.map((s) => [s.id, s.checked]))
-	)
-	const [activities, setActivities] = React.useState<Record<string, boolean>>(
-		() => Object.fromEntries(ACTIVITY_FILTERS.map((a) => [a.id, a.checked]))
-	)
-	const [members, setMembers] = React.useState<Record<string, boolean>>({})
-
-	const resetStatuses = () =>
-		setStatuses(
-			Object.fromEntries(STATUS_FILTERS.map((s) => [s.id, s.checked]))
-		)
-	const resetActivities = () =>
-		setActivities(
-			Object.fromEntries(ACTIVITY_FILTERS.map((a) => [a.id, a.checked]))
-		)
-	const resetMembers = () => setMembers({})
-
-	return (
-		<Card className="border-soft w-[284px] shrink-0 gap-0 overflow-hidden p-0 shadow-none">
-			<div className="space-y-3 p-4">
-				<div className="flex items-center justify-between">
-					<span className="text-fg-tertiary text-[11px] font-medium tracking-wide uppercase">
-						Status
-					</span>
-					<CompactButton
-						variant="ghost"
-						color="neutral"
-						size="sm"
-						aria-label="Reset status filters"
-						onClick={resetStatuses}
-						className="text-fg-tertiary">
-						<RotateCw />
-					</CompactButton>
-				</div>
-				<div className="space-y-2.5">
-					{STATUS_FILTERS.map((item) => (
-						<Label
-							key={item.id}
-							htmlFor={`hero-status-${item.id}`}
-							className="text-fg-secondary flex cursor-pointer items-center gap-2.5 text-xs font-normal">
-							<Checkbox
-								id={`hero-status-${item.id}`}
-								checked={!!statuses[item.id]}
-								onCheckedChange={(checked) =>
-									setStatuses((prev) => ({
-										...prev,
-										[item.id]: checked === true,
-									}))
-								}
-							/>
-							<span
-								className={cn("size-1.5 shrink-0 rounded-full", item.dot)}
-							/>
-							<span className="text-fg flex-1 truncate">{item.label}</span>
-							<Badge
-								variant="outline"
-								color="neutral"
-								size="sm"
-								className="bg-fill1 border-soft text-fg-secondary h-5 min-w-6 justify-center px-1.5 text-[10px] tabular-nums">
-								{item.count}
-							</Badge>
-						</Label>
-					))}
-				</div>
-			</div>
-
-			<Divider />
-
-			<div className="space-y-3 p-4">
-				<div className="flex items-center justify-between">
-					<span className="text-fg-tertiary text-[11px] font-medium tracking-wide uppercase">
-						Activity
-					</span>
-					<CompactButton
-						variant="ghost"
-						color="neutral"
-						size="sm"
-						aria-label="Reset activity filters"
-						onClick={resetActivities}
-						className="text-fg-tertiary">
-						<RotateCw />
-					</CompactButton>
-				</div>
-				<div className="space-y-2.5">
-					{ACTIVITY_FILTERS.map((item) => (
-						<Label
-							key={item.id}
-							htmlFor={`hero-activity-${item.id}`}
-							className="text-fg-secondary flex cursor-pointer items-center gap-2.5 text-xs font-normal">
-							<Checkbox
-								id={`hero-activity-${item.id}`}
-								checked={!!activities[item.id]}
-								onCheckedChange={(checked) =>
-									setActivities((prev) => ({
-										...prev,
-										[item.id]: checked === true,
-									}))
-								}
-							/>
-							<span className="text-fg truncate">{item.label}</span>
-						</Label>
-					))}
-				</div>
-			</div>
-
-			<Divider />
-
-			<div className="space-y-3 p-4">
-				<div className="flex items-center justify-between">
-					<span className="text-fg-tertiary text-[11px] font-medium tracking-wide uppercase">
-						Team Members
-					</span>
-					<CompactButton
-						variant="ghost"
-						color="neutral"
-						size="sm"
-						aria-label="Reset team member filters"
-						onClick={resetMembers}
-						className="text-fg-tertiary">
-						<RotateCw />
-					</CompactButton>
-				</div>
-				<div className="space-y-2.5">
-					{TEAM_MEMBERS.map((member) => (
-						<Label
-							key={member.id}
-							htmlFor={`hero-member-${member.id}`}
-							className="text-fg-secondary flex cursor-pointer items-center gap-2.5 text-xs font-normal">
-							<Checkbox
-								id={`hero-member-${member.id}`}
-								checked={!!members[member.id]}
-								onCheckedChange={(checked) =>
-									setMembers((prev) => ({
-										...prev,
-										[member.id]: checked === true,
-									}))
-								}
-							/>
-							<Avatar size="2xs" rounded="circle" className={member.bg}>
-								<AvatarImage src={member.avatar} alt={member.name} />
-								<AvatarFallback className="text-[9px]">
-									{member.initials}
-								</AvatarFallback>
-							</Avatar>
-							<span className="text-fg flex-1 truncate">{member.name}</span>
-							<Badge
-								variant="outline"
-								color="neutral"
-								size="sm"
-								className="bg-fill1 border-soft text-fg-secondary h-5 min-w-6 justify-center px-1.5 text-[10px] tabular-nums">
-								{member.count}
-							</Badge>
-						</Label>
-					))}
-				</div>
-			</div>
-		</Card>
-	)
-}
-
-export function WorkingHoursCard() {
-	return (
-		<Card className="border-soft w-[320px] gap-0 p-0 shadow-none">
-			<div className="flex items-center justify-between px-4 py-3">
-				<div className="flex items-center gap-2.5">
-					<span className="border-soft bg-fill1 text-fg-secondary flex size-7 items-center justify-center rounded-md border">
-						<Clock className="size-3.5" />
-					</span>
-					<span className="text-fg text-sm font-medium">Working Hours</span>
-				</div>
-				<Button variant="outline" color="neutral" size="xs">
-					Details
-				</Button>
-			</div>
-
-			<Divider />
-
-			<div className="space-y-3.5 p-4">
-				<p className="text-fg-secondary text-sm">
-					<span className="text-fg font-semibold tabular-nums">09</span> hours{" "}
-					<span className="text-fg font-semibold tabular-nums">15</span> minutes
-					in total{" "}
-					<Hourglass className="text-warning ml-0.5 inline size-3.5 align-text-bottom" />
-				</p>
-
-				<div className="flex h-3 w-full gap-1.5">
-					<span className="bg-primary h-full w-[14%] rounded-[4px]" />
-					<span className="bg-fg-secondary h-full w-[32%] rounded-[4px]" />
-					<span className="bg-fill3 h-full flex-1 rounded-[4px]" />
-				</div>
-
-				<div className="text-fg-tertiary flex items-center justify-between text-[11px]">
-					<span className="flex items-center gap-1.5">
-						<span className="bg-primary size-2 rounded-full" />
-						Work: 1h
-					</span>
-					<span className="flex items-center gap-1.5">
-						<span className="bg-fg-secondary size-2 rounded-full" />
-						Food: 1.5h
-					</span>
-					<span className="flex items-center gap-1.5">
-						<span className="bg-fill3 size-2 rounded-full" />
-						Meetings: 5h
-					</span>
-				</div>
-			</div>
-		</Card>
-	)
-}
-
 export function SeraphinaProfileCard() {
 	return (
-		<Card className="border-soft w-[320px] gap-4 p-4 shadow-none">
+		<Card className="border-soft w-full gap-4 p-4 shadow-none">
 			<div className="flex items-start justify-between">
 				<Avatar size="2xl" rounded="circle" className="bg-amber-focus">
 					<AvatarImage
@@ -710,42 +741,9 @@ export function SeraphinaProfileCard() {
 	)
 }
 
-export function DraftProposalUploadCard() {
-	return (
-		<Card className="border-soft w-[284px] shrink-0 gap-2.5 p-3 shadow-none">
-			<div className="flex items-center gap-2.5">
-				<PdfIcon className="size-8 shrink-0" />
-
-				<div className="min-w-0 flex-1">
-					<p className="text-fg truncate text-xs font-medium">
-						Draft_Proposal.pdf
-					</p>
-					<div className="text-fg-tertiary mt-0.5 flex items-center gap-1.5 text-[11px]">
-						<span className="tabular-nums">5 MB / 25 MB</span>
-						<span>|</span>
-						<CloudUpload className="size-3 shrink-0" />
-						<span className="truncate">Uploading...</span>
-					</div>
-				</div>
-
-				<CompactButton
-					variant="ghost"
-					color="neutral"
-					size="sm"
-					aria-label="Cancel upload"
-					className="self-start">
-					<X />
-				</CompactButton>
-			</div>
-
-			<Progress value={42} className="bg-fill2 h-1" />
-		</Card>
-	)
-}
-
 export function ActivityHeatmapCard() {
 	return (
-		<Card className="border-soft w-[920px] shrink-0 gap-4 p-5 shadow-none">
+		<Card className="border-soft w-full shrink-0 gap-3 p-5 shadow-none">
 			<div className="flex items-start justify-between gap-4">
 				<div>
 					<p className="text-fg text-sm font-semibold">Activity</p>
@@ -764,8 +762,8 @@ export function ActivityHeatmapCard() {
 
 			<ChartContainer
 				config={ACTIVITY_CHART_CONFIG}
-				initialDimension={{ width: 878, height: 184 }}
-				className="aspect-auto h-[184px] w-full">
+				initialDimension={{ width: 922, height: 152 }}
+				className="aspect-auto h-[152px] w-full">
 				<ScatterChart margin={{ top: 4, right: 8, bottom: 0, left: 0 }}>
 					<XAxis
 						type="number"
@@ -860,7 +858,7 @@ export function ActivityHeatmapCard() {
 
 export function OrderStepperCard() {
 	return (
-		<Card className="border-soft w-[920px] shrink-0 gap-0 px-6 py-5 shadow-none">
+		<Card className="border-soft w-full shrink-0 gap-0 px-6 py-5 shadow-none">
 			<Stepper
 				defaultValue={3}
 				indicators={{

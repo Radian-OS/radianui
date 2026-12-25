@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react"
 import Link from "next/link"
-import Background from "@/components/effects/background"
 import DiagonalDivider from "@/components/home/SvgDivider"
 import CTASection from "@/components/home/cta-section"
 import DeferredHomeSection from "@/components/home/deferred-home-section"
@@ -16,12 +15,6 @@ import { getHomepageStructuredData } from "@/lib/structured-data"
 import { BorderBeam } from "@/registry/animated/border-beam"
 import { Badge } from "@/registry/ui/badge"
 
-const upperHeroBeamPath =
-	"M0 1H132C142.8 1 152.8 6.8 158.1 16.2L286.5 258.8C292.1 269.4 303.2 276 315.2 276H438"
-
-const lowerHeroBeamPath =
-	"M0 1H92C102.6 1 112.4 6.6 117.8 15.8L154.2 78.2C159.6 87.4 169.4 93 180 93H214"
-
 export default function Page() {
 	return (
 		<>
@@ -31,7 +24,7 @@ export default function Page() {
 			/>
 			<main className="min-h-screen w-full overflow-x-hidden">
 				<section aria-labelledby="home-page-title">
-					<Background>
+					<div className="relative w-full px-4 md:px-5">
 						<div className="relative z-30 flex flex-col items-center justify-center gap-10 pt-15 md:pt-30">
 							<div className="flex max-w-250 flex-col items-center justify-center">
 								<Link
@@ -75,7 +68,7 @@ export default function Page() {
 						</div>
 
 						<HeroShowcaseWithBeams />
-					</Background>
+					</div>
 				</section>
 
 				<BrandSection />
@@ -140,71 +133,11 @@ function HeroShowcaseWithBeams() {
 			<figcaption id="home-demo-caption" className="sr-only">
 				Interactive showcase of Radian UI components and design system widgets.
 			</figcaption>
-			<div className="relative z-35 w-full max-w-360">
+			<div className="relative z-35 w-full">
 				<div className="relative z-20 flex justify-center">
 					<HeroComponentShowcase />
 				</div>
-
-				<HeroBeamPath
-					className="top-[-276px] left-4 h-[276px] w-[438px] md:left-5"
-					path={upperHeroBeamPath}
-					viewBox="0 0 438 276"
-				/>
-				<HeroBeamPath
-					className="top-[-93px] left-4 h-[93px] w-[214px] md:left-5"
-					path={lowerHeroBeamPath}
-					viewBox="0 0 214 93"
-					beamClassName="animate-[var(--animate-beam-flow2)] opacity-0"
-				/>
-				<HeroBeamPath
-					className="top-[-276px] right-4 h-[276px] w-[438px] scale-x-[-1] md:right-5"
-					path={upperHeroBeamPath}
-					viewBox="0 0 438 276"
-				/>
-				<HeroBeamPath
-					className="top-[-93px] right-4 h-[93px] w-[214px] scale-x-[-1] md:right-5"
-					path={lowerHeroBeamPath}
-					viewBox="0 0 214 93"
-					beamClassName="animate-[var(--animate-beam-flow2)] opacity-0"
-				/>
 			</div>
 		</figure>
-	)
-}
-
-function HeroBeamPath({
-	className,
-	path,
-	viewBox,
-	beamClassName = "animate-[var(--animate-beam-flow)]",
-}: {
-	className: string
-	path: string
-	viewBox: string
-	beamClassName?: string
-}) {
-	return (
-		<svg
-			className={`pointer-events-none absolute -z-10 hidden overflow-visible lg:block ${className}`}
-			viewBox={viewBox}
-			fill="none"
-			preserveAspectRatio="none"
-			aria-hidden="true">
-			<path
-				d={path}
-				stroke="var(--color-soft)"
-				strokeWidth="1"
-				vectorEffect="non-scaling-stroke"
-			/>
-			<path
-				d={path}
-				stroke="var(--color-primary)"
-				strokeWidth="1"
-				strokeLinecap="round"
-				vectorEffect="non-scaling-stroke"
-				pathLength="1000"
-				className={`${beamClassName} [stroke-dasharray:50_1000] [stroke-dashoffset:0]`}
-			/>
-		</svg>
 	)
 }

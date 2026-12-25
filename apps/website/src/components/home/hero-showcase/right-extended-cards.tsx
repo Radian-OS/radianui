@@ -1,17 +1,17 @@
 "use client"
 
 import * as React from "react"
-import {
-	ArrowLeftRight,
-	Info,
-	PiggyBank,
-	Sparkle,
-	Star,
-	Upload,
-} from "lucide-react"
 import { Pie, PieChart } from "recharts"
 import { cn } from "@/lib/utils"
+import { createIconSlot } from "@/registry/icon/icon-library"
 import { Badge } from "@/registry/ui/badge"
+
+const ArrowLeftRight = createIconSlot("repeat")
+const Info = createIconSlot("info")
+const PiggyBank = createIconSlot("pie-chart")
+const Sparkle = createIconSlot("sparkles")
+const Star = createIconSlot("star")
+const Upload = createIconSlot("upload")
 import { Button } from "@/registry/ui/button"
 import { Card } from "@/registry/ui/card"
 import {
@@ -47,7 +47,7 @@ const RECOMMENDED_ACTIONS = [
 
 export function ConversionIntegrityCard() {
 	return (
-		<Card className="border-soft w-[320px] shrink-0 gap-0 overflow-hidden p-0 shadow-none">
+		<Card className="border-soft w-full shrink-0 gap-0 overflow-hidden p-0 shadow-none">
 			<div className="bg-fill1 border-soft flex items-center gap-2 border-b px-4 py-3">
 				<ArrowLeftRight className="text-fg-secondary size-3.5 shrink-0" />
 				<span className="text-fg-secondary text-xs font-medium">
@@ -79,7 +79,6 @@ export function ConversionIntegrityCard() {
 					</div>
 				</div>
 
-				{/* Segmented Bar Gauge */}
 				<div className="flex h-8 w-full items-stretch gap-1">
 					{Array.from({ length: CONVERSION_BARS }).map((_, idx) => (
 						<span
@@ -123,7 +122,7 @@ export function ConversionIntegrityCard() {
 
 export function DragDropUploadCard() {
 	return (
-		<Card className="border-border flex h-[176px] w-[320px] shrink-0 flex-col items-center justify-center gap-3 border-dashed p-5 text-center shadow-none">
+		<Card className="border-border flex flex-1 flex-col items-center justify-center gap-3 border-dashed p-5 text-center shadow-none">
 			<span className="border-soft bg-fill1 text-fg-secondary flex size-9 items-center justify-center rounded-lg border">
 				<Upload className="size-4" />
 			</span>
@@ -223,7 +222,7 @@ export function SpendingBreakdownCard() {
 	const [range, setRange] = React.useState("3m")
 
 	return (
-		<Card className="border-soft flex w-[436px] shrink-0 flex-col justify-between gap-4 p-5 shadow-none">
+		<Card className="border-soft flex h-[440px] min-w-0 flex-1 flex-col justify-between gap-4 p-5 shadow-none">
 			<div className="flex items-center justify-between gap-3">
 				<div className="flex items-center gap-2.5">
 					<span className="bg-fill2 text-fg-secondary flex size-8 shrink-0 items-center justify-center rounded-lg">
@@ -251,7 +250,6 @@ export function SpendingBreakdownCard() {
 
 			<div className="border-soft border-t border-dashed" />
 
-			{/* Donut Chart + Legend */}
 			<div className="flex items-center justify-between gap-4 py-1">
 				<div className="relative size-[184px] shrink-0">
 					<ChartContainer
@@ -299,7 +297,6 @@ export function SpendingBreakdownCard() {
 				</div>
 			</div>
 
-			{/* 3-Column Summary Footer */}
 			<div className="border-soft divide-soft grid grid-cols-3 divide-x rounded-xl border py-3 text-center">
 				{SPENDING_SUMMARY.map((item) => (
 					<div key={item.label} className="px-2">
@@ -316,7 +313,7 @@ export function SpendingBreakdownCard() {
 
 export function NoReviewsEmptyCard() {
 	return (
-		<Card className="border-soft flex h-[320px] w-[436px] shrink-0 items-center justify-center gap-0 p-0 shadow-none">
+		<Card className="border-soft flex w-full flex-1 items-center justify-center gap-0 p-0 shadow-none">
 			<Empty className="gap-4 p-4 md:p-6">
 				<EmptyMedia>
 					<div className="relative flex flex-col items-center">

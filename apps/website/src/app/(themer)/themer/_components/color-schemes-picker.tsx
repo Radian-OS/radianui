@@ -277,7 +277,7 @@ interface ColorPickerPopoverProps {
 	children: React.ReactNode
 }
 
-function ColorPickerPopover({
+export function ColorPickerPopover({
 	value,
 	onChange,
 	open,

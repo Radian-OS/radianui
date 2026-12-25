@@ -300,7 +300,7 @@ const BLOCKS_DATA = [
 	{ title: "Sidebar", category: "webapp" },
 	{ title: "Onboarding", category: "webapp" },
 ]
-const BLOCKS_ITEMS: NavigationItem[] = BLOCKS_DATA.map(
+export const BLOCKS_ITEMS: NavigationItem[] = BLOCKS_DATA.map(
 	({ title, category }) => ({
 		title,
 		url: `${process.env.NEXT_PUBLIC_BLOCKS_URL || "https://blocks.radianui.com"}/blocks/${category}/${title.toLowerCase().replace(/\s+/g, "-")}`,

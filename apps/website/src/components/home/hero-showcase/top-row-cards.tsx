@@ -1,24 +1,24 @@
 "use client"
 
 import * as React from "react"
-import {
-	ArrowRight,
-	ArrowUpRight,
-	Bell,
-	Calendar as CalendarIcon,
-	ChevronRight,
-	Filter,
-	Lock,
-	MapPin,
-	MoreHorizontal,
-	Plus,
-	RotateCw,
-	Video,
-	X,
-} from "lucide-react"
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { cn } from "@/lib/utils"
+import { createIconSlot } from "@/registry/icon/icon-library"
 import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar"
+
+const ArrowRight = createIconSlot("arrow-right")
+const ArrowUpRight = createIconSlot("arrow-up-right")
+const Bell = createIconSlot("bell")
+const CalendarIcon = createIconSlot("calendar")
+const ChevronRight = createIconSlot("right")
+const Filter = createIconSlot("settings-2")
+const Lock = createIconSlot("lock")
+const MapPin = createIconSlot("pin")
+const MoreHorizontal = createIconSlot("threeDot")
+const Plus = createIconSlot("plus")
+const RotateCw = createIconSlot("repeat")
+const Video = createIconSlot("monitor")
+const X = createIconSlot("cross")
 import { Badge } from "@/registry/ui/badge"
 import { Button, CompactButton } from "@/registry/ui/button"
 import { Card } from "@/registry/ui/card"

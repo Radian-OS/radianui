@@ -1,21 +1,26 @@
 "use client"
 
+import * as React from "react"
+import Link from "next/link"
+import { useWebsiteTheme } from "@/components/website-theme-provider"
+import { THEMER_BRAND_PRESETS } from "@/lib/themer-brand-presets-data"
+import { useThemerStore } from "@/lib/themer-store"
+import { DEFAULT_CONFIG } from "@/registry/config"
+import { IconSlot } from "@/registry/icon/icon-library"
+import { Button } from "@/registry/ui/button"
+import { HeroThemerToolbar } from "./hero-themer-toolbar"
 import {
 	AcmeCloudSidebarCard,
 	ExportCompleteAlertCard,
 	KaelinProfileCard,
-	SyncingDelayedAlertCard,
 	UserProfileMenuCard,
 	VerificationCodeRow,
 } from "./left-column-cards"
 import {
-	AnnaProfileMenuCard,
 	ColorFillPickerCard,
-	GradientFillCard,
 	MajorCitiesTempCard,
 	SocialActionBar,
 	USMarketsOverviewCard,
-	UnlockGiftCard,
 } from "./left-extended-cards"
 import {
 	ConversionIntegrityCard,
@@ -44,95 +49,169 @@ import {
 } from "./top-row-cards"
 
 export default function HeroComponentShowcase() {
-	// Temporary: overflow-x-auto and no right-edge fade so all showcase cards are visible for inspection
+	const params = useThemerStore((s) => s.params)
+	const setParams = useThemerStore((s) => s.setParams)
+	const resetParams = useThemerStore((s) => s.resetParams)
+	const { activeTheme, selectTheme, customThemeConfig, applyCustomTheme } =
+		useWebsiteTheme()
+	const [customized, setCustomized] = React.useState(
+		() => customThemeConfig !== null
+	)
+	const syncedThemeRef = React.useRef<string | null>(
+		customThemeConfig !== null ? activeTheme : null
+	)
+	const prevCustomThemeRef = React.useRef(customThemeConfig)
+
+	// Keep themer store synced with the active website brand preset so the toolbar displays its picked values.
+	React.useEffect(() => {
+		const clearedByNavbar =
+			prevCustomThemeRef.current !== null && customThemeConfig === null
+		prevCustomThemeRef.current = customThemeConfig
+
+		if (syncedThemeRef.current === activeTheme && !clearedByNavbar) return
+		syncedThemeRef.current = activeTheme
+		setCustomized(false)
+		if (activeTheme === "radian") {
+			resetParams()
+		} else {
+			setParams({
+				...DEFAULT_CONFIG,
+				style: "default",
+				...THEMER_BRAND_PRESETS[activeTheme],
+			})
+		}
+	}, [activeTheme, customThemeConfig, resetParams, setParams])
+
+	React.useEffect(() => {
+		if (!customized) return
+		applyCustomTheme(params)
+	}, [customized, params, applyCustomTheme])
+
+	const handleCustomize = React.useCallback(
+		(source: "primary" | "base" | "other" = "other") => {
+			if (customized) return
+			// Only seed monochrome defaults when starting from Radian Default; active brand presets already populate the store.
+			if (activeTheme === "radian") {
+				if (source === "primary") {
+					setParams({ baseColor: "neutral-gray" })
+				} else if (source === "base") {
+					setParams({ primaryColor: "neutral" })
+				} else {
+					setParams({ primaryColor: "neutral", baseColor: "neutral-gray" })
+				}
+			}
+			setCustomized(true)
+		},
+		[activeTheme, customized, setParams]
+	)
+
+	const handleReset = React.useCallback(() => {
+		syncedThemeRef.current = "radian"
+		resetParams()
+		setCustomized(false)
+		selectTheme("radian")
+	}, [resetParams, selectTheme])
+
+	// Temporary: overflow-x-auto so all showcase cards are reachable on narrower viewports
 	// Neutralize global `button { transform: translateZ(0) }` inside the showcase to avoid ~190 GPU layers
 	return (
-		<div className="relative mx-auto w-full max-w-[1440px] overflow-x-auto px-5 pt-5 pb-8 [contain:layout_style] [&_button]:transform-none [&_button]:[backface-visibility:visible]">
-			<div className="flex w-max flex-col gap-4">
-				{/* Top Row: 8 Equal-Height Cards */}
-				<div className="flex items-stretch gap-4 [&>*]:[contain-intrinsic-size:380px_396px] [&>*]:[content-visibility:auto]">
-					<ScreenTimeCard />
-					<PriceRangeCard />
-					<LiveUsersCard />
-					<SprintPlanningCard />
-					<StorePerformanceCard />
-					<SalesVolumeCard />
-					<TrafficSourceCard />
-					<AdvancedFiltersCard />
-				</div>
+		<div className="relative w-full">
+			<HeroThemerToolbar
+				activeTheme={activeTheme}
+				customized={customized}
+				onCustomize={handleCustomize}
+				onReset={handleReset}
+			/>
 
-				{/* Bottom Bento Grid */}
-				<div className="flex items-start gap-4 [&>*]:[contain-intrinsic-size:320px_912px] [&>*]:[content-visibility:auto]">
-					{/* Far-Left Column (280px): Color Fill Picker & Anna Profile Menu */}
-					<div className="flex w-[280px] shrink-0 flex-col gap-4">
-						<ColorFillPickerCard />
-						<AnnaProfileMenuCard />
+			<div className="w-full overflow-x-auto px-4 pt-2 pb-8 [contain:layout_style] [&_button]:transform-none [&_button]:[backface-visibility:visible]">
+				<div className="flex w-max flex-col gap-4">
+					{/* Top Row: 8 Equal-Height Cards */}
+					<div className="flex items-stretch gap-4 [&>*]:[contain-intrinsic-size:380px_396px] [&>*]:[content-visibility:auto]">
+						<ScreenTimeCard />
+						<PriceRangeCard />
+						<LiveUsersCard />
+						<SprintPlanningCard />
+						<StorePerformanceCard />
+						<SalesVolumeCard />
+						<TrafficSourceCard />
+						<AdvancedFiltersCard />
 					</div>
 
-					{/* Mid-Left Block (756px): Major Cities Temp over Gradient/Social/Unlock (280px) + US Markets (460px) */}
-					<div className="flex w-[756px] shrink-0 flex-col gap-4">
-						<MajorCitiesTempCard />
-						<div className="flex items-start gap-4">
-							<div className="flex w-[280px] shrink-0 flex-col gap-4">
-								<GradientFillCard />
-								<SocialActionBar />
-								<UnlockGiftCard />
+					{/* Bottom Row: Side-to-Side Bento Grid */}
+					<div className="flex items-stretch gap-4">
+						{/* Col 1: Profile Menu, Export Alert, Kaelin Card, Verification Code */}
+						<div className="flex w-[312px] shrink-0 flex-col justify-between gap-4">
+							<UserProfileMenuCard />
+							<ExportCompleteAlertCard />
+							<KaelinProfileCard />
+							<VerificationCodeRow />
+						</div>
+
+						{/* Col 2: Acme Cloud Sidebar */}
+						<AcmeCloudSidebarCard />
+
+						{/* Right Bento Area */}
+						<div className="grid shrink-0 grid-cols-[320px_284px_284px_320px] items-stretch gap-4">
+							<div className="col-span-2 col-start-1 row-start-1">
+								<DateTimePickerCard />
 							</div>
-							<USMarketsOverviewCard />
-						</div>
-					</div>
 
-					{/* Center-Left Column (320px): Profile Menu, Export Alert, Kaelin Card, OTP, Syncing Alert */}
-					<div className="flex w-[320px] shrink-0 flex-col gap-4">
-						<UserProfileMenuCard />
-						<ExportCompleteAlertCard />
-						<KaelinProfileCard />
-						<VerificationCodeRow />
-						<SyncingDelayedAlertCard />
-					</div>
+							<div className="col-start-3 row-span-2 row-start-1">
+								<StatusFilterCard />
+							</div>
 
-					{/* Center Column (280px): Acme Cloud Sidebar */}
-					<AcmeCloudSidebarCard />
+							<div className="col-start-4 row-span-2 row-start-1 flex flex-col gap-4">
+								<ConversionIntegrityCard />
+								<DragDropUploadCard />
+							</div>
 
-					{/* Center-Right Bento Grid (1256px): Date+Time, Status, Conversion/Upload, Working Hours/Seraphina, Draft Proposal, Full-Year Activity, 5-Step Order Stepper */}
-					<div className="grid shrink-0 grid-cols-[320px_284px_284px_320px] items-start gap-4">
-						<div className="col-span-2 col-start-1 row-start-1">
-							<DateTimePickerCard />
-						</div>
+							<div className="col-start-1 row-span-2 row-start-2 flex flex-col justify-between gap-4">
+								<WorkingHoursCard />
+								<ExportCompleteAlertCard />
+								<DraftProposalUploadCard />
+								<SocialActionBar />
+							</div>
 
-						<div className="col-start-3 row-span-2 row-start-1">
-							<StatusFilterCard />
-						</div>
+							<div className="col-start-2 row-start-2 flex items-start">
+								<DraftProposalUploadCard />
+							</div>
 
-						<div className="col-start-4 row-span-2 row-start-1 flex flex-col gap-4">
-							<ConversionIntegrityCard />
-							<DragDropUploadCard />
+							<div className="col-span-3 col-start-2 row-start-3 flex items-stretch gap-4">
+								<MajorCitiesTempCard />
+								<ColorFillPickerCard />
+							</div>
 						</div>
 
-						<div className="col-start-1 row-span-3 row-start-2 flex flex-col gap-4">
-							<WorkingHoursCard />
-							<SeraphinaProfileCard />
-						</div>
-
-						<div className="col-start-2 row-start-2">
-							<DraftProposalUploadCard />
-						</div>
-
-						<div className="col-span-3 col-start-2 row-start-3">
+						{/* Right Extension: Matches Top Row's 3,312px Width */}
+						<div className="flex w-[964px] shrink-0 flex-col justify-between gap-4">
+							<div className="flex items-stretch gap-4">
+								<USMarketsOverviewCard />
+								<SpendingBreakdownCard />
+							</div>
 							<ActivityHeatmapCard />
-						</div>
-
-						<div className="col-span-3 col-start-2 row-start-4">
 							<OrderStepperCard />
 						</div>
-					</div>
 
-					{/* Far-Right Column (436px): Spending Breakdown Donut & No Reviews Empty State */}
-					<div className="flex w-[436px] shrink-0 flex-col gap-4">
-						<SpendingBreakdownCard />
-						<NoReviewsEmptyCard />
+						<div className="flex w-[436px] shrink-0 flex-col gap-4">
+							<SeraphinaProfileCard />
+							<NoReviewsEmptyCard />
+						</div>
 					</div>
 				</div>
+			</div>
+
+			<div className="flex justify-center pt-2 pb-6">
+				<Button
+					asChild
+					variant="outline"
+					color="neutral"
+					size="lg"
+					className="px-4">
+					<Link href="/themer" prefetch={false}>
+						<IconSlot slot="palette" className="text-fg-secondary" />
+						Customize in Theme Editor
+					</Link>
+				</Button>
 			</div>
 		</div>
 	)
