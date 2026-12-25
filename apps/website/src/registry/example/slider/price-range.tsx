@@ -2,20 +2,12 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { PoundSterling } from "lucide-react"
-import { useForm } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
 import { Button } from "@/registry/ui/button"
-import {
-	Form,
-	FormControl,
-	FormField,
-	FormItem,
-	FormLabel,
-	FormMessage,
-} from "@/registry/ui/form"
+import { Field, FieldError, FieldLabel } from "@/registry/ui/field"
 import { Input, InputWrapper } from "@/registry/ui/input"
-import { Label } from "@/registry/ui/label"
 import { Slider, SliderThumb } from "@/registry/ui/slider"
 
 const MIN_PRICE = 100
@@ -50,88 +42,88 @@ export default function PriceRange() {
 	}
 
 	return (
-		<Form {...form}>
-			<form
-				onSubmit={form.handleSubmit(onSubmit)}
-				className="w-full max-w-md space-y-6">
-				<FormField
-					control={form.control}
-					name="range"
-					render={({ field }) => (
-						<FormItem>
-							<FormLabel>Price Range</FormLabel>
+		<form
+			onSubmit={form.handleSubmit(onSubmit)}
+			className="w-full max-w-md space-y-6">
+			<Controller
+				control={form.control}
+				name="range"
+				render={({ field, fieldState }) => (
+					<Field data-invalid={fieldState.invalid}>
+						<FieldLabel>Price Range</FieldLabel>
 
-							<FormControl>
-								<Slider
-									min={MIN_PRICE}
-									max={MAX_PRICE}
-									value={field.value}
-									onValueChange={(values) => field.onChange(values)}
-									defaultValue={[MIN_PRICE, MAX_PRICE]}>
-									<SliderThumb />
-									<SliderThumb />
-								</Slider>
-							</FormControl>
+						<Slider
+							min={MIN_PRICE}
+							max={MAX_PRICE}
+							value={field.value}
+							onValueChange={(values) => field.onChange(values)}
+							defaultValue={[MIN_PRICE, MAX_PRICE]}>
+							<SliderThumb />
+							<SliderThumb />
+						</Slider>
 
-							<div className="mt-4 flex w-full items-center gap-5">
-								<div className="flex flex-col gap-1.5">
-									<Label htmlFor="min-price-input">Min Price</Label>
+						<div className="mt-4 flex w-full items-center gap-5">
+							<Field>
+								<FieldLabel htmlFor="min-price-input">Min Price</FieldLabel>
+								<InputWrapper>
+									<Input
+										id="min-price-input"
+										value={field.value[0]}
+										aria-invalid={fieldState.invalid}
+										onChange={(e) => {
+											const value = Number(e.target.value)
+											if (isNaN(value)) return
+											field.onChange([value, field.value[1]])
+										}}
+										onBlur={() =>
+											field.onChange([
+												Math.min(MAX_PRICE, field.value[0]),
+												field.value[1],
+											])
+										}
+									/>
+									<PoundSterling className="size-4" />
+								</InputWrapper>
+							</Field>
+							<Field>
+								<FieldLabel htmlFor="max-price-input">Max Price</FieldLabel>
+								<InputWrapper>
+									<Input
+										id="max-price-input"
+										value={field.value[1]}
+										aria-invalid={fieldState.invalid}
+										onChange={(e) => {
+											const value = Number(e.target.value)
+											if (isNaN(value)) return
+											field.onChange([field.value[0], value])
+										}}
+										onBlur={() =>
+											field.onChange([
+												field.value[0],
+												Math.min(MAX_PRICE, field.value[1]),
+											])
+										}
+									/>
+									<PoundSterling className="size-4" />
+								</InputWrapper>
+							</Field>
+						</div>
 
-									<InputWrapper id="min-price-input">
-										<Input
-											value={field.value[0]}
-											onChange={(e) => {
-												const value = Number(e.target.value)
-												if (isNaN(value)) return
-												field.onChange([value, field.value[1]])
-											}}
-											onBlur={() =>
-												field.onChange([
-													Math.min(MAX_PRICE, field.value[0]),
-													field.value[1],
-												])
-											}
-										/>
-										<PoundSterling className="size-4" />
-									</InputWrapper>
-								</div>
-								<div className="flex flex-col gap-1.5">
-									<Label htmlFor="max-price-input">Max Price</Label>
-									<InputWrapper id="max-price-input">
-										<Input
-											value={field.value[1]}
-											onChange={(e) => {
-												const value = Number(e.target.value)
-												if (isNaN(value)) return
-												field.onChange([field.value[0], value])
-											}}
-											onBlur={() =>
-												field.onChange([
-													field.value[0],
-													Math.min(MAX_PRICE, field.value[1]),
-												])
-											}
-										/>
-										<PoundSterling className="size-4" />
-									</InputWrapper>
-								</div>
-							</div>
+						{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+					</Field>
+				)}
+			/>
 
-							<FormMessage />
-						</FormItem>
-					)}
-				/>
-
-				<div className="flex items-center justify-end gap-2">
-					<Button
-						variant="outline"
-						color="neutral"
-						onClick={() => form.reset()}>
-						Reset
-					</Button>
-					<Button type="submit">Submit</Button>
-				</div>
-			</form>
-		</Form>
+			<div className="flex items-center justify-end gap-2">
+				<Button
+					type="button"
+					variant="outline"
+					color="neutral"
+					onClick={() => form.reset()}>
+					Reset
+				</Button>
+				<Button type="submit">Submit</Button>
+			</div>
+		</form>
 	)
 }

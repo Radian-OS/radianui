@@ -4,8 +4,8 @@ import Link from "next/link"
 import { usePlayground } from "@/contexts/playground"
 import { Button } from "@/registry/ui/button"
 import { Divider } from "@/registry/ui/divider"
+import { Field, FieldGroup, FieldLabel } from "@/registry/ui/field"
 import { Input, InputAddon, InputGroup } from "@/registry/ui/input"
-import { Label } from "@/registry/ui/label"
 import PlaygroundLogo from "../playground-logo"
 import { ImagePreview } from "../playground/upload"
 import { GithubIcon } from "./components/github-icon"
@@ -162,10 +162,11 @@ export default function Signin1() {
 					<form>
 						<div
 							className={`flex flex-col ${spaceMap.gap8[spacing ?? "default"]}`}>
-							<div
-								className={`flex flex-col ${spaceMap.gap5[spacing ?? "default"]}`}>
-								<div data-slot="form-item" className="flex flex-col gap-1.5">
-									{label && <Label htmlFor={emailId}>Email Address</Label>}
+							<FieldGroup className={spaceMap.gap5[spacing ?? "default"]}>
+								<Field>
+									{label && (
+										<FieldLabel htmlFor={emailId}>Email Address</FieldLabel>
+									)}
 									<InputGroup>
 										{icon && (
 											<InputAddon
@@ -182,18 +183,11 @@ export default function Signin1() {
 											type="email"
 										/>
 									</InputGroup>
-								</div>
-								<div data-slot="form-item" className="flex flex-col gap-1.5">
-									<div className="flex items-center justify-between">
-										{label && <Label htmlFor={passwordId}>Password</Label>}
-										<Button
-											className="flex w-full justify-end"
-											variant="link"
-											asChild
-											color="primary">
-											<Link href="#"> Forgot Password?</Link>
-										</Button>
-									</div>
+								</Field>
+								<Field>
+									{label && (
+										<FieldLabel htmlFor={passwordId}>Password</FieldLabel>
+									)}
 									<InputGroup>
 										{icon && (
 											<InputAddon
@@ -210,8 +204,13 @@ export default function Signin1() {
 											type="password"
 										/>
 									</InputGroup>
-								</div>
-							</div>
+									<div className="flex justify-end">
+										<Button variant="link" asChild color="primary">
+											<Link href="#">Forgot Password?</Link>
+										</Button>
+									</div>
+								</Field>
+							</FieldGroup>
 							<Button
 								size={sizeMap[size ?? "default"]}
 								className={`${radiusMap[radius]} w-full ${colorMap[color] ?? ""} ${buttonStyles[button ?? "default"]}`}>

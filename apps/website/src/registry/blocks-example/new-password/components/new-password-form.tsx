@@ -3,17 +3,10 @@
 import React, { useRef, useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Eye, EyeOff } from "lucide-react"
-import { useForm } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
 import { Button } from "@/registry/ui/button"
-import {
-	Form,
-	FormControl,
-	FormField,
-	FormItem,
-	FormLabel,
-	FormMessage,
-} from "@/registry/ui/form"
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/registry/ui/field"
 import { Input, InputWrapper } from "@/registry/ui/input"
 import { Spinner } from "@/registry/ui/spinner"
 import Logo from "./brand-logo"
@@ -81,69 +74,71 @@ export default function NewPasswordForm() {
 					</div>
 				</div>
 
-				<Form {...form}>
-					<form onSubmit={form.handleSubmit(onSubmit)}>
-						<div className="flex flex-col gap-5">
-							<div className="flex flex-col gap-4">
-								<FormField
-									control={form.control}
-									name="password"
-									render={({ field }) => (
-										<FormItem>
-											<FormLabel>New password</FormLabel>
-											<FormControl>
-												<InputWrapper>
-													<Input
-														{...field}
-														id="toggle-visible-password"
-														ref={inputRef}
-														className="peer"
-														type={showPassword ? "text" : "password"}
-													/>
-													{React.cloneElement(IconComponent, {
-														className:
-															"hover:text-fg peer-disabled:text-fg-disabled cursor-pointer peer-disabled:pointer-events-none",
-														onMouseDown: togglePasswordVisibility,
-													})}
-												</InputWrapper>
-											</FormControl>
-											<FormMessage />
-										</FormItem>
-									)}
-								/>
-								<FormField
-									control={form.control}
-									name="confirmPassword"
-									render={({ field }) => (
-										<FormItem>
-											<FormLabel>Re-enter new password</FormLabel>
-											<FormControl>
-												<InputWrapper>
-													<Input
-														{...field}
-														id="toggle-visible-password"
-														ref={inputRef}
-														className="peer"
-														type={showPassword ? "text" : "password"}
-													/>
-													{React.cloneElement(IconComponent, {
-														className:
-															"hover:text-fg peer-disabled:text-fg-disabled cursor-pointer peer-disabled:pointer-events-none",
-														onMouseDown: togglePasswordVisibility,
-													})}
-												</InputWrapper>
-											</FormControl>
-											<FormMessage />
-										</FormItem>
-									)}
-								/>
-							</div>
-							<Button className="w-full" type="submit" disabled={isLoading}>
-								{isLoading ? <Spinner variant="default" /> : "Reset password"}
-							</Button>
-						</div>
-					</form>
-				</Form>
+				<form onSubmit={form.handleSubmit(onSubmit)}>
+					<div className="flex flex-col gap-5">
+						<FieldGroup className="gap-4">
+							<Controller
+								control={form.control}
+								name="password"
+								render={({ field, fieldState }) => (
+									<Field data-invalid={fieldState.invalid}>
+										<FieldLabel htmlFor="new-password">New password</FieldLabel>
+										<InputWrapper>
+											<Input
+												{...field}
+												id="new-password"
+												ref={inputRef}
+												aria-invalid={fieldState.invalid}
+												className="peer"
+												type={showPassword ? "text" : "password"}
+											/>
+											{React.cloneElement(IconComponent, {
+												className:
+													"hover:text-fg peer-disabled:text-fg-disabled cursor-pointer peer-disabled:pointer-events-none",
+												onMouseDown: togglePasswordVisibility,
+											})}
+										</InputWrapper>
+										{fieldState.invalid && (
+											<FieldError errors={[fieldState.error]} />
+										)}
+									</Field>
+								)}
+							/>
+							<Controller
+								control={form.control}
+								name="confirmPassword"
+								render={({ field, fieldState }) => (
+									<Field data-invalid={fieldState.invalid}>
+										<FieldLabel htmlFor="confirm-new-password">
+											Re-enter new password
+										</FieldLabel>
+										<InputWrapper>
+											<Input
+												{...field}
+												id="confirm-new-password"
+												ref={inputRef}
+												aria-invalid={fieldState.invalid}
+												className="peer"
+												type={showPassword ? "text" : "password"}
+											/>
+											{React.cloneElement(IconComponent, {
+												className:
+													"hover:text-fg peer-disabled:text-fg-disabled cursor-pointer peer-disabled:pointer-events-none",
+												onMouseDown: togglePasswordVisibility,
+											})}
+										</InputWrapper>
+										{fieldState.invalid && (
+											<FieldError errors={[fieldState.error]} />
+										)}
+									</Field>
+								)}
+							/>
+						</FieldGroup>
+						<Button className="w-full" type="submit" disabled={isLoading}>
+							{isLoading ? <Spinner variant="default" /> : "Reset password"}
+						</Button>
+					</div>
+				</form>
 			</div>
 		</div>
 	)

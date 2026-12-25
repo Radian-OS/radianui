@@ -5,7 +5,7 @@ import { format, setHours, setMinutes, setSeconds } from "date-fns"
 import { Calendar as CalendarIcon, ClockIcon } from "lucide-react"
 import { Button } from "@/registry/ui/button"
 import { Calendar } from "@/registry/ui/calendar"
-import { Input } from "@/registry/ui/input"
+import { Input, InputWrapper } from "@/registry/ui/input"
 import { Label } from "@/registry/ui/label"
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
 
@@ -45,29 +45,34 @@ export default function DatePickerWithTimeExample() {
 					<CalendarIcon className="text-fg-tertiary ml-auto size-4" />
 				</Button>
 			</PopoverTrigger>
-			<PopoverContent className="w-auto p-0" align="start" side="top">
+			<PopoverContent
+				className="w-auto overflow-hidden p-0"
+				align="start"
+				side="top">
 				<Calendar
 					mode="single"
-					className="border-0 p-2"
+					className="rounded-none border-0 bg-transparent p-2 shadow-none"
 					selected={date}
 					onSelect={setDate}
 				/>
 				<div className="border-t p-3">
 					<div className="flex items-center gap-3">
 						<Label htmlFor={id}>Enter time</Label>
-						<div className="relative grow">
+						<InputWrapper className="grow">
+							<ClockIcon
+								size={16}
+								aria-hidden="true"
+								className="text-fg-secondary/80 shrink-0"
+							/>
 							<Input
 								id={id}
 								type="time"
 								step="1"
 								value={format(time!, "HH:mm:ss")}
 								onChange={handleTimeChange}
-								className="peer appearance-none ps-9 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+								className="appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
 							/>
-							<div className="text-fg-secondary/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 peer-disabled:opacity-50">
-								<ClockIcon size={16} aria-hidden="true" />
-							</div>
-						</div>
+						</InputWrapper>
 					</div>
 				</div>
 			</PopoverContent>

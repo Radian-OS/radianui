@@ -13,6 +13,7 @@ import {
 	Moon,
 	Plus,
 	Menu,
+	ExternalLink,
 } from "lucide-react"
 import PagePicker from "./page-picker"
 import { Tabs, TabsList, TabsTrigger } from "@/registry/ui/tabs"
@@ -20,12 +21,16 @@ import { CreateProjectDialog } from "./create-project-dialog"
 import { MobileNavigation } from "@/components/navbar/mobile-tablet-navigation"
 
 export type DeviceSize = "desktop" | "tablet" | "mobile"
+export type PreviewMode = "preview" | "code"
 
 interface ThemerTopbarProps {
 	selectedComponent?: string
 	onSelectComponent?: (value: string) => void
 	device?: DeviceSize
 	onDeviceChange?: (value: DeviceSize) => void
+	viewMode?: PreviewMode
+	onViewModeChange?: (value: PreviewMode) => void
+	previewUrl?: string | null
 }
 
 export function ThemerTopbar({
@@ -33,6 +38,9 @@ export function ThemerTopbar({
 	onSelectComponent,
 	device = "desktop",
 	onDeviceChange,
+	viewMode = "preview",
+	onViewModeChange,
+	previewUrl,
 }: ThemerTopbarProps) {
 	const [mounted, setMounted] = useState(false)
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -94,25 +102,44 @@ export function ThemerTopbar({
 					</TabsList>
 				</Tabs>
 
-				<div className="bg-soft-alpha hidden h-4 w-px xl:block" />
-				<Tabs className="hidden xl:flex" defaultValue="preview">
+				<div className="bg-soft-alpha hidden h-4 w-px sm:block" />
+				<Tabs
+					className="hidden sm:flex"
+					value={viewMode}
+					onValueChange={(val) => onViewModeChange?.(val as PreviewMode)}>
 					<TabsList
 						className="p-0.5 data-[orientation=horizontal]:h-7"
 						aria-label="Preview display">
 						<TabsTrigger
 							value="preview"
 							aria-label="Preview"
+							title="Preview"
 							className="px-1.5 py-1 [&>svg]:size-4">
 							<Eye />
 						</TabsTrigger>
 						<TabsTrigger
 							value="code"
 							aria-label="Code"
+							title="Code"
 							className="px-1.5 py-1 [&>svg]:size-4">
 							<Code2 />
 						</TabsTrigger>
 					</TabsList>
 				</Tabs>
+				{previewUrl && (
+					<IconButton
+						asChild
+						variant="outline"
+						size="xs"
+						color="neutral"
+						className="hidden sm:inline-flex sm:border-transparent"
+						aria-label="Open preview full page"
+						title="Open preview full page">
+						<a href={previewUrl} target="_blank" rel="noopener noreferrer">
+							<ExternalLink />
+						</a>
+					</IconButton>
+				)}
 				<div className="bg-soft-alpha hidden h-4 w-px sm:block" />
 
 				<CreateProjectDialog>

@@ -2,21 +2,19 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { CheckCircle } from "lucide-react"
-import { useForm } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
 import { Alert, AlertIcon, AlertTitle } from "@/registry/ui/alert"
 import { Button } from "@/registry/ui/button"
 import {
-	Form,
-	FormControl,
-	FormDescription,
-	FormField,
-	FormItem,
-	FormLabel,
-	FormMessage,
-} from "@/registry/ui/form"
-import { Label } from "@/registry/ui/label"
+	Field,
+	FieldDescription,
+	FieldError,
+	FieldLabel,
+	FieldLegend,
+	FieldSet,
+} from "@/registry/ui/field"
 import { RadioGroup, RadioGroupItem } from "@/registry/ui/radio-group"
 
 const options = [
@@ -61,43 +59,44 @@ export default function RadioGroupForm() {
 	}
 
 	return (
-		<Form {...form}>
-			<form
-				onSubmit={form.handleSubmit(onSubmit)}
-				className="w-[320px] space-y-6">
-				<FormField
-					control={form.control}
-					name="chip"
-					render={({ field }) => (
-						<FormItem>
-							<FormLabel asChild>
-								<Label>Select Your ARM Chip</Label>
-							</FormLabel>
-							<FormControl>
-								<RadioGroup value={field.value} onValueChange={field.onChange}>
-									{options.map((opt) => (
-										<div className="flex items-center gap-2" key={opt.id}>
-											<RadioGroupItem
-												value={opt.id}
-												id={opt.id}
-												disabled={opt.disabled}
-											/>
-											<Label htmlFor={opt.id}>{opt.label}</Label>
-										</div>
-									))}
-								</RadioGroup>
-							</FormControl>
-							<FormDescription>
+		<form
+			onSubmit={form.handleSubmit(onSubmit)}
+			className="w-[320px] space-y-6">
+			<Controller
+				control={form.control}
+				name="chip"
+				render={({ field, fieldState }) => (
+					<FieldSet data-invalid={fieldState.invalid}>
+						<FieldLegend variant="label">Select Your ARM Chip</FieldLegend>
+						<RadioGroup
+							value={field.value}
+							onValueChange={field.onChange}
+							aria-invalid={fieldState.invalid}>
+							{options.map((opt) => (
+								<Field orientation="horizontal" key={opt.id}>
+									<RadioGroupItem
+										value={opt.id}
+										id={opt.id}
+										disabled={opt.disabled}
+										aria-invalid={fieldState.invalid}
+									/>
+									<FieldLabel htmlFor={opt.id}>{opt.label}</FieldLabel>
+								</Field>
+							))}
+						</RadioGroup>
+						{fieldState.invalid ? (
+							<FieldError errors={[fieldState.error]} />
+						) : (
+							<FieldDescription>
 								Choose one option before submitting.
-							</FormDescription>
-							<FormMessage />
-						</FormItem>
-					)}
-				/>
-				<div className="flex items-center justify-end gap-2.5">
-					<Button type="submit">Submit</Button>
-				</div>
-			</form>
-		</Form>
+							</FieldDescription>
+						)}
+					</FieldSet>
+				)}
+			/>
+			<div className="flex items-center justify-end gap-2.5">
+				<Button type="submit">Submit</Button>
+			</div>
+		</form>
 	)
 }

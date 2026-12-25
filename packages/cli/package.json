@@ -65,7 +65,7 @@
 		"fast-glob": "^3.3.3",
 		"fs-extra": "^11.4.1",
 		"gradient-string": "^3.0.0",
-		"ora": "^9.4.1",
+		"ora": "^10.0.0",
 		"package-manager-detector": "^1.10.0",
 		"postcss": "^8.5.34",
 		"prompts": "^2.4.2",
@@ -82,7 +82,7 @@
 		"@vitest/coverage-istanbul": "^5.1.2",
 		"tsdown": "^0.23.11",
 		"tsx": "^4.23.15",
-		"type-fest": "^5.10.0",
+		"type-fest": "^6.0.3",
 		"typescript": "^7.0.2",
 		"vite-tsconfig-paths": "^6.1.1",
 		"vitest": "^5.1.2"

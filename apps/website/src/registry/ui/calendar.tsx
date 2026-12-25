@@ -50,10 +50,7 @@ function Calendar({
 					)
 				},
 			}}
-			className={cn(
-				"cn-calendar-root bg-elevation-level1 border-border rounded-xl border p-3",
-				className
-			)}
+			className={cn("cn-calendar-root", className)}
 			showOutsideDays={showOutsideDays}
 			mode="single"
 			{...props}
