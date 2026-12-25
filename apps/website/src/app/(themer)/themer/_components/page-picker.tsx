@@ -15,31 +15,20 @@ import {
 } from "@/registry/ui/dropdown-menu"
 import {
 	AppWindow,
-	Award,
 	Blocks,
-	Briefcase,
-	Calendar,
 	Check,
 	ChevronDown,
-	ClipboardList,
-	Compass,
-	CreditCard,
-	FileText,
-	HelpCircle,
-	Layers,
-	LayoutGrid,
-	LayoutTemplate,
+	KeyRound,
+	LockKeyhole,
 	LogIn,
-	Mail,
-	Megaphone,
+	MailCheck,
 	Menu,
-	MessageSquareQuote,
 	PanelBottom,
+	PanelLeft,
 	Search,
-	Settings,
-	Sparkles,
-	Table2,
+	ShieldCheck,
 	UserPlus,
+	Workflow,
 	type LucideIcon,
 } from "lucide-react"
 
@@ -48,14 +37,17 @@ interface PagePickerProps {
 	onSelect?: (value: string) => void
 }
 
-interface SandboxBlockItem {
+interface RegistryBlockItem {
 	id: string
 	label: string
+	title?: string
 	category: string
+	categoryTitle?: string
+	primaryCategory?: string
 	previewRoute: string
 }
 
-const SANDBOX_PREFIX = "sandbox:"
+const REGISTRY_PREFIX = "registry:"
 const BLOCKS_APP_URL = (
 	process.env.NEXT_PUBLIC_BLOCKS_URL || "http://localhost:3005"
 ).replace(/\/$/, "")
@@ -69,37 +61,23 @@ const PREVIEW_PAGES = [
 	{ id: "preview-07", label: "Preview 07: Ondrel Product Planning Landing" },
 ]
 
-const CATEGORY_META: Record<string, { label: string; icon: LucideIcon }> = {
-	"hero-section": { label: "Hero", icon: Sparkles },
-	"full-page": { label: "Full Page", icon: LayoutTemplate },
-	"navigation-section": { label: "Navigation", icon: Menu },
-	"feature-section": { label: "Feature", icon: Layers },
-	"pricing-section": { label: "Pricing", icon: CreditCard },
-	"cta-section": { label: "CTA", icon: Megaphone },
-	"social-proof-section": { label: "Social Proof", icon: Award },
-	"testimonial-section": { label: "Testimonial", icon: MessageSquareQuote },
-	"faq-section": { label: "FAQ", icon: HelpCircle },
-	"footer-section": { label: "Footer", icon: PanelBottom },
-	"blog-grid-section": { label: "Blog Grid", icon: LayoutGrid },
-	"blog-content-section": { label: "Blog Content", icon: FileText },
-	"contact-section": { label: "Contact", icon: Mail },
-	"form-section": { label: "Form", icon: ClipboardList },
-	"sign-in-section": { label: "Sign In", icon: LogIn },
-	"signup-section": { label: "Sign Up", icon: UserPlus },
-	"table-section": { label: "Table", icon: Table2 },
-	"event-calendar-section": { label: "Calendar", icon: Calendar },
-	"setting-section": { label: "Settings", icon: Settings },
-	"portfolio-section": { label: "Portfolio", icon: Briefcase },
-	"guided-tour-section": { label: "Guided Tour", icon: Compass },
-	"welcome-screen-section": { label: "Welcome Screen", icon: Sparkles },
-	"other-sections": { label: "Other", icon: Blocks },
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+	"sign-in": LogIn,
+	"sign-up": UserPlus,
+	verification: ShieldCheck,
+	"new-password": KeyRound,
+	"reset-password": LockKeyhole,
+	"reset-email-sent": MailCheck,
+	sidebar: PanelLeft,
+	flow: Workflow,
+	navigation: Menu,
+	footer: PanelBottom,
 }
 
 const UPPERCASE_WORDS = new Set(["cta", "faq", "ai", "ui", "sla"])
 
 function formatTitle(raw: string) {
 	return raw
-		.replace(/-sections?$/, "")
 		.split("-")
 		.filter(Boolean)
 		.map((part) =>
@@ -110,42 +88,34 @@ function formatTitle(raw: string) {
 		.join(" ")
 }
 
-function getCategoryMeta(category: string): {
-	label: string
-	icon: LucideIcon
-} {
-	return (
-		CATEGORY_META[category] ?? {
-			label: formatTitle(category),
-			icon: Blocks,
-		}
-	)
+function getCategoryIcon(category: string): LucideIcon {
+	return CATEGORY_ICONS[category] ?? Blocks
 }
 
 export default function PagePicker({
 	selectedComponent = "preview-03",
 	onSelect,
 }: PagePickerProps) {
-	const [sandboxBlocks, setSandboxBlocks] = useState<SandboxBlockItem[]>([])
-	const [sandboxError, setSandboxError] = useState(false)
+	const [registryBlocks, setRegistryBlocks] = useState<RegistryBlockItem[]>([])
+	const [blocksError, setBlocksError] = useState(false)
 	const [query, setQuery] = useState("")
 
 	useEffect(() => {
 		let cancelled = false
-		fetch(`${BLOCKS_APP_URL}/api/sandbox/blocks`)
+		fetch(`${BLOCKS_APP_URL}/api/registry/blocks`)
 			.then((res) => {
-				if (!res.ok) throw new Error("Failed to load sandbox blocks")
+				if (!res.ok) throw new Error("Failed to load registry blocks")
 				return res.json()
 			})
 			.then((data) => {
 				if (!cancelled && Array.isArray(data?.blocks)) {
-					setSandboxBlocks(data.blocks)
-					setSandboxError(false)
+					setRegistryBlocks(data.blocks)
+					setBlocksError(false)
 				}
 			})
 			.catch(() => {
 				if (!cancelled) {
-					setSandboxError(true)
+					setBlocksError(true)
 				}
 			})
 
@@ -155,17 +125,19 @@ export default function PagePicker({
 	}, [])
 
 	const currentLabel = useMemo(() => {
-		if (selectedComponent.startsWith(SANDBOX_PREFIX)) {
-			const blockId = selectedComponent.slice(SANDBOX_PREFIX.length)
-			const found = sandboxBlocks.find((b) => b.id === blockId)
-			return formatTitle(found?.label ?? blockId)
+		if (selectedComponent.startsWith(REGISTRY_PREFIX)) {
+			const route = selectedComponent.slice(REGISTRY_PREFIX.length)
+			const found = registryBlocks.find((b) => b.previewRoute === route)
+			if (found) return formatTitle(found.label)
+			const fallbackId = route.split("/").filter(Boolean).pop() ?? route
+			return formatTitle(fallbackId)
 		}
 		return (
 			PREVIEW_PAGES.find((p) => p.id === selectedComponent)?.label.split(
 				": "
 			)[1] ?? "Choose a preview"
 		)
-	}, [selectedComponent, sandboxBlocks])
+	}, [selectedComponent, registryBlocks])
 
 	const normalizedQuery = query.trim().toLowerCase()
 
@@ -178,42 +150,50 @@ export default function PagePicker({
 		)
 	}, [normalizedQuery])
 
-	const groupedSandboxCategories = useMemo(() => {
-		const map = new Map<string, SandboxBlockItem[]>()
-		for (const block of sandboxBlocks) {
+	const groupedRegistryCategories = useMemo(() => {
+		const map = new Map<
+			string,
+			{ label: string; icon: LucideIcon; items: RegistryBlockItem[] }
+		>()
+		for (const block of registryBlocks) {
 			const existing = map.get(block.category)
 			if (existing) {
-				existing.push(block)
+				existing.items.push(block)
 			} else {
-				map.set(block.category, [block])
+				map.set(block.category, {
+					label: block.categoryTitle ?? formatTitle(block.category),
+					icon: getCategoryIcon(block.category),
+					items: [block],
+				})
 			}
 		}
 
 		return Array.from(map.entries())
-			.map(([category, items]) => ({
+			.map(([category, group]) => ({
 				category,
-				...getCategoryMeta(category),
-				items: [...items].sort((a, b) =>
+				label: group.label,
+				icon: group.icon,
+				items: [...group.items].sort((a, b) =>
 					a.id.localeCompare(b.id, undefined, { numeric: true })
 				),
 			}))
 			.sort((a, b) => a.label.localeCompare(b.label))
-	}, [sandboxBlocks])
+	}, [registryBlocks])
 
-	const filteredSandboxBlocks = useMemo(() => {
-		if (!normalizedQuery) return sandboxBlocks
-		return sandboxBlocks
+	const filteredRegistryBlocks = useMemo(() => {
+		if (!normalizedQuery) return registryBlocks
+		return registryBlocks
 			.filter(
 				(b) =>
 					b.id.toLowerCase().includes(normalizedQuery) ||
 					b.label.toLowerCase().includes(normalizedQuery) ||
 					formatTitle(b.label).toLowerCase().includes(normalizedQuery) ||
-					getCategoryMeta(b.category)
-						.label.toLowerCase()
-						.includes(normalizedQuery)
+					(b.title?.toLowerCase().includes(normalizedQuery) ?? false) ||
+					(b.categoryTitle?.toLowerCase().includes(normalizedQuery) ?? false) ||
+					b.category.toLowerCase().includes(normalizedQuery)
 			)
 			.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }))
-	}, [normalizedQuery, sandboxBlocks])
+	}, [normalizedQuery, registryBlocks])
 
 	return (
 		<DropdownMenu onOpenChange={(open) => !open && setQuery("")}>
@@ -272,28 +252,28 @@ export default function PagePicker({
 					<DropdownMenuDivider />
 
 					<DropdownMenuLabel className="text-fg-tertiary px-2 py-1 text-[11px] font-medium uppercase">
-						Sandbox Blocks
+						Blocks
 					</DropdownMenuLabel>
 
-					{sandboxError ? (
+					{blocksError ? (
 						<div className="text-fg-tertiary px-2 py-2 text-xs">
 							Start <code>radianos-blocks</code> on{" "}
-							<code>{BLOCKS_APP_URL}</code> to load sandbox blocks.
+							<code>{BLOCKS_APP_URL}</code> to load blocks.
 						</div>
 					) : normalizedQuery ? (
-						filteredSandboxBlocks.length === 0 ? (
+						filteredRegistryBlocks.length === 0 ? (
 							<div className="text-fg-tertiary px-2 py-2 text-xs">
-								No matching sandbox blocks
+								No matching blocks
 							</div>
 						) : (
-							filteredSandboxBlocks.map((block) => {
-								const value = `${SANDBOX_PREFIX}${block.id}`
+							filteredRegistryBlocks.map((block) => {
+								const value = `${REGISTRY_PREFIX}${block.previewRoute}`
 								const isActive = selectedComponent === value
-								const meta = getCategoryMeta(block.category)
-								const Icon = meta.icon
+								const Icon = getCategoryIcon(block.category)
 								return (
 									<DropdownMenuItem
 										key={block.id}
+										title={block.title}
 										className="gap-2 max-sm:min-h-10"
 										onSelect={() => onSelect?.(value)}>
 										<Icon className="text-fg-tertiary size-4 shrink-0" />
@@ -301,7 +281,7 @@ export default function PagePicker({
 											{formatTitle(block.label)}
 										</span>
 										<span className="text-fg-tertiary shrink-0 text-[11px]">
-											{meta.label}
+											{block.categoryTitle ?? formatTitle(block.category)}
 										</span>
 										{isActive && (
 											<Check className="text-primary size-3.5 shrink-0" />
@@ -310,15 +290,16 @@ export default function PagePicker({
 								)
 							})
 						)
-					) : groupedSandboxCategories.length === 0 ? (
+					) : groupedRegistryCategories.length === 0 ? (
 						<div className="text-fg-tertiary px-2 py-2 text-xs">
-							Loading sandbox blocks...
+							Loading blocks...
 						</div>
 					) : (
-						groupedSandboxCategories.map((group) => {
+						groupedRegistryCategories.map((group) => {
 							const GroupIcon = group.icon
 							const hasActiveChild = group.items.some(
-								(item) => `${SANDBOX_PREFIX}${item.id}` === selectedComponent
+								(item) =>
+									`${REGISTRY_PREFIX}${item.previewRoute}` === selectedComponent
 							)
 
 							return (
@@ -335,13 +316,14 @@ export default function PagePicker({
 											<span className="bg-primary size-1.5 shrink-0 rounded-full" />
 										)}
 									</DropdownMenuSubTrigger>
-									<DropdownMenuSubContent className="max-h-80 w-48 overflow-x-hidden overflow-y-auto p-1.5">
+									<DropdownMenuSubContent className="max-h-80 w-52 overflow-x-hidden overflow-y-auto p-1.5">
 										{group.items.map((block) => {
-											const value = `${SANDBOX_PREFIX}${block.id}`
+											const value = `${REGISTRY_PREFIX}${block.previewRoute}`
 											const isActive = selectedComponent === value
 											return (
 												<DropdownMenuItem
 													key={block.id}
+													title={block.title}
 													className="gap-2 max-sm:min-h-10"
 													onSelect={() => onSelect?.(value)}>
 													<GroupIcon className="text-fg-tertiary size-4 shrink-0" />
