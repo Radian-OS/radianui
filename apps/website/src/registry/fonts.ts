@@ -135,7 +135,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "DM_Sans",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=DM+Sans:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=DM+Sans:wght@100..1000&display=swap",
 		},
 	},
 	{
@@ -345,7 +345,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Afacad_Flux",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@100..1000&display=swap",
 		},
 	},
 	{
@@ -373,7 +373,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Akatab",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Akatab:wght@400..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Akatab:wght@400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -667,7 +667,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Ancizar_Sans",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Ancizar+Sans:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Ancizar+Sans:wght@100..1000&display=swap",
 		},
 	},
 	{
@@ -1045,7 +1045,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Asap_Condensed",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Asap+Condensed:wght@200..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Asap+Condensed:wght@200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -1101,7 +1101,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Athiti",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Athiti:wght@200..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Athiti:wght@200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -1255,7 +1255,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Bai_Jamjuree",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@200..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -1269,7 +1269,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Barlow",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Barlow:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Barlow:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -1283,7 +1283,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Barlow_Condensed",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -1297,7 +1297,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Barlow_Semi_Condensed",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -1339,7 +1339,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Be_Vietnam_Pro",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -1535,7 +1535,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Cabin_Condensed",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Cabin+Condensed:wght@400..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Cabin+Condensed:wght@400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -1563,7 +1563,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Cairo",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Cairo:wght@200..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap",
 		},
 	},
 	{
@@ -1577,7 +1577,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Cairo_Play",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Cairo+Play:wght@200..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Cairo+Play:wght@200..1000&display=swap",
 		},
 	},
 	{
@@ -1773,7 +1773,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Chakra_Petch",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -2221,7 +2221,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Encode_Sans_Condensed",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -2235,7 +2235,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Encode_Sans_Expanded",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -2263,7 +2263,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Encode_Sans_Semi_Condensed",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -2277,7 +2277,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Encode_Sans_Semi_Expanded",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Expanded:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Expanded:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -2375,7 +2375,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Fahkwang",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Fahkwang:wght@200..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Fahkwang:wght@200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -2445,7 +2445,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Fira_Sans",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Fira+Sans:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Fira+Sans:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -2459,7 +2459,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Fira_Sans_Condensed",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -2473,7 +2473,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Fira_Sans_Extra_Condensed",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -2781,7 +2781,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Gothic_A1",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Gothic+A1:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Gothic+A1:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -2893,7 +2893,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Harmattan",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Harmattan:wght@400..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Harmattan:wght@400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -2935,7 +2935,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Hind",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Hind:wght@300..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -2949,7 +2949,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Hind_Guntur",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Hind+Guntur:wght@300..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Hind+Guntur:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -2963,7 +2963,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Hind_Madurai",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@300..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -2977,7 +2977,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Hind_Mysuru",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Hind+Mysuru:wght@300..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Hind+Mysuru:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -2991,7 +2991,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Hind_Siliguri",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -3005,7 +3005,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Hind_Vadodara",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@300..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -3089,7 +3089,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "IBM_Plex_Sans_Arabic",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -3103,7 +3103,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "IBM_Plex_Sans_Condensed",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@100..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@100;200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -3117,7 +3117,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "IBM_Plex_Sans_Devanagari",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@100..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@100;200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -3131,7 +3131,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "IBM_Plex_Sans_Hebrew",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@100..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@100;200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -3145,7 +3145,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "IBM_Plex_Sans_JP",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@100..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@100;200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -3159,7 +3159,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "IBM_Plex_Sans_KR",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -3173,7 +3173,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "IBM_Plex_Sans_Thai",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@100..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@100;200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -3187,7 +3187,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "IBM_Plex_Sans_Thai_Looped",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@100..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@100;200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -3425,7 +3425,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "K2D",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=K2D:wght@100..800&display=swap",
+				"https://fonts.googleapis.com/css2?family=K2D:wght@100;200;300;400;500;600;700;800&display=swap",
 		},
 	},
 	{
@@ -3439,7 +3439,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Kanchenjunga",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Kanchenjunga:wght@400..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Kanchenjunga:wght@400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -3453,7 +3453,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Kanit",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Kanit:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Kanit:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -3537,7 +3537,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Kedebideri",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Kedebideri:wght@400..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Kedebideri:wght@400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -3551,7 +3551,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Khand",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Khand:wght@300..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Khand:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -3607,7 +3607,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "KoHo",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=KoHo:wght@200..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=KoHo:wght@200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -3621,7 +3621,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Kodchasan",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Kodchasan:wght@200..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Kodchasan:wght@200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -3677,7 +3677,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Krub",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Krub:wght@200..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Krub:wght@200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -4335,7 +4335,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Mitr",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Mitr:wght@200..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -4517,7 +4517,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Montserrat_Alternates",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -4615,7 +4615,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Mukta",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Mukta:wght@200..800&display=swap",
+				"https://fonts.googleapis.com/css2?family=Mukta:wght@200;300;400;500;600;700;800&display=swap",
 		},
 	},
 	{
@@ -4629,7 +4629,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Mukta_Mahee",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Mukta+Mahee:wght@200..800&display=swap",
+				"https://fonts.googleapis.com/css2?family=Mukta+Mahee:wght@200;300;400;500;600;700;800&display=swap",
 		},
 	},
 	{
@@ -4643,7 +4643,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Mukta_Malar",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@200..800&display=swap",
+				"https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@200;300;400;500;600;700;800&display=swap",
 		},
 	},
 	{
@@ -4657,7 +4657,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Mukta_Vaani",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Mukta+Vaani:wght@200..800&display=swap",
+				"https://fonts.googleapis.com/css2?family=Mukta+Vaani:wght@200;300;400;500;600;700;800&display=swap",
 		},
 	},
 	{
@@ -4671,7 +4671,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Mulish",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Mulish:wght@200..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Mulish:wght@200..1000&display=swap",
 		},
 	},
 	{
@@ -4727,7 +4727,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Narnoor",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Narnoor:wght@400..800&display=swap",
+				"https://fonts.googleapis.com/css2?family=Narnoor:wght@400;500;600;700;800&display=swap",
 		},
 	},
 	{
@@ -4797,7 +4797,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Niramit",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Niramit:wght@200..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Niramit:wght@200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -7205,7 +7205,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Nunito",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Nunito:wght@200..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Nunito:wght@200..1000&display=swap",
 		},
 	},
 	{
@@ -7219,7 +7219,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Nunito_Sans",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200..1000&display=swap",
 		},
 	},
 	{
@@ -7429,7 +7429,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Palanquin",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Palanquin:wght@100..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Palanquin:wght@100;200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -7443,7 +7443,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Palanquin_Dark",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Palanquin+Dark:wght@400..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Palanquin+Dark:wght@400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -7597,7 +7597,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Playfair_Display",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&display=swap",
 		},
 	},
 	{
@@ -7625,7 +7625,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Poppins",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Poppins:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -7681,7 +7681,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Prompt",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Prompt:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Prompt:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -7695,7 +7695,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Proza_Libre",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400..800&display=swap",
+				"https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400;500;600;700;800&display=swap",
 		},
 	},
 	{
@@ -7849,7 +7849,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Rajdhani",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Rajdhani:wght@300..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -7905,7 +7905,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Readex_Pro",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Readex+Pro:wght@160..700&display=swap",
 		},
 	},
 	{
@@ -7919,7 +7919,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Recursive",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Recursive:wght@300..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Recursive:wght@300..1000&display=swap",
 		},
 	},
 	{
@@ -8059,7 +8059,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Roboto_Flex",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Roboto+Flex&display=swap",
+				"https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@100..1000&display=swap",
 		},
 	},
 	{
@@ -8227,7 +8227,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Saira_Condensed",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -8241,7 +8241,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Saira_Extra_Condensed",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -8255,7 +8255,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Saira_Semi_Condensed",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -8311,7 +8311,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Sarabun",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Sarabun:wght@100..800&display=swap",
+				"https://fonts.googleapis.com/css2?family=Sarabun:wght@100;200;300;400;500;600;700;800&display=swap",
 		},
 	},
 	{
@@ -8339,7 +8339,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Sarpanch",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Sarpanch:wght@400..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Sarpanch:wght@400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -8647,7 +8647,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Sofia_Sans",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@1..1000&display=swap",
 		},
 	},
 	{
@@ -8661,7 +8661,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Sofia_Sans_Condensed",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@1..1000&display=swap",
 		},
 	},
 	{
@@ -8675,7 +8675,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Sofia_Sans_Extra_Condensed",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@1..1000&display=swap",
 		},
 	},
 	{
@@ -8689,7 +8689,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Sofia_Sans_Semi_Condensed",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Sofia+Sans+Semi+Condensed:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Sofia+Sans+Semi+Condensed:wght@1..1000&display=swap",
 		},
 	},
 	{
@@ -9207,7 +9207,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Tiny5",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Tiny5&display=swap",
+				"https://fonts.googleapis.com/css2?family=Tiny5:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -9221,7 +9221,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Tirra",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Tirra:wght@400..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Tirra:wght@400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -9249,7 +9249,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Tomorrow",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Tomorrow:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Tomorrow:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -9291,7 +9291,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Tsukimi_Rounded",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Tsukimi+Rounded:wght@300..700&display=swap",
+				"https://fonts.googleapis.com/css2?family=Tsukimi+Rounded:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -9669,7 +9669,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Ysabeau",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Ysabeau:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Ysabeau:wght@1..1000&display=swap",
 		},
 	},
 	{
@@ -9683,7 +9683,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Ysabeau_Infant",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Ysabeau+Infant:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Ysabeau+Infant:wght@1..1000&display=swap",
 		},
 	},
 	{
@@ -9697,7 +9697,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Ysabeau_Office",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Ysabeau+Office:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Ysabeau+Office:wght@1..1000&display=swap",
 		},
 	},
 	{
@@ -9711,7 +9711,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Ysabeau_SC",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Ysabeau+SC:wght@100..900&display=swap",
+				"https://fonts.googleapis.com/css2?family=Ysabeau+SC:wght@1..1000&display=swap",
 		},
 	},
 	{
@@ -9907,7 +9907,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "sinhala"],
 			import: "Abhaya_Libre",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Abhaya+Libre&display=swap",
+				"https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&display=swap",
 		},
 	},
 	{
@@ -10055,7 +10055,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Alegreya",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Alegreya&display=swap",
+				"https://fonts.googleapis.com/css2?family=Alegreya:wght@400..900&display=swap",
 		},
 	},
 	{
@@ -10077,7 +10077,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Alegreya_SC",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Alegreya+SC&display=swap",
+				"https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@400;500;700;800;900&display=swap",
 		},
 	},
 	{
@@ -10091,7 +10091,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Aleo",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Aleo&display=swap",
+				"https://fonts.googleapis.com/css2?family=Aleo:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -10189,7 +10189,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["bengali", "devanagari", "latin", "latin-ext", "oriya"],
 			import: "Alkatra",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Alkatra&display=swap",
+				"https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -10203,7 +10203,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Allan",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Allan&display=swap",
+				"https://fonts.googleapis.com/css2?family=Allan:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -10245,7 +10245,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Almendra",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Almendra&display=swap",
+				"https://fonts.googleapis.com/css2?family=Almendra:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -10315,7 +10315,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "hebrew", "latin", "latin-ext", "vietnamese"],
 			import: "Amatic_SC",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Amatic+SC&display=swap",
+				"https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -10343,7 +10343,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["arabic", "latin", "latin-ext"],
 			import: "Amiri",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Amiri&display=swap",
+				"https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -10371,7 +10371,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin", "latin-ext"],
 			import: "Amita",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Amita&display=swap",
+				"https://fonts.googleapis.com/css2?family=Amita:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -10385,7 +10385,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Andada_Pro",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Andada+Pro&display=swap",
+				"https://fonts.googleapis.com/css2?family=Andada+Pro:wght@400..840&display=swap",
 		},
 	},
 	{
@@ -10427,7 +10427,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "greek", "latin", "latin-ext"],
 			import: "Anonymous_Pro",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Anonymous+Pro&display=swap",
+				"https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -10469,7 +10469,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Anybody",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Anybody&display=swap",
+				"https://fonts.googleapis.com/css2?family=Anybody:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -10553,7 +10553,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["arabic", "latin", "latin-ext"],
 			import: "Aref_Ruqaa",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Aref+Ruqaa&display=swap",
+				"https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -10567,7 +10567,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["arabic", "latin", "latin-ext"],
 			import: "Aref_Ruqaa_Ink",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink&display=swap",
+				"https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -10589,7 +10589,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Arima",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Arima&display=swap",
+				"https://fonts.googleapis.com/css2?family=Arima:wght@100..700&display=swap",
 		},
 	},
 	{
@@ -10645,7 +10645,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Arvo",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Arvo&display=swap",
+				"https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -10687,7 +10687,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Astloch",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Astloch&display=swap",
+				"https://fonts.googleapis.com/css2?family=Astloch:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -10701,7 +10701,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Asul",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Asul&display=swap",
+				"https://fonts.googleapis.com/css2?family=Asul:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -10715,7 +10715,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["bengali", "latin", "latin-ext"],
 			import: "Atma",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Atma&display=swap",
+				"https://fonts.googleapis.com/css2?family=Atma:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -10813,7 +10813,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Averia_Libre",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Averia+Libre&display=swap",
+				"https://fonts.googleapis.com/css2?family=Averia+Libre:wght@300;400;700&display=swap",
 		},
 	},
 	{
@@ -10827,7 +10827,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Averia_Sans_Libre",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Averia+Sans+Libre&display=swap",
+				"https://fonts.googleapis.com/css2?family=Averia+Sans+Libre:wght@300;400;700&display=swap",
 		},
 	},
 	{
@@ -10841,7 +10841,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Averia_Serif_Libre",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Averia+Serif+Libre&display=swap",
+				"https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:wght@300;400;700&display=swap",
 		},
 	},
 	{
@@ -10855,7 +10855,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Azeret_Mono",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Azeret+Mono&display=swap",
+				"https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -10869,7 +10869,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "B612_Mono",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=B612+Mono&display=swap",
+				"https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -10883,7 +10883,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "greek-ext", "japanese", "latin", "latin-ext"],
 			import: "BIZ_UDMincho",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=BIZ+UDMincho&display=swap",
+				"https://fonts.googleapis.com/css2?family=BIZ+UDMincho:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -10897,7 +10897,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "greek-ext", "japanese", "latin", "latin-ext"],
 			import: "BIZ_UDPMincho",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=BIZ+UDPMincho&display=swap",
+				"https://fonts.googleapis.com/css2?family=BIZ+UDPMincho:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -11023,7 +11023,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin", "latin-ext", "vietnamese"],
 			import: "Baloo_2",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Baloo+2&display=swap",
+				"https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap",
 		},
 	},
 	{
@@ -11037,7 +11037,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["gujarati", "latin", "latin-ext", "vietnamese"],
 			import: "Baloo_Bhai_2",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Baloo+Bhai+2&display=swap",
+				"https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400..800&display=swap",
 		},
 	},
 	{
@@ -11051,7 +11051,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["arabic", "latin", "latin-ext", "vietnamese"],
 			import: "Baloo_Bhaijaan_2",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2&display=swap",
+				"https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400..800&display=swap",
 		},
 	},
 	{
@@ -11065,7 +11065,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "oriya", "vietnamese"],
 			import: "Baloo_Bhaina_2",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2&display=swap",
+				"https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap",
 		},
 	},
 	{
@@ -11079,7 +11079,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "malayalam", "vietnamese"],
 			import: "Baloo_Chettan_2",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Baloo+Chettan+2&display=swap",
+				"https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@400..800&display=swap",
 		},
 	},
 	{
@@ -11093,7 +11093,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["bengali", "latin", "latin-ext", "vietnamese"],
 			import: "Baloo_Da_2",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Baloo+Da+2&display=swap",
+				"https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400..800&display=swap",
 		},
 	},
 	{
@@ -11107,7 +11107,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["gurmukhi", "latin", "latin-ext", "vietnamese"],
 			import: "Baloo_Paaji_2",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Baloo+Paaji+2&display=swap",
+				"https://fonts.googleapis.com/css2?family=Baloo+Paaji+2:wght@400..800&display=swap",
 		},
 	},
 	{
@@ -11121,7 +11121,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["kannada", "latin", "latin-ext", "vietnamese"],
 			import: "Baloo_Tamma_2",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Baloo+Tamma+2&display=swap",
+				"https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@400..800&display=swap",
 		},
 	},
 	{
@@ -11135,7 +11135,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "telugu", "vietnamese"],
 			import: "Baloo_Tammudu_2",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2&display=swap",
+				"https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@400..800&display=swap",
 		},
 	},
 	{
@@ -11149,7 +11149,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "tamil", "vietnamese"],
 			import: "Baloo_Thambi_2",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Baloo+Thambi+2&display=swap",
+				"https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@400..800&display=swap",
 		},
 	},
 	{
@@ -11163,7 +11163,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext"],
 			import: "Balsamiq_Sans",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Balsamiq+Sans&display=swap",
+				"https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -11233,7 +11233,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Baskervville",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Baskervville&display=swap",
+				"https://fonts.googleapis.com/css2?family=Baskervville:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -11247,7 +11247,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["khmer", "latin"],
 			import: "Battambang",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Battambang&display=swap",
+				"https://fonts.googleapis.com/css2?family=Battambang:wght@100;300;400;700;900&display=swap",
 		},
 	},
 	{
@@ -11317,7 +11317,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "latin", "latin-ext", "vietnamese"],
 			import: "Bellota",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Bellota&display=swap",
+				"https://fonts.googleapis.com/css2?family=Bellota:wght@300;400;700&display=swap",
 		},
 	},
 	{
@@ -11331,7 +11331,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "latin", "latin-ext", "vietnamese"],
 			import: "Bellota_Text",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Bellota+Text&display=swap",
+				"https://fonts.googleapis.com/css2?family=Bellota+Text:wght@300;400;700&display=swap",
 		},
 	},
 	{
@@ -11387,7 +11387,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Besley",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Besley&display=swap",
+				"https://fonts.googleapis.com/css2?family=Besley:wght@400..900&display=swap",
 		},
 	},
 	{
@@ -11583,7 +11583,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "BioRhyme",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=BioRhyme&display=swap",
+				"https://fonts.googleapis.com/css2?family=BioRhyme:wght@200..800&display=swap",
 		},
 	},
 	{
@@ -11597,7 +11597,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "BioRhyme_Expanded",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=BioRhyme+Expanded&display=swap",
+				"https://fonts.googleapis.com/css2?family=BioRhyme+Expanded:wght@200;300;400;700;800&display=swap",
 		},
 	},
 	{
@@ -11625,7 +11625,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Birthstone_Bounce",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Birthstone+Bounce&display=swap",
+				"https://fonts.googleapis.com/css2?family=Birthstone+Bounce:wght@400;500&display=swap",
 		},
 	},
 	{
@@ -11639,7 +11639,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Bitter",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Bitter&display=swap",
+				"https://fonts.googleapis.com/css2?family=Bitter:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -11723,7 +11723,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Bodoni_Moda",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Bodoni+Moda&display=swap",
+				"https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400..900&display=swap",
 		},
 	},
 	{
@@ -11759,7 +11759,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Bona_Nova",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Bona+Nova&display=swap",
+				"https://fonts.googleapis.com/css2?family=Bona+Nova:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -11857,7 +11857,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Brawler",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Brawler&display=swap",
+				"https://fonts.googleapis.com/css2?family=Brawler:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -11920,7 +11920,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Brygada_1918",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Brygada+1918&display=swap",
+				"https://fonts.googleapis.com/css2?family=Brygada+1918:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -11962,7 +11962,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Buenard",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Buenard&display=swap",
+				"https://fonts.googleapis.com/css2?family=Buenard:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -12088,7 +12088,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Cabin_Sketch",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Cabin+Sketch&display=swap",
+				"https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -12116,7 +12116,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Caladea",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Caladea&display=swap",
+				"https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -12228,7 +12228,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["greek", "greek-ext", "latin", "latin-ext"],
 			import: "Cardo",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Cardo&display=swap",
+				"https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -12256,7 +12256,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Castoro",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Castoro&display=swap",
+				"https://fonts.googleapis.com/css2?family=Castoro:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -12284,7 +12284,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["greek", "greek-ext", "latin", "latin-ext"],
 			import: "Caudex",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Caudex&display=swap",
+				"https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -12298,7 +12298,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext"],
 			import: "Caveat",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Caveat&display=swap",
+				"https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -12382,7 +12382,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Charis_SIL",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Charis+SIL&display=swap",
+				"https://fonts.googleapis.com/css2?family=Charis+SIL:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -12396,7 +12396,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "thai", "vietnamese"],
 			import: "Charm",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Charm&display=swap",
+				"https://fonts.googleapis.com/css2?family=Charm:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -12410,7 +12410,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "thai", "vietnamese"],
 			import: "Charmonman",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Charmonman&display=swap",
+				"https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -12508,7 +12508,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Cherry_Swash",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Cherry+Swash&display=swap",
+				"https://fonts.googleapis.com/css2?family=Cherry+Swash:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -12564,7 +12564,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Chivo_Mono",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Chivo+Mono&display=swap",
+				"https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -12606,7 +12606,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Cinzel",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Cinzel&display=swap",
+				"https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap",
 		},
 	},
 	{
@@ -12620,7 +12620,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Cinzel_Decorative",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Cinzel+Decorative&display=swap",
+				"https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap",
 		},
 	},
 	{
@@ -12662,7 +12662,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Coda",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Coda&display=swap",
+				"https://fonts.googleapis.com/css2?family=Coda:wght@400;800&display=swap",
 		},
 	},
 	{
@@ -12690,7 +12690,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Codystar",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Codystar&display=swap",
+				"https://fonts.googleapis.com/css2?family=Codystar:wght@300;400&display=swap",
 		},
 	},
 	{
@@ -12739,7 +12739,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Comfortaa",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Comfortaa&display=swap",
+				"https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap",
 		},
 	},
 	{
@@ -12781,7 +12781,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Comic_Neue",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Comic+Neue&display=swap",
+				"https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&display=swap",
 		},
 	},
 	{
@@ -12837,7 +12837,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["khmer"],
 			import: "Content",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Content&display=swap",
+				"https://fonts.googleapis.com/css2?family=Content:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -12893,7 +12893,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Corben",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Corben&display=swap",
+				"https://fonts.googleapis.com/css2?family=Corben:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -12907,7 +12907,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Corinthia",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Corinthia&display=swap",
+				"https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -12921,7 +12921,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Cormorant",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Cormorant&display=swap",
+				"https://fonts.googleapis.com/css2?family=Cormorant:wght@300..700&display=swap",
 		},
 	},
 	{
@@ -12935,7 +12935,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Cormorant_Garamond",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Cormorant+Garamond&display=swap",
+				"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300..700&display=swap",
 		},
 	},
 	{
@@ -12949,7 +12949,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Cormorant_Infant",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Cormorant+Infant&display=swap",
+				"https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@300..700&display=swap",
 		},
 	},
 	{
@@ -12963,7 +12963,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Cormorant_SC",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Cormorant+SC&display=swap",
+				"https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -12977,7 +12977,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Cormorant_Unicase",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Cormorant+Unicase&display=swap",
+				"https://fonts.googleapis.com/css2?family=Cormorant+Unicase:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -12991,7 +12991,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Cormorant_Upright",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Cormorant+Upright&display=swap",
+				"https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -13019,7 +13019,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Courier_Prime",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap",
+				"https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -13042,7 +13042,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Cousine",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Cousine&display=swap",
+				"https://fonts.googleapis.com/css2?family=Cousine:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -13056,7 +13056,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Coustard",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Coustard&display=swap",
+				"https://fonts.googleapis.com/css2?family=Coustard:wght@400;900&display=swap",
 		},
 	},
 	{
@@ -13126,7 +13126,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Crimson_Pro",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Crimson+Pro&display=swap",
+				"https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@200..900&display=swap",
 		},
 	},
 	{
@@ -13140,7 +13140,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Crimson_Text",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Crimson+Text&display=swap",
+				"https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&display=swap",
 		},
 	},
 	{
@@ -13224,7 +13224,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "DM_Mono",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=DM+Mono&display=swap",
+				"https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap",
 		},
 	},
 	{
@@ -13266,7 +13266,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "new-tai-lue"],
 			import: "Dai_Banna_SIL",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Dai+Banna+SIL&display=swap",
+				"https://fonts.googleapis.com/css2?family=Dai+Banna+SIL:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -13294,7 +13294,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Dancing_Script",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap",
+				"https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -13336,7 +13336,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["hebrew", "latin", "latin-ext", "vietnamese"],
 			import: "David_Libre",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=David+Libre&display=swap",
+				"https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&display=swap",
 		},
 	},
 	{
@@ -13441,7 +13441,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Delius_Unicase",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Delius+Unicase&display=swap",
+				"https://fonts.googleapis.com/css2?family=Delius+Unicase:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -13539,7 +13539,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Domine",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Domine&display=swap",
+				"https://fonts.googleapis.com/css2?family=Domine:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -13581,7 +13581,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic-ext", "latin", "latin-ext"],
 			import: "DynaPuff",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=DynaPuff&display=swap",
+				"https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -13617,7 +13617,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "EB_Garamond",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=EB+Garamond&display=swap",
+				"https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..800&display=swap",
 		},
 	},
 	{
@@ -13673,7 +13673,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "greek", "greek-ext", "latin", "latin-ext"],
 			import: "Eczar",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Eczar&display=swap",
+				"https://fonts.googleapis.com/css2?family=Eczar:wght@400..800&display=swap",
 		},
 	},
 	{
@@ -13687,7 +13687,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Edu_NSW_ACT_Foundation",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Foundation&display=swap",
+				"https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Foundation:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -13701,7 +13701,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Edu_QLD_Beginner",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Edu+QLD+Beginner&display=swap",
+				"https://fonts.googleapis.com/css2?family=Edu+QLD+Beginner:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -13715,7 +13715,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Edu_SA_Beginner",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Edu+SA+Beginner&display=swap",
+				"https://fonts.googleapis.com/css2?family=Edu+SA+Beginner:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -13729,7 +13729,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Edu_TAS_Beginner",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Edu+TAS+Beginner&display=swap",
+				"https://fonts.googleapis.com/css2?family=Edu+TAS+Beginner:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -13743,7 +13743,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Edu_VIC_WA_NT_Beginner",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Beginner&display=swap",
+				"https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Beginner:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -13757,7 +13757,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Elsie",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Elsie&display=swap",
+				"https://fonts.googleapis.com/css2?family=Elsie:wght@400;900&display=swap",
 		},
 	},
 	{
@@ -13771,7 +13771,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Elsie_Swash_Caps",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Elsie+Swash+Caps&display=swap",
+				"https://fonts.googleapis.com/css2?family=Elsie+Swash+Caps:wght@400;900&display=swap",
 		},
 	},
 	{
@@ -13827,7 +13827,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Enriqueta",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Enriqueta&display=swap",
+				"https://fonts.googleapis.com/css2?family=Enriqueta:wght@400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -13925,7 +13925,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Expletus_Sans",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Expletus+Sans&display=swap",
+				"https://fonts.googleapis.com/css2?family=Expletus+Sans:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -14051,7 +14051,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Faustina",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Faustina&display=swap",
+				"https://fonts.googleapis.com/css2?family=Faustina:wght@300..800&display=swap",
 		},
 	},
 	{
@@ -14142,7 +14142,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Fira_Code",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Fira+Code&display=swap",
+				"https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap",
 		},
 	},
 	{
@@ -14163,7 +14163,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Fira_Mono",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Fira+Mono&display=swap",
+				"https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&display=swap",
 		},
 	},
 	{
@@ -14191,7 +14191,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Flamenco",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Flamenco&display=swap",
+				"https://fonts.googleapis.com/css2?family=Flamenco:wght@300;400&display=swap",
 		},
 	},
 	{
@@ -14275,7 +14275,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Foldit",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Foldit&display=swap",
+				"https://fonts.googleapis.com/css2?family=Foldit:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -14345,7 +14345,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["hebrew", "latin", "latin-ext"],
 			import: "Frank_Ruhl_Libre",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre&display=swap",
+				"https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..900&display=swap",
 		},
 	},
 	{
@@ -14359,7 +14359,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Fraunces",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Fraunces&display=swap",
+				"https://fonts.googleapis.com/css2?family=Fraunces:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -14471,7 +14471,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Fuzzy_Bubbles",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles&display=swap",
+				"https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -14499,7 +14499,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Gabarito",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Gabarito&display=swap",
+				"https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap",
 		},
 	},
 	{
@@ -14527,7 +14527,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["korean", "latin"],
 			import: "Gaegu",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Gaegu&display=swap",
+				"https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&display=swap",
 		},
 	},
 	{
@@ -14597,7 +14597,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Gelasio",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Gelasio&display=swap",
+				"https://fonts.googleapis.com/css2?family=Gelasio:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -14619,7 +14619,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Gentium_Book_Plus",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Gentium+Book+Plus&display=swap",
+				"https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -14641,7 +14641,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Gentium_Plus",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Gentium+Plus&display=swap",
+				"https://fonts.googleapis.com/css2?family=Gentium+Plus:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -14767,7 +14767,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin", "latin-ext"],
 			import: "Glegoo",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Glegoo&display=swap",
+				"https://fonts.googleapis.com/css2?family=Glegoo:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -14809,7 +14809,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Gluten",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Gluten&display=swap",
+				"https://fonts.googleapis.com/css2?family=Gluten:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -14851,7 +14851,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Goldman",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Goldman&display=swap",
+				"https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -14865,7 +14865,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Gorditas",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Gorditas&display=swap",
+				"https://fonts.googleapis.com/css2?family=Gorditas:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -14893,7 +14893,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["korean", "latin", "latin-ext", "vietnamese"],
 			import: "Gowun_Batang",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Gowun+Batang&display=swap",
+				"https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -14949,7 +14949,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Grandstander",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Grandstander&display=swap",
+				"https://fonts.googleapis.com/css2?family=Grandstander:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -15019,7 +15019,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Grenze",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Grenze&display=swap",
+				"https://fonts.googleapis.com/css2?family=Grenze:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -15033,7 +15033,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Grenze_Gotisch",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Grenze+Gotisch&display=swap",
+				"https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -15103,7 +15103,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Gupter",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Gupter&display=swap",
+				"https://fonts.googleapis.com/css2?family=Gupter:wght@400;500;700&display=swap",
 		},
 	},
 	{
@@ -15117,7 +15117,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Gwendolyn",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Gwendolyn&display=swap",
+				"https://fonts.googleapis.com/css2?family=Gwendolyn:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -15159,7 +15159,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["korean", "latin", "latin-ext", "vietnamese"],
 			import: "Hahmlet",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Hahmlet&display=swap",
+				"https://fonts.googleapis.com/css2?family=Hahmlet:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -15173,7 +15173,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin", "latin-ext"],
 			import: "Halant",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Halant&display=swap",
+				"https://fonts.googleapis.com/css2?family=Halant:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -15225,7 +15225,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Handjet",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Handjet&display=swap",
+				"https://fonts.googleapis.com/css2?family=Handjet:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -15253,7 +15253,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["khmer", "latin"],
 			import: "Hanuman",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Hanuman&display=swap",
+				"https://fonts.googleapis.com/css2?family=Hanuman:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -15309,7 +15309,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Hepta_Slab",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Hepta+Slab&display=swap",
+				"https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@1..900&display=swap",
 		},
 	},
 	{
@@ -15407,7 +15407,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "IBM_Plex_Mono",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap",
+				"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@100;200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -15421,7 +15421,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "IBM_Plex_Serif",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=IBM+Plex+Serif&display=swap",
+				"https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@100;200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -15575,7 +15575,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Ibarra_Real_Nova",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova&display=swap",
+				"https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -15617,7 +15617,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Imbue",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Imbue&display=swap",
+				"https://fonts.googleapis.com/css2?family=Imbue:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -15645,7 +15645,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Inconsolata",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Inconsolata&display=swap",
+				"https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap",
 		},
 	},
 	{
@@ -15687,7 +15687,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Inika",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Inika&display=swap",
+				"https://fonts.googleapis.com/css2?family=Inika:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -15701,7 +15701,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin", "latin-ext"],
 			import: "Inknut_Antiqua",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Inknut+Antiqua&display=swap",
+				"https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -15715,7 +15715,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Inria_Serif",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Inria+Serif&display=swap",
+				"https://fonts.googleapis.com/css2?family=Inria+Serif:wght@300;400;700&display=swap",
 		},
 	},
 	{
@@ -15848,7 +15848,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "JetBrains_Mono",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap",
+				"https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap",
 		},
 	},
 	{
@@ -15932,7 +15932,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Josefin_Slab",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Josefin+Slab&display=swap",
+				"https://fonts.googleapis.com/css2?family=Josefin+Slab:wght@100..700&display=swap",
 		},
 	},
 	{
@@ -15960,7 +15960,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Judson",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Judson&display=swap",
+				"https://fonts.googleapis.com/css2?family=Judson:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -16044,7 +16044,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin"],
 			import: "Kadwa",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Kadwa&display=swap",
+				"https://fonts.googleapis.com/css2?family=Kadwa:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -16058,7 +16058,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "japanese", "latin", "latin-ext"],
 			import: "Kaisei_Decol",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Kaisei+Decol&display=swap",
+				"https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;500;700&display=swap",
 		},
 	},
 	{
@@ -16072,7 +16072,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "japanese", "latin", "latin-ext"],
 			import: "Kaisei_HarunoUmi",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Kaisei+HarunoUmi&display=swap",
+				"https://fonts.googleapis.com/css2?family=Kaisei+HarunoUmi:wght@400;500;700&display=swap",
 		},
 	},
 	{
@@ -16086,7 +16086,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "japanese", "latin", "latin-ext"],
 			import: "Kaisei_Opti",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Kaisei+Opti&display=swap",
+				"https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@400;500;700&display=swap",
 		},
 	},
 	{
@@ -16100,7 +16100,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "japanese", "latin", "latin-ext"],
 			import: "Kaisei_Tokumin",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Kaisei+Tokumin&display=swap",
+				"https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@400;500;700;800&display=swap",
 		},
 	},
 	{
@@ -16114,7 +16114,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin", "latin-ext"],
 			import: "Kalam",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Kalam&display=swap",
+				"https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap",
 		},
 	},
 	{
@@ -16128,7 +16128,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Kameron",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Kameron&display=swap",
+				"https://fonts.googleapis.com/css2?family=Kameron:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -16142,7 +16142,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["hebrew", "latin", "latin-ext"],
 			import: "Karantina",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Karantina&display=swap",
+				"https://fonts.googleapis.com/css2?family=Karantina:wght@300;400;700&display=swap",
 		},
 	},
 	{
@@ -16156,7 +16156,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin", "latin-ext"],
 			import: "Karma",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Karma&display=swap",
+				"https://fonts.googleapis.com/css2?family=Karma:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -16296,7 +16296,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "japanese", "latin", "latin-ext"],
 			import: "Kiwi_Maru",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Kiwi+Maru&display=swap",
+				"https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&display=swap",
 		},
 	},
 	{
@@ -16310,7 +16310,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "greek-ext", "japanese", "latin", "latin-ext"],
 			import: "Klee_One",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Klee+One&display=swap",
+				"https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap",
 		},
 	},
 	{
@@ -16338,7 +16338,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["khmer", "latin"],
 			import: "Koh_Santepheap",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Koh+Santepheap&display=swap",
+				"https://fonts.googleapis.com/css2?family=Koh+Santepheap:wght@100;300;400;700;900&display=swap",
 		},
 	},
 	{
@@ -16422,7 +16422,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Kreon",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Kreon&display=swap",
+				"https://fonts.googleapis.com/css2?family=Kreon:wght@300..700&display=swap",
 		},
 	},
 	{
@@ -16506,7 +16506,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Labrada",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Labrada&display=swap",
+				"https://fonts.googleapis.com/css2?family=Labrada:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -16534,7 +16534,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin", "latin-ext"],
 			import: "Laila",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Laila&display=swap",
+				"https://fonts.googleapis.com/css2?family=Laila:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -16590,7 +16590,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["arabic", "latin", "latin-ext"],
 			import: "Lateef",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Lateef&display=swap",
+				"https://fonts.googleapis.com/css2?family=Lateef:wght@200;300;400;500;600;700;800&display=swap",
 		},
 	},
 	{
@@ -16660,7 +16660,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Lekton",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Lekton&display=swap",
+				"https://fonts.googleapis.com/css2?family=Lekton:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -16688,7 +16688,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["arabic", "latin", "latin-ext", "vietnamese"],
 			import: "Lemonada",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Lemonada&display=swap",
+				"https://fonts.googleapis.com/css2?family=Lemonada:wght@300..700&display=swap",
 		},
 	},
 	{
@@ -16800,7 +16800,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Libre_Baskerville",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Libre+Baskerville&display=swap",
+				"https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -16814,7 +16814,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Libre_Bodoni",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Libre+Bodoni&display=swap",
+				"https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -16842,7 +16842,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Libre_Caslon_Text",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&display=swap",
+				"https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -16870,7 +16870,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Life_Savers",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Life+Savers&display=swap",
+				"https://fonts.googleapis.com/css2?family=Life+Savers:wght@400;700;800&display=swap",
 		},
 	},
 	{
@@ -16940,7 +16940,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "lisu"],
 			import: "Lisu_Bosa",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Lisu+Bosa&display=swap",
+				"https://fonts.googleapis.com/css2?family=Lisu+Bosa:wght@200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -16962,7 +16962,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Literata",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Literata&display=swap",
+				"https://fonts.googleapis.com/css2?family=Literata:wght@200..900&display=swap",
 		},
 	},
 	{
@@ -17004,7 +17004,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Lobster_Two",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Lobster+Two&display=swap",
+				"https://fonts.googleapis.com/css2?family=Lobster+Two:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -17060,7 +17060,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Londrina_Solid",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Londrina+Solid&display=swap",
+				"https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@100;300;400;900&display=swap",
 		},
 	},
 	{
@@ -17088,7 +17088,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Lora",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Lora&display=swap",
+				"https://fonts.googleapis.com/css2?family=Lora:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -17200,7 +17200,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Lusitana",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Lusitana&display=swap",
+				"https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -17256,7 +17256,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["japanese", "latin", "latin-ext", "vietnamese"],
 			import: "M_PLUS_1_Code",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=M+PLUS+1+Code&display=swap",
+				"https://fonts.googleapis.com/css2?family=M+PLUS+1+Code:wght@100..700&display=swap",
 		},
 	},
 	{
@@ -17326,7 +17326,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "thai", "vietnamese"],
 			import: "Maitree",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Maitree&display=swap",
+				"https://fonts.googleapis.com/css2?family=Maitree:wght@200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -17354,7 +17354,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "thai", "vietnamese"],
 			import: "Mali",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Mali&display=swap",
+				"https://fonts.googleapis.com/css2?family=Mali:wght@200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -17382,7 +17382,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Manuale",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Manuale&display=swap",
+				"https://fonts.googleapis.com/css2?family=Manuale:wght@300..800&display=swap",
 		},
 	},
 	{
@@ -17452,7 +17452,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["arabic", "latin", "latin-ext"],
 			import: "Marhey",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Marhey&display=swap",
+				"https://fonts.googleapis.com/css2?family=Marhey:wght@300..700&display=swap",
 		},
 	},
 	{
@@ -17466,7 +17466,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["arabic", "latin", "latin-ext", "vietnamese"],
 			import: "Markazi_Text",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Markazi+Text&display=swap",
+				"https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -17494,7 +17494,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin", "latin-ext"],
 			import: "Martel",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Martel&display=swap",
+				"https://fonts.googleapis.com/css2?family=Martel:wght@200;300;400;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -17508,7 +17508,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext"],
 			import: "Martian_Mono",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Martian+Mono&display=swap",
+				"https://fonts.googleapis.com/css2?family=Martian+Mono:wght@100..800&display=swap",
 		},
 	},
 	{
@@ -17760,7 +17760,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Merienda",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Merienda&display=swap",
+				"https://fonts.googleapis.com/css2?family=Merienda:wght@300..900&display=swap",
 		},
 	},
 	{
@@ -17774,7 +17774,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Merriweather",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Merriweather&display=swap",
+				"https://fonts.googleapis.com/css2?family=Merriweather:wght@300..900&display=swap",
 		},
 	},
 	{
@@ -17886,7 +17886,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["arabic", "latin", "latin-ext"],
 			import: "Mirza",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Mirza&display=swap",
+				"https://fonts.googleapis.com/css2?family=Mirza:wght@400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -18040,7 +18040,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Montagu_Slab",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Montagu+Slab&display=swap",
+				"https://fonts.googleapis.com/css2?family=Montagu+Slab:wght@100..700&display=swap",
 		},
 	},
 	{
@@ -18138,7 +18138,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Mountains_of_Christmas",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Mountains+of+Christmas&display=swap",
+				"https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -18236,7 +18236,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "MuseoModerno",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=MuseoModerno&display=swap",
+				"https://fonts.googleapis.com/css2?family=MuseoModerno:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -18320,7 +18320,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["korean", "latin"],
 			import: "Nanum_Gothic_Coding",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding&display=swap",
+				"https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -18334,7 +18334,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["korean", "latin"],
 			import: "Nanum_Myeongjo",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Nanum+Myeongjo&display=swap",
+				"https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap",
 		},
 	},
 	{
@@ -18404,7 +18404,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Neuton",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Neuton&display=swap",
+				"https://fonts.googleapis.com/css2?family=Neuton:wght@200;300;400;700;800&display=swap",
 		},
 	},
 	{
@@ -18446,7 +18446,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Newsreader",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Newsreader&display=swap",
+				"https://fonts.googleapis.com/css2?family=Newsreader:wght@200..800&display=swap",
 		},
 	},
 	{
@@ -18530,7 +18530,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Noticia_Text",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noticia+Text&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noticia+Text:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -18544,7 +18544,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["arabic", "latin", "latin-ext"],
 			import: "Noto_Naskh_Arabic",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -18558,7 +18558,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["arabic", "latin", "latin-ext"],
 			import: "Noto_Nastaliq_Urdu",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -18572,7 +18572,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["hebrew", "latin", "latin-ext"],
 			import: "Noto_Rashi_Hebrew",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Rashi+Hebrew&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Rashi+Hebrew:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -18608,7 +18608,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Noto_Serif",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -18636,7 +18636,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["armenian", "latin", "latin-ext"],
 			import: "Noto_Serif_Armenian",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -18664,7 +18664,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["bengali", "latin", "latin-ext"],
 			import: "Noto_Serif_Bengali",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -18678,7 +18678,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin", "latin-ext"],
 			import: "Noto_Serif_Devanagari",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -18700,7 +18700,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Noto_Serif_Display",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Display&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -18728,7 +18728,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["ethiopic", "latin", "latin-ext"],
 			import: "Noto_Serif_Ethiopic",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -18742,7 +18742,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["georgian", "latin", "latin-ext"],
 			import: "Noto_Serif_Georgian",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -18770,7 +18770,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["gujarati", "latin", "latin-ext"],
 			import: "Noto_Serif_Gujarati",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Gujarati&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Gujarati:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -18784,7 +18784,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["gurmukhi", "latin", "latin-ext"],
 			import: "Noto_Serif_Gurmukhi",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Gurmukhi&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Gurmukhi:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -18804,7 +18804,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Noto_Serif_HK",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+HK&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+HK:wght@200..900&display=swap",
 		},
 	},
 	{
@@ -18818,7 +18818,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["hebrew", "latin", "latin-ext"],
 			import: "Noto_Serif_Hebrew",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -18832,7 +18832,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["japanese", "latin"],
 			import: "Noto_Serif_JP",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+JP&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200..900&display=swap",
 		},
 	},
 	{
@@ -18846,7 +18846,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["korean", "latin"],
 			import: "Noto_Serif_KR",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+KR&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200..900&display=swap",
 		},
 	},
 	{
@@ -18860,7 +18860,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["kannada", "latin", "latin-ext"],
 			import: "Noto_Serif_Kannada",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -18888,7 +18888,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["khmer", "latin", "latin-ext"],
 			import: "Noto_Serif_Khmer",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Khmer&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Khmer:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -18902,7 +18902,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["khojki", "latin", "latin-ext"],
 			import: "Noto_Serif_Khojki",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Khojki&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Khojki:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -18916,7 +18916,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["lao", "latin", "latin-ext"],
 			import: "Noto_Serif_Lao",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Lao&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Lao:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -18944,7 +18944,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "malayalam"],
 			import: "Noto_Serif_Malayalam",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Malayalam&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Malayalam:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -18958,7 +18958,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["myanmar"],
 			import: "Noto_Serif_Myanmar",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Myanmar&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Myanmar:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -18972,7 +18972,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "nyiakeng-puachue-hmong"],
 			import: "Noto_Serif_NP_Hmong",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+NP+Hmong&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+NP+Hmong:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -18986,7 +18986,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "oriya"],
 			import: "Noto_Serif_Oriya",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Oriya&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Oriya:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -19014,7 +19014,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["chinese-simplified", "latin"],
 			import: "Noto_Serif_SC",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+SC&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200..900&display=swap",
 		},
 	},
 	{
@@ -19028,7 +19028,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "sinhala"],
 			import: "Noto_Serif_Sinhala",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Sinhala&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Sinhala:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -19042,7 +19042,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["chinese-traditional", "latin"],
 			import: "Noto_Serif_TC",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+TC&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap",
 		},
 	},
 	{
@@ -19056,7 +19056,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "tamil"],
 			import: "Noto_Serif_Tamil",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -19084,7 +19084,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "telugu"],
 			import: "Noto_Serif_Telugu",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -19098,7 +19098,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "thai"],
 			import: "Noto_Serif_Thai",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Thai&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -19112,7 +19112,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "tibetan"],
 			import: "Noto_Serif_Tibetan",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Tibetan&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Tibetan:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -19126,7 +19126,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "toto"],
 			import: "Noto_Serif_Toto",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Toto&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Toto:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -19140,7 +19140,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vithkuqi"],
 			import: "Noto_Serif_Vithkuqi",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Vithkuqi&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Vithkuqi:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -19154,7 +19154,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "yezidi"],
 			import: "Noto_Serif_Yezidi",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Noto+Serif+Yezidi&display=swap",
+				"https://fonts.googleapis.com/css2?family=Noto+Serif+Yezidi:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -19344,7 +19344,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Old_Standard_TT",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Old+Standard+TT&display=swap",
+				"https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -19386,7 +19386,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Oleo_Script",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Oleo+Script&display=swap",
+				"https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -19400,7 +19400,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Oleo_Script_Swash_Caps",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Oleo+Script+Swash+Caps&display=swap",
+				"https://fonts.googleapis.com/css2?family=Oleo+Script+Swash+Caps:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -19498,7 +19498,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Overlock",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Overlock&display=swap",
+				"https://fonts.googleapis.com/css2?family=Overlock:wght@400;700;900&display=swap",
 		},
 	},
 	{
@@ -19526,7 +19526,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Overpass_Mono",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Overpass+Mono&display=swap",
+				"https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@300..700&display=swap",
 		},
 	},
 	{
@@ -19554,7 +19554,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Oxanium",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Oxanium&display=swap",
+				"https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap",
 		},
 	},
 	{
@@ -19596,7 +19596,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext"],
 			import: "PT_Serif",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=PT+Serif&display=swap",
+				"https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -19722,7 +19722,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Passion_One",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Passion+One&display=swap",
+				"https://fonts.googleapis.com/css2?family=Passion+One:wght@400;700;900&display=swap",
 		},
 	},
 	{
@@ -19862,7 +19862,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Petrona",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Petrona&display=swap",
+				"https://fonts.googleapis.com/css2?family=Petrona:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -19876,7 +19876,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Phudu",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Phudu&display=swap",
+				"https://fonts.googleapis.com/css2?family=Phudu:wght@300..900&display=swap",
 		},
 	},
 	{
@@ -19898,7 +19898,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Piazzolla",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Piazzolla&display=swap",
+				"https://fonts.googleapis.com/css2?family=Piazzolla:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -19954,7 +19954,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "latin", "latin-ext"],
 			import: "Pixelify_Sans",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap",
+				"https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -19996,7 +19996,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Playfair",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Playfair&display=swap",
+				"https://fonts.googleapis.com/css2?family=Playfair:wght@300..900&display=swap",
 		},
 	},
 	{
@@ -20010,7 +20010,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "latin", "latin-ext", "vietnamese"],
 			import: "Playfair_Display_SC",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Playfair+Display+SC&display=swap",
+				"https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700;900&display=swap",
 		},
 	},
 	{
@@ -20024,7 +20024,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "math", "symbols", "vietnamese"],
 			import: "Playpen_Sans",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Playpen+Sans&display=swap",
+				"https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@100..800&display=swap",
 		},
 	},
 	{
@@ -20038,7 +20038,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Podkova",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Podkova&display=swap",
+				"https://fonts.googleapis.com/css2?family=Podkova:wght@400..800&display=swap",
 		},
 	},
 	{
@@ -20080,7 +20080,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Poltawski_Nowy",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Poltawski+Nowy&display=swap",
+				"https://fonts.googleapis.com/css2?family=Poltawski+Nowy:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -20206,7 +20206,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "thai", "vietnamese"],
 			import: "Pridi",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Pridi&display=swap",
+				"https://fonts.googleapis.com/css2?family=Pridi:wght@200;300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -20304,7 +20304,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Quattrocento",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Quattrocento&display=swap",
+				"https://fonts.googleapis.com/css2?family=Quattrocento:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -20346,7 +20346,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Qwitcher_Grypen",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Qwitcher+Grypen&display=swap",
+				"https://fonts.googleapis.com/css2?family=Qwitcher+Grypen:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -20486,7 +20486,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin", "latin-ext"],
 			import: "Ranga",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Ranga&display=swap",
+				"https://fonts.googleapis.com/css2?family=Ranga:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -20500,7 +20500,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["gujarati", "latin", "latin-ext", "vietnamese"],
 			import: "Rasa",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Rasa&display=swap",
+				"https://fonts.googleapis.com/css2?family=Rasa:wght@300..700&display=swap",
 		},
 	},
 	{
@@ -20528,7 +20528,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Red_Hat_Mono",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Red+Hat+Mono&display=swap",
+				"https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@300..700&display=swap",
 		},
 	},
 	{
@@ -20542,7 +20542,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Red_Rose",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Red+Rose&display=swap",
+				"https://fonts.googleapis.com/css2?family=Red+Rose:wght@300..700&display=swap",
 		},
 	},
 	{
@@ -20570,7 +20570,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Redacted_Script",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Redacted+Script&display=swap",
+				"https://fonts.googleapis.com/css2?family=Redacted+Script:wght@300;400;700&display=swap",
 		},
 	},
 	{
@@ -20731,7 +20731,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Roboto_Mono",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap",
+				"https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100..700&display=swap",
 		},
 	},
 	{
@@ -20745,7 +20745,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Roboto_Serif",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Roboto+Serif&display=swap",
+				"https://fonts.googleapis.com/css2?family=Roboto+Serif:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -20767,7 +20767,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Roboto_Slab",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Roboto+Slab&display=swap",
+				"https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -20823,7 +20823,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Rokkitt",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Rokkitt&display=swap",
+				"https://fonts.googleapis.com/css2?family=Rokkitt:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -20879,7 +20879,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Rowdies",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Rowdies&display=swap",
+				"https://fonts.googleapis.com/css2?family=Rowdies:wght@300;400;700&display=swap",
 		},
 	},
 	{
@@ -21173,7 +21173,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Rufina",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Rufina&display=swap",
+				"https://fonts.googleapis.com/css2?family=Rufina:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -21229,7 +21229,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["arabic", "latin", "latin-ext"],
 			import: "Ruwudu",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Ruwudu&display=swap",
+				"https://fonts.googleapis.com/css2?family=Ruwudu:wght@400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -21264,7 +21264,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "STIX_Two_Text",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=STIX+Two+Text&display=swap",
+				"https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -21292,7 +21292,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin"],
 			import: "Sahitya",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Sahitya&display=swap",
+				"https://fonts.googleapis.com/css2?family=Sahitya:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -21376,7 +21376,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Sansita_Swashed",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Sansita+Swashed&display=swap",
+				"https://fonts.googleapis.com/css2?family=Sansita+Swashed:wght@300..900&display=swap",
 		},
 	},
 	{
@@ -21446,7 +21446,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["arabic", "latin", "latin-ext"],
 			import: "Scheherazade_New",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Scheherazade+New&display=swap",
+				"https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -21600,7 +21600,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Shantell_Sans",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Shantell+Sans&display=swap",
+				"https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@300..800&display=swap",
 		},
 	},
 	{
@@ -21628,7 +21628,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["japanese", "latin", "latin-ext"],
 			import: "Shippori_Mincho",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Shippori+Mincho&display=swap",
+				"https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&display=swap",
 		},
 	},
 	{
@@ -21642,7 +21642,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["japanese", "latin", "latin-ext"],
 			import: "Shippori_Mincho_B1",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1&display=swap",
+				"https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700;800&display=swap",
 		},
 	},
 	{
@@ -21740,7 +21740,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Silkscreen",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Silkscreen&display=swap",
+				"https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -21754,7 +21754,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Simonetta",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Simonetta&display=swap",
+				"https://fonts.googleapis.com/css2?family=Simonetta:wght@400;900&display=swap",
 		},
 	},
 	{
@@ -21796,7 +21796,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Skranji",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Skranji&display=swap",
+				"https://fonts.googleapis.com/css2?family=Skranji:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -21908,7 +21908,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Sniglet",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Sniglet&display=swap",
+				"https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&display=swap",
 		},
 	},
 	{
@@ -21978,7 +21978,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Solway",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Solway&display=swap",
+				"https://fonts.googleapis.com/css2?family=Solway:wght@300;400;500;700;800&display=swap",
 		},
 	},
 	{
@@ -21992,7 +21992,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Sometype_Mono",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Sometype+Mono&display=swap",
+				"https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@400..700&display=swap",
 		},
 	},
 	{
@@ -22056,7 +22056,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Source_Code_Pro",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap",
+				"https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@200..900&display=swap",
 		},
 	},
 	{
@@ -22077,7 +22077,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Source_Serif_4",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Source+Serif+4&display=swap",
+				"https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@200..900&display=swap",
 		},
 	},
 	{
@@ -22091,7 +22091,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Space_Mono",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Space+Mono&display=swap",
+				"https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -22119,7 +22119,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "latin", "latin-ext", "vietnamese"],
 			import: "Spectral",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Spectral&display=swap",
+				"https://fonts.googleapis.com/css2?family=Spectral:wght@200;300;400;500;600;700;800&display=swap",
 		},
 	},
 	{
@@ -22133,7 +22133,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "latin", "latin-ext", "vietnamese"],
 			import: "Spectral_SC",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Spectral+SC&display=swap",
+				"https://fonts.googleapis.com/css2?family=Spectral+SC:wght@200;300;400;500;600;700;800&display=swap",
 		},
 	},
 	{
@@ -22189,7 +22189,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Spline_Sans_Mono",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&display=swap",
+				"https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@300..700&display=swap",
 		},
 	},
 	{
@@ -22259,7 +22259,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "thai", "vietnamese"],
 			import: "Srisakdi",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Srisakdi&display=swap",
+				"https://fonts.googleapis.com/css2?family=Srisakdi:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -22315,7 +22315,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Stardos_Stencil",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Stardos+Stencil&display=swap",
+				"https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -22357,7 +22357,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Stoke",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Stoke&display=swap",
+				"https://fonts.googleapis.com/css2?family=Stoke:wght@300;400&display=swap",
 		},
 	},
 	{
@@ -22413,7 +22413,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin", "latin-ext"],
 			import: "Sumana",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Sumana&display=swap",
+				"https://fonts.googleapis.com/css2?family=Sumana:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -22455,7 +22455,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin", "latin-ext"],
 			import: "Sura",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Sura&display=swap",
+				"https://fonts.googleapis.com/css2?family=Sura:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -22497,7 +22497,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["khmer", "latin"],
 			import: "Suwannaphum",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Suwannaphum&display=swap",
+				"https://fonts.googleapis.com/css2?family=Suwannaphum:wght@100;300;400;700;900&display=swap",
 		},
 	},
 	{
@@ -22553,7 +22553,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "tai-viet", "vietnamese"],
 			import: "Tai_Heritage_Pro",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Tai+Heritage+Pro&display=swap",
+				"https://fonts.googleapis.com/css2?family=Tai+Heritage+Pro:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -22567,7 +22567,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Tangerine",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Tangerine&display=swap",
+				"https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -22609,7 +22609,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "thai", "vietnamese"],
 			import: "Taviraj",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Taviraj&display=swap",
+				"https://fonts.googleapis.com/css2?family=Taviraj:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -22630,7 +22630,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Tektur",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Tektur&display=swap",
+				"https://fonts.googleapis.com/css2?family=Tektur:wght@400..900&display=swap",
 		},
 	},
 	{
@@ -22644,7 +22644,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Texturina",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Texturina&display=swap",
+				"https://fonts.googleapis.com/css2?family=Texturina:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -22672,7 +22672,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "The_Nautigal",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=The+Nautigal&display=swap",
+				"https://fonts.googleapis.com/css2?family=The+Nautigal:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -22686,7 +22686,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Tienne",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Tienne&display=swap",
+				"https://fonts.googleapis.com/css2?family=Tienne:wght@400;700;900&display=swap",
 		},
 	},
 	{
@@ -22700,7 +22700,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin", "latin-ext"],
 			import: "Tillana",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Tillana&display=swap",
+				"https://fonts.googleapis.com/css2?family=Tillana:wght@400;500;600;700;800&display=swap",
 		},
 	},
 	{
@@ -22765,7 +22765,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Tinos",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Tinos&display=swap",
+				"https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -22905,7 +22905,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Tourney",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Tourney&display=swap",
+				"https://fonts.googleapis.com/css2?family=Tourney:wght@100..900&display=swap",
 		},
 	},
 	{
@@ -22947,7 +22947,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "thai", "vietnamese"],
 			import: "Trirong",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Trirong&display=swap",
+				"https://fonts.googleapis.com/css2?family=Trirong:wght@100;200;300;400;500;600;700;800;900&display=swap",
 		},
 	},
 	{
@@ -22975,7 +22975,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Trochut",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Trochut&display=swap",
+				"https://fonts.googleapis.com/css2?family=Trochut:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -23017,7 +23017,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Turret_Road",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Turret+Road&display=swap",
+				"https://fonts.googleapis.com/css2?family=Turret+Road:wght@200;300;400;500;700;800&display=swap",
 		},
 	},
 	{
@@ -23052,7 +23052,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Ubuntu_Mono",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Ubuntu+Mono&display=swap",
+				"https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -23164,7 +23164,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Unkempt",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Unkempt&display=swap",
+				"https://fonts.googleapis.com/css2?family=Unkempt:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -23192,7 +23192,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Unna",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Unna&display=swap",
+				"https://fonts.googleapis.com/css2?family=Unna:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -23262,7 +23262,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["devanagari", "latin", "latin-ext"],
 			import: "Vesper_Libre",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Vesper+Libre&display=swap",
+				"https://fonts.googleapis.com/css2?family=Vesper+Libre:wght@400;500;700;900&display=swap",
 		},
 	},
 	{
@@ -23325,7 +23325,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Victor_Mono",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Victor+Mono&display=swap",
+				"https://fonts.googleapis.com/css2?family=Victor+Mono:wght@100..700&display=swap",
 		},
 	},
 	{
@@ -23367,7 +23367,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin"],
 			import: "Volkhov",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Volkhov&display=swap",
+				"https://fonts.googleapis.com/css2?family=Volkhov:wght@400;700&display=swap",
 		},
 	},
 	{
@@ -23388,7 +23388,7 @@ export const FONTS: readonly FontItem[] = [
 			],
 			import: "Vollkorn",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Vollkorn&display=swap",
+				"https://fonts.googleapis.com/css2?family=Vollkorn:wght@400..900&display=swap",
 		},
 	},
 	{
@@ -23402,7 +23402,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext", "vietnamese"],
 			import: "Vollkorn_SC",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Vollkorn+SC&display=swap",
+				"https://fonts.googleapis.com/css2?family=Vollkorn+SC:wght@400;600;700;900&display=swap",
 		},
 	},
 	{
@@ -23514,7 +23514,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Wavefont",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Wavefont&display=swap",
+				"https://fonts.googleapis.com/css2?family=Wavefont:wght@4..1000&display=swap",
 		},
 	},
 	{
@@ -23556,7 +23556,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "WindSong",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=WindSong&display=swap",
+				"https://fonts.googleapis.com/css2?family=WindSong:wght@400;500&display=swap",
 		},
 	},
 	{
@@ -23682,7 +23682,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext", "vietnamese"],
 			import: "Yrsa",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Yrsa&display=swap",
+				"https://fonts.googleapis.com/css2?family=Yrsa:wght@300..700&display=swap",
 		},
 	},
 	{
@@ -23822,7 +23822,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["cyrillic", "greek", "japanese", "latin", "latin-ext"],
 			import: "Zen_Old_Mincho",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap",
+				"https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap",
 		},
 	},
 	{
@@ -23878,7 +23878,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Zilla_Slab",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Zilla+Slab&display=swap",
+				"https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@300;400;500;600;700&display=swap",
 		},
 	},
 	{
@@ -23892,7 +23892,7 @@ export const FONTS: readonly FontItem[] = [
 			subsets: ["latin", "latin-ext"],
 			import: "Zilla_Slab_Highlight",
 			googleFontsUrl:
-				"https://fonts.googleapis.com/css2?family=Zilla+Slab+Highlight&display=swap",
+				"https://fonts.googleapis.com/css2?family=Zilla+Slab+Highlight:wght@400;700&display=swap",
 		},
 	},
 	{
