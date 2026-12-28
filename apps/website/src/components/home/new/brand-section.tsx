@@ -44,8 +44,8 @@ export default function BrandSection() {
 	return (
 		<section
 			aria-labelledby="brand-section-title"
-			className="border-soft relative z-30 mx-auto w-full max-w-[1440px] border-r border-l pt-[40px] lg:pt-[80px]">
-			<div className="border-soft bg-bg flex h-auto min-w-0 flex-col overflow-hidden border-y lg:h-26 lg:flex-row">
+			className="border-soft relative z-30 mt-6 w-full border-t">
+			<div className="border-soft bg-bg mx-auto flex h-auto w-full max-w-[1440px] min-w-0 flex-col overflow-hidden border-x border-b lg:h-26 lg:flex-row">
 				<h2
 					id="brand-section-title"
 					className="text-fg-secondary border-soft flex w-full shrink-0 items-center justify-center border-b px-8 py-[15px] text-sm leading-5 font-normal md:py-5 lg:h-full lg:w-72 lg:border-r lg:border-b-0 lg:px-9 lg:py-[30px]">

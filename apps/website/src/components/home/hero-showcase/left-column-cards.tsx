@@ -383,9 +383,9 @@ export function AcmeCloudSidebarCard() {
 	const [guidelinesOpen, setGuidelinesOpen] = React.useState(true)
 
 	return (
-		<Card className="border-soft h-full min-h-0 w-[280px] shrink-0 gap-0 overflow-hidden p-0 shadow-none">
+		<Card className="border-soft h-full min-h-0 w-70 shrink-0 gap-0 overflow-hidden p-0 shadow-none">
 			<SidebarProvider
-				defaultWidth="280px"
+				defaultWidth="100%"
 				className="h-full min-h-0 w-full bg-transparent">
 				<Sidebar
 					collapsible="none"

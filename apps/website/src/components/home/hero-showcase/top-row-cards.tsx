@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { cn } from "@/lib/utils"
-import { createIconSlot } from "@/registry/icon/icon-library"
+import { IconSlot, createIconSlot } from "@/registry/icon/icon-library"
 import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar"
 
 const ArrowRight = createIconSlot("arrow-right")
@@ -28,19 +28,68 @@ import {
 	ChartTooltip,
 } from "@/registry/ui/chart"
 import { Divider } from "@/registry/ui/divider"
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuRadioGroup,
+	DropdownMenuRadioItem,
+	DropdownMenuTrigger,
+} from "@/registry/ui/dropdown-menu"
 import { Input } from "@/registry/ui/input"
 import { Label } from "@/registry/ui/label"
 import { Progress } from "@/registry/ui/progress"
 import { RadioGroup, RadioGroupItem } from "@/registry/ui/radio-group"
-import {
-	Select,
-	SelectContent,
-	SelectItem,
-	SelectTrigger,
-	SelectValue,
-} from "@/registry/ui/select"
 import { Slider, SliderThumb } from "@/registry/ui/slider"
 import { Tabs, TabsList, TabsTrigger } from "@/registry/ui/tabs"
+
+function NonModalSelect({
+	value,
+	onValueChange,
+	options,
+	ariaLabel,
+	size = "md",
+	className,
+}: {
+	value: string
+	onValueChange: (value: string) => void
+	options: readonly { value: string; label: string }[]
+	ariaLabel: string
+	size?: "sm" | "md"
+	className?: string
+}) {
+	const currentLabel =
+		options.find((opt) => opt.value === value)?.label ?? value
+
+	return (
+		<DropdownMenu>
+			<DropdownMenuTrigger
+				aria-label={ariaLabel}
+				className={cn(
+					"border-border text-fg focus-visible:border-fg-tertiary focus-visible:ring-fg-tertiary/30 flex w-full cursor-pointer items-center gap-1 border text-left shadow-xs shadow-black/5 transition-colors outline-none focus-visible:ring-3 [&>span]:line-clamp-1",
+					size === "sm" ? "cn-select-trigger-sm" : "cn-select-trigger-md",
+					className
+				)}>
+				<span className="min-w-0 truncate">{currentLabel}</span>
+				<IconSlot
+					slot="down"
+					className="-me-0.5 ml-auto size-4 shrink-0 opacity-60"
+				/>
+			</DropdownMenuTrigger>
+			<DropdownMenuContent className="min-w-[max(8rem,var(--radix-dropdown-menu-trigger-width))]">
+				<DropdownMenuRadioGroup value={value} onValueChange={onValueChange}>
+					{options.map((opt) => (
+						<DropdownMenuRadioItem
+							key={opt.value}
+							value={opt.value}
+							className="relative">
+							{opt.label}
+						</DropdownMenuRadioItem>
+					))}
+				</DropdownMenuRadioGroup>
+			</DropdownMenuContent>
+		</DropdownMenu>
+	)
+}
 
 const SCREEN_TIME_BARS = [
 	{ day: "Sun", primary: 20, secondary: 10, tertiary: 10 },
@@ -87,11 +136,6 @@ const PRICE_PRESETS = [
 		label: "$15,000 - $20,000",
 		range: [15000, 20000] as [number, number],
 	},
-	{
-		id: "25000-30000",
-		label: "$25,000 - $30,000",
-		range: [25000, 30000] as [number, number],
-	},
 ] as const
 
 const LIVE_USER_BARS = [
@@ -134,7 +178,7 @@ const SPRINT_ATTENDEES = [
 
 export function ScreenTimeCard() {
 	return (
-		<Card className="border-soft flex h-[396px] w-[400px] shrink-0 flex-col justify-between gap-0 p-5 shadow-none">
+		<Card className="border-soft flex w-100 shrink-0 flex-col justify-between gap-0 p-5 shadow-none">
 			<div className="space-y-1">
 				<p className="heading-5 text-fg tabular-nums">3h 17m</p>
 				<p className="text-fg-secondary text-sm leading-5">
@@ -143,10 +187,10 @@ export function ScreenTimeCard() {
 			</div>
 
 			{/* Stacked Bar Chart */}
-			<div className="mt-5 flex flex-col">
-				<div className="flex items-stretch gap-3">
+			<div className="mt-5 flex flex-1 flex-col">
+				<div className="flex min-h-28 flex-1 items-stretch gap-3">
 					{/* Y-Axis Labels centered on each gridline */}
-					<div className="text-fg-secondary relative h-[110px] w-6 shrink-0 text-right text-xs leading-none tabular-nums">
+					<div className="text-fg-secondary relative w-6 shrink-0 text-right text-xs leading-none tabular-nums">
 						{SCREEN_TIME_Y_TICKS.map((tick) => (
 							<span
 								key={tick.label}
@@ -158,7 +202,7 @@ export function ScreenTimeCard() {
 					</div>
 
 					{/* Plot Area */}
-					<div className="relative h-[110px] flex-1">
+					<div className="relative flex-1">
 						<div className="pointer-events-none absolute inset-0">
 							{SCREEN_TIME_Y_TICKS.map((tick, index) => (
 								<span
@@ -173,7 +217,7 @@ export function ScreenTimeCard() {
 							))}
 						</div>
 
-						<div className="relative z-10 flex h-full items-end justify-between px-2">
+						<div className="absolute inset-0 z-10 flex items-end justify-between px-2">
 							{SCREEN_TIME_BARS.map((bar) => {
 								const total = bar.primary + bar.secondary + bar.tertiary
 								return (
@@ -251,6 +295,7 @@ export function ScreenTimeCard() {
 }
 
 export function PriceRangeCard() {
+	const idPrefix = React.useId()
 	const [range, setRange] = React.useState<[number, number]>([5000, 10000])
 	const [selectedPreset, setSelectedPreset] = React.useState("5000-10000")
 
@@ -260,7 +305,7 @@ export function PriceRangeCard() {
 	}
 
 	return (
-		<Card className="border-soft flex h-[396px] w-[320px] shrink-0 flex-col gap-0 overflow-hidden p-0 shadow-none">
+		<Card className="border-soft flex w-80 shrink-0 flex-col gap-0 overflow-hidden p-0 shadow-none">
 			<div className="px-3.5 pt-3.5 pb-4">
 				<div className="flex items-center justify-between">
 					<span className="text-fg-tertiary text-xs leading-4 font-medium tracking-wide uppercase">
@@ -309,13 +354,13 @@ export function PriceRangeCard() {
 							setRange([Math.min(parsed, range[1]), range[1]])
 						}
 					}}
-					className="mt-4 tabular-nums"
+					className="bg-elevation-level2 mt-4 tabular-nums"
 				/>
 			</div>
 
 			<Divider />
 
-			<div className="flex-1 overflow-hidden pt-3.5 pb-2">
+			<div className="flex-1 pt-3.5 pb-2">
 				<div className="flex items-center justify-between px-3.5 pb-2.5">
 					<span className="text-fg-tertiary text-xs leading-4 font-medium tracking-wide uppercase">
 						Quick select
@@ -344,15 +389,16 @@ export function PriceRangeCard() {
 						return (
 							<Label
 								key={preset.id}
-								htmlFor={`hero-price-${preset.id}`}
+								htmlFor={`${idPrefix}-${preset.id}`}
 								className={cn(
 									"text-fg flex h-8 cursor-pointer items-center gap-2.5 rounded-lg px-2 text-sm leading-5 font-normal transition-colors",
 									active ? "bg-fill1-alpha" : "hover:bg-fill1-alpha"
 								)}>
 								<RadioGroupItem
-									id={`hero-price-${preset.id}`}
+									id={`${idPrefix}-${preset.id}`}
 									value={preset.id}
 									size="sm"
+									className="data-[state=unchecked]:bg-elevation-level2"
 								/>
 								<span>{preset.label}</span>
 							</Label>
@@ -366,7 +412,7 @@ export function PriceRangeCard() {
 
 export function LiveUsersCard() {
 	return (
-		<Card className="border-soft flex h-[396px] w-[354px] shrink-0 flex-col justify-between gap-0 p-5 shadow-none">
+		<Card className="border-soft flex w-87.5 shrink-0 flex-col justify-between gap-0 p-5 shadow-none">
 			<div className="flex items-start justify-between">
 				<div>
 					<p className="text-fg-secondary text-xs">Live Users</p>
@@ -436,7 +482,7 @@ export function LiveUsersCard() {
 
 export function SprintPlanningCard() {
 	return (
-		<Card className="border-soft flex h-[396px] w-[320px] shrink-0 flex-col justify-between gap-0 p-4 shadow-none">
+		<Card className="border-soft flex w-80 shrink-0 flex-col justify-between gap-0 p-4 shadow-none">
 			<div>
 				<div className="flex items-center justify-between">
 					<div className="border-border bg-fill2 text-fg flex size-9 items-center justify-center rounded-lg border">
@@ -498,7 +544,7 @@ export function SprintPlanningCard() {
 				</div>
 			</div>
 
-			<div className="border-border border-t border-dashed" />
+			<div className="border-border my-2.5 border-t border-dashed" />
 
 			<div>
 				<div>
@@ -618,7 +664,7 @@ export function StorePerformanceCard() {
 	const current = STORE_PERFORMANCE_META[tab]
 
 	return (
-		<Card className="border-soft flex h-[396px] w-[468px] shrink-0 flex-col justify-between gap-0 p-5 shadow-none">
+		<Card className="border-soft flex w-117 shrink-0 flex-col justify-between gap-0 p-5 shadow-none">
 			<div>
 				<p className="text-fg text-sm leading-5 font-medium">
 					Store Performance Overview
@@ -659,7 +705,7 @@ export function StorePerformanceCard() {
 			<ChartContainer
 				config={STORE_PERFORMANCE_CHART_CONFIG}
 				initialDimension={{ width: 428, height: 158 }}
-				className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-secondary mt-4 aspect-auto h-[158px] w-full">
+				className="[&_.recharts-cartesian-axis-tick_text]:fill-fg-secondary mt-4 aspect-auto min-h-40 w-full flex-1">
 				<AreaChart
 					accessibilityLayer
 					data={STORE_PERFORMANCE_SERIES}
@@ -734,29 +780,30 @@ function getSalesCellClass(value: number) {
 	return "bg-fill2 text-fg-tertiary"
 }
 
+const SALES_VOLUME_PERIODS = [
+	{ value: "last-month", label: "Last Month" },
+	{ value: "last-quarter", label: "Last Quarter" },
+	{ value: "last-year", label: "Last Year" },
+] as const
+
 export function SalesVolumeCard() {
 	const [period, setPeriod] = React.useState("last-month")
 
 	return (
-		<Card className="border-soft flex h-[396px] w-[400px] shrink-0 flex-col justify-between gap-0 p-5 shadow-none">
+		<Card className="border-soft flex w-100 shrink-0 flex-col justify-between gap-0 p-5 shadow-none">
 			<div className="flex items-start justify-between gap-2">
 				<div>
 					<p className="text-fg-secondary text-sm leading-5">Sales Volume</p>
 					<p className="heading-5 text-fg mt-1 tabular-nums">$64,328.68</p>
 				</div>
-				<Select value={period} onValueChange={setPeriod}>
-					<SelectTrigger
-						size="sm"
-						aria-label="Select sales period"
-						className="text-fg-secondary h-auto w-auto gap-1 border-0 bg-transparent px-1 py-0.5 text-xs shadow-none">
-						<SelectValue />
-					</SelectTrigger>
-					<SelectContent>
-						<SelectItem value="last-month">Last Month</SelectItem>
-						<SelectItem value="last-quarter">Last Quarter</SelectItem>
-						<SelectItem value="last-year">Last Year</SelectItem>
-					</SelectContent>
-				</Select>
+				<NonModalSelect
+					size="sm"
+					value={period}
+					onValueChange={setPeriod}
+					options={SALES_VOLUME_PERIODS}
+					ariaLabel="Select sales period"
+					className="text-fg-secondary h-auto w-auto gap-1 border-0 bg-transparent px-1 py-0.5 text-xs shadow-none"
+				/>
 			</div>
 
 			{/* 3x7 Sales Activity Grid */}
@@ -809,7 +856,7 @@ const TRAFFIC_SOURCES = [
 
 export function TrafficSourceCard() {
 	return (
-		<Card className="border-soft flex h-[396px] w-[400px] shrink-0 flex-col justify-between gap-0 p-5 shadow-none">
+		<Card className="border-soft flex w-100 shrink-0 flex-col justify-between gap-0 p-5 shadow-none">
 			<div className="flex items-start justify-between gap-2">
 				<div>
 					<p className="text-fg text-base leading-6 font-semibold">
@@ -937,7 +984,7 @@ export function AdvancedFiltersCard() {
 	}
 
 	return (
-		<Card className="border-soft flex h-[396px] w-[572px] shrink-0 flex-col justify-between gap-0 overflow-hidden p-0 shadow-none">
+		<Card className="border-soft flex w-143 shrink-0 flex-col justify-between gap-0 overflow-hidden p-0 shadow-none">
 			<div className="border-soft flex items-start justify-between gap-3 border-b px-5 py-4">
 				<div className="flex items-center gap-3">
 					<span className="bg-fill3 text-fg flex size-10 shrink-0 items-center justify-center rounded-full">
@@ -962,96 +1009,71 @@ export function AdvancedFiltersCard() {
 				</CompactButton>
 			</div>
 
-			<div className="flex-1 space-y-3 overflow-hidden px-5 py-5">
+			<div className="flex-1 space-y-3 px-5 py-5">
 				{conditions.map((cond, index) => {
 					const valueOptions = FILTER_VALUES[cond.field] ?? FILTER_VALUES.Status
 					return (
 						<div key={cond.id} className="flex items-center gap-2.5">
 							{index === 0 ? (
-								<span className="text-fg w-[76px] shrink-0 pl-1 text-sm font-medium">
+								<span className="text-fg w-19 shrink-0 pl-1 text-sm font-medium">
 									Where
 								</span>
 							) : (
-								<Select
+								<NonModalSelect
 									value={cond.conjunction}
 									onValueChange={(val) =>
 										updateCondition(cond.id, {
 											conjunction: val as "And" | "Or",
 										})
-									}>
-									<SelectTrigger
-										size="md"
-										aria-label="Filter conjunction"
-										className="w-[76px] shrink-0">
-										<SelectValue />
-									</SelectTrigger>
-									<SelectContent>
-										<SelectItem value="And">And</SelectItem>
-										<SelectItem value="Or">Or</SelectItem>
-									</SelectContent>
-								</Select>
+									}
+									options={[
+										{ value: "And", label: "And" },
+										{ value: "Or", label: "Or" },
+									]}
+									ariaLabel="Filter conjunction"
+									className="bg-elevation-level2 w-19 shrink-0"
+								/>
 							)}
 
-							<Select
+							<NonModalSelect
 								value={cond.field}
 								onValueChange={(field) =>
 									updateCondition(cond.id, {
 										field,
 										value: FILTER_VALUES[field]?.[0] ?? cond.value,
 									})
-								}>
-								<SelectTrigger
-									size="md"
-									aria-label="Filter field"
-									className="w-[136px] shrink-0">
-									<SelectValue />
-								</SelectTrigger>
-								<SelectContent>
-									{FILTER_FIELDS.map((field) => (
-										<SelectItem key={field} value={field}>
-											{field}
-										</SelectItem>
-									))}
-								</SelectContent>
-							</Select>
+								}
+								options={FILTER_FIELDS.map((field) => ({
+									value: field,
+									label: field,
+								}))}
+								ariaLabel="Filter field"
+								className="bg-elevation-level2 w-34 shrink-0"
+							/>
 
-							<Select
+							<NonModalSelect
 								value={cond.operator}
 								onValueChange={(operator) =>
 									updateCondition(cond.id, { operator })
-								}>
-								<SelectTrigger
-									size="md"
-									aria-label="Filter operator"
-									className="w-[136px] shrink-0">
-									<SelectValue />
-								</SelectTrigger>
-								<SelectContent>
-									{FILTER_OPERATORS.map((op) => (
-										<SelectItem key={op} value={op}>
-											{op}
-										</SelectItem>
-									))}
-								</SelectContent>
-							</Select>
+								}
+								options={FILTER_OPERATORS.map((op) => ({
+									value: op,
+									label: op,
+								}))}
+								ariaLabel="Filter operator"
+								className="bg-elevation-level2 w-34 shrink-0"
+							/>
 
-							<Select
+							<NonModalSelect
 								value={cond.value}
-								onValueChange={(value) => updateCondition(cond.id, { value })}>
-								<SelectTrigger
-									size="md"
-									aria-label="Filter value"
-									className="min-w-0 flex-1 [&>span]:block [&>span]:min-w-0 [&>span]:truncate">
-									<SelectValue />
-								</SelectTrigger>
-								<SelectContent>
-									{valueOptions.map((option) => (
-										<SelectItem key={option} value={option}>
-											{option}
-										</SelectItem>
-									))}
-								</SelectContent>
-							</Select>
+								onValueChange={(value) => updateCondition(cond.id, { value })}
+								options={valueOptions.map((option) => ({
+									value: option,
+									label: option,
+								}))}
+								ariaLabel="Filter value"
+								className="bg-elevation-level2 min-w-0 flex-1"
+							/>
 
 							<CompactButton
 								variant="ghost"

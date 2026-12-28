@@ -170,7 +170,7 @@ export function ColorFillPickerCard() {
 	const selectedRgb = `rgb(${r}, ${g}, ${b})`
 
 	return (
-		<Card className="border-soft flex h-[352px] w-[280px] shrink-0 flex-col justify-between gap-0 p-0 shadow-none">
+		<Card className="border-soft flex h-[352px] w-70 shrink-0 flex-col justify-between gap-0 p-0 shadow-none">
 			<div className="flex items-center justify-between px-3 pt-3 pb-2">
 				<span className="text-fg text-sm leading-5 font-medium">Fill</span>
 				<CompactButton
@@ -278,7 +278,7 @@ export function ColorFillPickerCard() {
 					<SelectTrigger
 						size="xs"
 						aria-label="Color mode"
-						className="border-border text-fg-secondary h-7 w-[80px] shrink-0 rounded-md px-2.5 text-xs">
+						className="border-border bg-elevation-level2 text-fg-secondary h-7 w-20 shrink-0 rounded-md px-2.5 text-xs">
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
@@ -289,7 +289,7 @@ export function ColorFillPickerCard() {
 				</Select>
 
 				{mode === "HEX" ? (
-					<div className="border-border bg-bg divide-border grid h-7 flex-1 grid-cols-[1.8fr_1fr] divide-x overflow-hidden rounded-md border text-xs tabular-nums shadow-xs shadow-black/5">
+					<div className="border-border bg-elevation-level2 divide-border grid h-7 flex-1 grid-cols-[1.8fr_1fr] divide-x overflow-hidden rounded-md border text-xs tabular-nums shadow-xs shadow-black/5">
 						<span className="text-fg-secondary flex items-center justify-center font-mono">
 							{hex}
 						</span>
@@ -298,7 +298,7 @@ export function ColorFillPickerCard() {
 						</span>
 					</div>
 				) : (
-					<div className="border-border bg-bg divide-border grid h-7 flex-1 grid-cols-[1fr_1fr_1fr_1.22fr] divide-x overflow-hidden rounded-md border text-xs tabular-nums shadow-xs shadow-black/5">
+					<div className="border-border bg-elevation-level2 divide-border grid h-7 flex-1 grid-cols-[1fr_1fr_1fr_1.22fr] divide-x overflow-hidden rounded-md border text-xs tabular-nums shadow-xs shadow-black/5">
 						<span className="text-fg-secondary flex items-center justify-center">
 							{mode === "RGB" ? r : !hueTouched && !canvasTouched ? 255 : hslH}
 						</span>
@@ -406,7 +406,7 @@ export function MajorCitiesTempCard() {
 					<SelectTrigger
 						size="sm"
 						aria-label="Select day"
-						className="h-8 w-auto gap-2 rounded-lg px-3 text-sm">
+						className="bg-elevation-level2 h-8 w-auto gap-2 rounded-lg px-3 text-sm">
 						<CalendarIcon className="text-fg-secondary size-4 shrink-0" />
 						<SelectValue />
 					</SelectTrigger>
@@ -682,7 +682,7 @@ export function USMarketsOverviewCard() {
 	const gradientId = React.useId().replace(/[^a-zA-Z0-9_-]/g, "")
 
 	return (
-		<Card className="border-soft flex h-[440px] w-[460px] shrink-0 flex-col justify-between gap-0 p-5 shadow-none">
+		<Card className="border-soft flex h-[440px] w-115 shrink-0 flex-col justify-between gap-0 p-5 shadow-none">
 			<div className="flex items-center justify-between gap-2">
 				<div className="flex items-center gap-3">
 					<span className="bg-fill2 text-fg-secondary flex size-7 shrink-0 items-center justify-center rounded-lg">
@@ -698,7 +698,7 @@ export function USMarketsOverviewCard() {
 						<SelectTrigger
 							size="sm"
 							aria-label="Market timeframe"
-							className="h-8 w-auto gap-1.5 rounded-lg px-3 text-sm">
+							className="bg-elevation-level2 h-8 w-auto gap-1.5 rounded-lg px-3 text-sm">
 							<SelectValue />
 						</SelectTrigger>
 						<SelectContent>

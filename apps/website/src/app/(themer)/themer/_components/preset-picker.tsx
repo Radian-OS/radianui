@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { Button } from "@/registry/ui/button"
 import { useThemerPickerPlacement } from "./themer-picker-placement"
 import {
@@ -15,6 +16,7 @@ import {
 	isThemerBrandPreset,
 	useThemerBrandPresets,
 } from "@/lib/themer-brand-presets"
+import type { BrandPreset } from "@/lib/themer-brand-presets-data"
 import {
 	GoogleIcon,
 	NotionIcon,
@@ -128,24 +130,44 @@ function CommandInput() {
 	)
 }
 
-export default function PresetPicker() {
+export default function PresetPicker({
+	value,
+	onValueChange,
+	trigger,
+}: {
+	value?: string
+	onValueChange?: (id: BrandPreset) => void
+	trigger?: ReactNode
+} = {}) {
 	const placement = useThemerPickerPlacement("start", 20)
-	const { activeBrand, applyBrand } = useThemerBrandPresets()
+	const { activeBrand: storeActiveBrand, applyBrand } = useThemerBrandPresets()
+	const activeBrand = onValueChange ? value : storeActiveBrand
+	const handleSelect = (id: string) => {
+		if (!isThemerBrandPreset(id)) return
+		if (onValueChange) {
+			onValueChange(id)
+		} else {
+			applyBrand(id)
+		}
+	}
+
 	return (
 		<Popover>
 			<PopoverTrigger asChild>
-				<Button
-					size="lg"
-					variant="soft"
-					color="neutral"
-					className="bg-fill1-alpha w-full justify-between rounded-[10px] p-3 select-none">
-					<span className="font-medium">Theme</span>
-					<span className="text-fg-tertiary">
-						{THEMER_PRESET_GROUPS.flatMap(({ presets }) => [...presets]).find(
-							({ value }) => value === activeBrand
-						)?.title ?? "Custom"}
-					</span>
-				</Button>
+				{trigger ?? (
+					<Button
+						size="lg"
+						variant="soft"
+						color="neutral"
+						className="bg-fill1-alpha w-full justify-between rounded-[10px] p-3 select-none">
+						<span className="font-medium">Theme</span>
+						<span className="text-fg-tertiary">
+							{THEMER_PRESET_GROUPS.flatMap(({ presets }) => [...presets]).find(
+								({ value }) => value === activeBrand
+							)?.title ?? "Custom"}
+						</span>
+					</Button>
+				)}
 			</PopoverTrigger>
 			<PopoverContent
 				{...placement}
@@ -162,7 +184,7 @@ export default function PresetPicker() {
 											key={preset.value}
 											value={preset.title}
 											disabled={!isThemerBrandPreset(preset.value)}
-											onSelect={() => applyBrand(preset.value)}>
+											onSelect={() => handleSelect(preset.value)}>
 											{preset.icon}
 											<span>{preset.title}</span>
 											{activeBrand === preset.value && (

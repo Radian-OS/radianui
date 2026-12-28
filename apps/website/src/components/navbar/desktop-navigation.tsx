@@ -3,9 +3,9 @@
 import React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ArrowUpRight } from "lucide-react"
 import { BLOCKS_ITEMS, RESOURCE_ITEMS } from "@/config/navigation-config"
 import { cn } from "@/lib/utils"
+import { IconSlot } from "@/registry/icon/icon-library"
 import { Badge } from "@/registry/ui/badge"
 import { Button } from "@/registry/ui/button"
 import {
@@ -83,8 +83,8 @@ export function DesktopNavigation() {
 						<NavigationMenuTrigger className="bg-transparent">
 							UI Blocks
 						</NavigationMenuTrigger>
-						<NavigationMenuContent className="w-[340px] p-3">
-							<div className="flex flex-col gap-1">
+						<NavigationMenuContent className="p-0">
+							<div className="flex w-[340px] flex-col gap-1 p-3">
 								<span className="text-fg-tertiary px-2 py-1 text-xs font-medium uppercase">
 									UI Blocks
 								</span>
@@ -93,7 +93,7 @@ export function DesktopNavigation() {
 										<NavigationMenuLink
 											key={block.title}
 											asChild
-											className="rounded-md px-2 py-1.5 text-sm font-normal">
+											className="rounded-md px-2 py-1.5 text-sm font-normal whitespace-nowrap">
 											<Link
 												href={block.url}
 												prefetch={false}
@@ -114,7 +114,10 @@ export function DesktopNavigation() {
 											target="_blank"
 											rel="noopener noreferrer">
 											<span>Browse all blocks</span>
-											<ArrowUpRight className="text-fg-tertiary size-4" />
+											<IconSlot
+												slot="arrow-up-right"
+												className="text-fg-tertiary size-4"
+											/>
 										</Link>
 									</NavigationMenuLink>
 								</div>

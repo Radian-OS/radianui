@@ -182,7 +182,7 @@ export function DateTimePickerCard() {
 	return (
 		<Card className="border-soft w-full shrink-0 gap-0 overflow-hidden p-0 shadow-none">
 			<div className="flex">
-				<div className="border-soft flex w-[144px] shrink-0 flex-col gap-0.5 border-r p-2.5">
+				<div className="border-soft flex w-36 shrink-0 flex-col gap-0.5 border-r p-2.5">
 					<span className="text-fg-tertiary px-2 py-1.5 text-[11px] font-medium tracking-wide uppercase">
 						Select Date
 					</span>
@@ -222,7 +222,7 @@ export function DateTimePickerCard() {
 							/>
 						</div>
 
-						<div className="flex w-[164px] shrink-0 flex-col">
+						<div className="flex w-41 shrink-0 flex-col">
 							<span className="text-fg-tertiary px-3 pt-3 pb-1.5 text-[11px] font-medium tracking-wide uppercase">
 								Select Time
 							</span>
@@ -312,6 +312,7 @@ export function StatusFilterCard() {
 							<Checkbox
 								id={`hero-status-${item.id}`}
 								checked={!!statuses[item.id]}
+								className="data-[state=unchecked]:bg-elevation-level2"
 								onCheckedChange={(checked) =>
 									setStatuses((prev) => ({
 										...prev,
@@ -361,6 +362,7 @@ export function StatusFilterCard() {
 							<Checkbox
 								id={`hero-activity-${item.id}`}
 								checked={!!activities[item.id]}
+								className="data-[state=unchecked]:bg-elevation-level2"
 								onCheckedChange={(checked) =>
 									setActivities((prev) => ({
 										...prev,
@@ -400,6 +402,7 @@ export function StatusFilterCard() {
 							<Checkbox
 								id={`hero-member-${member.id}`}
 								checked={!!members[member.id]}
+								className="data-[state=unchecked]:bg-elevation-level2"
 								onCheckedChange={(checked) =>
 									setMembers((prev) => ({
 										...prev,
@@ -874,7 +877,7 @@ export function OrderStepperCard() {
 							step={index + 1}
 							className="relative flex-1 items-start">
 							<StepperTrigger className="flex flex-col items-center gap-2.5 rounded-lg">
-								<StepperIndicator className="data-[state=inactive]:bg-fill1 data-[state=inactive]:border-soft data-[state=active]:ring-orange-border data-[state=active]:ring-offset-elevation-level1 size-6 rounded-[6px] text-xs data-[state=active]:ring-2 data-[state=active]:ring-offset-2 data-[state=inactive]:border">
+								<StepperIndicator className="data-[state=inactive]:bg-fill1 data-[state=inactive]:border-soft data-[state=active]:ring-primary-border data-[state=active]:ring-offset-elevation-level1 size-6 rounded-[6px] text-xs data-[state=active]:ring-2 data-[state=active]:ring-offset-2 data-[state=inactive]:border">
 									{index + 1}
 								</StepperIndicator>
 								<div className="flex flex-col items-center gap-1 text-center">

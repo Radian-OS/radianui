@@ -2,10 +2,12 @@
 
 import * as React from "react"
 import Link from "next/link"
+import { css } from "@emotion/css"
 import { useWebsiteTheme } from "@/components/website-theme-provider"
 import { THEMER_BRAND_PRESETS } from "@/lib/themer-brand-presets-data"
 import { useThemerStore } from "@/lib/themer-store"
 import { DEFAULT_CONFIG } from "@/registry/config"
+import { cn } from "@/lib/utils"
 import { IconSlot } from "@/registry/icon/icon-library"
 import { Button } from "@/registry/ui/button"
 import { HeroThemerToolbar } from "./hero-themer-toolbar"
@@ -47,6 +49,44 @@ import {
 	StorePerformanceCard,
 	TrafficSourceCard,
 } from "./top-row-cards"
+
+const topRowMarqueeTrack = css`
+	@keyframes hero-top-row-marquee {
+		from {
+			transform: translate3d(0, 0, 0);
+		}
+		to {
+			transform: translate3d(-50%, 0, 0);
+		}
+	}
+	animation: hero-top-row-marquee 120s linear infinite;
+	will-change: transform;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
+`
+
+const TopRowCardsTrack = React.memo(function TopRowCardsTrack({
+	ariaHidden,
+}: {
+	ariaHidden?: boolean
+}) {
+	return (
+		<div
+			aria-hidden={ariaHidden || undefined}
+			className="flex shrink-0 items-stretch gap-4 pr-4">
+			<ScreenTimeCard />
+			<PriceRangeCard />
+			<LiveUsersCard />
+			<SprintPlanningCard />
+			<StorePerformanceCard />
+			<SalesVolumeCard />
+			<TrafficSourceCard />
+			<AdvancedFiltersCard />
+		</div>
+	)
+})
 
 export default function HeroComponentShowcase() {
 	const params = useThemerStore((s) => s.params)
@@ -112,35 +152,31 @@ export default function HeroComponentShowcase() {
 		selectTheme("radian")
 	}, [resetParams, selectTheme])
 
-	// Temporary: overflow-x-auto so all showcase cards are reachable on narrower viewports
-	// Neutralize global `button { transform: translateZ(0) }` inside the showcase to avoid ~190 GPU layers
 	return (
 		<div className="relative w-full">
 			<HeroThemerToolbar
 				activeTheme={activeTheme}
 				customized={customized}
 				onCustomize={handleCustomize}
+				onSelectTheme={selectTheme}
 				onReset={handleReset}
 			/>
 
-			<div className="w-full overflow-x-auto px-4 pt-2 pb-8 [contain:layout_style] [&_button]:transform-none [&_button]:[backface-visibility:visible]">
-				<div className="flex w-max flex-col gap-4">
-					{/* Top Row: 8 Equal-Height Cards */}
-					<div className="flex items-stretch gap-4 [&>*]:[contain-intrinsic-size:380px_396px] [&>*]:[content-visibility:auto]">
-						<ScreenTimeCard />
-						<PriceRangeCard />
-						<LiveUsersCard />
-						<SprintPlanningCard />
-						<StorePerformanceCard />
-						<SalesVolumeCard />
-						<TrafficSourceCard />
-						<AdvancedFiltersCard />
+			{/* Neutralize global `button { transform: translateZ(0) }` inside the showcase to avoid ~190 GPU layers */}
+			<div className="flex w-full flex-col gap-4 overflow-hidden pt-2 pb-8 [contain:layout_style] [&_button]:transform-none [&_button]:[backface-visibility:visible]">
+				{/* Top Row: GPU-Composited CSS Marquee (no CSS variables in keyframes) */}
+				<div className="w-full overflow-hidden">
+					<div className={cn("flex w-max items-stretch", topRowMarqueeTrack)}>
+						<TopRowCardsTrack />
+						<TopRowCardsTrack ariaHidden />
 					</div>
+				</div>
 
-					{/* Bottom Row: Side-to-Side Bento Grid */}
-					<div className="flex items-stretch gap-4">
+				{/* Bottom Row: Side-to-Side Bento Grid */}
+				<div className="w-full overflow-hidden px-4">
+					<div className="flex w-max items-stretch gap-4">
 						{/* Col 1: Profile Menu, Export Alert, Kaelin Card, Verification Code */}
-						<div className="flex w-[312px] shrink-0 flex-col justify-between gap-4">
+						<div className="flex w-78 shrink-0 flex-col justify-between gap-4">
 							<UserProfileMenuCard />
 							<ExportCompleteAlertCard />
 							<KaelinProfileCard />
@@ -151,7 +187,7 @@ export default function HeroComponentShowcase() {
 						<AcmeCloudSidebarCard />
 
 						{/* Right Bento Area */}
-						<div className="grid shrink-0 grid-cols-[320px_284px_284px_320px] items-stretch gap-4">
+						<div className="grid shrink-0 grid-cols-[calc(var(--spacing)*80)_calc(var(--spacing)*71)_calc(var(--spacing)*71)_calc(var(--spacing)*80)] items-stretch gap-4">
 							<div className="col-span-2 col-start-1 row-start-1">
 								<DateTimePickerCard />
 							</div>
@@ -182,8 +218,8 @@ export default function HeroComponentShowcase() {
 							</div>
 						</div>
 
-						{/* Right Extension: Matches Top Row's 3,312px Width */}
-						<div className="flex w-[964px] shrink-0 flex-col justify-between gap-4">
+						{/* Right Extension: Matches Top Row Width Across Densities */}
+						<div className="flex w-241 shrink-0 flex-col justify-between gap-4">
 							<div className="flex items-stretch gap-4">
 								<USMarketsOverviewCard />
 								<SpendingBreakdownCard />
@@ -192,7 +228,7 @@ export default function HeroComponentShowcase() {
 							<OrderStepperCard />
 						</div>
 
-						<div className="flex w-[436px] shrink-0 flex-col gap-4">
+						<div className="flex w-116.5 shrink-0 flex-col gap-4">
 							<SeraphinaProfileCard />
 							<NoReviewsEmptyCard />
 						</div>

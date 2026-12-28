@@ -129,7 +129,7 @@ function HeroShowcaseWithBeams() {
 	return (
 		<figure
 			aria-labelledby="home-demo-caption"
-			className="relative -mx-4 mt-[40px] flex w-[calc(100%+2rem)] justify-center md:-mx-5 md:w-[calc(100%+2.5rem)] lg:mt-[80px]">
+			className="relative -mx-4 mt-[40px] flex w-[calc(100%+2rem)] justify-center md:-mx-5 md:w-[calc(100%+2.5rem)]">
 			<figcaption id="home-demo-caption" className="sr-only">
 				Interactive showcase of Radian UI components and design system widgets.
 			</figcaption>

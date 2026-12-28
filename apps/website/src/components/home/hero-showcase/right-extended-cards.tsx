@@ -237,7 +237,7 @@ export function SpendingBreakdownCard() {
 					<SelectTrigger
 						size="xs"
 						aria-label="Spending timeframe"
-						className="h-7 w-auto gap-1 px-2.5 text-xs">
+						className="bg-elevation-level2 h-7 w-auto gap-1 px-2.5 text-xs">
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
