@@ -163,9 +163,9 @@ export default function HeroComponentShowcase() {
 			/>
 
 			{/* Neutralize global `button { transform: translateZ(0) }` inside the showcase to avoid ~190 GPU layers */}
-			<div className="flex w-full flex-col gap-4 overflow-hidden pt-2 pb-8 [contain:layout_style] [&_button]:transform-none [&_button]:[backface-visibility:visible]">
+			<div className="flex w-full flex-col gap-4 overflow-x-clip pt-2 pb-8 [contain:layout_style] [&_button]:transform-none [&_button]:[backface-visibility:visible]">
 				{/* Top Row: GPU-Composited CSS Marquee (no CSS variables in keyframes) */}
-				<div className="w-full overflow-hidden">
+				<div className="w-full overflow-x-clip">
 					<div className={cn("flex w-max items-stretch", topRowMarqueeTrack)}>
 						<TopRowCardsTrack />
 						<TopRowCardsTrack ariaHidden />
@@ -173,7 +173,7 @@ export default function HeroComponentShowcase() {
 				</div>
 
 				{/* Bottom Row: Side-to-Side Bento Grid */}
-				<div className="w-full overflow-hidden px-4">
+				<div className="w-full overflow-x-clip px-4">
 					<div className="flex w-max items-stretch gap-4">
 						{/* Col 1: Profile Menu, Export Alert, Kaelin Card, Verification Code */}
 						<div className="flex w-78 shrink-0 flex-col justify-between gap-4">

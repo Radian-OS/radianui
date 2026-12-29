@@ -186,11 +186,11 @@ export default function CarouselSection() {
 					badge={
 						<Badge color="primary" size="lg" variant="soft">
 							<BadgeDot className="text-primary-text" />
-							Design at Scale
+							Complete UI System
 						</Badge>
 					}
-					title="More than just a component library."
-					description="A complete collection of design foundations, blocks, and assets built to work together."
+					title="One UI system across design and code."
+					description="Foundations, React components, Tailwind blocks, and assets structured to stay consistent as your product grows."
 				/>
 
 				<dl className="border-soft flex w-full flex-wrap border-y">
@@ -238,11 +238,11 @@ export default function CarouselSection() {
 					badge={
 						<Badge size="lg" color="primary" variant="soft">
 							<Sparkles />
-							Extended Build Experience
+							Design Foundations
 						</Badge>
 					}
-					title="Built for modern product teams"
-					description="Extend your experience with more features to help you build better apps and products"
+					title="Structured for real product teams."
+					description="Clean design foundations that keep Figma files and React codebases aligned from prototype to production."
 				/>
 
 				<div

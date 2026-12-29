@@ -8,7 +8,6 @@ import Footer from "@/components/home/footer"
 import HeroActionButtons from "@/components/home/hero-action-buttons"
 import HeroComponentShowcase from "@/components/home/hero-showcase"
 import BrandSection from "@/components/home/new/brand-section"
-import { RotatingWords } from "@/components/home/rotating-words"
 import VideoDialogPreview from "@/components/home/video/video-dialog-preview"
 import { JsonLd } from "@/components/seo/json-ld"
 import { getHomepageStructuredData } from "@/lib/structured-data"
@@ -50,16 +49,11 @@ export default function Page() {
 								<h1
 									id="home-page-title"
 									className="heading-1 dark:from-fg dark:to-fg-secondary not-dark:text-fg mt-6 bg-clip-text text-center text-transparent dark:bg-gradient-to-b">
-									Open-Source React Components and Figma Design System
+									React &amp; Tailwind Components for AI-Assisted Development
 								</h1>
 								<p className="text-fg-secondary mt-7 w-full max-w-[640px] text-center text-base font-normal md:mt-10 md:text-lg">
-									A complete production-ready React components library, UI
-									blocks, and Figma UI Kit and design system for{" "}
-									<RotatingWords
-										interval={4000}
-										words={["Designers", "Developers", "Startups", "Agencies"]}
-										className="text-fg text-base font-medium md:text-lg"
-									/>
+									Reusable components, UI blocks, and a matching Figma kit to
+									keep AI-generated interfaces clean and consistent.
 								</p>
 							</div>
 							<div className="flex w-full flex-col items-center justify-center gap-3 sm:flex-row">

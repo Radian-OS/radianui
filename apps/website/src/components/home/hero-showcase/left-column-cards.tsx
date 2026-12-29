@@ -33,15 +33,14 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar"
 import { Badge } from "@/registry/ui/badge"
 import { Button, CompactButton } from "@/registry/ui/button"
 import { Card } from "@/registry/ui/card"
-import {
-	Collapsible,
-	CollapsibleContent,
-	CollapsibleTrigger,
-} from "@/registry/ui/collapsible"
 import { Divider } from "@/registry/ui/divider"
+import { Input } from "@/registry/ui/input"
 import { OTPField, OTPHiddenInput, OTPInput } from "@/registry/ui/otp-field"
 import {
 	Sidebar,
+	SidebarCollapsible,
+	SidebarCollapsibleContent,
+	SidebarCollapsibleTrigger,
 	SidebarContent,
 	SidebarFooter,
 	SidebarGroup,
@@ -72,11 +71,46 @@ const CLOUD_NAV_ITEMS = [
 	{ label: "Trash", icon: Trash2 },
 ] as const
 
-const ICON_GUIDELINE_FILES = [
-	{ label: "Spec Sheet", kind: "PDF" as const },
-	{ label: "Arrow up and down", kind: "DOC" as const },
-	{ label: "Spacing Rules", kind: "DOC" as const },
-] as const
+type FavouriteFile = {
+	label: string
+	kind: "PDF" | "DOC"
+}
+
+type FavouriteFolder = {
+	id: string
+	name: string
+	files: readonly FavouriteFile[]
+}
+
+const INITIAL_FAVOURITE_FOLDERS: readonly FavouriteFolder[] = [
+	{
+		id: "mage-icons",
+		name: "Mage Icons New Version",
+		files: [
+			{ label: "Release Notes", kind: "PDF" },
+			{ label: "SVG Export Specs", kind: "DOC" },
+			{ label: "Stroke Weights", kind: "DOC" },
+		],
+	},
+	{
+		id: "icon-guidelines",
+		name: "Icon Guidelines",
+		files: [
+			{ label: "Spec Sheet", kind: "PDF" },
+			{ label: "Arrow up and down", kind: "DOC" },
+			{ label: "Spacing Rules", kind: "DOC" },
+		],
+	},
+	{
+		id: "mcp-documents",
+		name: "MCP Documents",
+		files: [
+			{ label: "Server Config", kind: "DOC" },
+			{ label: "Tool Schemas", kind: "PDF" },
+			{ label: "Auth Flow", kind: "DOC" },
+		],
+	},
+]
 
 const FOLDER_PATH =
 	"M12 11.3333C12.3536 11.3333 12.6928 11.1929 12.9428 10.9428C13.1929 10.6928 13.3333 10.3536 13.3333 10V3.33333C13.3333 2.97971 13.1929 2.64057 12.9428 2.39052C12.6928 2.14048 12.3536 2 12 2H6.73333C6.51034 2.00219 6.29036 1.94841 6.09353 1.84359C5.8967 1.73877 5.72931 1.58625 5.60667 1.4L5.06667 0.6C4.94526 0.415647 4.77998 0.264319 4.58567 0.159598C4.39135 0.0548759 4.17407 3.63476e-05 3.95333 0H1.33333C0.979711 0 0.640573 0.140476 0.390524 0.390524C0.140476 0.640573 0 0.979711 0 1.33333V10C0 10.3536 0.140476 10.6928 0.390524 10.9428C0.640573 11.1929 0.979711 11.3333 1.33333 11.3333H12Z"
@@ -379,8 +413,43 @@ export function VerificationCodeRow() {
 
 export function AcmeCloudSidebarCard() {
 	const [activeNav, setActiveNav] = React.useState("Home")
-	const [activeFile, setActiveFile] = React.useState("Arrow up and down")
-	const [guidelinesOpen, setGuidelinesOpen] = React.useState(true)
+	const [folders, setFolders] = React.useState<FavouriteFolder[]>(() => [
+		...INITIAL_FAVOURITE_FOLDERS,
+	])
+	const [openFolderId, setOpenFolderId] = React.useState<string | null>(
+		"icon-guidelines"
+	)
+	const [activeFile, setActiveFile] = React.useState(
+		"icon-guidelines/Arrow up and down"
+	)
+	const [isAddingFolder, setIsAddingFolder] = React.useState(false)
+	const [newFolderName, setNewFolderName] = React.useState("")
+	const folderCommittedRef = React.useRef(false)
+
+	const openAddFolder = () => {
+		folderCommittedRef.current = false
+		setNewFolderName("")
+		setIsAddingFolder(true)
+	}
+
+	const commitAddFolder = () => {
+		if (folderCommittedRef.current) return
+		folderCommittedRef.current = true
+		const trimmed = newFolderName.trim()
+		setNewFolderName("")
+		setIsAddingFolder(false)
+		if (!trimmed) return
+
+		const id = `folder-${Date.now()}`
+		setFolders((prev) => [...prev, { id, name: trimmed, files: [] }])
+		setOpenFolderId(id)
+	}
+
+	const cancelAddFolder = () => {
+		folderCommittedRef.current = true
+		setNewFolderName("")
+		setIsAddingFolder(false)
+	}
 
 	return (
 		<Card className="border-soft h-full min-h-0 w-70 shrink-0 gap-0 overflow-hidden p-0 shadow-none">
@@ -416,7 +485,7 @@ export function AcmeCloudSidebarCard() {
 						</Button>
 					</SidebarHeader>
 
-					<SidebarContent className="gap-0 overflow-hidden">
+					<SidebarContent className="gap-0">
 						<SidebarGroup className="px-2.5 py-1.5">
 							<SidebarGroupContent>
 								<SidebarMenu>
@@ -450,62 +519,107 @@ export function AcmeCloudSidebarCard() {
 									variant="ghost"
 									color="neutral"
 									size="sm"
-									aria-label="Add favourite folder">
+									aria-label="Add favourite folder"
+									onMouseDown={(e) => {
+										if (isAddingFolder) e.preventDefault()
+									}}
+									onClick={() =>
+										isAddingFolder ? commitAddFolder() : openAddFolder()
+									}>
 									<Plus />
 								</CompactButton>
 							</div>
 
 							<SidebarGroupContent>
 								<SidebarMenu>
-									<SidebarMenuItem>
-										<SidebarMenuButton size="sm" className="[&>svg]:size-4">
-											<FolderIcon className="size-4 shrink-0" />
-											<span>Mage Icons New Version</span>
-											<ChevronDown className="text-fg-tertiary ml-auto size-3.5" />
-										</SidebarMenuButton>
-									</SidebarMenuItem>
+									{folders.map((folder) => {
+										const isOpen = openFolderId === folder.id
+										return (
+											<SidebarCollapsible
+												key={folder.id}
+												open={isOpen}
+												onOpenChange={(open) =>
+													setOpenFolderId(open ? folder.id : null)
+												}>
+												<SidebarMenuItem>
+													<SidebarCollapsibleTrigger asChild>
+														<SidebarMenuButton
+															size="sm"
+															className="[&>svg]:size-4">
+															<FolderIcon className="size-4 shrink-0" />
+															<span>{folder.name}</span>
+															<ChevronDown className="text-fg-tertiary ml-auto size-3.5 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-180" />
+														</SidebarMenuButton>
+													</SidebarCollapsibleTrigger>
+													<SidebarCollapsibleContent>
+														<SidebarMenuSub className="mr-0 pr-0">
+															{folder.files.length > 0 ? (
+																folder.files.map((file) => {
+																	const fileKey = `${folder.id}/${file.label}`
+																	return (
+																		<SidebarMenuSubItem key={fileKey}>
+																			<SidebarMenuSubButton
+																				asChild
+																				size="sm"
+																				isActive={activeFile === fileKey}
+																				className="w-full cursor-pointer text-left">
+																				<button
+																					type="button"
+																					onClick={() =>
+																						setActiveFile(fileKey)
+																					}>
+																					{file.kind === "PDF" ? (
+																						<PdfIcon className="size-4 shrink-0" />
+																					) : (
+																						<DocIcon className="size-4 shrink-0" />
+																					)}
+																					<span>{file.label}</span>
+																				</button>
+																			</SidebarMenuSubButton>
+																		</SidebarMenuSubItem>
+																	)
+																})
+															) : (
+																<SidebarMenuSubItem>
+																	<span className="text-fg-tertiary block px-2 py-1.5 text-xs">
+																		No files yet
+																	</span>
+																</SidebarMenuSubItem>
+															)}
+														</SidebarMenuSub>
+													</SidebarCollapsibleContent>
+												</SidebarMenuItem>
+											</SidebarCollapsible>
+										)
+									})}
 
-									<Collapsible
-										open={guidelinesOpen}
-										onOpenChange={setGuidelinesOpen}>
+									{isAddingFolder && (
 										<SidebarMenuItem>
-											<CollapsibleTrigger asChild>
-												<SidebarMenuButton size="sm" className="[&>svg]:size-4">
-													<FolderIcon className="size-4 shrink-0" />
-													<span>Icon Guidelines</span>
-													<ChevronDown className="text-fg-tertiary ml-auto size-3.5" />
-												</SidebarMenuButton>
-											</CollapsibleTrigger>
-											<CollapsibleContent>
-												<SidebarMenuSub className="mr-0 pr-0">
-													{ICON_GUIDELINE_FILES.map((file) => (
-														<SidebarMenuSubItem key={file.label}>
-															<SidebarMenuSubButton
-																size="sm"
-																isActive={activeFile === file.label}
-																onClick={() => setActiveFile(file.label)}
-																className="cursor-pointer">
-																{file.kind === "PDF" ? (
-																	<PdfIcon className="size-4 shrink-0" />
-																) : (
-																	<DocIcon className="size-4 shrink-0" />
-																)}
-																<span>{file.label}</span>
-															</SidebarMenuSubButton>
-														</SidebarMenuSubItem>
-													))}
-												</SidebarMenuSub>
-											</CollapsibleContent>
+											<form
+												onSubmit={(e) => {
+													e.preventDefault()
+													commitAddFolder()
+												}}
+												className="flex items-center gap-2 px-2 py-0.5">
+												<FolderIcon className="size-4 shrink-0" />
+												<Input
+													size="xs"
+													autoFocus
+													value={newFolderName}
+													onChange={(e) => setNewFolderName(e.target.value)}
+													onBlur={commitAddFolder}
+													onKeyDown={(e) => {
+														if (e.key === "Escape") {
+															cancelAddFolder()
+														}
+													}}
+													placeholder="Folder name..."
+													aria-label="New favourite folder name"
+													className="h-7 text-xs"
+												/>
+											</form>
 										</SidebarMenuItem>
-									</Collapsible>
-
-									<SidebarMenuItem>
-										<SidebarMenuButton size="sm" className="[&>svg]:size-4">
-											<FolderIcon className="size-4 shrink-0" />
-											<span>MCP Documents</span>
-											<ChevronDown className="text-fg-tertiary ml-auto size-3.5" />
-										</SidebarMenuButton>
-									</SidebarMenuItem>
+									)}
 								</SidebarMenu>
 							</SidebarGroupContent>
 						</SidebarGroup>

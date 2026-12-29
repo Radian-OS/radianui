@@ -85,7 +85,7 @@ export function ConversionIntegrityCard() {
 							key={idx}
 							className={cn(
 								"flex-1 rounded-[3px]",
-								idx < CONVERSION_FILLED ? "bg-primary" : "bg-fill3"
+								idx < CONVERSION_FILLED ? "bg-chart-primary" : "bg-fill3"
 							)}
 						/>
 					))}
@@ -151,40 +151,55 @@ const SPENDING_DATA: SpendingSlice[] = [
 		key: "streaming",
 		label: "Streaming Services",
 		amount: 3420,
-		fill: "var(--color-primary)",
+		fill: "var(--color-chart-primary)",
 	},
 	{
 		key: "food",
 		label: "Food and Drinks",
 		amount: 2480,
-		fill: "var(--color-fg-secondary)",
+		fill: "var(--color-chart-primary-hover)",
 	},
 	{
 		key: "fitness",
 		label: "Fitness Classes",
 		amount: 1120,
-		fill: "var(--color-fg-tertiary)",
+		fill: "var(--color-chart-primary-border)",
 	},
 	{
 		key: "pets",
 		label: "Pet Supplies",
 		amount: 1640,
-		fill: "var(--color-fill4)",
+		fill: "var(--color-chart-primary-focus)",
 	},
 	{
 		key: "gaming",
 		label: "Online Gaming",
 		amount: 959.8,
-		fill: "var(--color-fill2)",
+		fill: "var(--color-chart-primary-accent)",
 	},
 ]
 
 const SPENDING_CHART_CONFIG = {
-	streaming: { label: "Streaming Services", color: "var(--color-primary)" },
-	food: { label: "Food and Drinks", color: "var(--color-fg-secondary)" },
-	fitness: { label: "Fitness Classes", color: "var(--color-fg-tertiary)" },
-	pets: { label: "Pet Supplies", color: "var(--color-fill4)" },
-	gaming: { label: "Online Gaming", color: "var(--color-fill2)" },
+	streaming: {
+		label: "Streaming Services",
+		color: "var(--color-chart-primary)",
+	},
+	food: {
+		label: "Food and Drinks",
+		color: "var(--color-chart-primary-hover)",
+	},
+	fitness: {
+		label: "Fitness Classes",
+		color: "var(--color-chart-primary-border)",
+	},
+	pets: {
+		label: "Pet Supplies",
+		color: "var(--color-chart-primary-focus)",
+	},
+	gaming: {
+		label: "Online Gaming",
+		color: "var(--color-chart-primary-accent)",
+	},
 } satisfies ChartConfig
 
 const SPENDING_SUMMARY = [

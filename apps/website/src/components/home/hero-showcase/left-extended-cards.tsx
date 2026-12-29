@@ -374,10 +374,10 @@ const CITY_TEMP_HOURS = [
 
 const TEMP_SWATCHES = [
 	"bg-fill2",
-	"bg-fill4",
-	"bg-fg-tertiary",
-	"bg-fg-secondary",
-	"bg-primary",
+	"bg-chart-primary-accent",
+	"bg-chart-primary-focus",
+	"bg-chart-primary-border",
+	"bg-chart-primary",
 ] as const
 
 const LEVEL_TEMPS = [12, 16, 21, 24, 28] as const
@@ -651,7 +651,7 @@ const US_MARKET_ROWS = [
 const US_MARKET_CHART_CONFIG = {
 	value: {
 		label: "Index",
-		color: "var(--color-fg)",
+		color: "var(--color-chart-primary)",
 	},
 } satisfies ChartConfig
 
@@ -745,12 +745,12 @@ export function USMarketsOverviewCard() {
 						<linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
 							<stop
 								offset="0%"
-								stopColor="var(--color-fg-tertiary)"
-								stopOpacity={0.42}
+								stopColor="var(--color-chart-primary)"
+								stopOpacity={0.28}
 							/>
 							<stop
 								offset="100%"
-								stopColor="var(--color-fg-tertiary)"
+								stopColor="var(--color-chart-primary)"
 								stopOpacity={0.04}
 							/>
 						</linearGradient>
@@ -796,12 +796,12 @@ export function USMarketsOverviewCard() {
 						type="linear"
 						isAnimationActive={false}
 						fill={`url(#${gradientId})`}
-						stroke="var(--color-fg)"
+						stroke="var(--color-chart-primary)"
 						strokeWidth={1.15}
 						activeDot={{
 							r: 3.5,
 							fill: "var(--color-elevation-level1)",
-							stroke: "var(--color-fg)",
+							stroke: "var(--color-chart-primary)",
 							strokeWidth: 1.5,
 						}}
 					/>

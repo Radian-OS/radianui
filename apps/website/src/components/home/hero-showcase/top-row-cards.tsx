@@ -72,6 +72,7 @@ function NonModalSelect({
 				<span className="min-w-0 truncate">{currentLabel}</span>
 				<IconSlot
 					slot="down"
+					data-slot="select-icon"
 					className="-me-0.5 ml-auto size-4 shrink-0 opacity-60"
 				/>
 			</DropdownMenuTrigger>
@@ -110,9 +111,9 @@ const SCREEN_TIME_Y_TICKS = [
 ] as const
 
 const SCREEN_TIME_APPS = [
-	{ name: "Instagram", duration: "1h 2m", swatch: "bg-primary" },
-	{ name: "Youtube", duration: "45m", swatch: "bg-fg-tertiary" },
-	{ name: "X", duration: "12m", swatch: "bg-fill4" },
+	{ name: "Instagram", duration: "1h 2m", swatch: "bg-chart-primary" },
+	{ name: "Youtube", duration: "45m", swatch: "bg-chart-primary-border" },
+	{ name: "X", duration: "12m", swatch: "bg-chart-primary-focus" },
 ] as const
 
 const PRICE_PRESETS = [
@@ -227,19 +228,19 @@ export function ScreenTimeCard() {
 										style={{ height: `${total}%` }}>
 										{bar.tertiary > 0 && (
 											<div
-												className="bg-fill4 w-full"
+												className="bg-chart-primary-focus w-full"
 												style={{ flexGrow: bar.tertiary }}
 											/>
 										)}
 										{bar.secondary > 0 && (
 											<div
-												className="bg-fg-tertiary w-full"
+												className="bg-chart-primary-border w-full"
 												style={{ flexGrow: bar.secondary }}
 											/>
 										)}
 										{bar.primary > 0 && (
 											<div
-												className="bg-primary w-full"
+												className="bg-chart-primary w-full"
 												style={{ flexGrow: bar.primary }}
 											/>
 										)}
@@ -437,7 +438,7 @@ export function LiveUsersCard() {
 					{LIVE_USER_BARS.map((height, idx) => (
 						<span
 							key={idx}
-							className="bg-fg-tertiary/60 hover:bg-primary flex-1 rounded-t-[2px] transition-colors"
+							className="bg-chart-primary-border hover:bg-chart-primary flex-1 rounded-t-[2px] transition-colors"
 							style={{ height: `${height}%` }}
 						/>
 					))}
@@ -461,7 +462,7 @@ export function LiveUsersCard() {
 							<Progress
 								value={item.percent}
 								className="bg-fill2 h-1"
-								indicatorClassName="bg-fg-secondary"
+								indicatorClassName="bg-chart-primary"
 							/>
 						</div>
 					))}
@@ -617,11 +618,11 @@ const STORE_PERFORMANCE_META = {
 const STORE_PERFORMANCE_CHART_CONFIG = {
 	sales: {
 		label: "Sales",
-		color: "var(--color-fg)",
+		color: "var(--color-chart-primary)",
 	},
 	views: {
 		label: "Views",
-		color: "var(--color-fg)",
+		color: "var(--color-chart-primary)",
 	},
 } satisfies ChartConfig
 
@@ -661,6 +662,7 @@ function StorePerformanceTooltip({
 
 export function StorePerformanceCard() {
 	const [tab, setTab] = React.useState<"sales" | "views">("sales")
+	const gradientId = React.useId().replace(/[^a-zA-Z0-9_-]/g, "")
 	const current = STORE_PERFORMANCE_META[tab]
 
 	return (
@@ -710,6 +712,20 @@ export function StorePerformanceCard() {
 					accessibilityLayer
 					data={STORE_PERFORMANCE_SERIES}
 					margin={{ top: 8, right: 16, left: 16, bottom: 0 }}>
+					<defs>
+						<linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+							<stop
+								offset="0%"
+								stopColor="var(--color-chart-primary)"
+								stopOpacity={0.28}
+							/>
+							<stop
+								offset="100%"
+								stopColor="var(--color-chart-primary)"
+								stopOpacity={0.04}
+							/>
+						</linearGradient>
+					</defs>
 					<CartesianGrid vertical={false} stroke="var(--color-soft)" />
 					<XAxis
 						dataKey="date"
@@ -728,14 +744,13 @@ export function StorePerformanceCard() {
 						dataKey={tab}
 						type="natural"
 						isAnimationActive={false}
-						fill="var(--color-fill3)"
-						fillOpacity={0.7}
-						stroke="var(--color-fg)"
+						fill={`url(#${gradientId})`}
+						stroke="var(--color-chart-primary)"
 						strokeWidth={1.5}
 						activeDot={{
 							r: 4.5,
 							fill: "var(--color-elevation-level1)",
-							stroke: "var(--color-fg)",
+							stroke: "var(--color-chart-primary)",
 							strokeWidth: 2,
 						}}
 					/>
@@ -745,7 +760,7 @@ export function StorePerformanceCard() {
 			{/* Legend & Upsell Footer */}
 			<div className="mt-3 flex items-center gap-3 text-xs leading-4">
 				<span className="text-fg flex shrink-0 items-center gap-2 font-medium">
-					<span className="bg-primary size-2.5 rounded-[3px]" />
+					<span className="bg-chart-primary size-2.5 rounded-[3px]" />
 					Organic
 				</span>
 				<Divider orientation="vertical" className="h-3.5" />
@@ -773,10 +788,10 @@ const SALES_VOLUME_BREAKDOWN = [
 ] as const
 
 function getSalesCellClass(value: number) {
-	if (value >= 50) return "bg-primary text-primary-fg"
-	if (value >= 20) return "bg-fg-secondary text-fg-inverse"
-	if (value >= 10) return "bg-fg-tertiary text-fg-inverse"
-	if (value > 0) return "bg-fill4 text-fg"
+	if (value >= 50) return "bg-chart-primary text-chart-primary-fg"
+	if (value >= 20) return "bg-chart-primary-hover text-chart-primary-fg"
+	if (value >= 10) return "bg-chart-primary-border text-fg"
+	if (value > 0) return "bg-chart-primary-focus text-fg"
 	return "bg-fill2 text-fg-tertiary"
 }
 
@@ -887,7 +902,7 @@ export function TrafficSourceCard() {
 						<Progress
 							value={source.percent}
 							className="bg-fill2 h-2.5 rounded-[4px]"
-							indicatorClassName="bg-fg-tertiary rounded-[4px]"
+							indicatorClassName="bg-chart-primary rounded-[4px]"
 						/>
 					</div>
 				))}

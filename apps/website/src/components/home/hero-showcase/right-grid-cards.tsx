@@ -458,22 +458,22 @@ export function WorkingHoursCard() {
 				</p>
 
 				<div className="flex h-3 w-full gap-1.5">
-					<span className="bg-primary h-full w-[14%] rounded-[4px]" />
-					<span className="bg-fg-secondary h-full w-[32%] rounded-[4px]" />
-					<span className="bg-fill3 h-full flex-1 rounded-[4px]" />
+					<span className="bg-chart-primary h-full w-[14%] rounded-[4px]" />
+					<span className="bg-chart-primary-border h-full w-[32%] rounded-[4px]" />
+					<span className="bg-chart-primary-focus h-full flex-1 rounded-[4px]" />
 				</div>
 
 				<div className="text-fg-tertiary flex items-center justify-between text-[11px]">
 					<span className="flex items-center gap-1.5">
-						<span className="bg-primary size-2 rounded-full" />
+						<span className="bg-chart-primary size-2 rounded-full" />
 						Work: 1h
 					</span>
 					<span className="flex items-center gap-1.5">
-						<span className="bg-fg-secondary size-2 rounded-full" />
+						<span className="bg-chart-primary-border size-2 rounded-full" />
 						Food: 1.5h
 					</span>
 					<span className="flex items-center gap-1.5">
-						<span className="bg-fill3 size-2 rounded-full" />
+						<span className="bg-chart-primary-focus size-2 rounded-full" />
 						Meetings: 5h
 					</span>
 				</div>
@@ -565,10 +565,10 @@ const HEATMAP_LEVELS: number[][] = [
 
 const HEATMAP_SWATCHES = [
 	"var(--color-fill2)",
-	"var(--color-fill3)",
-	"var(--color-fg-tertiary)",
-	"var(--color-fg-secondary)",
-	"var(--color-primary)",
+	"var(--color-chart-primary-accent)",
+	"var(--color-chart-primary-focus)",
+	"var(--color-chart-primary-border)",
+	"var(--color-chart-primary)",
 ] as const
 
 const HEATMAP_MONTH_TICKS = [0, 3, 6, 10, 13, 16, 20, 23, 26, 29, 33, 36]
@@ -622,7 +622,7 @@ const ACTIVITY_POINTS: ActivityPoint[] = (() => {
 const ACTIVITY_CHART_CONFIG = {
 	contributions: {
 		label: "Contributions",
-		color: "var(--color-primary)",
+		color: "var(--color-chart-primary)",
 	},
 } satisfies ChartConfig
 
@@ -649,7 +649,7 @@ function ActivityCell(props: {
 			rx={3}
 			ry={3}
 			fill={HEATMAP_SWATCHES[level]}
-			className="hover:stroke-primary cursor-pointer hover:stroke-[1.5px] hover:opacity-85 focus:outline-none"
+			className="hover:stroke-chart-primary cursor-pointer hover:stroke-[1.5px] hover:opacity-85 focus:outline-none"
 		/>
 	)
 }

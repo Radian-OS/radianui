@@ -11,19 +11,19 @@ export function DesktopThemeToggler() {
 		<div
 			role="group"
 			aria-label="Color theme"
-			className="bg-fill1 border-soft inline-flex h-9 items-center gap-0.5 rounded-full border p-0.5">
+			className="bg-fill2 inline-flex h-9 items-center gap-0.5 rounded-full p-1">
 			<button
 				type="button"
 				aria-label="Switch to light mode"
 				onClick={() => setTheme("light")}
-				className="not-dark:bg-fg not-dark:text-bg dark:text-fg-tertiary dark:hover:text-fg flex size-7.5 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-none">
+				className="text-fg-secondary dark:hover:text-fg focus-visible:ring-primary flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors not-dark:bg-white not-dark:shadow-xs focus-visible:ring-2 focus-visible:outline-none">
 				<SunIcon className="size-4" />
 			</button>
 			<button
 				type="button"
 				aria-label="Switch to dark mode"
 				onClick={() => setTheme("dark")}
-				className="dark:bg-fg dark:text-bg not-dark:text-fg-tertiary not-dark:hover:text-fg flex size-7.5 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-none">
+				className="text-fg-secondary not-dark:hover:text-fg focus-visible:ring-primary flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none dark:bg-white dark:shadow-xs">
 				<MoonIcon className="size-4" />
 			</button>
 		</div>
