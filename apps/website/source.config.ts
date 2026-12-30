@@ -76,6 +76,7 @@ export const blog = defineCollections({
 				dateModified: z.coerce.date().optional(),
 				card: z.string().optional(),
 				image: z.string().optional(),
+				imageDark: z.string().optional(),
 				seoImages: z.array(z.string()).optional(),
 				img: z.string().optional(),
 				readingTime: z.string().optional(),

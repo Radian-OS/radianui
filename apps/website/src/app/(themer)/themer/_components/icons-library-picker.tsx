@@ -29,9 +29,11 @@ const ICONS = [
 export default function IconLibraryPicker({
 	value,
 	onValueChange,
+	trigger,
 }: {
 	value: IconLibrary
 	onValueChange: (value: IconLibrary) => void
+	trigger?: React.ReactNode
 }) {
 	const placement = useThemerPickerPlacement("end", 12)
 	const selectedIcon = ICONS.find((icon) => icon.value === value) ?? ICONS[0]
@@ -39,15 +41,17 @@ export default function IconLibraryPicker({
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger asChild>
-				<Button
-					className="bg-fill1-alpha w-full justify-between text-[13px] select-none"
-					variant="soft"
-					color="neutral">
-					<span>Library</span>{" "}
-					<span className="text-fg-tertiary font-medium">
-						{selectedIcon.label}
-					</span>
-				</Button>
+				{trigger ?? (
+					<Button
+						className="bg-fill1-alpha w-full justify-between text-[13px] select-none"
+						variant="soft"
+						color="neutral">
+						<span>Library</span>{" "}
+						<span className="text-fg-tertiary font-medium">
+							{selectedIcon.label}
+						</span>
+					</Button>
+				)}
 			</DropdownMenuTrigger>
 			<DropdownMenuContent
 				{...placement}

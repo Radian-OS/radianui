@@ -40,16 +40,16 @@ const Component = () => {
 					<div className="flex flex-col gap-4 sm:gap-6">
 						<Badge color="primary" size="lg" variant="soft">
 							<ComponentIcon className="text-primary size-4" />
-							Components
+							React Components
 						</Badge>
 						<div className="w-full lg:w-[920px]">
 							<h2 id="components-title" className="heading-3">
 								<span className="text-[24px] leading-[36px] font-medium md:text-[36px] md:leading-[44px] lg:text-[32px]">
-									Production-ready React and Figma UI components.
+									Production-ready React &amp; Tailwind components.
 								</span>{" "}
 								<span className="text-fg-secondary text-[24px] leading-[36px] font-medium md:text-[36px] md:leading-[44px] lg:text-[32px]">
-									Carefully crafted components that are flexible, accessible,
-									and ready for production from day one.
+									Stop rebuilding core inputs, buttons, and dropdowns copy
+									accessible components with matching Figma variants.
 								</span>
 							</h2>
 						</div>

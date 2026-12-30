@@ -21,9 +21,34 @@ interface GridState {
 	ctx: CanvasRenderingContext2D
 	cols: number
 	rows: number
-	squares: Float32Array
+	count: number
 	shapes: Uint8Array
+	palette: string[]
 	step: number
+	lastW: number
+	lastH: number
+}
+
+const PALETTE_STEPS = 16
+const FRAME_INTERVAL_S = 0.25
+const MAX_UPDATES_PER_TICK = 120
+
+function drawCell(
+	ctx: CanvasRenderingContext2D,
+	x: number,
+	y: number,
+	size: number,
+	isCircle: number,
+	fillStyle: string
+) {
+	ctx.fillStyle = fillStyle
+	if (isCircle) {
+		ctx.beginPath()
+		ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2)
+		ctx.fill()
+	} else {
+		ctx.fillRect(x, y, size, size)
+	}
 }
 
 export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
@@ -46,7 +71,7 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
 	const lastTimeRef = useRef(0)
 
 	const [isInView, setIsInView] = useState(false)
-	const [rgbaBase, setRgbaBase] = useState("rgba(0,0,0,")
+	const [rgbaBase, setRgbaBase] = useState("rgba(107,114,128,")
 
 	/* ---------- SSR-safe color parsing ---------- */
 	useEffect(() => {
@@ -61,7 +86,7 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
 		setRgbaBase(`rgba(${r},${g},${b},`)
 	}, [color])
 
-	/* ---------- Canvas + grid setup ---------- */
+	/* ---------- Canvas + initial full draw ---------- */
 	const setupGrid = useCallback(() => {
 		const canvas = canvasRef.current
 		const container = containerRef.current
@@ -69,92 +94,106 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
 
 		const w = width ?? container.clientWidth
 		const h = height ?? container.clientHeight
-		const dpr = window.devicePixelRatio || 1
+		if (w === 0 || h === 0) return
 
-		canvas.width = w * dpr
-		canvas.height = h * dpr
+		// 1x backing store cuts GPU texture & compositing cost 4x on HiDPI screens for 3px background dots
+		canvas.width = w
+		canvas.height = h
 		canvas.style.width = `${w}px`
 		canvas.style.height = `${h}px`
 
 		const ctx = canvas.getContext("2d")
 		if (!ctx) return
 
-		ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-
 		const step = squareSize + gridGap
 		const cols = Math.floor(w / step)
 		const rows = Math.floor(h / step)
+		const count = cols * rows
 
-		const squares = new Float32Array(cols * rows)
-		const shapes = new Uint8Array(cols * rows)
+		const shapes = new Uint8Array(count)
+		const palette = Array.from({ length: PALETTE_STEPS }, (_, i) => {
+			const opacity = ((i + 1) / PALETTE_STEPS) * maxOpacity
+			return `${rgbaBase}${opacity.toFixed(3)})`
+		})
 
-		for (let i = 0; i < squares.length; i++) {
-			squares[i] = Math.random() * maxOpacity
-			shapes[i] =
-				shape === "mixed"
-					? Math.random() < 0.5
-						? 1
-						: 0
-					: shape === "circle"
-						? 1
-						: 0
+		ctx.clearRect(0, 0, w, h)
+
+		for (let i = 0; i < cols; i++) {
+			const x = i * step
+			for (let j = 0; j < rows; j++) {
+				const idx = i * rows + j
+				const isCircle =
+					shape === "mixed"
+						? Math.random() < 0.5
+							? 1
+							: 0
+						: shape === "circle"
+							? 1
+							: 0
+				shapes[idx] = isCircle
+
+				const level = (Math.random() * (PALETTE_STEPS + 1)) | 0
+				if (level === 0) continue
+				drawCell(ctx, x, j * step, squareSize, isCircle, palette[level - 1])
+			}
 		}
 
-		gridRef.current = { ctx, cols, rows, squares, shapes, step }
-	}, [squareSize, gridGap, maxOpacity, shape, width, height])
+		gridRef.current = {
+			ctx,
+			cols,
+			rows,
+			count,
+			shapes,
+			palette,
+			step,
+			lastW: w,
+			lastH: h,
+		}
+	}, [squareSize, gridGap, maxOpacity, rgbaBase, shape, width, height])
 
-	/* ---------- Animation ---------- */
+	/* ---------- Dirty-cell animation (only redraw changed cells) ---------- */
 	const animate = useCallback(
 		(time: number) => {
 			if (!isInView || !gridRef.current) return
 
 			const delta = (time - lastTimeRef.current) / 1000
-			if (delta < 0.05) return
+			if (delta < FRAME_INTERVAL_S) return
 			lastTimeRef.current = time
 
-			const { ctx, cols, rows, squares, shapes, step } = gridRef.current
+			const { ctx, rows, count, shapes, palette, step } = gridRef.current
+			if (count === 0) return
 
-			const updates = Math.floor(squares.length * flickerChance * delta)
-			for (let i = 0; i < updates; i++) {
-				const idx = (Math.random() * squares.length) | 0
-				squares[idx] = Math.random() * maxOpacity
-			}
+			const updates = Math.min(
+				Math.floor(count * flickerChance * Math.min(delta, 0.2)),
+				MAX_UPDATES_PER_TICK
+			)
 
-			ctx.clearRect(0, 0, cols * step, rows * step)
+			for (let n = 0; n < updates; n++) {
+				const idx = (Math.random() * count) | 0
+				const col = (idx / rows) | 0
+				const row = idx - col * rows
+				const x = col * step
+				const y = row * step
 
-			for (let i = 0; i < cols; i++) {
-				for (let j = 0; j < rows; j++) {
-					const idx = i * rows + j
-					const o = squares[idx]
-					if (o < 0.01) continue
+				ctx.clearRect(x, y, squareSize, squareSize)
 
-					ctx.fillStyle = `${rgbaBase}${o})`
-					const x = i * step
-					const y = j * step
-
-					if (shapes[idx]) {
-						ctx.beginPath()
-						ctx.arc(
-							x + squareSize / 2,
-							y + squareSize / 2,
-							squareSize / 2,
-							0,
-							Math.PI * 2
-						)
-						ctx.fill()
-					} else {
-						ctx.fillRect(x, y, squareSize, squareSize)
-					}
-				}
+				const level = (Math.random() * (PALETTE_STEPS + 1)) | 0
+				if (level === 0) continue
+				drawCell(ctx, x, y, squareSize, shapes[idx], palette[level - 1])
 			}
 		},
-		[isInView, flickerChance, maxOpacity, rgbaBase, squareSize]
+		[isInView, flickerChance, squareSize]
 	)
 
 	useEffect(() => {
 		setupGrid()
 
 		const resizeObserver = new ResizeObserver(() => {
+			const container = containerRef.current
+			if (!container) return
+			const w = width ?? container.clientWidth
+			const h = height ?? container.clientHeight
+			if (gridRef.current?.lastW === w && gridRef.current?.lastH === h) return
 			setupGrid()
 		})
 
@@ -174,15 +213,23 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
 			resizeObserver.disconnect()
 			intersectionObserver.disconnect()
 		}
-	}, [setupGrid])
+	}, [setupGrid, width, height])
 
 	useEffect(() => {
 		if (!isInView) return
+		if (
+			typeof window !== "undefined" &&
+			window.matchMedia("(prefers-reduced-motion: reduce)").matches
+		) {
+			return
+		}
 		return subscribeRAF(animate)
 	}, [isInView, animate])
 
 	return (
-		<div ref={containerRef} className={cn("h-full w-full", className)}>
+		<div
+			ref={containerRef}
+			className={cn("h-full w-full [contain:strict]", className)}>
 			<canvas ref={canvasRef} className="pointer-events-none" />
 		</div>
 	)

@@ -166,8 +166,15 @@ export function IconSlot({
 	if (iconLibrary === "heroicons" && heroiconsMap) {
 		const HeroiconComponent = heroiconsMap[slot]
 		if (HeroiconComponent) {
+			const { size, width, height, ...rest } = props
 			return (
-				<HeroiconComponent ref={ref} strokeWidth={strokeWidth} {...props} />
+				<HeroiconComponent
+					ref={ref}
+					width={width ?? size ?? 24}
+					height={height ?? size ?? 24}
+					strokeWidth={strokeWidth}
+					{...rest}
+				/>
 			)
 		}
 	}

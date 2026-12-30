@@ -4,18 +4,11 @@ import { useRef, useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { EyeIcon, EyeOffIcon } from "lucide-react"
 import Link from "next/link"
-import { useForm } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
 import { Button } from "@/registry/ui/button"
 import { Divider } from "@/registry/ui/divider"
-import {
-	Form,
-	FormControl,
-	FormField,
-	FormItem,
-	FormLabel,
-	FormMessage,
-} from "@/registry/ui/form"
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/registry/ui/field"
 import { Input, InputWrapper } from "@/registry/ui/input"
 import { Spinner } from "@/registry/ui/spinner"
 import Logo from "./brand-logo"
@@ -104,58 +97,63 @@ export default function SigninForm() {
 					</Button>
 				</p>
 			</div>
-			<Form {...form}>
-				<form onSubmit={form.handleSubmit(onSubmit)}>
-					<div className="flex flex-col gap-5">
-						<FormField
-							control={form.control}
-							name="email"
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel>Email Address</FormLabel>
-									<FormControl>
-										<Input size="md" type="email" {...field} />
-									</FormControl>
-									<FormMessage />
-								</FormItem>
-							)}
-						/>
-						<FormField
-							control={form.control}
-							name="password"
-							render={({ field }) => (
-								<FormItem>
-									<div className="flex items-center justify-between">
-										<FormLabel htmlFor="password">Password</FormLabel>
-										<Button variant="link" asChild color="primary" size="lg">
-											<Link href="#">Forgot Password?</Link>
-										</Button>
-									</div>
-									<FormControl>
-										<InputWrapper>
-											<Input
-												{...field}
-												id="password"
-												ref={inputRef}
-												className="peer"
-												type={showPassword ? "text" : "password"}
-											/>
-											<IconComponent
-												className="hover:text-fg peer-disabled:text-fg-disabled cursor-pointer peer-disabled:pointer-events-none"
-												onMouseDown={togglePasswordVisibility}
-											/>
-										</InputWrapper>
-									</FormControl>
-									<FormMessage />
-								</FormItem>
-							)}
-						/>
-						<Button className="w-full" type="submit" disabled={isLoading}>
-							{isLoading ? <Spinner variant="default" /> : "Sign In"}
-						</Button>
-					</div>
-				</form>
-			</Form>
+			<form onSubmit={form.handleSubmit(onSubmit)}>
+				<FieldGroup className="gap-5">
+					<Controller
+						control={form.control}
+						name="email"
+						render={({ field, fieldState }) => (
+							<Field data-invalid={fieldState.invalid}>
+								<FieldLabel htmlFor="signin-email">Email Address</FieldLabel>
+								<Input
+									id="signin-email"
+									size="md"
+									type="email"
+									aria-invalid={fieldState.invalid}
+									{...field}
+								/>
+								{fieldState.invalid && (
+									<FieldError errors={[fieldState.error]} />
+								)}
+							</Field>
+						)}
+					/>
+					<Controller
+						control={form.control}
+						name="password"
+						render={({ field, fieldState }) => (
+							<Field data-invalid={fieldState.invalid}>
+								<div className="flex items-center justify-between">
+									<FieldLabel htmlFor="password">Password</FieldLabel>
+									<Button variant="link" asChild color="primary" size="lg">
+										<Link href="#">Forgot Password?</Link>
+									</Button>
+								</div>
+								<InputWrapper>
+									<Input
+										{...field}
+										id="password"
+										ref={inputRef}
+										aria-invalid={fieldState.invalid}
+										className="peer"
+										type={showPassword ? "text" : "password"}
+									/>
+									<IconComponent
+										className="hover:text-fg peer-disabled:text-fg-disabled cursor-pointer peer-disabled:pointer-events-none"
+										onMouseDown={togglePasswordVisibility}
+									/>
+								</InputWrapper>
+								{fieldState.invalid && (
+									<FieldError errors={[fieldState.error]} />
+								)}
+							</Field>
+						)}
+					/>
+					<Button className="w-full" type="submit" disabled={isLoading}>
+						{isLoading ? <Spinner variant="default" /> : "Sign In"}
+					</Button>
+				</FieldGroup>
+			</form>
 			<div className="flex flex-col gap-6">
 				<div className="flex items-center gap-1.5">
 					<Divider className="flex-1" />

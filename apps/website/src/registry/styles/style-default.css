@@ -666,8 +666,9 @@
 
 	/* MARK: Calendar */
 
-	.cn-calendar {
-		@apply bg-card border-border rounded-xl border p-3;
+	.cn-calendar,
+	.cn-calendar-root {
+		@apply bg-elevation-level1 border-border rounded-xl border p-3;
 	}
 
 	.cn-calendar-month-caption {

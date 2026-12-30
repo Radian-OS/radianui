@@ -17,6 +17,7 @@ import {
 	isThemerBrandPreset,
 	THEMER_BRAND_PRESETS,
 } from "@/lib/themer-brand-presets-data"
+import { type ThemerConfig } from "@/registry/config"
 import { type IconLibrary } from "@/registry/icon/icon-libraries"
 import { IconLibraryProvider } from "@/registry/icon/icon-library"
 
@@ -29,11 +30,15 @@ const WEBSITE_THEME_FONT_ATTR = "data-website-theme-font"
 interface WebsiteThemeContextValue {
 	activeTheme: BrandPreset
 	selectTheme: (id: BrandPreset) => void
+	customThemeConfig: ThemerConfig | null
+	applyCustomTheme: (config: ThemerConfig | null) => void
 }
 
 const WebsiteThemeContext = createContext<WebsiteThemeContextValue>({
 	activeTheme: "radian",
 	selectTheme: () => {},
+	customThemeConfig: null,
+	applyCustomTheme: () => {},
 })
 
 export function useWebsiteTheme() {
@@ -61,8 +66,13 @@ export function WebsiteThemeProvider({ children }: { children: ReactNode }) {
 		pathname.startsWith("/themer") || pathname.startsWith("/preview")
 
 	const [activeTheme, setActiveTheme] = useState<BrandPreset>("radian")
+	const [customThemeConfig, setCustomThemeConfig] =
+		useState<ThemerConfig | null>(null)
 	const [iconLibrary, setIconLibrary] = useState<IconLibrary>("lucide")
 	const hasAppliedRef = useRef(false)
+	const applyModuleRef = useRef<
+		typeof import("@/lib/apply-website-theme") | null
+	>(null)
 
 	useEffect(() => {
 		try {
@@ -88,7 +98,7 @@ export function WebsiteThemeProvider({ children }: { children: ReactNode }) {
 	useEffect(() => {
 		let cancelled = false
 
-		if (isThemerRoute || activeTheme === "radian") {
+		if (isThemerRoute || (!customThemeConfig && activeTheme === "radian")) {
 			if (hasAppliedRef.current) {
 				clearWebsiteTheme()
 				hasAppliedRef.current = false
@@ -97,20 +107,32 @@ export function WebsiteThemeProvider({ children }: { children: ReactNode }) {
 			return
 		}
 
-		void import("@/lib/apply-website-theme").then(({ applyWebsiteTheme }) => {
+		const run = (mod: typeof import("@/lib/apply-website-theme")) => {
 			if (cancelled) return
-			const nextIconLibrary = applyWebsiteTheme(activeTheme)
+			const nextIconLibrary = customThemeConfig
+				? mod.applyWebsiteThemeConfig(customThemeConfig)
+				: mod.applyWebsiteTheme(activeTheme)
 			hasAppliedRef.current = true
 			setIconLibrary(nextIconLibrary)
-		})
+		}
+
+		if (applyModuleRef.current) {
+			run(applyModuleRef.current)
+		} else {
+			void import("@/lib/apply-website-theme").then((mod) => {
+				applyModuleRef.current = mod
+				run(mod)
+			})
+		}
 
 		return () => {
 			cancelled = true
 		}
-	}, [activeTheme, isThemerRoute])
+	}, [activeTheme, customThemeConfig, isThemerRoute])
 
 	const selectTheme = useCallback(
 		(id: BrandPreset) => {
+			setCustomThemeConfig(null)
 			setActiveTheme(id)
 
 			try {
@@ -135,9 +157,24 @@ export function WebsiteThemeProvider({ children }: { children: ReactNode }) {
 		[setTheme]
 	)
 
+	const applyCustomTheme = useCallback((config: ThemerConfig | null) => {
+		setCustomThemeConfig(config)
+		if (config) {
+			document.documentElement.removeAttribute("data-color")
+			window.dispatchEvent(
+				new CustomEvent(WEBSITE_COLOR_CHANGE_EVENT, { detail: "neutral" })
+			)
+		}
+	}, [])
+
 	const value = useMemo(
-		() => ({ activeTheme, selectTheme }),
-		[activeTheme, selectTheme]
+		() => ({
+			activeTheme,
+			selectTheme,
+			customThemeConfig,
+			applyCustomTheme,
+		}),
+		[activeTheme, selectTheme, customThemeConfig, applyCustomTheme]
 	)
 
 	return (

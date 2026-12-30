@@ -661,6 +661,10 @@
 		@apply bg-card border-border rounded-none border p-4;
 	}
 
+	.cn-calendar-root {
+		@apply bg-elevation-level1 border-border rounded-xl border p-3;
+	}
+
 	.cn-calendar-month-caption {
 		@apply p-0 text-base font-semibold;
 	}

@@ -3,7 +3,7 @@
 import React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Check, ChevronDown } from "lucide-react"
-import { useForm } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
 import { Button } from "@/registry/ui/button"
@@ -15,14 +15,7 @@ import {
 	CommandItem,
 	CommandList,
 } from "@/registry/ui/command"
-import {
-	Form,
-	FormControl,
-	FormField,
-	FormItem,
-	FormLabel,
-	FormMessage,
-} from "@/registry/ui/form"
+import { Field, FieldError, FieldLabel } from "@/registry/ui/field"
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
 
 const languages = [
@@ -101,92 +94,90 @@ export default function ComboboxForm() {
 	)
 
 	return (
-		<Form {...form}>
-			<form
-				onSubmit={form.handleSubmit(onSubmit)}
-				className="w-full max-w-80 space-y-3">
-				<FormField
-					control={form.control}
-					name="language"
-					render={({ field }) => (
-						<FormItem className="flex w-full flex-col">
-							<FormLabel>Language</FormLabel>
-							<Popover open={open} onOpenChange={setOpen}>
-								<PopoverTrigger asChild>
-									<FormControl>
-										<Button
-											variant="outline"
-											color="neutral"
-											role="combobox"
-											aria-haspopup="listbox"
-											aria-expanded={!!field.value}
-											className="text-fg-tertiary w-full font-normal">
-											{selectedLanguage ? (
-												<>
+		<form
+			onSubmit={form.handleSubmit(onSubmit)}
+			className="w-full max-w-80 space-y-3">
+			<Controller
+				control={form.control}
+				name="language"
+				render={({ field, fieldState }) => (
+					<Field data-invalid={fieldState.invalid}>
+						<FieldLabel htmlFor="combobox-language">Language</FieldLabel>
+						<Popover open={open} onOpenChange={setOpen}>
+							<PopoverTrigger asChild>
+								<Button
+									id="combobox-language"
+									variant="outline"
+									color="neutral"
+									role="combobox"
+									aria-haspopup="listbox"
+									aria-expanded={open}
+									aria-invalid={fieldState.invalid}
+									className="text-fg-tertiary w-full font-normal">
+									{selectedLanguage ? (
+										<>
+											<img
+												src={selectedLanguage.flag}
+												alt={selectedLanguage.value.toUpperCase()}
+												className="size-4"
+											/>
+											<span className="text-fg">
+												{
+													languages.find(
+														(language) => language.value === field.value
+													)?.language
+												}
+											</span>
+										</>
+									) : (
+										"Select Language"
+									)}
+									<ChevronDown className="text-fg-tertiary ml-auto" />
+								</Button>
+							</PopoverTrigger>
+							<PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0">
+								<Command className="border-0">
+									<CommandInput placeholder="Search" className="h-9" />
+									<CommandList>
+										<CommandEmpty>No language found.</CommandEmpty>
+										<CommandGroup>
+											{languages.map((l) => (
+												<CommandItem
+													value={l.label}
+													key={l.value}
+													onSelect={() => {
+														form.setValue("language", l.value, {
+															shouldValidate: true,
+															shouldDirty: true,
+														})
+														setOpen(false)
+													}}>
 													<img
-														src={selectedLanguage.flag}
-														alt={selectedLanguage.value.toUpperCase()}
+														src={l.flag}
+														alt={l.value.toUpperCase()}
 														className="size-4"
 													/>
-													<span className="text-fg">
-														{
-															languages.find(
-																(language) => language.value === field.value
-															)?.language
-														}
-													</span>
-												</>
-											) : (
-												"Select Language"
-											)}
-											<ChevronDown className="text-fg-tertiary ml-auto" />
-										</Button>
-									</FormControl>
-								</PopoverTrigger>
-								<PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0">
-									<Command className="border-0">
-										<CommandInput placeholder="Search" className="h-9" />
-										<CommandList>
-											<CommandEmpty>No language found.</CommandEmpty>
-											<CommandGroup>
-												{languages.map((l) => (
-													<CommandItem
-														value={l.label}
-														key={l.value}
-														onSelect={() => {
-															form.setValue("language", l.value, {
-																shouldValidate: true,
-																shouldDirty: true,
-															})
-															setOpen(false)
-														}}>
-														<img
-															src={l.flag}
-															alt={l.value.toUpperCase()}
-															className="size-4"
-														/>
-														<span className="text-sm">{l.language}</span>
-														<div className="ml-auto flex gap-2">
-															<span className="text-fg-secondary text-[13px] font-normal">
-																({l.label})
-															</span>
-															{l.value === field.value && <Check />}
-														</div>
-													</CommandItem>
-												))}
-											</CommandGroup>
-										</CommandList>
-									</Command>
-								</PopoverContent>
-							</Popover>
-							<FormMessage />
-						</FormItem>
-					)}
-				/>
-				<Button type="submit" className="w-full">
-					Set Language
-				</Button>
-			</form>
-		</Form>
+													<span className="text-sm">{l.language}</span>
+													<div className="ml-auto flex gap-2">
+														<span className="text-fg-secondary text-[13px] font-normal">
+															({l.label})
+														</span>
+														{l.value === field.value && <Check />}
+													</div>
+												</CommandItem>
+											))}
+										</CommandGroup>
+									</CommandList>
+								</Command>
+							</PopoverContent>
+						</Popover>
+						{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+					</Field>
+				)}
+			/>
+			<Button type="submit" className="w-full">
+				Set Language
+			</Button>
+		</form>
 	)
 }

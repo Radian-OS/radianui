@@ -8,8 +8,8 @@ import { GoogleIcon } from "@/components/home/block/components/google-icon"
 import { cn } from "@/lib/utils"
 import { Button } from "@/registry/ui/button"
 import { Divider } from "@/registry/ui/divider"
+import { Field, FieldGroup, FieldLabel } from "@/registry/ui/field"
 import { Input, InputWrapper } from "@/registry/ui/input"
-import { Label } from "@/registry/ui/label"
 import Logo from "@/components/home/playground-logo"
 
 interface SignupProps {
@@ -50,25 +50,19 @@ export default function Signup({ fullScreen = true }: SignupProps) {
 
 					<form>
 						<div className="flex flex-col gap-8">
-							<div className="flex flex-col gap-4">
-								<div className="flex flex-col gap-1.5">
-									<Label htmlFor="firstName" className="text-sm font-medium">
-										First Name
-									</Label>
+							<FieldGroup className="gap-4">
+								<Field>
+									<FieldLabel htmlFor="firstName">First Name</FieldLabel>
 									<Input id="firstName" size="md" type="text" />
-								</div>
+								</Field>
 
-								<div className="flex flex-col gap-1.5">
-									<Label htmlFor="email" className="text-sm font-medium">
-										Email Address
-									</Label>
+								<Field>
+									<FieldLabel htmlFor="email">Email Address</FieldLabel>
 									<Input id="email" size="md" type="email" />
-								</div>
+								</Field>
 
-								<div className="flex flex-col gap-1.5">
-									<Label htmlFor="password" className="text-sm font-medium">
-										Password
-									</Label>
+								<Field>
+									<FieldLabel htmlFor="password">Password</FieldLabel>
 									<InputWrapper>
 										<Input
 											id="password"
@@ -80,8 +74,8 @@ export default function Signup({ fullScreen = true }: SignupProps) {
 											onMouseDown={togglePasswordVisibility}
 										/>
 									</InputWrapper>
-								</div>
-							</div>
+								</Field>
+							</FieldGroup>
 
 							<div className="flex flex-col gap-3">
 								<Button className="w-full">Create account</Button>

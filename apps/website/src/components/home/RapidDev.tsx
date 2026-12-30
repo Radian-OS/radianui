@@ -25,19 +25,20 @@ const RapidDev = () => {
 				<div className="flex flex-col gap-4 px-5 py-16 sm:gap-6 sm:px-10 lg:px-15 lg:py-30">
 					<Badge color="primary" size="lg" variant="soft">
 						<BadgeDot className="bg-primary" />
-						Rapid Development
+						Built for Speed &amp; Scale
 					</Badge>
 					<div className="w-full lg:w-[950px]">
 						<h2
 							id="rapid-development-title"
 							className="heading-3 text-[24px] leading-[36px] font-medium md:text-[36px] md:leading-[44px] lg:text-[40px] lg:leading-[52px]">
-							Everything you need to ship polished interfaces{" "}
+							A complete React &amp; Tailwind UI foundation.{" "}
 							<span className="heading-3 text-fg-secondary text-[24px] leading-[36px] font-medium md:text-[36px] md:leading-[44px] lg:text-[40px] lg:leading-[52px]">
-								Production ready React components,{" "}
+								Open-source components, a{" "}
 								<span className="bg-[linear-gradient(90deg,var(--color-primary)_72.12%,color-mix(in_oklch,var(--color-primary),white_25%)_88.94%)] bg-clip-text text-transparent">
 									Figma UI Kit
 								</span>
-								, and reusable UI blocks.
+								, and reusable UI blocks built for modern and AI-assisted
+								workflows.
 							</span>
 						</h2>
 					</div>
@@ -47,11 +48,11 @@ const RapidDev = () => {
 					<div className="border-soft isolate min-w-0 flex-1 overflow-hidden border-b lg:border-r lg:border-b-0">
 						<div className="flex w-full flex-1 flex-col px-5 py-10 sm:px-10 sm:py-12 lg:px-15 lg:py-20">
 							<h3 className="heading-5 text-[16px] leading-7 font-medium tracking-[-0.18px] sm:text-[18px] sm:leading-8">
-								Production-Ready Figma UI Kit.
+								Matching Figma UI Kit.
 							</h3>
 							<p className="heading-5 text-fg-secondary text-[16px] leading-7 font-medium tracking-[-0.18px] sm:text-[18px] sm:leading-8">
-								Get access to over 2000+ Components, 1000+ assets all built
-								using smart auto layout and figma slots
+								Over 2,000+ components and 1,000+ assets built with auto layout
+								and Figma slots, synced to the React library.
 							</p>
 						</div>
 						<div className="relative h-[240px] w-full overflow-hidden md:h-[414px] lg:h-[430px]">
@@ -65,11 +66,11 @@ const RapidDev = () => {
 					<div className="min-w-0 overflow-hidden lg:flex-1">
 						<div className="flex w-full flex-col px-5 py-10 sm:px-10 sm:py-12 lg:w-[520px] lg:px-15 lg:py-20">
 							<h3 className="heading-5 text-[16px] leading-7 font-medium tracking-[-0.18px] sm:text-[18px] sm:leading-8">
-								A Complete Library of UI Primitives.
+								50+ React &amp; Tailwind Components.
 							</h3>
 							<p className="heading-5 text-fg-secondary text-[16px] leading-7 font-medium tracking-[-0.18px] sm:text-[18px] sm:leading-8">
-								Pre-styled 50+ React components built with Tailwind CSS to copy
-								and paste
+								Accessible, documented UI primitives you can copy and paste into
+								your codebase instead of regenerating from scratch.
 							</p>
 						</div>
 						<div
@@ -95,11 +96,11 @@ const RapidDev = () => {
 					<div className="border-soft border-b lg:flex-1 lg:border-r lg:border-b-0">
 						<div className="flex w-full flex-col px-5 py-10 sm:px-10 sm:py-12 lg:w-[520px] lg:px-15 lg:py-20">
 							<h3 className="heading-5 text-[16px] leading-7 font-medium tracking-[-0.18px] sm:text-[18px] sm:leading-8">
-								Customize without compromise
+								Clean, Predictable Props
 							</h3>
 							<p className="heading-5 text-fg-secondary text-[16px] leading-7 font-medium tracking-[-0.18px] sm:text-[18px] sm:leading-8">
-								The Radian library extends the primitive component with
-								meaningful properties for easier customization
+								Every React component uses consistent props and variants, making
+								customization straightforward for developers and AI tools alike.
 							</p>
 						</div>
 						<div
@@ -114,11 +115,11 @@ const RapidDev = () => {
 					<div className="lg:flex-1">
 						<div className="flex w-full flex-col px-5 py-10 sm:px-10 sm:py-12 lg:w-[520px] lg:px-15 lg:py-20">
 							<h3 className="heading-5 text-[16px] leading-7 font-medium tracking-[-0.18px] sm:text-[18px] sm:leading-8">
-								Built for the AI era
+								Ready for AI Coding Tools
 							</h3>
 							<p className="heading-5 text-fg-secondary text-[16px] leading-7 font-medium tracking-[-0.18px] sm:text-[18px] sm:leading-8">
-								Give your AI coding assistant a prompt and let it build with
-								Radian&apos;s components, blocks, and design system
+								Point Cursor, Claude Code, or Gemini to Radian&apos;s components
+								and CLI so AI builds on a real UI library instead of raw markup.
 							</p>
 						</div>
 

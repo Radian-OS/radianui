@@ -75,7 +75,7 @@ function QuickSelectionCalendarPreview() {
 				))}
 			</div>
 			<Calendar
-				className="border-none"
+				className="rounded-none border-0 bg-transparent p-3 shadow-none"
 				mode="range"
 				selected={selectedRange}
 				onSelect={(value) => handleSelect(value, "custom")}

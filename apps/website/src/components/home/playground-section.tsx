@@ -84,17 +84,18 @@ export default function PlaygroundSection({
 				<div className="flex flex-col gap-4 px-5 py-16 sm:gap-6 sm:px-10 lg:px-15 lg:py-30">
 					<Badge size="lg" color="primary" variant="soft">
 						<BadgeDot className="bg-primary" />
-						Customize
+						Clean React Code
 					</Badge>
 					<h2
 						id="customize-section-title"
 						className="heading-3 font-heading w-full lg:w-[900px]">
 						<span className="heading-3 text-fg text-[24px] leading-[36px] font-medium md:text-[36px] md:leading-[44px] lg:text-[40px] lg:leading-[52px]">
-							Flexible by default.{" "}
+							Own the Code, Customize Effortlessly.{" "}
 						</span>
 						<span className="heading-3 text-fg-secondary text-[24px] leading-[36px] font-medium md:text-[36px] md:leading-[44px] lg:text-[40px] lg:leading-[52px]">
-							Personalize colors, fonts, themes, and component properties to
-							match your design system in minutes.
+							Readable React and Tailwind CSS code you copy directly into your
+							repo. Easy for developers to customize and for AI coding tools to
+							extend.
 						</span>
 					</h2>
 				</div>

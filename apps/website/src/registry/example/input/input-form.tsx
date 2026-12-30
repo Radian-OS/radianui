@@ -3,18 +3,11 @@
 import { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import Link from "next/link"
-import { useForm } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
 import { Button } from "@/registry/ui/button"
 import { Checkbox } from "@/registry/ui/checkbox"
-import {
-	Form,
-	FormControl,
-	FormField,
-	FormItem,
-	FormLabel,
-	FormMessage,
-} from "@/registry/ui/form"
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/registry/ui/field"
 import { Input } from "@/registry/ui/input"
 import { Spinner } from "@/registry/ui/spinner"
 
@@ -89,64 +82,78 @@ export default function InputForm() {
 						Welcome! Sign in to continue
 					</p>
 				</div>
-				<Form {...form}>
-					<form onSubmit={form.handleSubmit(onSubmit)}>
-						<div className="flex flex-col gap-5">
-							<FormField
-								control={form.control}
-								name="email"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>Email Address</FormLabel>
-										<FormControl>
-											<Input size="md" type="email" {...field} />
-										</FormControl>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-							<FormField
-								control={form.control}
-								name="password"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>Password</FormLabel>
-										<FormControl>
-											<Input size="md" type="password" {...field} />
-										</FormControl>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-							<div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-								<FormField
-									control={form.control}
-									name="rememberMe"
-									render={({ field }) => (
-										<div className="flex items-center gap-2">
-											<FormControl>
-												<Checkbox
-													id="remember-me"
-													checked={field.value}
-													onCheckedChange={field.onChange}
-												/>
-											</FormControl>
-											<FormLabel htmlFor="remember-me" className="text-text">
-												Remember me
-											</FormLabel>
-										</div>
+				<form onSubmit={form.handleSubmit(onSubmit)}>
+					<FieldGroup className="gap-5">
+						<Controller
+							control={form.control}
+							name="email"
+							render={({ field, fieldState }) => (
+								<Field data-invalid={fieldState.invalid}>
+									<FieldLabel htmlFor="input-form-email">
+										Email Address
+									</FieldLabel>
+									<Input
+										id="input-form-email"
+										size="md"
+										type="email"
+										aria-invalid={fieldState.invalid}
+										{...field}
+									/>
+									{fieldState.invalid && (
+										<FieldError errors={[fieldState.error]} />
 									)}
-								/>
-								<Button color="primary" asChild variant="link">
-									<Link href="#">Forgot Password?</Link>
-								</Button>
-							</div>
-							<Button className="w-full" type="submit" disabled={isLoading}>
-								{isLoading ? <Spinner variant="default" /> : "Sign In"}
+								</Field>
+							)}
+						/>
+						<Controller
+							control={form.control}
+							name="password"
+							render={({ field, fieldState }) => (
+								<Field data-invalid={fieldState.invalid}>
+									<FieldLabel htmlFor="input-form-password">
+										Password
+									</FieldLabel>
+									<Input
+										id="input-form-password"
+										size="md"
+										type="password"
+										aria-invalid={fieldState.invalid}
+										{...field}
+									/>
+									{fieldState.invalid && (
+										<FieldError errors={[fieldState.error]} />
+									)}
+								</Field>
+							)}
+						/>
+						<div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+							<Controller
+								control={form.control}
+								name="rememberMe"
+								render={({ field }) => (
+									<Field orientation="horizontal" className="w-auto">
+										<Checkbox
+											id="remember-me"
+											checked={field.value}
+											onCheckedChange={field.onChange}
+										/>
+										<FieldLabel
+											htmlFor="remember-me"
+											className="cursor-pointer">
+											Remember me
+										</FieldLabel>
+									</Field>
+								)}
+							/>
+							<Button color="primary" asChild variant="link">
+								<Link href="#">Forgot Password?</Link>
 							</Button>
 						</div>
-					</form>
-				</Form>
+						<Button className="w-full" type="submit" disabled={isLoading}>
+							{isLoading ? <Spinner variant="default" /> : "Sign In"}
+						</Button>
+					</FieldGroup>
+				</form>
 				<p className="text-center text-sm">
 					Don&apos;t have an account?{" "}
 					<Button color="primary" asChild variant="link">

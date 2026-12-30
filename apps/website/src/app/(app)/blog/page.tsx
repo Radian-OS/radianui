@@ -97,6 +97,7 @@ export default async function BlogPage({ params }: BlogListPageProps) {
 			date: new Date(post.data.date).toISOString(),
 			card: post.data.card,
 			image: post.data.image,
+			imageDark: post.data.imageDark,
 			readingTime: post.data.readingTime,
 			author: post.data.author,
 		},
@@ -134,14 +135,27 @@ export default async function BlogPage({ params }: BlogListPageProps) {
 					<Link
 						href={featuredPost.url ?? "#"}
 						className="border-soft flex flex-col border-y md:flex-row">
-						<div className="group relative aspect-video w-full overflow-hidden md:aspect-auto md:flex-1 md:basis-1/2">
+						<div className="group relative aspect-2/1 w-full overflow-hidden md:aspect-auto md:flex-1 md:basis-1/2">
 							<Image
 								alt={featuredPost.data.title}
 								src={featuredPost.data.image ?? "/changelog-v3.webp"}
 								fill
 								sizes="(min-width: 1024px) 50vw, 100vw"
-								className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+								className={
+									featuredPost.data.imageDark
+										? "object-cover transition-transform duration-300 ease-out group-hover:scale-105 dark:hidden"
+										: "object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+								}
 							/>
+							{featuredPost.data.imageDark && (
+								<Image
+									alt={featuredPost.data.title}
+									src={featuredPost.data.imageDark}
+									fill
+									sizes="(min-width: 1024px) 50vw, 100vw"
+									className="hidden object-cover transition-transform duration-300 ease-out group-hover:scale-105 dark:block"
+								/>
+							)}
 						</div>
 
 						<div className="flex flex-1 basis-1/2 flex-col justify-center gap-5 px-5 py-8 md:gap-10 md:p-15">
