@@ -20,12 +20,14 @@ interface DensityPickerProps {
 	value?: DensityValue
 	onValueChange?: (value: DensityValue) => void
 	onBack?: () => void
+	trigger?: React.ReactNode
 }
 
 export default function DensityPicker({
 	value,
 	onValueChange,
 	onBack,
+	trigger,
 }: DensityPickerProps = {}) {
 	const placement = useThemerPickerPlacement("start", 12)
 	const [presetParams, setPresetParams] = useThemerPreset()
@@ -111,15 +113,17 @@ export default function DensityPicker({
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger asChild>
-				<Button
-					className="bg-fill1-alpha w-full justify-between p-3 text-[13px] select-none"
-					variant="soft"
-					color="neutral">
-					<span>Spacing</span>{" "}
-					<span className="text-fg-tertiary font-medium">
-						{selectedDensity.name}
-					</span>
-				</Button>
+				{trigger ?? (
+					<Button
+						className="bg-fill1-alpha w-full justify-between p-3 text-[13px] select-none"
+						variant="soft"
+						color="neutral">
+						<span>Spacing</span>{" "}
+						<span className="text-fg-tertiary font-medium">
+							{selectedDensity.name}
+						</span>
+					</Button>
+				)}
 			</DropdownMenuTrigger>
 			<DropdownMenuContent
 				{...placement}

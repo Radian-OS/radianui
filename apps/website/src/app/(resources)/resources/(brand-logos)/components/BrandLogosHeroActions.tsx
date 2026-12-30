@@ -1,4 +1,4 @@
-import { Github } from "lucide-react"
+import { GitBranch } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/registry/ui/button"
 
@@ -18,7 +18,7 @@ export default function BrandLogosHeroActions() {
 					href="https://github.com/Radian-os/radian-resources/tree/main/packages/brand-logos"
 					target="_blank"
 					rel="noreferrer">
-					<Github />
+					<GitBranch />
 					View source
 				</Link>
 			</Button>

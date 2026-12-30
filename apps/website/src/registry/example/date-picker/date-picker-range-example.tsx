@@ -63,10 +63,10 @@ export default function DatePickerPresetsExample() {
 					<CalendarIcon className="text-fg-tertiary ml-auto size-4" />
 				</Button>
 			</PopoverTrigger>
-			<PopoverContent className="w-auto p-0">
+			<PopoverContent className="w-auto overflow-hidden p-0">
 				<Calendar
 					autoFocus
-					className="border-0"
+					className="rounded-none border-0 bg-transparent shadow-none"
 					mode="range"
 					defaultMonth={date?.from}
 					showOutsideDays={false}

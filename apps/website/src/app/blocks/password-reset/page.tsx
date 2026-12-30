@@ -4,8 +4,8 @@ import Logo from "@/components/home/playground-logo"
 import { cn } from "@/lib/utils"
 import { Button } from "@/registry/ui/button"
 import { Divider } from "@/registry/ui/divider"
+import { Field, FieldLabel } from "@/registry/ui/field"
 import { Input } from "@/registry/ui/input"
-import { Label } from "@/registry/ui/label"
 
 interface VerificationProps {
 	fullScreen?: boolean
@@ -33,10 +33,10 @@ export default function Page({ fullScreen = true }: VerificationProps) {
 					<form className="flex flex-col gap-4">
 						<div className="flex flex-col gap-5">
 							<div className="flex flex-col gap-5">
-								<div data-slot="form-item" className="flex flex-col gap-1.5">
-									<Label htmlFor="email-input">Email Address</Label>
+								<Field>
+									<FieldLabel htmlFor="email-input">Email Address</FieldLabel>
 									<Input id="email-input" size="md" type="email" />
-								</div>
+								</Field>
 							</div>
 							<Button className="w-full">Send Reset Instructions</Button>
 						</div>

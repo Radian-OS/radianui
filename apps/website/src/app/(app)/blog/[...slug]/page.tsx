@@ -1,7 +1,6 @@
 import React from "react"
 import { ArrowLeft } from "lucide-react"
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { BlogShareButton } from "@/components/blog/blog-share-button"
@@ -164,7 +163,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
 						<span>{blog.data.card}</span>
 					</div>
 				</div>
-				<div className="flex flex-col gap-5 p-5 md:gap-8 md:py-12 lg:gap-10 lg:px-25 lg:py-16">
+				<div className="flex w-full flex-col gap-5 px-5 pt-5 md:gap-8 md:pt-12 lg:w-auto lg:gap-10 lg:px-25 lg:pt-16">
 					<div className="flex flex-col gap-5 md:gap-6 lg:w-200">
 						<h1 className="heading-2">{blog.data.title}</h1>
 
@@ -234,16 +233,26 @@ export default async function BlogPage({ params }: BlogPageProps) {
 							<BlogShareButton title={blog.data.title} />
 						</div>
 					</div>
-					{/* Hero / Cover Image */}
-					<div className="relative aspect-2/1 w-full overflow-hidden rounded-xl xl:-mx-60 xl:w-[calc(100%+30rem)]">
-						<Image
-							fill
+				</div>
+				{/* Hero / Cover Image */}
+				<div className="w-full px-5 pt-5 pb-5 md:pt-8 md:pb-12 lg:px-25 lg:pt-10 lg:pb-16">
+					<div className="border-border bg-fill1 relative aspect-2/1 w-full overflow-hidden rounded-xl border">
+						<img
 							src={blog.data.image ?? "/carousel-home.png"}
 							alt={blog.data.title}
-							className="object-cover"
-							priority
-							sizes="(min-width: 1280px) 1100px, (min-width: 1024px) 960px, 100vw"
+							className={
+								blog.data.imageDark
+									? "size-full object-cover dark:hidden"
+									: "size-full object-cover"
+							}
 						/>
+						{blog.data.imageDark && (
+							<img
+								src={blog.data.imageDark}
+								alt={blog.data.title}
+								className="hidden size-full object-cover dark:block"
+							/>
+						)}
 					</div>
 				</div>
 			</section>

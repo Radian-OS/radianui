@@ -3,8 +3,11 @@ import { Calendar } from "@/registry/ui/calendar"
 
 const FooterCalendarPreview = () => {
 	return (
-		<div className="border-alpha bg-elevation-level1 rounded-xl border">
-			<Calendar mode="single" className="border-0 bg-transparent pb-2" />
+		<div className="border-alpha bg-elevation-level1 overflow-hidden rounded-xl border">
+			<Calendar
+				mode="single"
+				className="rounded-none border-0 bg-transparent p-3 pb-2 shadow-none"
+			/>
 			<div className="border-border flex justify-end gap-2 border-t p-3">
 				<Button variant="outline" color="neutral">
 					Cancel

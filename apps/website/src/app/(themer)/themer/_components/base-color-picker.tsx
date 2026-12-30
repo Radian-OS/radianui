@@ -102,6 +102,7 @@ interface BaseColorPickerProps {
 	baseColor?: BaseColorValue
 	primaryColor?: string
 	onBaseColorChange: (value: BaseColorValue) => void
+	trigger?: React.ReactNode
 }
 
 type BaseMode =
@@ -136,6 +137,7 @@ export default function BaseColorPicker({
 	baseColor = "default",
 	primaryColor,
 	onBaseColorChange,
+	trigger: customTrigger,
 }: BaseColorPickerProps) {
 	const inDrawer = React.useContext(ThemerDrawerContext)
 	const placement = useThemerPickerPlacement("start", 16)
@@ -272,7 +274,7 @@ export default function BaseColorPicker({
 		},
 	]
 
-	const trigger = (
+	const trigger = customTrigger ?? (
 		<button
 			type="button"
 			className="bg-fill2 hover:bg-fill3/60 focus-visible:ring-primary flex w-full cursor-pointer flex-col gap-3 rounded-lg p-2.5 text-left transition-colors outline-none select-none focus-visible:ring-2">

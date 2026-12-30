@@ -2,18 +2,15 @@
 
 import React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useForm } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
 import {
-	Form,
-	FormControl,
-	FormDescription,
-	FormField,
-	FormItem,
-	FormLabel,
-	FormMessage,
-} from "@/registry/ui/form"
+	Field,
+	FieldDescription,
+	FieldError,
+	FieldLabel,
+} from "@/registry/ui/field"
 import { OTPField, OTPHiddenInput, OTPInput } from "@/registry/ui/otp-field"
 
 const FormSchema = z.object({
@@ -35,34 +32,35 @@ export default function OTPFieldAutoSubmit() {
 	}
 
 	return (
-		<Form {...form}>
-			<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-				<FormField
-					control={form.control}
-					name="pin"
-					render={({ field }) => (
-						<FormItem>
-							<FormLabel>One-Time Password</FormLabel>
-							<FormControl>
-								<OTPField
-									value={field.value}
-									placeholder="000000"
-									onValueChange={field.onChange}
-									autoSubmit>
-									{Array.from({ length: 6 }).map((_, index) => (
-										<OTPInput key={index} index={index} />
-									))}
-									<OTPHiddenInput />
-								</OTPField>
-							</FormControl>
-							<FormDescription>
+		<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+			<Controller
+				control={form.control}
+				name="pin"
+				render={({ field, fieldState }) => (
+					<Field data-invalid={fieldState.invalid}>
+						<FieldLabel htmlFor="otp-auto-submit">One-Time Password</FieldLabel>
+						<OTPField
+							id="otp-auto-submit"
+							value={field.value}
+							placeholder="000000"
+							aria-invalid={fieldState.invalid}
+							onValueChange={field.onChange}
+							autoSubmit>
+							{Array.from({ length: 6 }).map((_, index) => (
+								<OTPInput key={index} index={index} />
+							))}
+							<OTPHiddenInput />
+						</OTPField>
+						{fieldState.invalid ? (
+							<FieldError errors={[fieldState.error]} />
+						) : (
+							<FieldDescription>
 								Please enter the OTP sent to your phone.
-							</FormDescription>
-							<FormMessage />
-						</FormItem>
-					)}
-				/>
-			</form>
-		</Form>
+							</FieldDescription>
+						)}
+					</Field>
+				)}
+			/>
+		</form>
 	)
 }
