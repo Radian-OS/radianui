@@ -135,7 +135,7 @@ export default async function BlogPage({ params }: BlogListPageProps) {
 					<Link
 						href={featuredPost.url ?? "#"}
 						className="border-soft flex flex-col border-y md:flex-row">
-						<div className="group relative aspect-video w-full overflow-hidden md:aspect-auto md:flex-1 md:basis-1/2">
+						<div className="group relative aspect-2/1 w-full overflow-hidden md:aspect-auto md:flex-1 md:basis-1/2">
 							<Image
 								alt={featuredPost.data.title}
 								src={featuredPost.data.image ?? "/changelog-v3.webp"}

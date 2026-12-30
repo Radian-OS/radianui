@@ -367,14 +367,14 @@ export function BlogPostList({ posts, postsPerPage }: BlogPostListProps) {
 									key={post.url ?? "unknown"}
 									href={post.url ?? "#"}
 									className="group border-soft bg-bg relative flex flex-col overflow-hidden border transition-colors">
-									<div className="bg-fill1 relative aspect-video w-full overflow-hidden">
+									<div className="bg-fill1 relative aspect-2/1 w-full overflow-hidden">
 										<Image
 											className={cn(
 												"h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]",
 												post.data.imageDark && "dark:hidden"
 											)}
 											alt={post.data.title}
-											height={540}
+											height={420}
 											width={840}
 											src={post.data.image ?? "/changelog-v3.webp"}
 										/>
@@ -382,7 +382,7 @@ export function BlogPostList({ posts, postsPerPage }: BlogPostListProps) {
 											<Image
 												className="hidden h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] dark:block"
 												alt={post.data.title}
-												height={540}
+												height={420}
 												width={840}
 												src={post.data.imageDark}
 											/>
