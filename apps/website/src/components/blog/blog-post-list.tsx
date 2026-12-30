@@ -110,6 +110,7 @@ export interface SerializedBlogPost {
 		date: string
 		card?: string
 		image?: string
+		imageDark?: string
 		readingTime?: string
 		author?: BlogAuthor[]
 	}
@@ -368,12 +369,24 @@ export function BlogPostList({ posts, postsPerPage }: BlogPostListProps) {
 									className="group border-soft bg-bg relative flex flex-col overflow-hidden border transition-colors">
 									<div className="bg-fill1 relative aspect-video w-full overflow-hidden">
 										<Image
-											className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+											className={cn(
+												"h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]",
+												post.data.imageDark && "dark:hidden"
+											)}
 											alt={post.data.title}
 											height={540}
 											width={840}
 											src={post.data.image ?? "/changelog-v3.webp"}
 										/>
+										{post.data.imageDark && (
+											<Image
+												className="hidden h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] dark:block"
+												alt={post.data.title}
+												height={540}
+												width={840}
+												src={post.data.imageDark}
+											/>
+										)}
 									</div>
 
 									<div className="flex flex-1 flex-col justify-between gap-5 p-6 md:gap-6 md:p-8">

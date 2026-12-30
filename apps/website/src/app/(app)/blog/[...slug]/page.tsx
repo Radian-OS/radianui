@@ -240,10 +240,24 @@ export default async function BlogPage({ params }: BlogPageProps) {
 							fill
 							src={blog.data.image ?? "/carousel-home.png"}
 							alt={blog.data.title}
-							className="object-cover"
+							className={
+								blog.data.imageDark
+									? "object-cover dark:hidden"
+									: "object-cover"
+							}
 							priority
 							sizes="(min-width: 1280px) 1100px, (min-width: 1024px) 960px, 100vw"
 						/>
+						{blog.data.imageDark && (
+							<Image
+								fill
+								src={blog.data.imageDark}
+								alt={blog.data.title}
+								className="hidden object-cover dark:block"
+								priority
+								sizes="(min-width: 1280px) 1100px, (min-width: 1024px) 960px, 100vw"
+							/>
+						)}
 					</div>
 				</div>
 			</section>
