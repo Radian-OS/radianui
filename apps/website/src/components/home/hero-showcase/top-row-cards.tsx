@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { AnimatePresence, motion } from "motion/react"
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { cn } from "@/lib/utils"
 import { IconSlot, createIconSlot } from "@/registry/icon/icon-library"
@@ -295,6 +296,8 @@ export function ScreenTimeCard() {
 	)
 }
 
+const SPRING_PILL = { type: "spring", stiffness: 520, damping: 36 } as const
+
 export function PriceRangeCard() {
 	const idPrefix = React.useId()
 	const [range, setRange] = React.useState<[number, number]>([5000, 10000])
@@ -340,8 +343,26 @@ export function PriceRangeCard() {
 						<SliderThumb aria-label="Maximum price" />
 					</Slider>
 					<div className="text-fg-tertiary mt-2 flex items-center justify-between text-sm leading-5 tabular-nums">
-						<span>${range[0]}</span>
-						<span>${range[1].toLocaleString()}</span>
+						<AnimatePresence mode="wait" initial={false}>
+							<motion.span
+								key={range[0]}
+								initial={{ opacity: 0, y: 3, filter: "blur(3px)" }}
+								animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+								exit={{ opacity: 0, y: -3, filter: "blur(3px)" }}
+								transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}>
+								${range[0]}
+							</motion.span>
+						</AnimatePresence>
+						<AnimatePresence mode="wait" initial={false}>
+							<motion.span
+								key={range[1]}
+								initial={{ opacity: 0, y: 3, filter: "blur(3px)" }}
+								animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+								exit={{ opacity: 0, y: -3, filter: "blur(3px)" }}
+								transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}>
+								${range[1].toLocaleString()}
+							</motion.span>
+						</AnimatePresence>
 					</div>
 				</div>
 
@@ -388,21 +409,30 @@ export function PriceRangeCard() {
 					{PRICE_PRESETS.map((preset) => {
 						const active = selectedPreset === preset.id
 						return (
-							<Label
-								key={preset.id}
-								htmlFor={`${idPrefix}-${preset.id}`}
-								className={cn(
-									"text-fg flex h-8 cursor-pointer items-center gap-2.5 rounded-lg px-2 text-sm leading-5 font-normal transition-colors",
-									active ? "bg-fill1-alpha" : "hover:bg-fill1-alpha"
-								)}>
-								<RadioGroupItem
-									id={`${idPrefix}-${preset.id}`}
-									value={preset.id}
-									size="sm"
-									className="data-[state=unchecked]:bg-elevation-level2"
-								/>
-								<span>{preset.label}</span>
-							</Label>
+							<div key={preset.id} className="relative">
+								{active && (
+									<motion.span
+										layoutId={`${idPrefix}-preset-pill`}
+										transition={SPRING_PILL}
+										aria-hidden="true"
+										className="bg-fill1-alpha pointer-events-none absolute inset-0 rounded-lg"
+									/>
+								)}
+								<Label
+									htmlFor={`${idPrefix}-${preset.id}`}
+									className={cn(
+										"text-fg relative z-10 flex h-8 cursor-pointer items-center gap-2.5 rounded-lg px-2 text-sm leading-5 font-normal transition-colors",
+										!active && "hover:bg-fill1-alpha"
+									)}>
+									<RadioGroupItem
+										id={`${idPrefix}-${preset.id}`}
+										value={preset.id}
+										size="sm"
+										className="data-[state=unchecked]:bg-elevation-level2"
+									/>
+									<span>{preset.label}</span>
+								</Label>
+							</div>
 						)
 					})}
 				</RadioGroup>
@@ -412,13 +442,31 @@ export function PriceRangeCard() {
 }
 
 export function LiveUsersCard() {
+	const [hoveredBar, setHoveredBar] = React.useState<number | null>(null)
+	const activeCount =
+		hoveredBar === null
+			? "24,021"
+			: (23400 + LIVE_USER_BARS[hoveredBar] * 12).toLocaleString()
+
 	return (
 		<Card className="border-soft flex w-87.5 shrink-0 flex-col justify-between gap-0 p-5 shadow-none">
 			<div className="flex items-start justify-between">
 				<div>
-					<p className="text-fg-secondary text-xs">Live Users</p>
+					<p className="text-fg-secondary text-xs">
+						{hoveredBar === null ? "Live Users" : `${30 - hoveredBar} min ago`}
+					</p>
 					<p className="text-fg mt-1 text-3xl leading-none font-semibold tracking-tight tabular-nums">
-						24,021
+						<AnimatePresence mode="wait" initial={false}>
+							<motion.span
+								key={activeCount}
+								initial={{ opacity: 0, y: 4, filter: "blur(3px)" }}
+								animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+								exit={{ opacity: 0, y: -4, filter: "blur(3px)" }}
+								transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
+								className="inline-block">
+								{activeCount}
+							</motion.span>
+						</AnimatePresence>
 					</p>
 				</div>
 				<CompactButton
@@ -434,11 +482,21 @@ export function LiveUsersCard() {
 				<p className="text-fg-secondary mb-2.5 text-xs">
 					Active Last 30 Minutes
 				</p>
-				<div className="flex h-11 items-end gap-[3px]">
+				<div
+					className="flex h-11 items-end gap-[3px]"
+					onMouseLeave={() => setHoveredBar(null)}>
 					{LIVE_USER_BARS.map((height, idx) => (
-						<span
+						<motion.span
 							key={idx}
-							className="bg-chart-primary-border hover:bg-chart-primary flex-1 rounded-t-[2px] transition-colors"
+							onMouseEnter={() => setHoveredBar(idx)}
+							whileHover={{ scaleY: 1.12 }}
+							transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+							className={cn(
+								"flex-1 origin-bottom cursor-pointer rounded-t-[2px] transition-colors",
+								hoveredBar === idx
+									? "bg-chart-primary"
+									: "bg-chart-primary-border hover:bg-chart-primary"
+							)}
 							style={{ height: `${height}%` }}
 						/>
 					))}

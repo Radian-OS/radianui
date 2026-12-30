@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Image from "next/image"
+import { AnimatePresence, motion } from "motion/react"
 import { createIconSlot } from "@/registry/icon/icon-library"
 import {
 	Alert,
@@ -70,6 +71,8 @@ const CLOUD_NAV_ITEMS = [
 	{ label: "Favorites", icon: Star },
 	{ label: "Trash", icon: Trash2 },
 ] as const
+
+const SPRING_SNAPPY = { type: "spring", stiffness: 520, damping: 36 } as const
 
 type FavouriteFile = {
 	label: string
@@ -333,6 +336,8 @@ export function ExportCompleteAlertCard() {
 }
 
 export function KaelinProfileCard() {
+	const [following, setFollowing] = React.useState(false)
+
 	return (
 		<Card className="border-soft w-full gap-4 p-4 shadow-none">
 			<div className="flex items-center gap-3">
@@ -360,7 +365,19 @@ export function KaelinProfileCard() {
 					<p className="text-fg-tertiary text-xs">Posts</p>
 				</div>
 				<div>
-					<p className="text-fg text-sm font-semibold tabular-nums">413k</p>
+					<p className="text-fg text-sm font-semibold tabular-nums">
+						<AnimatePresence mode="wait" initial={false}>
+							<motion.span
+								key={following ? "413.1k" : "413k"}
+								initial={{ opacity: 0, y: 4, filter: "blur(3px)" }}
+								animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+								exit={{ opacity: 0, y: -4, filter: "blur(3px)" }}
+								transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+								className="inline-block">
+								{following ? "413.1k" : "413k"}
+							</motion.span>
+						</AnimatePresence>
+					</p>
 					<p className="text-fg-tertiary text-xs">Followers</p>
 				</div>
 				<div>
@@ -383,12 +400,30 @@ export function KaelinProfileCard() {
 			</div>
 
 			<div className="flex items-center gap-2">
-				<Button variant="outline" color="neutral" size="sm" className="flex-1">
-					Follow
-				</Button>
-				<Button variant="strong" color="primary" size="sm" className="flex-1">
-					Message
-				</Button>
+				<motion.div whileTap={{ scale: 0.96 }} className="flex-1">
+					<Button
+						variant={following ? "soft" : "outline"}
+						color={following ? "primary" : "neutral"}
+						size="sm"
+						onClick={() => setFollowing((prev) => !prev)}
+						className="w-full overflow-hidden">
+						<AnimatePresence mode="wait" initial={false}>
+							<motion.span
+								key={following ? "following" : "follow"}
+								initial={{ opacity: 0, y: 4, filter: "blur(3px)" }}
+								animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+								exit={{ opacity: 0, y: -4, filter: "blur(3px)" }}
+								transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}>
+								{following ? "Following" : "Follow"}
+							</motion.span>
+						</AnimatePresence>
+					</Button>
+				</motion.div>
+				<motion.div whileTap={{ scale: 0.96 }} className="flex-1">
+					<Button variant="strong" color="primary" size="sm" className="w-full">
+						Message
+					</Button>
+				</motion.div>
 			</div>
 		</Card>
 	)
@@ -412,6 +447,7 @@ export function VerificationCodeRow() {
 }
 
 export function AcmeCloudSidebarCard() {
+	const layoutScope = React.useId()
 	const [activeNav, setActiveNav] = React.useState("Home")
 	const [folders, setFolders] = React.useState<FavouriteFolder[]>(() => [
 		...INITIAL_FAVOURITE_FOLDERS,
@@ -491,11 +527,20 @@ export function AcmeCloudSidebarCard() {
 								<SidebarMenu>
 									{CLOUD_NAV_ITEMS.map((item) => {
 										const Icon = item.icon
+										const active = activeNav === item.label
 										return (
-											<SidebarMenuItem key={item.label}>
+											<SidebarMenuItem key={item.label} className="relative">
+												{active && (
+													<motion.span
+														layoutId={`${layoutScope}-nav-indicator`}
+														transition={SPRING_SNAPPY}
+														aria-hidden="true"
+														className="bg-primary pointer-events-none absolute top-1.5 bottom-1.5 left-0 z-10 w-0.5 rounded-full"
+													/>
+												)}
 												<SidebarMenuButton
 													size="sm"
-													isActive={activeNav === item.label}
+													isActive={active}
 													onClick={() => setActiveNav(item.label)}
 													className="[&>svg]:size-4">
 													<Icon className="size-4" />
@@ -551,43 +596,73 @@ export function AcmeCloudSidebarCard() {
 															<ChevronDown className="text-fg-tertiary ml-auto size-3.5 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-180" />
 														</SidebarMenuButton>
 													</SidebarCollapsibleTrigger>
-													<SidebarCollapsibleContent>
-														<SidebarMenuSub className="mr-0 pr-0">
-															{folder.files.length > 0 ? (
-																folder.files.map((file) => {
-																	const fileKey = `${folder.id}/${file.label}`
-																	return (
-																		<SidebarMenuSubItem key={fileKey}>
-																			<SidebarMenuSubButton
-																				asChild
-																				size="sm"
-																				isActive={activeFile === fileKey}
-																				className="w-full cursor-pointer text-left">
-																				<button
-																					type="button"
-																					onClick={() =>
-																						setActiveFile(fileKey)
-																					}>
-																					{file.kind === "PDF" ? (
-																						<PdfIcon className="size-4 shrink-0" />
-																					) : (
-																						<DocIcon className="size-4 shrink-0" />
-																					)}
-																					<span>{file.label}</span>
-																				</button>
-																			</SidebarMenuSubButton>
-																		</SidebarMenuSubItem>
-																	)
-																})
-															) : (
-																<SidebarMenuSubItem>
-																	<span className="text-fg-tertiary block px-2 py-1.5 text-xs">
-																		No files yet
-																	</span>
-																</SidebarMenuSubItem>
-															)}
-														</SidebarMenuSub>
-													</SidebarCollapsibleContent>
+													<AnimatePresence initial={false}>
+														{isOpen && (
+															<SidebarCollapsibleContent
+																forceMount
+																asChild
+																className="animate-none!">
+																<motion.div
+																	key="folder-content"
+																	initial={{
+																		opacity: 0,
+																		height: 0,
+																		filter: "blur(4px)",
+																	}}
+																	animate={{
+																		opacity: 1,
+																		height: "auto",
+																		filter: "blur(0px)",
+																	}}
+																	exit={{
+																		opacity: 0,
+																		height: 0,
+																		filter: "blur(4px)",
+																	}}
+																	transition={{
+																		duration: 0.22,
+																		ease: [0.22, 1, 0.36, 1],
+																	}}
+																	className="overflow-hidden">
+																	<SidebarMenuSub className="mr-0 pr-0">
+																		{folder.files.length > 0 ? (
+																			folder.files.map((file) => {
+																				const fileKey = `${folder.id}/${file.label}`
+																				return (
+																					<SidebarMenuSubItem key={fileKey}>
+																						<SidebarMenuSubButton
+																							asChild
+																							size="sm"
+																							isActive={activeFile === fileKey}
+																							className="w-full cursor-pointer text-left">
+																							<button
+																								type="button"
+																								onClick={() =>
+																									setActiveFile(fileKey)
+																								}>
+																								{file.kind === "PDF" ? (
+																									<PdfIcon className="size-4 shrink-0" />
+																								) : (
+																									<DocIcon className="size-4 shrink-0" />
+																								)}
+																								<span>{file.label}</span>
+																							</button>
+																						</SidebarMenuSubButton>
+																					</SidebarMenuSubItem>
+																				)
+																			})
+																		) : (
+																			<SidebarMenuSubItem>
+																				<span className="text-fg-tertiary block px-2 py-1.5 text-xs">
+																					No files yet
+																				</span>
+																			</SidebarMenuSubItem>
+																		)}
+																	</SidebarMenuSub>
+																</motion.div>
+															</SidebarCollapsibleContent>
+														)}
+													</AnimatePresence>
 												</SidebarMenuItem>
 											</SidebarCollapsible>
 										)

@@ -16,14 +16,14 @@ export function DesktopThemeToggler() {
 				type="button"
 				aria-label="Switch to light mode"
 				onClick={() => setTheme("light")}
-				className="text-fg-secondary dark:hover:text-fg focus-visible:ring-primary flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors not-dark:bg-white not-dark:shadow-xs focus-visible:ring-2 focus-visible:outline-none">
+				className="text-fg-secondary dark:hover:text-fg focus-visible:ring-primary not-dark:bg-elevation-level2 flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors not-dark:shadow-xs focus-visible:ring-2 focus-visible:outline-none">
 				<SunIcon className="size-4" />
 			</button>
 			<button
 				type="button"
 				aria-label="Switch to dark mode"
 				onClick={() => setTheme("dark")}
-				className="text-fg-secondary not-dark:hover:text-fg focus-visible:ring-primary flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none dark:bg-white dark:shadow-xs">
+				className="text-fg-secondary not-dark:hover:text-fg focus-visible:ring-primary dark:bg-elevation-level2 flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none dark:shadow-xs">
 				<MoonIcon className="size-4" />
 			</button>
 		</div>

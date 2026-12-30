@@ -50,6 +50,28 @@ import {
 	TrafficSourceCard,
 } from "./top-row-cards"
 
+type PopInStyle = React.CSSProperties & {
+	"--pop-in-delay": string
+}
+
+function ShowcasePopIn({
+	delay,
+	className,
+	children,
+}: {
+	delay: number
+	className?: string
+	children: React.ReactNode
+}) {
+	const style: PopInStyle = { "--pop-in-delay": `${delay}s` }
+
+	return (
+		<div className={cn("hero-showcase-pop-in", className)} style={style}>
+			{children}
+		</div>
+	)
+}
+
 const topRowMarqueeTrack = css`
 	@keyframes hero-top-row-marquee {
 		from {
@@ -67,6 +89,17 @@ const topRowMarqueeTrack = css`
 	}
 `
 
+const TOP_ROW_ITEMS = [
+	{ key: "screen-time", delay: 0.18, Component: ScreenTimeCard },
+	{ key: "price-range", delay: 0.46, Component: PriceRangeCard },
+	{ key: "live-users", delay: 0.06, Component: LiveUsersCard },
+	{ key: "sprint-planning", delay: 0.62, Component: SprintPlanningCard },
+	{ key: "store-performance", delay: 0.28, Component: StorePerformanceCard },
+	{ key: "sales-volume", delay: 0.72, Component: SalesVolumeCard },
+	{ key: "traffic-source", delay: 0.38, Component: TrafficSourceCard },
+	{ key: "advanced-filters", delay: 0.54, Component: AdvancedFiltersCard },
+] as const
+
 const TopRowCardsTrack = React.memo(function TopRowCardsTrack({
 	ariaHidden,
 }: {
@@ -76,14 +109,15 @@ const TopRowCardsTrack = React.memo(function TopRowCardsTrack({
 		<div
 			aria-hidden={ariaHidden || undefined}
 			className="flex shrink-0 items-stretch gap-4 pr-4">
-			<ScreenTimeCard />
-			<PriceRangeCard />
-			<LiveUsersCard />
-			<SprintPlanningCard />
-			<StorePerformanceCard />
-			<SalesVolumeCard />
-			<TrafficSourceCard />
-			<AdvancedFiltersCard />
+			{TOP_ROW_ITEMS.map(({ key, delay, Component }) =>
+				ariaHidden ? (
+					<Component key={key} />
+				) : (
+					<ShowcasePopIn key={key} delay={delay} className="flex shrink-0">
+						<Component />
+					</ShowcasePopIn>
+				)
+			)}
 		</div>
 	)
 })
@@ -177,60 +211,104 @@ export default function HeroComponentShowcase() {
 					<div className="flex w-max items-stretch gap-4">
 						{/* Col 1: Profile Menu, Export Alert, Kaelin Card, Verification Code */}
 						<div className="flex w-78 shrink-0 flex-col justify-between gap-4">
-							<UserProfileMenuCard />
-							<ExportCompleteAlertCard />
-							<KaelinProfileCard />
-							<VerificationCodeRow />
+							<ShowcasePopIn delay={0}>
+								<UserProfileMenuCard />
+							</ShowcasePopIn>
+							<ShowcasePopIn delay={0.5}>
+								<ExportCompleteAlertCard />
+							</ShowcasePopIn>
+							<ShowcasePopIn delay={0.3}>
+								<KaelinProfileCard />
+							</ShowcasePopIn>
+							<ShowcasePopIn delay={0.7}>
+								<VerificationCodeRow />
+							</ShowcasePopIn>
 						</div>
 
 						{/* Col 2: Acme Cloud Sidebar */}
-						<AcmeCloudSidebarCard />
+						<ShowcasePopIn delay={0.58} className="flex min-h-0 shrink-0">
+							<AcmeCloudSidebarCard />
+						</ShowcasePopIn>
 
 						{/* Right Bento Area */}
 						<div className="grid shrink-0 grid-cols-[calc(var(--spacing)*80)_calc(var(--spacing)*71)_calc(var(--spacing)*71)_calc(var(--spacing)*80)] items-stretch gap-4">
-							<div className="col-span-2 col-start-1 row-start-1">
+							<ShowcasePopIn
+								delay={0.22}
+								className="col-span-2 col-start-1 row-start-1">
 								<DateTimePickerCard />
-							</div>
+							</ShowcasePopIn>
 
-							<div className="col-start-3 row-span-2 row-start-1">
+							<ShowcasePopIn
+								delay={0.1}
+								className="col-start-3 row-span-2 row-start-1">
 								<StatusFilterCard />
-							</div>
+							</ShowcasePopIn>
 
 							<div className="col-start-4 row-span-2 row-start-1 flex flex-col gap-4">
-								<ConversionIntegrityCard />
-								<DragDropUploadCard />
+								<ShowcasePopIn delay={0.56}>
+									<ConversionIntegrityCard />
+								</ShowcasePopIn>
+								<ShowcasePopIn delay={0.34} className="flex flex-1">
+									<DragDropUploadCard />
+								</ShowcasePopIn>
 							</div>
 
 							<div className="col-start-1 row-span-2 row-start-2 flex flex-col justify-between gap-4">
-								<WorkingHoursCard />
-								<ExportCompleteAlertCard />
-								<DraftProposalUploadCard />
-								<SocialActionBar />
+								<ShowcasePopIn delay={0.76}>
+									<WorkingHoursCard />
+								</ShowcasePopIn>
+								<ShowcasePopIn delay={0.42}>
+									<ExportCompleteAlertCard />
+								</ShowcasePopIn>
+								<ShowcasePopIn delay={0.16}>
+									<DraftProposalUploadCard />
+								</ShowcasePopIn>
+								<ShowcasePopIn delay={0.64}>
+									<SocialActionBar />
+								</ShowcasePopIn>
 							</div>
 
-							<div className="col-start-2 row-start-2 flex items-start">
+							<ShowcasePopIn
+								delay={0.48}
+								className="col-start-2 row-start-2 flex items-start">
 								<DraftProposalUploadCard />
-							</div>
+							</ShowcasePopIn>
 
 							<div className="col-span-3 col-start-2 row-start-3 flex items-stretch gap-4">
-								<MajorCitiesTempCard />
-								<ColorFillPickerCard />
+								<ShowcasePopIn delay={0.28} className="flex min-w-0 flex-1">
+									<MajorCitiesTempCard />
+								</ShowcasePopIn>
+								<ShowcasePopIn delay={0.8} className="flex shrink-0">
+									<ColorFillPickerCard />
+								</ShowcasePopIn>
 							</div>
 						</div>
 
 						{/* Right Extension: Matches Top Row Width Across Densities */}
 						<div className="flex w-241 shrink-0 flex-col justify-between gap-4">
 							<div className="flex items-stretch gap-4">
-								<USMarketsOverviewCard />
-								<SpendingBreakdownCard />
+								<ShowcasePopIn delay={0.16} className="flex shrink-0">
+									<USMarketsOverviewCard />
+								</ShowcasePopIn>
+								<ShowcasePopIn delay={0.52} className="flex min-w-0 flex-1">
+									<SpendingBreakdownCard />
+								</ShowcasePopIn>
 							</div>
-							<ActivityHeatmapCard />
-							<OrderStepperCard />
+							<ShowcasePopIn delay={0.34}>
+								<ActivityHeatmapCard />
+							</ShowcasePopIn>
+							<ShowcasePopIn delay={0.66}>
+								<OrderStepperCard />
+							</ShowcasePopIn>
 						</div>
 
 						<div className="flex w-116.5 shrink-0 flex-col gap-4">
-							<SeraphinaProfileCard />
-							<NoReviewsEmptyCard />
+							<ShowcasePopIn delay={0.24}>
+								<SeraphinaProfileCard />
+							</ShowcasePopIn>
+							<ShowcasePopIn delay={0.6} className="flex flex-1">
+								<NoReviewsEmptyCard />
+							</ShowcasePopIn>
 						</div>
 					</div>
 				</div>

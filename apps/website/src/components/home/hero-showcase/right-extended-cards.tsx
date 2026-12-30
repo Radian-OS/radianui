@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { AnimatePresence, motion } from "motion/react"
 import { Pie, PieChart } from "recharts"
 import { cn } from "@/lib/utils"
 import { createIconSlot } from "@/registry/icon/icon-library"
@@ -46,6 +47,13 @@ const RECOMMENDED_ACTIONS = [
 ] as const
 
 export function ConversionIntegrityCard() {
+	const [filledCount, setFilledCount] = React.useState(CONVERSION_FILLED)
+	const [selectedAction, setSelectedAction] = React.useState<string | null>(
+		null
+	)
+
+	const closeRate = (0.8 + (filledCount / CONVERSION_BARS) * 1.7).toFixed(1)
+
 	return (
 		<Card className="border-soft w-full shrink-0 gap-0 overflow-hidden p-0 shadow-none">
 			<div className="bg-fill1 border-soft flex items-center gap-2 border-b px-4 py-3">
@@ -79,20 +87,41 @@ export function ConversionIntegrityCard() {
 					</div>
 				</div>
 
-				<div className="flex h-8 w-full items-stretch gap-1">
+				<div
+					role="slider"
+					aria-label="Conversion close rate"
+					aria-valuemin={1}
+					aria-valuemax={CONVERSION_BARS}
+					aria-valuenow={filledCount}
+					className="flex h-8 w-full items-stretch gap-1">
 					{Array.from({ length: CONVERSION_BARS }).map((_, idx) => (
-						<span
+						<button
 							key={idx}
+							type="button"
+							aria-label={`Set close rate segment ${idx + 1}`}
+							onClick={() => setFilledCount(idx + 1)}
+							style={{ transitionDelay: `${(idx % 5) * 14}ms` }}
 							className={cn(
-								"flex-1 rounded-[3px]",
-								idx < CONVERSION_FILLED ? "bg-chart-primary" : "bg-fill3"
+								"flex-1 cursor-pointer rounded-[3px] transition-all duration-200 hover:scale-y-110 active:scale-y-95",
+								idx < filledCount ? "bg-chart-primary" : "bg-fill3"
 							)}
 						/>
 					))}
 				</div>
 
 				<p className="text-fg text-xs font-semibold tabular-nums">
-					1.4% Close rate
+					<AnimatePresence mode="wait" initial={false}>
+						<motion.span
+							key={closeRate}
+							initial={{ opacity: 0, y: 4, filter: "blur(3px)" }}
+							animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+							exit={{ opacity: 0, y: -4, filter: "blur(3px)" }}
+							transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+							className="inline-block">
+							{closeRate}%
+						</motion.span>
+					</AnimatePresence>{" "}
+					Close rate
 				</p>
 
 				<Divider />
@@ -103,16 +132,25 @@ export function ConversionIntegrityCard() {
 						<span>Recommended action</span>
 					</div>
 					<div className="flex flex-wrap items-center gap-1.5">
-						{RECOMMENDED_ACTIONS.map((action) => (
-							<Button
-								key={action}
-								variant="soft"
-								color="neutral"
-								size="xs"
-								className="h-6 px-2 text-[11px] font-normal">
-								{action}
-							</Button>
-						))}
+						{RECOMMENDED_ACTIONS.map((action) => {
+							const active = selectedAction === action
+							return (
+								<motion.div key={action} whileTap={{ scale: 0.95 }}>
+									<Button
+										variant="soft"
+										color={active ? "primary" : "neutral"}
+										size="xs"
+										onClick={() =>
+											setSelectedAction((prev) =>
+												prev === action ? null : action
+											)
+										}
+										className="h-6 px-2 text-[11px] font-normal transition-colors duration-200">
+										{action}
+									</Button>
+								</motion.div>
+							)
+						})}
 					</div>
 				</div>
 			</div>

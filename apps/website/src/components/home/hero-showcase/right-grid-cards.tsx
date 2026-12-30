@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { subDays, subMonths } from "date-fns"
+import { AnimatePresence, motion } from "motion/react"
 import type { DateRange } from "react-day-picker"
 import { Scatter, ScatterChart, XAxis, YAxis, usePlotArea } from "recharts"
 import { cn } from "@/lib/utils"
@@ -50,6 +51,8 @@ import {
 	StepperTrigger,
 } from "@/registry/ui/stepper"
 import { PdfIcon } from "./left-column-cards"
+
+const SPRING_PILL = { type: "spring", stiffness: 520, damping: 36 } as const
 
 const BASE_DATE = new Date(2027, 0, 20)
 
@@ -170,6 +173,7 @@ const TEAM_MEMBERS = [
 ] as const
 
 export function DateTimePickerCard() {
+	const layoutScope = React.useId()
 	const [shortcut, setShortcut] = React.useState("custom")
 	const [selectedRange, setSelectedRange] = React.useState<
 		DateRange | undefined
@@ -178,6 +182,24 @@ export function DateTimePickerCard() {
 		to: new Date(2027, 0, 20),
 	})
 	const [selectedTime, setSelectedTime] = React.useState("8:15 am")
+	const [applied, setApplied] = React.useState(false)
+	const applyTimerRef = React.useRef<number | undefined>(undefined)
+
+	React.useEffect(() => {
+		return () => {
+			if (applyTimerRef.current !== undefined) {
+				window.clearTimeout(applyTimerRef.current)
+			}
+		}
+	}, [])
+
+	const handleApply = () => {
+		setApplied(true)
+		if (applyTimerRef.current !== undefined) {
+			window.clearTimeout(applyTimerRef.current)
+		}
+		applyTimerRef.current = window.setTimeout(() => setApplied(false), 1400)
+	}
 
 	return (
 		<Card className="border-soft w-full shrink-0 gap-0 overflow-hidden p-0 shadow-none">
@@ -186,25 +208,37 @@ export function DateTimePickerCard() {
 					<span className="text-fg-tertiary px-2 py-1.5 text-[11px] font-medium tracking-wide uppercase">
 						Select Date
 					</span>
-					{DATE_SHORTCUTS.map((item) => (
-						<Button
-							key={item.id}
-							variant="ghost"
-							color="neutral"
-							size="xs"
-							onClick={() => {
-								setShortcut(item.id)
-								setSelectedRange(item.range)
-							}}
-							className={cn(
-								"w-full justify-start font-normal",
-								shortcut === item.id
-									? "bg-fill2 text-fg font-medium"
-									: "text-fg-secondary"
-							)}>
-							{item.label}
-						</Button>
-					))}
+					{DATE_SHORTCUTS.map((item) => {
+						const active = shortcut === item.id
+						return (
+							<div key={item.id} className="relative">
+								{active && (
+									<motion.span
+										layoutId={`${layoutScope}-date-shortcut`}
+										transition={SPRING_PILL}
+										aria-hidden="true"
+										className="bg-fill2 pointer-events-none absolute inset-0 rounded-md"
+									/>
+								)}
+								<Button
+									variant="ghost"
+									color="neutral"
+									size="xs"
+									onClick={() => {
+										setShortcut(item.id)
+										setSelectedRange(item.range)
+									}}
+									className={cn(
+										"relative z-10 w-full justify-start font-normal",
+										active
+											? "text-fg font-medium hover:bg-transparent"
+											: "text-fg-secondary"
+									)}>
+									{item.label}
+								</Button>
+							</div>
+						)
+					})}
 				</div>
 
 				<div className="flex min-w-0 flex-1 flex-col">
@@ -231,21 +265,57 @@ export function DateTimePickerCard() {
 									{TIME_SLOTS.map((slot) => {
 										const active = selectedTime === slot
 										return (
-											<Button
-												key={slot}
-												variant="ghost"
-												color="neutral"
-												size="xs"
-												onClick={() => setSelectedTime(slot)}
-												className={cn(
-													"w-full justify-between font-normal tabular-nums",
-													active
-														? "bg-fill2 text-fg font-medium"
-														: "text-fg-secondary"
-												)}>
-												<span>{slot}</span>
-												{active && <Check />}
-											</Button>
+											<div key={slot} className="relative">
+												{active && (
+													<motion.span
+														layoutId={`${layoutScope}-time-slot`}
+														transition={SPRING_PILL}
+														aria-hidden="true"
+														className="bg-fill2 pointer-events-none absolute inset-0 rounded-md"
+													/>
+												)}
+												<Button
+													variant="ghost"
+													color="neutral"
+													size="xs"
+													onClick={() => setSelectedTime(slot)}
+													className={cn(
+														"relative z-10 w-full justify-between font-normal tabular-nums",
+														active
+															? "text-fg font-medium hover:bg-transparent"
+															: "text-fg-secondary"
+													)}>
+													<span>{slot}</span>
+													<AnimatePresence initial={false}>
+														{active && (
+															<motion.span
+																key="check"
+																initial={{
+																	opacity: 0,
+																	scale: 0.6,
+																	filter: "blur(2px)",
+																}}
+																animate={{
+																	opacity: 1,
+																	scale: 1,
+																	filter: "blur(0px)",
+																}}
+																exit={{
+																	opacity: 0,
+																	scale: 0.6,
+																	filter: "blur(2px)",
+																}}
+																transition={{
+																	duration: 0.16,
+																	ease: [0.22, 1, 0.36, 1],
+																}}
+																className="inline-flex">
+																<Check className="size-4" />
+															</motion.span>
+														)}
+													</AnimatePresence>
+												</Button>
+											</div>
 										)
 									})}
 								</div>
@@ -254,12 +324,50 @@ export function DateTimePickerCard() {
 					</div>
 
 					<div className="border-soft flex items-center justify-end gap-2 border-t px-3 py-2.5">
-						<Button variant="outline" color="neutral" size="xs">
-							Cancel
-						</Button>
-						<Button variant="strong" color="primary" size="xs">
-							Apply
-						</Button>
+						<motion.div whileTap={{ scale: 0.96 }}>
+							<Button
+								variant="outline"
+								color="neutral"
+								size="xs"
+								onClick={() => {
+									setShortcut("custom")
+									setSelectedRange({
+										from: new Date(2027, 0, 8),
+										to: new Date(2027, 0, 20),
+									})
+									setSelectedTime("8:15 am")
+									setApplied(false)
+								}}>
+								Cancel
+							</Button>
+						</motion.div>
+						<motion.div whileTap={{ scale: 0.96 }}>
+							<Button
+								variant="strong"
+								color="primary"
+								size="xs"
+								onClick={handleApply}
+								className="min-w-16 overflow-hidden">
+								<AnimatePresence mode="wait" initial={false}>
+									<motion.span
+										key={applied ? "applied" : "apply"}
+										initial={{ opacity: 0, y: 4, filter: "blur(3px)" }}
+										animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+										exit={{ opacity: 0, y: -4, filter: "blur(3px)" }}
+										transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+										className="inline-flex items-center gap-1">
+										{applied ? (
+											<>
+												<Check className="size-3" />
+												Applied
+											</>
+										) : (
+											"Apply"
+										)}
+									</motion.span>
+								</AnimatePresence>
+							</Button>
+						</motion.div>
 					</div>
 				</div>
 			</div>
@@ -304,35 +412,52 @@ export function StatusFilterCard() {
 					</CompactButton>
 				</div>
 				<div className="space-y-2.5">
-					{STATUS_FILTERS.map((item) => (
-						<Label
-							key={item.id}
-							htmlFor={`hero-status-${item.id}`}
-							className="text-fg-secondary flex cursor-pointer items-center gap-2.5 text-xs font-normal">
-							<Checkbox
-								id={`hero-status-${item.id}`}
-								checked={!!statuses[item.id]}
-								className="data-[state=unchecked]:bg-elevation-level2"
-								onCheckedChange={(checked) =>
-									setStatuses((prev) => ({
-										...prev,
-										[item.id]: checked === true,
-									}))
-								}
-							/>
-							<span
-								className={cn("size-1.5 shrink-0 rounded-full", item.dot)}
-							/>
-							<span className="text-fg flex-1 truncate">{item.label}</span>
-							<Badge
-								variant="outline"
-								color="neutral"
-								size="sm"
-								className="bg-fill1 border-soft text-fg-secondary h-5 min-w-6 justify-center px-1.5 text-[10px] tabular-nums">
-								{item.count}
-							</Badge>
-						</Label>
-					))}
+					{STATUS_FILTERS.map((item) => {
+						const checked = !!statuses[item.id]
+						return (
+							<motion.div
+								key={item.id}
+								whileTap={{ scale: 0.985 }}
+								transition={{ duration: 0.1 }}>
+								<Label
+									htmlFor={`hero-status-${item.id}`}
+									className="text-fg-secondary flex cursor-pointer items-center gap-2.5 text-xs font-normal">
+									<Checkbox
+										id={`hero-status-${item.id}`}
+										checked={checked}
+										className="data-[state=unchecked]:bg-elevation-level2"
+										onCheckedChange={(next) =>
+											setStatuses((prev) => ({
+												...prev,
+												[item.id]: next === true,
+											}))
+										}
+									/>
+									<span
+										className={cn(
+											"size-1.5 shrink-0 rounded-full transition-transform duration-200",
+											item.dot,
+											checked && "scale-125"
+										)}
+									/>
+									<span
+										className={cn(
+											"flex-1 truncate transition-colors duration-150",
+											checked ? "text-fg font-medium" : "text-fg-secondary"
+										)}>
+										{item.label}
+									</span>
+									<Badge
+										variant="outline"
+										color="neutral"
+										size="sm"
+										className="bg-fill1 border-soft text-fg-secondary h-5 min-w-6 justify-center px-1.5 text-[10px] tabular-nums">
+										{item.count}
+									</Badge>
+								</Label>
+							</motion.div>
+						)
+					})}
 				</div>
 			</div>
 
@@ -354,25 +479,38 @@ export function StatusFilterCard() {
 					</CompactButton>
 				</div>
 				<div className="space-y-2.5">
-					{ACTIVITY_FILTERS.map((item) => (
-						<Label
-							key={item.id}
-							htmlFor={`hero-activity-${item.id}`}
-							className="text-fg-secondary flex cursor-pointer items-center gap-2.5 text-xs font-normal">
-							<Checkbox
-								id={`hero-activity-${item.id}`}
-								checked={!!activities[item.id]}
-								className="data-[state=unchecked]:bg-elevation-level2"
-								onCheckedChange={(checked) =>
-									setActivities((prev) => ({
-										...prev,
-										[item.id]: checked === true,
-									}))
-								}
-							/>
-							<span className="text-fg truncate">{item.label}</span>
-						</Label>
-					))}
+					{ACTIVITY_FILTERS.map((item) => {
+						const checked = !!activities[item.id]
+						return (
+							<motion.div
+								key={item.id}
+								whileTap={{ scale: 0.985 }}
+								transition={{ duration: 0.1 }}>
+								<Label
+									htmlFor={`hero-activity-${item.id}`}
+									className="text-fg-secondary flex cursor-pointer items-center gap-2.5 text-xs font-normal">
+									<Checkbox
+										id={`hero-activity-${item.id}`}
+										checked={checked}
+										className="data-[state=unchecked]:bg-elevation-level2"
+										onCheckedChange={(next) =>
+											setActivities((prev) => ({
+												...prev,
+												[item.id]: next === true,
+											}))
+										}
+									/>
+									<span
+										className={cn(
+											"truncate transition-colors duration-150",
+											checked ? "text-fg font-medium" : "text-fg-secondary"
+										)}>
+										{item.label}
+									</span>
+								</Label>
+							</motion.div>
+						)
+					})}
 				</div>
 			</div>
 
@@ -394,38 +532,51 @@ export function StatusFilterCard() {
 					</CompactButton>
 				</div>
 				<div className="space-y-2.5">
-					{TEAM_MEMBERS.map((member) => (
-						<Label
-							key={member.id}
-							htmlFor={`hero-member-${member.id}`}
-							className="text-fg-secondary flex cursor-pointer items-center gap-2.5 text-xs font-normal">
-							<Checkbox
-								id={`hero-member-${member.id}`}
-								checked={!!members[member.id]}
-								className="data-[state=unchecked]:bg-elevation-level2"
-								onCheckedChange={(checked) =>
-									setMembers((prev) => ({
-										...prev,
-										[member.id]: checked === true,
-									}))
-								}
-							/>
-							<Avatar size="2xs" rounded="circle" className={member.bg}>
-								<AvatarImage src={member.avatar} alt={member.name} />
-								<AvatarFallback className="text-[9px]">
-									{member.initials}
-								</AvatarFallback>
-							</Avatar>
-							<span className="text-fg flex-1 truncate">{member.name}</span>
-							<Badge
-								variant="outline"
-								color="neutral"
-								size="sm"
-								className="bg-fill1 border-soft text-fg-secondary h-5 min-w-6 justify-center px-1.5 text-[10px] tabular-nums">
-								{member.count}
-							</Badge>
-						</Label>
-					))}
+					{TEAM_MEMBERS.map((member) => {
+						const checked = !!members[member.id]
+						return (
+							<motion.div
+								key={member.id}
+								whileTap={{ scale: 0.985 }}
+								transition={{ duration: 0.1 }}>
+								<Label
+									htmlFor={`hero-member-${member.id}`}
+									className="text-fg-secondary flex cursor-pointer items-center gap-2.5 text-xs font-normal">
+									<Checkbox
+										id={`hero-member-${member.id}`}
+										checked={checked}
+										className="data-[state=unchecked]:bg-elevation-level2"
+										onCheckedChange={(next) =>
+											setMembers((prev) => ({
+												...prev,
+												[member.id]: next === true,
+											}))
+										}
+									/>
+									<Avatar size="2xs" rounded="circle" className={member.bg}>
+										<AvatarImage src={member.avatar} alt={member.name} />
+										<AvatarFallback className="text-[9px]">
+											{member.initials}
+										</AvatarFallback>
+									</Avatar>
+									<span
+										className={cn(
+											"flex-1 truncate transition-colors duration-150",
+											checked ? "text-fg font-medium" : "text-fg-secondary"
+										)}>
+										{member.name}
+									</span>
+									<Badge
+										variant="outline"
+										color="neutral"
+										size="sm"
+										className="bg-fill1 border-soft text-fg-secondary h-5 min-w-6 justify-center px-1.5 text-[10px] tabular-nums">
+										{member.count}
+									</Badge>
+								</Label>
+							</motion.div>
+						)
+					})}
 				</div>
 			</div>
 		</Card>
@@ -483,6 +634,8 @@ export function WorkingHoursCard() {
 }
 
 export function DraftProposalUploadCard() {
+	const [paused, setPaused] = React.useState(false)
+
 	return (
 		<Card className="border-soft w-full shrink-0 gap-2.5 p-3 shadow-none">
 			<div className="flex items-center gap-2.5">
@@ -496,7 +649,17 @@ export function DraftProposalUploadCard() {
 						<span className="tabular-nums">5 MB / 25 MB</span>
 						<span>|</span>
 						<CloudUpload className="size-3 shrink-0" />
-						<span className="truncate">Uploading...</span>
+						<AnimatePresence mode="wait" initial={false}>
+							<motion.span
+								key={paused ? "paused" : "uploading"}
+								initial={{ opacity: 0, y: 3, filter: "blur(3px)" }}
+								animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+								exit={{ opacity: 0, y: -3, filter: "blur(3px)" }}
+								transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+								className="truncate">
+								{paused ? "Paused" : "Uploading..."}
+							</motion.span>
+						</AnimatePresence>
 					</div>
 				</div>
 
@@ -504,13 +667,14 @@ export function DraftProposalUploadCard() {
 					variant="ghost"
 					color="neutral"
 					size="sm"
-					aria-label="Cancel upload"
+					aria-label={paused ? "Resume upload" : "Pause upload"}
+					onClick={() => setPaused((prev) => !prev)}
 					className="self-start">
 					<X />
 				</CompactButton>
 			</div>
 
-			<Progress value={42} className="bg-fill2 h-1" />
+			<Progress value={paused ? 0 : 42} className="bg-fill2 h-1" />
 		</Card>
 	)
 }
@@ -663,6 +827,8 @@ const ORDER_STEPS = [
 ] as const
 
 export function SeraphinaProfileCard() {
+	const [bookmarked, setBookmarked] = React.useState(false)
+
 	return (
 		<Card className="border-soft w-full gap-4 p-4 shadow-none">
 			<div className="flex items-start justify-between">
@@ -679,9 +845,11 @@ export function SeraphinaProfileCard() {
 				<div className="flex items-center gap-1">
 					<CompactButton
 						variant="ghost"
-						color="neutral"
+						color={bookmarked ? "primary" : "neutral"}
 						size="sm"
-						aria-label="Bookmark profile">
+						aria-label="Bookmark profile"
+						aria-pressed={bookmarked}
+						onClick={() => setBookmarked((prev) => !prev)}>
 						<Bookmark />
 					</CompactButton>
 					<CompactButton
@@ -860,13 +1028,31 @@ export function ActivityHeatmapCard() {
 }
 
 export function OrderStepperCard() {
+	const [activeStep, setActiveStep] = React.useState(3)
+
 	return (
 		<Card className="border-soft w-full shrink-0 gap-0 px-6 py-5 shadow-none">
 			<Stepper
-				defaultValue={3}
+				value={activeStep}
+				onValueChange={setActiveStep}
 				indicators={{
-					completed: <Check className="size-3.5 stroke-[2.5]" />,
-					active: <span className="bg-primary-fg block size-2 rounded-full" />,
+					completed: (
+						<motion.span
+							initial={{ scale: 0.5, opacity: 0, filter: "blur(2px)" }}
+							animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
+							transition={SPRING_PILL}
+							className="inline-flex">
+							<Check className="size-3.5 stroke-[2.5]" />
+						</motion.span>
+					),
+					active: (
+						<motion.span
+							initial={{ scale: 0.4, opacity: 0 }}
+							animate={{ scale: 1, opacity: 1 }}
+							transition={SPRING_PILL}
+							className="bg-primary-fg block size-2 rounded-full"
+						/>
+					),
 					inactive: <span className="bg-fill4 block size-2 rounded-full" />,
 				}}
 				className="w-full">
@@ -876,22 +1062,22 @@ export function OrderStepperCard() {
 							key={step.title}
 							step={index + 1}
 							className="relative flex-1 items-start">
-							<StepperTrigger className="flex flex-col items-center gap-2.5 rounded-lg">
-								<StepperIndicator className="data-[state=inactive]:bg-fill1 data-[state=inactive]:border-soft data-[state=active]:ring-primary-border data-[state=active]:ring-offset-elevation-level1 size-6 rounded-[6px] text-xs data-[state=active]:ring-2 data-[state=active]:ring-offset-2 data-[state=inactive]:border">
+							<StepperTrigger className="flex flex-col items-center gap-2.5 rounded-lg transition-transform active:scale-95">
+								<StepperIndicator className="data-[state=inactive]:bg-fill1 data-[state=inactive]:border-soft data-[state=active]:ring-primary-border data-[state=active]:ring-offset-elevation-level1 size-6 rounded-[6px] text-xs transition-all duration-200 data-[state=active]:ring-2 data-[state=active]:ring-offset-2 data-[state=inactive]:border">
 									{index + 1}
 								</StepperIndicator>
 								<div className="flex flex-col items-center gap-1 text-center">
-									<StepperTitle className="text-fg group-data-[state=inactive]/step:text-fg-tertiary text-sm leading-5 font-medium">
+									<StepperTitle className="text-fg group-data-[state=inactive]/step:text-fg-tertiary text-sm leading-5 font-medium transition-colors duration-200">
 										{step.title}
 									</StepperTitle>
-									<StepperDescription className="text-fg-secondary group-data-[state=inactive]/step:text-fg-disabled text-xs leading-4">
+									<StepperDescription className="text-fg-secondary group-data-[state=inactive]/step:text-fg-disabled text-xs leading-4 transition-colors duration-200">
 										{step.description}
 									</StepperDescription>
 								</div>
 							</StepperTrigger>
 
 							{index < ORDER_STEPS.length - 1 && (
-								<StepperSeparator className="bg-soft group-data-[state=completed]/step:bg-fg-tertiary absolute inset-x-0 top-3 left-[calc(50%+1.375rem)] m-0 h-0.5 group-data-[orientation=horizontal]/stepper-nav:w-[calc(100%-2.75rem)] group-data-[orientation=horizontal]/stepper-nav:flex-none" />
+								<StepperSeparator className="bg-soft group-data-[state=completed]/step:bg-fg-tertiary absolute inset-x-0 top-3 left-[calc(50%+1.375rem)] m-0 h-0.5 transition-colors duration-300 group-data-[orientation=horizontal]/stepper-nav:w-[calc(100%-2.75rem)] group-data-[orientation=horizontal]/stepper-nav:flex-none" />
 							)}
 						</StepperItem>
 					))}
