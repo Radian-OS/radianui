@@ -20,6 +20,8 @@ RUN pnpm install --frozen-lockfile
 COPY --from=builder /app/out/full/ .
 RUN npm install -g turbo
 
+ARG BLOG_RELEASE_START
+ARG BLOG_BUILD_DATE
 ARG NEXT_PUBLIC_DEPLOYMENT_ENV=DEV
 ARG NEXT_PUBLIC_WEBSITE_URL=https://radianui.com
 ARG NEXT_PUBLIC_BLOCKS_URL=https://blocks.radianui.com
@@ -31,6 +33,11 @@ ENV NEXT_PUBLIC_WEBSITE_URL=$NEXT_PUBLIC_WEBSITE_URL
 ENV NEXT_PUBLIC_BLOCKS_URL=$NEXT_PUBLIC_BLOCKS_URL
 ENV NEXT_PUBLIC_POSTHOG_KEY=$NEXT_PUBLIC_POSTHOG_KEY
 ENV NEXT_PUBLIC_AHREFS_ANALYTICS_KEY=$NEXT_PUBLIC_AHREFS_ANALYTICS_KEY
+
+# Production builds compile only the articles released by the publication calendar.
+RUN if [ "$NEXT_PUBLIC_DEPLOYMENT_ENV" = "PROD" ]; then \
+      pnpm --filter website exec node --import tsx scripts/schedule-blog-publications.ts prepare "$BLOG_RELEASE_START" "$BLOG_BUILD_DATE" src/content/blog; \
+    fi
 
 RUN turbo run build --filter=website...
 

@@ -5,6 +5,13 @@ on:
     branches:
       - main
       - dev
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: false
 
 env:
   REGISTRY: ghcr.io
@@ -21,11 +28,38 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js for publication calendar
+        if: github.ref_name == 'main'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Resolve blog release calendar
+        id: blog
+        if: github.ref_name == 'main'
+        shell: bash
+        run: |
+          first_merge=$(git log --first-parent --diff-filter=A --format=%ct --reverse -- apps/website/scripts/schedule-blog-publications.ts | head -n1)
+          if [ -z "$first_merge" ]; then
+            echo "::error::Could not determine the start of the blog release"
+            exit 1
+          fi
+          start=$(date -u -d "@$first_merge" +%F)
+          today=$(date -u +%F)
+          due=$(node apps/website/scripts/schedule-blog-publications.ts due "$start" "$today")
+          echo "start=$start" >> "$GITHUB_OUTPUT"
+          echo "today=$today" >> "$GITHUB_OUTPUT"
+          echo "due=$due" >> "$GITHUB_OUTPUT"
 
       - name: Set up Docker Buildx
+        if: github.event_name != 'schedule' || steps.blog.outputs.due == 'true'
         uses: docker/setup-buildx-action@v3
 
       - name: Log in to the Container registry
+        if: github.event_name != 'schedule' || steps.blog.outputs.due == 'true'
         uses: docker/login-action@v4
         with:
           registry: ${{ env.REGISTRY }}
@@ -33,6 +67,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Extract metadata (tags, labels) for Docker
+        if: github.event_name != 'schedule' || steps.blog.outputs.due == 'true'
         id: meta
         uses: docker/metadata-action@v6
         with:
@@ -43,7 +78,7 @@ jobs:
             type=ref,event=branch
 
       - name: Validate production build variables
-        if: github.ref_name == 'main'
+        if: github.ref_name == 'main' && (github.event_name != 'schedule' || steps.blog.outputs.due == 'true')
         env:
           NEXT_PUBLIC_POSTHOG_KEY: ${{ vars.NEXT_PUBLIC_POSTHOG_KEY }}
           NEXT_PUBLIC_AHREFS_ANALYTICS_KEY: ${{ vars.NEXT_PUBLIC_AHREFS_ANALYTICS_KEY }}
@@ -58,6 +93,7 @@ jobs:
           fi
 
       - name: Build and push Docker image
+        if: github.event_name != 'schedule' || steps.blog.outputs.due == 'true'
         uses: docker/build-push-action@v7
         with:
           context: .
@@ -66,6 +102,8 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           provenance: false
           build-args: |
+            BLOG_RELEASE_START=${{ steps.blog.outputs.start }}
+            BLOG_BUILD_DATE=${{ steps.blog.outputs.today }}
             NEXT_PUBLIC_DEPLOYMENT_ENV=${{ github.ref_name == 'main' && 'PROD' || 'DEV' }}
             NEXT_PUBLIC_WEBSITE_URL=${{ vars.NEXT_PUBLIC_WEBSITE_URL || 'https://radianui.com' }}
             NEXT_PUBLIC_BLOCKS_URL=${{ vars.NEXT_PUBLIC_BLOCKS_URL || 'https://blocks.radianui.com' }}
@@ -73,6 +111,7 @@ jobs:
             NEXT_PUBLIC_AHREFS_ANALYTICS_KEY=${{ vars.NEXT_PUBLIC_AHREFS_ANALYTICS_KEY }}
 
       - name: Trigger Coolify Deployment
+        if: github.event_name != 'schedule' || steps.blog.outputs.due == 'true'
         run: |
           if [ -n "${{ secrets.COOLIFY_WEBHOOK_URL }}" ]; then
             curl --request POST '${{ secrets.COOLIFY_WEBHOOK_URL }}' --header 'Authorization: Bearer ${{ secrets.COOLIFY_TOKEN }}'
