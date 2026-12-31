@@ -13,7 +13,7 @@ type FigmaPreviewButtonProps = {
 }
 
 const FIGMA_URL =
-	"https://www.figma.com/design/ZB8gTZwafZOYY7rdJjSRz6/%E2%9D%96-Preview-%E2%9D%96-Radian-Design-System-%E2%9D%96-Version-0.3?t=gjwvT9g2QCeoST8E-0"
+	"https://www.figma.com/community/file/1601125934366184350/radian-design-system-version-0-5"
 
 function FigmaLogo({ className }: { className?: string }) {
 	return (
